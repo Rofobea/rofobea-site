@@ -20,8 +20,10 @@ document.documentElement.classList.add('js');
     clearTimeout(timer); clearTimeout(endTimer);
     loop = asSaver; i = 0; running = true;
     Array.prototype.forEach.call(imgs, function (im) { im.classList.remove('on'); });
-    intro.classList.remove('skip', 'done', 'show');
+    if (intro.classList.contains('skip')) { intro.classList.remove('skip'); intro.classList.add('done'); }
+    intro.classList.remove('show');
     void intro.offsetWidth;
+    intro.classList.remove('done');
     requestAnimationFrame(function () { intro.classList.add('show'); next(); });
     if (!asSaver) endTimer = setTimeout(end, STEP * imgs.length + 600);
   }
