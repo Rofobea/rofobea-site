@@ -335,3 +335,5 @@ ol.cv.list { margin-top: 2.5rem; }
 @media (min-width: 761px) { .home .cover-in { padding-bottom: 3.6rem; } }
 body { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
 body > main { flex: 1 0 auto; }
+/* home: the signature sits at the foot of the whole cover, not of the window */
+body.home { position: relative; }
