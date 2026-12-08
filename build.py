@@ -68,6 +68,9 @@ NAV = [("works", "1", "Works", "works/index.html"), ("about", "2", "About", "abo
        ("contact", "5", "Contact", "contact.html")]
 
 
+YEAR = __import__("datetime").date.today().year
+
+
 def page(title, body, *, r="", active="", desc="", cls=""):
     nav = "".join(
         f'<a href="{r}{href}"{" aria-current=\"page\"" if key == active else ""}><span class="no">{no}</span> <span class="l">{label}</span></a>'
@@ -94,6 +97,7 @@ def page(title, body, *, r="", active="", desc="", cls=""):
 <main id="main">
 {body}
 </main>
+<footer class="colophon"><p>Bea Roggero Fossati ©{YEAR}</p></footer>
 <script src="{r}assets/site.js" defer></script>
 <script data-goatcounter="https://rofobea.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
