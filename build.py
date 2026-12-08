@@ -126,6 +126,16 @@ def img(slug, n, alt, *, r="", sizes="(min-width: 760px) 60vw, 100vw", lazy=True
             f'{" loading=\"lazy\"" if lazy else ""} decoding="async">')
 
 
+def alt_of(slug, n):
+    w = next((x for x in works if x["slug"] == slug), None)
+    if not w:
+        return ""
+    n = int(n)
+    d = w.get("alts", [])[n - 1] if n <= len(w.get("alts", [])) else ""
+    base = f'{w["title"]}, {w.get("tech_short", short_medium(w["medium"]).lower())}.'
+    return f"{base} {d}." if d else base
+
+
 # ---------- home: a cover and a table of contents ----------
 HERO = ("perverse-all-monstrous", 8)
 INTRO = ["perverse-all-monstrous-8", "of-another-realm-1", "fading-into-1", "teach-light-to-counterfeit-the-gloom-7", "the-depth-immeasurable-1"]
@@ -160,7 +170,7 @@ def home():
   <p class="intro-name">Bea Roggero Fossati</p>
 </div>
 <section class="cover">
-  <figure class="cover-img rise">{img(hs, hn, '', sizes='100vw', lazy=False)}</figure>
+  <figure class="cover-img rise">{img(hs, hn, alt_of(hs, hn), sizes='100vw', lazy=False)}</figure>
   <div class="cover-in">
     <h1 class="title">Bea Roggero Fossati</h1>
     <div class="cover-foot">
@@ -209,7 +219,7 @@ def work_page(i, w):
     next_w = works[i + 1] if i + 1 < len(works) else None
     n = len(w["images"])
     def leaf(k, lazy=True):
-        return f'<figure class="leaf">{img(w["slug"], k, f"{w["title"]}, view {k}", r=r, lazy=lazy, sizes="100vw")}</figure>'
+        return f'<figure class="leaf">{img(w["slug"], k, alt_of(w["slug"], k), r=r, lazy=lazy, sizes="100vw")}</figure>'
     text = "".join(f"<p>{E(p)}</p>" for p in w["text"])
     video = ""
     if w.get("video_file"):
@@ -295,7 +305,7 @@ def journal_index():
     items = []
     for p in posts:
         items.append(f"""<li><a href="{p['slug']}.html">
-  <figure>{img(p['cover'].rsplit('-', 1)[0], p['cover'].rsplit('-', 1)[1], '', r='../', sizes='(min-width: 760px) 30vw, 100vw')}</figure>
+  <figure>{img(p['cover'].rsplit('-', 1)[0], p['cover'].rsplit('-', 1)[1], alt_of(*p['cover'].rsplit('-', 1)), r='../', sizes='(min-width: 760px) 30vw, 100vw')}</figure>
   <span class="d">{nice_date(p['date'])}</span><span class="lt">{E(p['title'])}</span><span class="ex">{E(p['excerpt'])}</span></a></li>""")
     body = f"""
 <article class="journal">
@@ -312,7 +322,7 @@ def post_page(p):
 <article class="post">
   <p class="d"><a href="index.html">Journal</a> · {nice_date(p['date'])}</p>
   <h1>{E(p['title'])}</h1>
-  <figure class="post-cover">{img(slug, n, '', r='../', sizes='(min-width: 900px) 60vw, 100vw', lazy=False)}</figure>
+  <figure class="post-cover">{img(slug, n, alt_of(slug, n), r='../', sizes='(min-width: 900px) 60vw, 100vw', lazy=False)}</figure>
   <div class="prose">{md(p['body'])}</div>
 </article>"""
     return page(p["title"], body, r="../", active="journal", desc=p["excerpt"], cls="inner")
