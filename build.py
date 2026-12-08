@@ -98,7 +98,7 @@ def page(title, body, *, r="", active="", desc="", cls=""):
 <meta name="description" content="{E(desc or 'Bea Roggero Fossati, artist. Installations, sculpture, video and photography where organic and synthetic matter merge.')}">
 <link rel="preload" href="{r}assets/fonts/cardo-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{r}assets/site.css?v={_v('site.css')}">
-<link rel="icon" href="{r}assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{r}assets/favicon.ico" sizes="any"><link rel="icon" href="{r}assets/favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="{r}assets/apple-touch-icon.png">
 </head>
 <body class="{cls}">
 <a class="skip" href="#main">Skip to content</a>
