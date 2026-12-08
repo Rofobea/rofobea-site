@@ -133,17 +133,18 @@ document.querySelectorAll('.film-box').forEach(function (box) {
   v.addEventListener('ended', function () { box.classList.remove('playing'); v.controls = false; v.load(); });
 });
 
-// contact: "Email" turns into the address and copies it; a second click opens the mail app
-document.querySelectorAll('.mail-reveal').forEach(function (a) {
-  var note = a.nextElementSibling;
-  a.addEventListener('click', function (e) {
-    if (a.classList.contains('open')) return;
-    e.preventDefault();
-    a.classList.add('open');
-    a.textContent = a.dataset.addr;
-    function done() { note.textContent = 'copied'; note.classList.add('on'); }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(a.dataset.addr).then(done, function () {});
-    }
-  });
-});
+// running head: stays pinned at the top, slips away while scrolling down, returns on the way up
+(function () {
+  var top = document.querySelector('.top');
+  if (!top) return;
+  var last = window.scrollY, ticking = false;
+  function update() {
+    var y = window.scrollY, h = top.offsetHeight;
+    if (y > last + 6 && y > h && !top.contains(document.activeElement)) top.classList.add('away');
+    else if (y < last - 6 || y <= h) top.classList.remove('away');
+    if (Math.abs(y - last) > 6) last = y;
+    ticking = false;
+  }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  top.addEventListener('focusin', function () { top.classList.remove('away'); });
+})();

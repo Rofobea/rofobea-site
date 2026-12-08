@@ -350,7 +350,7 @@ def contact_page():
 <article class="contact-page">
   <h1><span class="no">6</span> Contact</h1>
   <ul class="links">
-    <li><a class="mail-reveal" href="mailto:{about['email']}" data-addr="{about['email']}">Email</a><span class="copied" aria-live="polite"></span></li>
+    <li><a class="mail" href="mailto:{about['email']}">{E(about['email'])}</a></li>
     <li><a href="{about['instagram']}" rel="noopener">Instagram</a></li>
   </ul>
 </article>"""

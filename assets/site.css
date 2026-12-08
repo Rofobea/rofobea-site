@@ -339,3 +339,9 @@ body > main { flex: 1 0 auto; }
 body.home { position: relative; }
 /* the screensaver fades in slowly too (visible at once, opacity rising) */
 .js .intro:not(.done) { transition: opacity 2.6s ease, visibility 0s linear 0s; }
+/* running head pinned to the top; hides while reading down, back on scroll up */
+.top { position: sticky; top: 0; z-index: 15; background: rgba(0, 0, 0, 0.94); transition: transform 0.45s var(--ease); }
+@supports (backdrop-filter: blur(8px)) { .top { background: rgba(0, 0, 0, 0.78); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); } }
+.top.away { transform: translateY(-101%); }
+@media (prefers-reduced-motion: reduce) { .top { transition: none; } }
+.contact-page .links a.mail { font-size: clamp(1.3rem, 3vw, 2.4rem); overflow-wrap: anywhere; }
