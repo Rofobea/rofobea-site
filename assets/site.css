@@ -320,3 +320,10 @@ ol.cv.list { margin-top: 2.5rem; }
 .contact-page .mail-reveal.open { font-size: clamp(1.2rem, 2.6vw, 2.1rem); overflow-wrap: anywhere; }
 .copied { position: absolute; right: 0; bottom: 0.9rem; font-style: italic; font-size: 0.95rem; color: var(--ink-2); opacity: 0; transition: opacity 0.8s ease; }
 .copied.on { opacity: 1; }
+/* preface back on the cover (2026-12-08) */
+.preface h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+@media (min-width: 761px) {
+  .cover-foot { gap: clamp(1.4rem, 3.5vh, 2.4rem); padding-top: 1.4rem; }
+  .preface p { font-size: clamp(1.05rem, 1.3vw, 1.25rem); }
+  .title { font-size: clamp(2.6rem, min(5.2vw, 9.5vh), 5.8rem); }
+}

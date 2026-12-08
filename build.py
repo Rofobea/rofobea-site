@@ -164,6 +164,7 @@ def home():
   <div class="cover-in">
     <h1 class="title">Bea Roggero Fossati</h1>
     <div class="cover-foot">
+      <section class="preface" aria-labelledby="pf"><h2 id="pf">Preface</h2><p>{E(about.get("preface", ""))}</p></section>
       <nav class="toc" aria-labelledby="tc">
         <h2 id="tc">Contents</h2>
         <ol>{rows}</ol>
