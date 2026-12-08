@@ -220,7 +220,8 @@ def work_page(i, w):
                  f'<svg width="22" height="26" viewBox="0 0 22 26"><path d="M1 1l20 12L1 25z" fill="none" stroke="currentColor" stroke-width="1.2"/></svg><span>Play</span></span></button>'
                  f'</div></figure>')
     credit = f'<p class="credit">{inline(w["credit"])}</p>' if w.get("credit") else ""
-    rest = "".join(leaf(k) for k in range(2, n + 1))
+    skip = w.get("poster", 1) if w.get("video_file") else None
+    rest = "".join(leaf(k) for k in range(2, n + 1) if k != skip)
     nav = '<nav class="pager" aria-label="More works">'
     if prev_w:
         nav += f'<a class="prev" href="{prev_w["slug"]}.html" aria-label="Previous work: {E(prev_w["title"])}"><svg width="44" height="12" viewBox="0 0 44 12" aria-hidden="true"><path d="M44 6H2M7 1L2 6l5 5" fill="none" stroke="currentColor" stroke-width="1"/></svg>{E(prev_w["title"])}</a>'
