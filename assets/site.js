@@ -1,0 +1,124 @@
+document.documentElement.classList.add('js');
+
+// intro: the name in the centre, a few works drifting faintly behind, once per visit
+(function () {
+  var intro = document.querySelector('.intro');
+  if (!intro) return;
+  var seen = false;
+  try { seen = sessionStorage.getItem('intro') === '1'; sessionStorage.setItem('intro', '1'); } catch (e) {}
+  if (seen || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { intro.classList.add('skip'); return; }
+  var imgs = intro.querySelectorAll('.intro-imgs img'), i = 0, timer;
+  function next() {
+    if (i > 0) imgs[i - 1].classList.remove('on');
+    if (i < imgs.length) { imgs[i].classList.add('on'); i++; timer = setTimeout(next, 1300); }
+  }
+  function end() { clearTimeout(timer); intro.classList.add('done'); }
+  requestAnimationFrame(function () { intro.classList.add('show'); next(); });
+  setTimeout(end, 1300 * imgs.length + 600);
+  intro.addEventListener('click', end);
+  window.addEventListener('keydown', end, { once: true });
+  window.addEventListener('wheel', end, { once: true, passive: true });
+})();
+
+// images surface slowly out of the dark
+(function () {
+  var els = document.querySelectorAll('.leaf, .post-cover, .portrait, .posts figure');
+  var cover = document.querySelector('.cover-img');
+  if (cover) {
+    cover.classList.add('rise');
+    var im = cover.querySelector('img');
+    var go = function () { requestAnimationFrame(function () { cover.classList.add('lit'); document.body.classList.add('lit-page'); }); };
+    if (im.complete) setTimeout(go, 200); else { im.addEventListener('load', go); setTimeout(go, 2500); }
+  }
+  if (!('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('lit'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.15 });
+  Array.prototype.forEach.call(els, function (el) { el.classList.add('rise'); io.observe(el); });
+})();
+
+// works index: a faint ghost of the work rises behind the list while you hover
+(function () {
+  var ghost = document.querySelector('.ghost');
+  if (!ghost || !window.matchMedia('(hover: hover)').matches) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var cache = {}, current = null;
+  function show(src) {
+    if (current && current.dataset.src === src) return;
+    if (current) current.classList.remove('on');
+    var im = cache[src];
+    if (!im) {
+      im = cache[src] = new Image();
+      im.alt = ''; im.decoding = 'async'; im.dataset.src = src; im.src = src;
+      ghost.appendChild(im);
+    }
+    current = im;
+    var on = function () { if (current === im) im.classList.add('on'); };
+    if (im.complete) requestAnimationFrame(on); else im.addEventListener('load', on, { once: true });
+  }
+  function hide() { if (current) current.classList.remove('on'); current = null; }
+  document.querySelectorAll('.works-list a').forEach(function (a) {
+    a.addEventListener('mouseenter', function () { show(a.dataset.ghost); });
+    a.addEventListener('focus', function () { show(a.dataset.ghost); });
+  });
+  document.querySelector('.works-list').addEventListener('mouseleave', hide);
+})();
+
+// themes: filter the catalogue, the hash keeps the choice linkable
+(function () {
+  var nav = document.querySelector('.themes');
+  if (!nav) return;
+  var links = nav.querySelectorAll('a');
+  var rows = document.querySelectorAll('.works-list li');
+  function apply() {
+    var t = decodeURIComponent(location.hash.slice(1));
+    var known = false;
+    links.forEach(function (a) { if (a.dataset.theme === t) known = true; });
+    if (!known) t = '';
+    links.forEach(function (a) {
+      if (a.dataset.theme === t) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+    rows.forEach(function (li) {
+      li.hidden = t !== '' && (' ' + li.dataset.themes + ' ').indexOf(' ' + t + ' ') < 0;
+    });
+  }
+  nav.addEventListener('click', function (e) {
+    var a = e.target.closest('a');
+    if (!a) return;
+    e.preventDefault();
+    history.replaceState(null, '', a.dataset.theme ? '#' + a.dataset.theme : location.pathname);
+    apply();
+  });
+  window.addEventListener('hashchange', apply);
+  apply();
+})();
+
+// video: her own photograph as the cover; the film plays here, on her site
+document.querySelectorAll('.film-box').forEach(function (box) {
+  var v = box.querySelector('video'), b = box.querySelector('.film-play');
+  v.controls = false;
+  b.addEventListener('click', function () {
+    box.classList.add('playing');
+    v.controls = true;
+    v.play();
+    v.focus();
+  });
+  v.addEventListener('ended', function () { box.classList.remove('playing'); v.controls = false; v.load(); });
+});
+
+// contact: "Email" turns into the address and copies it; a second click opens the mail app
+document.querySelectorAll('.mail-reveal').forEach(function (a) {
+  var note = a.nextElementSibling;
+  a.addEventListener('click', function (e) {
+    if (a.classList.contains('open')) return;
+    e.preventDefault();
+    a.classList.add('open');
+    a.textContent = a.dataset.addr;
+    function done() { note.textContent = 'copied'; note.classList.add('on'); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(a.dataset.addr).then(done, function () {});
+    }
+  });
+});

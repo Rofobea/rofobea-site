@@ -1,0 +1,357 @@
+#!/usr/bin/env python3
+"""Build the static site for rofobea.com into dist/.
+
+No dependencies beyond the Python standard library.
+Content lives in content/ (JSON for works, bio, exhibitions; Markdown for journal posts).
+Run:  python3 build.py   then open dist/index.html
+"""
+import html, json, re, shutil
+from pathlib import Path
+
+ROOT = Path(__file__).parent
+C = ROOT / "content"
+OUT = ROOT / "dist"
+SITE = "Bea Roggero Fossati"
+E = html.escape
+
+works = json.loads((C / "works.json").read_text())
+about = json.loads((C / "about.json").read_text())
+shows = json.loads((C / "exhibitions.json").read_text())
+
+
+# ---------- tiny markdown ----------
+def inline(s):
+    s = E(s, quote=False)
+    s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
+    s = re.sub(r"\*(.+?)\*", r"<em>\1</em>", s)
+    s = re.sub(r"!\[(.*?)\]\((.+?)\)", r'<img src="\2" alt="\1" loading="lazy">', s)
+    s = re.sub(r"\[(.+?)\]\((.+?)\)", r'<a href="\2">\1</a>', s)
+    return s
+
+
+def md(text):
+    out = []
+    for block in re.split(r"\n\s*\n", text.strip()):
+        b = block.strip()
+        if b.startswith("## "):
+            out.append(f"<h2>{inline(b[3:])}</h2>")
+        elif b.startswith("> "):
+            out.append(f"<blockquote><p>{inline(b[2:])}</p></blockquote>")
+        else:
+            out.append(f"<p>{inline(' '.join(b.splitlines()))}</p>")
+    return "\n".join(out)
+
+
+def load_posts():
+    posts = []
+    for f in sorted((C / "journal").glob("*.md"), reverse=True):
+        head, body = f.read_text().split("\n---\n", 1)
+        meta = dict(l.split(": ", 1) for l in head.strip().splitlines())
+        meta["slug"] = f.stem[11:] if re.match(r"\d{4}-\d\d-\d\d-", f.stem) else f.stem
+        meta["body"] = body
+        posts.append(meta)
+    return posts
+
+
+posts = load_posts()
+MONTHS = "January February March April May June July August September October November December".split()
+
+
+def nice_date(d):
+    y, m, dd = d.split("-")
+    return f"{int(dd)} {MONTHS[int(m) - 1]} {y}"
+
+
+# ---------- page shell ----------
+NAV = [("works", "1", "Works", "works/index.html"), ("about", "2", "About", "about.html"),
+       ("exhibitions", "3", "Exhibitions", "exhibitions.html"), ("journal", "4", "Journal", "journal/index.html"),
+       ("contact", "5", "Contact", "contact.html")]
+
+
+def page(title, body, *, r="", active="", desc="", cls=""):
+    nav = "".join(
+        f'<a href="{r}{href}"{" aria-current=\"page\"" if key == active else ""}><span class="no">{no}</span> <span class="l">{label}</span></a>'
+        for key, no, label, href in NAV)
+    full = f"{title} · {SITE}" if title else f"{SITE} · artist"
+    header = "" if "home" in cls else f"""<header class="top">
+  <a class="name" href="{r}index.html">Bea Roggero Fossati</a>
+  <nav aria-label="Main">{nav}</nav>
+</header>"""
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{E(full)}</title>
+<meta name="description" content="{E(desc or 'Bea Roggero Fossati, artist. Installations, sculpture, video and photography where organic and synthetic matter merge.')}">
+<link rel="preload" href="{r}assets/fonts/cardo-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{r}assets/site.css">
+<link rel="icon" href="{r}assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="{cls}">
+<a class="skip" href="#main">Skip to content</a>
+{header}
+<main id="main">
+{body}
+</main>
+<script src="{r}assets/site.js" defer></script>
+<script data-goatcounter="https://rofobea.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
+"""
+
+
+def jpeg_size(path):
+    """Read width/height from a JPEG header (stdlib only)."""
+    with open(path, "rb") as f:
+        f.read(2)
+        while True:
+            m = f.read(2)
+            if len(m) < 2:
+                return 1600, 1200
+            ln = int.from_bytes(f.read(2), "big")
+            if m[1] in (0xC0, 0xC1, 0xC2):
+                f.read(1)
+                h = int.from_bytes(f.read(2), "big")
+                w = int.from_bytes(f.read(2), "big")
+                return w, h
+            f.read(ln - 2)
+
+
+def img(slug, n, alt, *, r="", sizes="(min-width: 760px) 60vw, 100vw", lazy=True, cls=""):
+    base = f"{r}assets/img/{slug}-{n}"
+    w, h = jpeg_size(ROOT / "assets" / "img" / f"{slug}-{n}.jpg")
+    return (f'<img width="{w}" height="{h}" style="--ar:{w / h:.4f}"{" class=%s" % chr(34) + cls + chr(34) if cls else ""} src="{base}.jpg" '
+            f'srcset="{base}-s.jpg {jpeg_size(ROOT / "assets" / "img" / f"{slug}-{n}-s.jpg")[0]}w, {base}.jpg {w}w" sizes="{sizes}" alt="{E(alt)}"'
+            f'{" loading=\"lazy\"" if lazy else ""} decoding="async">')
+
+
+# ---------- home: a cover and a table of contents ----------
+HERO = ("perverse-all-monstrous", 8)
+INTRO = ["perverse-all-monstrous-8", "of-another-realm-1", "fading-into-1", "teach-light-to-counterfeit-the-gloom-7", "the-depth-immeasurable-1"]
+
+
+def catno(i):
+    return f"1.{len(works) - i:02d}"
+
+
+def short_medium(m):
+    import re
+    return re.split(r"(?<!approx)\.\s+(?=[A-Z0-9])", m)[0].rstrip(".")
+
+
+def home():
+    hs, hn = HERO
+    hw = next(w for w in works if w["slug"] == hs)
+    first, last = works[-1]["year"], works[0]["year"]
+    latest = posts[0]["title"] if posts else "Notes from the studio"
+    toc = [
+        ("1", "Works", "works/index.html", ""),
+        ("2", "About", "about.html", ""),
+        ("3", "Exhibitions", "exhibitions.html", ""),
+        ("4", "Journal", "journal/index.html", ""),
+        ("5", "Contact", "contact.html", ""),
+    ]
+    rows = "".join(f'<li><a href="{h}"><span class="no">{n}</span><span class="t">{t}</span><span class="s">{E(sub)}</span></a></li>'
+                   for n, t, h, sub in toc)
+    body = f"""
+<div class="intro" aria-hidden="true">
+  <div class="intro-imgs">{''.join(f'<img src="assets/img/{a}-s.jpg" alt="" decoding="async">' for a in INTRO)}</div>
+  <p class="intro-name">Bea Roggero Fossati</p>
+</div>
+<section class="cover">
+  <figure class="cover-img rise">{img(hs, hn, '', sizes='100vw', lazy=False)}</figure>
+  <div class="cover-in">
+    <h1 class="title">Bea Roggero Fossati</h1>
+    <div class="cover-foot">
+      <nav class="toc" aria-labelledby="tc">
+        <h2 id="tc">Contents</h2>
+        <ol>{rows}</ol>
+      </nav>
+    </div>
+  </div>
+</section>"""
+    return page("", body, cls="home")
+
+
+# ---------- works: the index, no pictures until you choose ----------
+THEMES = ["Water", "Fungi", "Weeds and undergrowth", "Night", "Thresholds", "Cosmos", "Plastic and resin", "Time and memory"]
+
+
+def tid(t):
+    return t.lower().replace(" and ", "-").replace(" ", "-")
+
+
+def works_index():
+    rows = []
+    for i, w in enumerate(works):
+        th = " ".join(tid(t) for t in w.get("themes", []))
+        rows.append(f"""<li data-themes="{th}"><a href="{w['slug']}.html" data-ghost="../assets/img/{w['slug']}-1-s.jpg">
+  <span class="no">{catno(i)}</span><span class="t">{E(w['title'])}</span><span class="m">{E(short_medium(w['medium']))}</span><span class="y">{w['year']}</span></a></li>""")
+    used = [t for t in THEMES if any(t in w.get("themes", []) for w in works)]
+    themes = "".join(f'<li><a href="#{tid(t)}" data-theme="{tid(t)}">{E(t)}</a></li>' for t in used)
+    body = f"""
+<div class="ghost" aria-hidden="true"></div>
+<article class="index">
+  <header class="index-head">
+    <h1><span class="no">1</span> Works</h1>
+  </header>
+  <ol class="works-list">{''.join(rows)}</ol>
+</article>"""
+    return page("Works", body, r="../", active="works", cls="inner works-index")
+
+
+# ---------- work page ----------
+def work_page(i, w):
+    r = "../"
+    prev_w = works[i - 1] if i > 0 else None
+    next_w = works[i + 1] if i + 1 < len(works) else None
+    n = len(w["images"])
+    def leaf(k, lazy=True):
+        return f'<figure class="leaf">{img(w["slug"], k, f"{w["title"]}, view {k}", r=r, lazy=lazy, sizes="100vw")}</figure>'
+    text = "".join(f"<p>{E(p)}</p>" for p in w["text"])
+    video = ""
+    if w.get("video_file"):
+        pw, ph = jpeg_size(ROOT / "assets" / "img" / f'{w["slug"]}-{w.get("poster", 1)}.jpg')
+        video = (f'<figure class="film"><div class="film-box">'
+                 f'<video src="{r}{w["video_file"]}" poster="{r}assets/img/{w["slug"]}-{w.get("poster", 1)}.jpg" preload="none" playsinline controls '
+                 f'title="{E(w["title"])}, video"></video>'
+                 f'<button type="button" class="film-play" aria-label="Play the video of {E(w["title"])}"><span class="play" aria-hidden="true">'
+                 f'<svg width="22" height="26" viewBox="0 0 22 26"><path d="M1 1l20 12L1 25z" fill="none" stroke="currentColor" stroke-width="1.2"/></svg><span>Play</span></span></button>'
+                 f'</div></figure>')
+    credit = f'<p class="credit">{inline(w["credit"])}</p>' if w.get("credit") else ""
+    rest = "".join(leaf(k) for k in range(2, n + 1))
+    nav = '<nav class="pager" aria-label="More works">'
+    if prev_w:
+        nav += f'<a class="prev" href="{prev_w["slug"]}.html" aria-label="Previous work: {E(prev_w["title"])}"><svg width="44" height="12" viewBox="0 0 44 12" aria-hidden="true"><path d="M44 6H2M7 1L2 6l5 5" fill="none" stroke="currentColor" stroke-width="1"/></svg>{E(prev_w["title"])}</a>'
+    else:
+        nav += "<span></span>"
+    if next_w:
+        nav += f'<a class="next" href="{next_w["slug"]}.html" aria-label="Next work: {E(next_w["title"])}">{E(next_w["title"])}<svg width="44" height="12" viewBox="0 0 44 12" aria-hidden="true"><path d="M0 6h42M37 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1"/></svg></a>'
+    else:
+        nav += "<span></span>"
+    nav += "</nav>"
+    body = f"""
+<article class="work">
+  {leaf(1, lazy=False)}
+  <div class="work-intro">
+    <div class="work-head">
+      <p class="catno">{catno(i)}</p>
+      <h1>{E(w['title'])}</h1>
+      <p class="year">{w['year']}</p>
+    </div>
+    <div class="work-text">
+      <p class="medium">{E(w['medium'])}</p>
+      {credit}
+      <div class="prose">{text}</div>
+    </div>
+  </div>
+  {video}
+  <div class="leaves">{rest}</div>
+  {nav}
+  <p class="back"><a href="index.html">All works</a></p>
+</article>"""
+    return page(w["title"], body, r=r, active="works", desc=w["text"][0][:155], cls="inner work-page")
+
+
+# ---------- about ----------
+def about_page():
+    st = "".join(f"<p>{E(p)}</p>" for p in about["statement"])
+    edu = "".join(f"<li><span class='when'>{a}</span><span class='what'>{E(b)}<em>{E(c)}</em></span></li>" for a, b, c in about["education"])
+    res = "".join(f"<li><span class='when'>{a}</span><span class='what'>{E(b)}<em>{E(c)}</em></span></li>" for a, b, c in about["residencies"])
+    body = f"""
+<article class="about">
+  <figure class="portrait">{img('bea-portrait', 1, 'Bea Roggero Fossati, self-portrait in a mirror', sizes='(min-width: 900px) 30vw, 100vw', lazy=False)}</figure>
+  <div class="about-main">
+    <h1><span class="no">2</span> About</h1>
+    <p class="born">{E(about['born'])}</p>
+    <section class="prose statement" aria-labelledby="st"><h2 id="st">Statement</h2>{st}</section>
+    <section class="prose" aria-labelledby="bio"><h2 id="bio">Biography</h2><p>{E(about['bio'])}</p></section>
+    <section class="cv" aria-labelledby="edu"><h2 id="edu">Education</h2><ol>{edu}</ol></section>
+  </div>
+</article>"""
+    return page("About", body, active="about", cls="inner")
+
+
+def exhibitions_page():
+    res = "".join(f"<li><span class='when'>{a}</span><span class='what'><b>{E(b)}</b><em>{E(c)}</em></span></li>" for a, b, c in about["residencies"])
+    rows, last = [], None
+    for y, t, place, kind in shows:
+        yr = f'<span class="when">{y}</span>' if y != last else '<span class="when" aria-hidden="true"></span>'
+        last = y
+        rows.append(f"<li>{yr}<span class='what'><b>{E(t)}</b><span>{E(place)}</span><em>{E(kind)}</em></span></li>")
+    body = f"""
+<article class="exhibitions">
+  <h1><span class="no">3</span> Exhibitions</h1>
+  <section class="cv" aria-label="Exhibitions"><ol class="list">{''.join(rows)}</ol></section>
+  <section class="cv" aria-labelledby="res"><h2 id="res">Residencies and curatorial work</h2><ol class="list">{res}</ol></section>
+</article>"""
+    return page("Exhibitions", body, active="exhibitions", cls="inner")
+
+
+def journal_index():
+    items = []
+    for p in posts:
+        items.append(f"""<li><a href="{p['slug']}.html">
+  <figure>{img(p['cover'].rsplit('-', 1)[0], p['cover'].rsplit('-', 1)[1], '', r='../', sizes='(min-width: 760px) 30vw, 100vw')}</figure>
+  <span class="d">{nice_date(p['date'])}</span><span class="lt">{E(p['title'])}</span><span class="ex">{E(p['excerpt'])}</span></a></li>""")
+    body = f"""
+<article class="journal">
+  <h1><span class="no">4</span> Journal</h1>
+  <p class="intro">Notes from the studio, residencies and walks.</p>
+  <ol class="posts">{''.join(items)}</ol>
+</article>"""
+    return page("Journal", body, r="../", active="journal", cls="inner")
+
+
+def post_page(p):
+    slug, n = p["cover"].rsplit("-", 1)
+    body = f"""
+<article class="post">
+  <p class="d"><a href="index.html">Journal</a> · {nice_date(p['date'])}</p>
+  <h1>{E(p['title'])}</h1>
+  <figure class="post-cover">{img(slug, n, '', r='../', sizes='(min-width: 900px) 60vw, 100vw', lazy=False)}</figure>
+  <div class="prose">{md(p['body'])}</div>
+</article>"""
+    return page(p["title"], body, r="../", active="journal", desc=p["excerpt"], cls="inner")
+
+
+def contact_page():
+    body = f"""
+<article class="contact-page">
+  <h1><span class="no">5</span> Contact</h1>
+  <ul class="links">
+    <li><a class="mail-reveal" href="mailto:{about['email']}" data-addr="{about['email']}">Email</a><span class="copied" aria-live="polite"></span></li>
+    <li><a href="{about['instagram']}" rel="noopener">Instagram</a></li>
+  </ul>
+</article>"""
+    return page("Contact", body, active="contact", cls="inner")
+
+
+def notfound():
+    return page("Not found", '<article class="nf"><h1>This page is folded away.</h1><p><a href="/works/index.html">Back to the works</a></p></article>', cls="inner")
+
+
+def main():
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    (OUT / "works").mkdir(parents=True)
+    (OUT / "journal").mkdir()
+    shutil.copytree(ROOT / "assets", OUT / "assets")
+    (OUT / "index.html").write_text(home())
+    for i, w in enumerate(works):
+        (OUT / "works" / f"{w['slug']}.html").write_text(work_page(i, w))
+    (OUT / "works" / "index.html").write_text(works_index())
+    (OUT / "about.html").write_text(about_page())
+    (OUT / "exhibitions.html").write_text(exhibitions_page())
+    (OUT / "contact.html").write_text(contact_page())
+    (OUT / "journal" / "index.html").write_text(journal_index())
+    for p in posts:
+        (OUT / "journal" / f"{p['slug']}.html").write_text(post_page(p))
+    (OUT / "404.html").write_text(notfound())
+    (OUT / "CNAME").write_text("rofobea.com\n")
+    print(f"built {len(works)} works, {len(posts)} posts -> {OUT}")
+
+
+if __name__ == "__main__":
+    main()
