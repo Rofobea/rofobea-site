@@ -14,7 +14,9 @@ OUT = ROOT / "dist"
 SITE = "Bea Roggero Fossati"
 E = html.escape
 
-works = json.loads((C / "works.json").read_text())
+all_works = json.loads((C / "works.json").read_text())
+works = [w for w in all_works if not w.get("commissioned")]
+commissions = [w for w in all_works if w.get("commissioned")]
 about = json.loads((C / "about.json").read_text())
 shows = json.loads((C / "exhibitions.json").read_text())
 
@@ -63,9 +65,11 @@ def nice_date(d):
 
 
 # ---------- page shell ----------
-NAV = [("works", "1", "Works", "works/index.html"), ("about", "2", "About", "about.html"),
-       ("exhibitions", "3", "Exhibitions", "exhibitions.html"), ("journal", "4", "Journal", "journal/index.html"),
-       ("contact", "5", "Contact", "contact.html")]
+NAV = [("works", "1", "Works", "works/index.html"), ("commissions", "2", "Commissions", "works/commissions.html"),
+       ("about", "3", "About", "about.html"), ("exhibitions", "4", "Exhibitions", "exhibitions.html"),
+       ("journal", "5", "Journal", "journal/index.html"), ("contact", "6", "Contact", "contact.html")]
+# the two catalogues: key, chapter number, title, list, index file (inside works/)
+GROUPS = [("works", "1", "Works", works, "index.html"), ("commissions", "2", "Commissions", commissions, "commissions.html")]
 
 
 YEAR = __import__("datetime").date.today().year
@@ -131,7 +135,7 @@ def img(slug, n, alt, *, r="", sizes="(min-width: 760px) 60vw, 100vw", lazy=True
 
 
 def alt_of(slug, n):
-    w = next((x for x in works if x["slug"] == slug), None)
+    w = next((x for x in all_works if x["slug"] == slug), None)
     if not w:
         return ""
     n = int(n)
@@ -145,8 +149,9 @@ HERO = ("perverse-all-monstrous", 8)
 INTRO = ["perverse-all-monstrous-8", "of-another-realm-1", "fading-into-1", "teach-light-to-counterfeit-the-gloom-7", "the-depth-immeasurable-1"]
 
 
-def catno(i):
-    return f"1.{len(works) - i:02d}"
+def catno(i, lst=None, ch="1"):
+    lst = works if lst is None else lst
+    return f"{ch}.{len(lst) - i:02d}"
 
 
 def short_medium(m):
@@ -156,15 +161,16 @@ def short_medium(m):
 
 def home():
     hs, hn = HERO
-    hw = next(w for w in works if w["slug"] == hs)
+    hw = next(w for w in all_works if w["slug"] == hs)
     first, last = works[-1]["year"], works[0]["year"]
     latest = posts[0]["title"] if posts else "Notes from the studio"
     toc = [
         ("1", "Works", "works/index.html", ""),
-        ("2", "About", "about.html", ""),
-        ("3", "Exhibitions", "exhibitions.html", ""),
-        ("4", "Journal", "journal/index.html", ""),
-        ("5", "Contact", "contact.html", ""),
+        ("2", "Commissions", "works/commissions.html", ""),
+        ("3", "About", "about.html", ""),
+        ("4", "Exhibitions", "exhibitions.html", ""),
+        ("5", "Journal", "journal/index.html", ""),
+        ("6", "Contact", "contact.html", ""),
     ]
     rows = "".join(f'<li><a href="{h}"><span class="no">{n}</span><span class="t">{t}</span><span class="s">{E(sub)}</span></a></li>'
                    for n, t, h, sub in toc)
@@ -197,30 +203,32 @@ def tid(t):
     return t.lower().replace(" and ", "-").replace(" ", "-")
 
 
-def works_index():
+def works_index(key="works", ch="1", label="Works", lst=None):
+    lst = works if lst is None else lst
     rows = []
-    for i, w in enumerate(works):
+    for i, w in enumerate(lst):
         th = " ".join(tid(t) for t in w.get("themes", []))
         rows.append(f"""<li data-themes="{th}"><a href="{w['slug']}.html" data-ghost="../assets/img/{w['slug']}-1-s.jpg">
-  <span class="no">{catno(i)}</span><span class="t">{E(w['title'])}</span><span class="m">{E(short_medium(w['medium']))}</span><span class="y">{w['year']}</span></a></li>""")
+  <span class="no">{catno(i, lst, ch)}</span><span class="t">{E(w['title'])}</span><span class="m">{E(short_medium(w['medium']))}</span><span class="y">{w['year']}</span></a></li>""")
     used = [t for t in THEMES if any(t in w.get("themes", []) for w in works)]
     themes = "".join(f'<li><a href="#{tid(t)}" data-theme="{tid(t)}">{E(t)}</a></li>' for t in used)
     body = f"""
 <div class="ghost" aria-hidden="true"></div>
 <article class="index">
   <header class="index-head">
-    <h1><span class="no">1</span> Works</h1>
+    <h1><span class="no">{ch}</span> {label}</h1>
   </header>
   <ol class="works-list">{''.join(rows)}</ol>
 </article>"""
-    return page("Works", body, r="../", active="works", cls="inner works-index")
+    return page(label, body, r="../", active=key, cls="inner works-index")
 
 
 # ---------- work page ----------
-def work_page(i, w):
+def work_page(i, w, lst=None, ch="1", key="works", back="index.html", back_label="All works"):
     r = "../"
-    prev_w = works[i - 1] if i > 0 else None
-    next_w = works[i + 1] if i + 1 < len(works) else None
+    lst = works if lst is None else lst
+    prev_w = lst[i - 1] if i > 0 else None
+    next_w = lst[i + 1] if i + 1 < len(lst) else None
     n = len(w["images"])
     def leaf(k, lazy=True):
         return f'<figure class="leaf">{img(w["slug"], k, alt_of(w["slug"], k), r=r, lazy=lazy, sizes="100vw")}</figure>'
@@ -252,7 +260,7 @@ def work_page(i, w):
   {leaf(1, lazy=False)}
   <div class="work-intro">
     <div class="work-head">
-      <p class="catno">{catno(i)}</p>
+      <p class="catno">{catno(i, lst, ch)}</p>
       <h1>{E(w['title'])}</h1>
       <p class="year">{w['year']}</p>
     </div>
@@ -265,9 +273,9 @@ def work_page(i, w):
   {video}
   <div class="leaves">{rest}</div>
   {nav}
-  <p class="back"><a href="index.html">All works</a></p>
+  <p class="back"><a href="{back}">{back_label}</a></p>
 </article>"""
-    return page(w["title"], body, r=r, active="works", desc=w["text"][0][:155], cls="inner work-page")
+    return page(w["title"], body, r=r, active=key, desc=w["text"][0][:155], cls="inner work-page")
 
 
 # ---------- about ----------
@@ -279,7 +287,7 @@ def about_page():
 <article class="about">
   <figure class="portrait">{img('bea-portrait', 1, 'Bea Roggero Fossati, self-portrait in a mirror', sizes='(min-width: 900px) 30vw, 100vw', lazy=False)}</figure>
   <div class="about-main">
-    <h1><span class="no">2</span> About</h1>
+    <h1><span class="no">3</span> About</h1>
     <p class="born">{E(about['born'])}</p>
     <section class="prose statement" aria-labelledby="st"><h2 id="st">Statement</h2>{st}</section>
     <section class="prose" aria-labelledby="bio"><h2 id="bio">Biography</h2><p>{E(about['bio'])}</p></section>
@@ -298,7 +306,7 @@ def exhibitions_page():
         rows.append(f"<li>{yr}<span class='what'><b>{E(t)}</b><span>{E(place)}</span><em>{E(kind)}</em></span></li>")
     body = f"""
 <article class="exhibitions">
-  <h1><span class="no">3</span> Exhibitions</h1>
+  <h1><span class="no">4</span> Exhibitions</h1>
   <section class="cv" aria-label="Exhibitions"><ol class="list">{''.join(rows)}</ol></section>
   <section class="cv" aria-labelledby="res"><h2 id="res">Residencies and curatorial work</h2><ol class="list">{res}</ol></section>
 </article>"""
@@ -313,7 +321,7 @@ def journal_index():
   <span class="d">{nice_date(p['date'])}</span><span class="lt">{E(p['title'])}</span><span class="ex">{E(p['excerpt'])}</span></a></li>""")
     body = f"""
 <article class="journal">
-  <h1><span class="no">4</span> Journal</h1>
+  <h1><span class="no">5</span> Journal</h1>
   <p class="intro">Notes from the studio, residencies and walks.</p>
   <ol class="posts">{''.join(items)}</ol>
 </article>"""
@@ -335,7 +343,7 @@ def post_page(p):
 def contact_page():
     body = f"""
 <article class="contact-page">
-  <h1><span class="no">5</span> Contact</h1>
+  <h1><span class="no">6</span> Contact</h1>
   <ul class="links">
     <li><a class="mail-reveal" href="mailto:{about['email']}" data-addr="{about['email']}">Email</a><span class="copied" aria-live="polite"></span></li>
     <li><a href="{about['instagram']}" rel="noopener">Instagram</a></li>
@@ -355,9 +363,11 @@ def main():
     (OUT / "journal").mkdir()
     shutil.copytree(ROOT / "assets", OUT / "assets")
     (OUT / "index.html").write_text(home())
-    for i, w in enumerate(works):
-        (OUT / "works" / f"{w['slug']}.html").write_text(work_page(i, w))
-    (OUT / "works" / "index.html").write_text(works_index())
+    for key, ch, label, lst, idx in GROUPS:
+        for i, w in enumerate(lst):
+            (OUT / "works" / f"{w['slug']}.html").write_text(
+                work_page(i, w, lst, ch, key, idx, "All works" if key == "works" else "All commissions"))
+        (OUT / "works" / idx).write_text(works_index(key, ch, label, lst))
     (OUT / "about.html").write_text(about_page())
     (OUT / "exhibitions.html").write_text(exhibitions_page())
     (OUT / "contact.html").write_text(contact_page())

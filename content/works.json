@@ -133,7 +133,8 @@
     "alts": [
       "Rows of black photograms of leaves and flowers laid out to dry",
       "Black-and-white photograms of plants in a darkroom tray and pinned on the wall"
-    ]
+    ],
+    "commissioned": true
   },
   {
     "slug": "fading-into",
@@ -343,7 +344,8 @@
       "Speckled silicone discs along a corridor wall",
       "Discs of silicone and coloured plastic around a door",
       "A silicone disc beside a round wire mirror on a dark green wall"
-    ]
+    ],
+    "commissioned": true
   },
   {
     "slug": "lunar-mantle",
