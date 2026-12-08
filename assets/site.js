@@ -1,23 +1,46 @@
 document.documentElement.classList.add('js');
 
-// intro: the name in the centre, a few works drifting faintly behind, once per visit
+// intro: the name in the centre, a few works drifting faintly behind, once per visit;
+// on the cover it comes back like a screensaver after a minute of stillness
 (function () {
   var intro = document.querySelector('.intro');
   if (!intro) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { intro.classList.add('skip'); return; }
   var seen = false;
   try { seen = sessionStorage.getItem('intro') === '1'; sessionStorage.setItem('intro', '1'); } catch (e) {}
-  if (seen || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { intro.classList.add('skip'); return; }
-  var imgs = intro.querySelectorAll('.intro-imgs img'), i = 0, timer;
+  var imgs = intro.querySelectorAll('.intro-imgs img'), i = 0, timer, endTimer, idle, running = false, loop = false;
+  var IDLE = 60000, STEP = 1300;
   function next() {
-    if (i > 0) imgs[i - 1].classList.remove('on');
-    if (i < imgs.length) { imgs[i].classList.add('on'); i++; timer = setTimeout(next, 1300); }
+    if (i > 0) imgs[(i - 1) % imgs.length].classList.remove('on');
+    if (!loop && i >= imgs.length) return;
+    imgs[i % imgs.length].classList.add('on'); i++;
+    timer = setTimeout(next, loop ? STEP * 2.4 : STEP);
   }
-  function end() { clearTimeout(timer); intro.classList.add('done'); }
-  requestAnimationFrame(function () { intro.classList.add('show'); next(); });
-  setTimeout(end, 1300 * imgs.length + 600);
-  intro.addEventListener('click', end);
-  window.addEventListener('keydown', end, { once: true });
-  window.addEventListener('wheel', end, { once: true, passive: true });
+  function play(asSaver) {
+    clearTimeout(timer); clearTimeout(endTimer);
+    loop = asSaver; i = 0; running = true;
+    Array.prototype.forEach.call(imgs, function (im) { im.classList.remove('on'); });
+    intro.classList.remove('skip', 'done', 'show');
+    void intro.offsetWidth;
+    requestAnimationFrame(function () { intro.classList.add('show'); next(); });
+    if (!asSaver) endTimer = setTimeout(end, STEP * imgs.length + 600);
+  }
+  function end() {
+    if (!running) return;
+    running = false; clearTimeout(timer); clearTimeout(endTimer);
+    intro.classList.add('done');
+  }
+  function wake(e) {
+    if (running && loop) end();
+    else if (running && e && (e.type === 'keydown' || e.type === 'wheel' || e.type === 'pointerdown')) end();
+    clearTimeout(idle);
+    idle = setTimeout(function () { if (running) wake(); else if (!document.hidden) play(true); else wake(); }, IDLE);
+  }
+  if (seen) { intro.classList.add('skip'); } else { play(false); }
+  ['mousemove', 'pointerdown', 'keydown', 'wheel', 'scroll', 'touchstart'].forEach(function (ev) {
+    window.addEventListener(ev, wake, { passive: true });
+  });
+  wake();
 })();
 
 // images surface slowly out of the dark
