@@ -73,6 +73,11 @@ GROUPS = [("works", "1", "Works", works, "index.html"), ("commissions", "2", "Co
 
 
 YEAR = __import__("datetime").date.today().year
+# version stamp so browsers fetch the new CSS/JS after every change
+import hashlib
+def _v(name):
+    return hashlib.md5((ROOT / "assets" / name).read_bytes()).hexdigest()[:8]
+
 
 
 def page(title, body, *, r="", active="", desc="", cls=""):
@@ -92,7 +97,7 @@ def page(title, body, *, r="", active="", desc="", cls=""):
 <title>{E(full)}</title>
 <meta name="description" content="{E(desc or 'Bea Roggero Fossati, artist. Installations, sculpture, video and photography where organic and synthetic matter merge.')}">
 <link rel="preload" href="{r}assets/fonts/cardo-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{r}assets/site.css">
+<link rel="stylesheet" href="{r}assets/site.css?v={_v('site.css')}">
 <link rel="icon" href="{r}assets/favicon.svg" type="image/svg+xml">
 </head>
 <body class="{cls}">
@@ -102,7 +107,7 @@ def page(title, body, *, r="", active="", desc="", cls=""):
 {body}
 </main>
 <footer class="colophon"><p>Bea Roggero Fossati ©{YEAR}</p></footer>
-<script src="{r}assets/site.js" defer></script>
+<script src="{r}assets/site.js?v={_v('site.js')}" defer></script>
 <script data-goatcounter="https://rofobea.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
