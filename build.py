@@ -95,7 +95,7 @@ def page(title, body, *, r="", active="", desc="", cls=""):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(full)}</title>
-<meta name="description" content="{E(desc or 'Bea Roggero Fossati, artist. Installations, sculpture, video and photography where organic and synthetic matter merge.')}">
+<meta name="description" content="{E(desc or 'Bea Roggero Fossati, artist.')}">
 <link rel="preload" href="{r}assets/fonts/cardo-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{r}assets/site.css?v={_v('site.css')}">
 <link rel="icon" href="{r}assets/favicon.ico" sizes="any"><link rel="icon" href="{r}assets/favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="{r}assets/apple-touch-icon.png">
@@ -197,7 +197,7 @@ def home():
     </div>
   </div>
 </section>"""
-    return page("", body, cls="home")
+    return page("", body, desc="Bea Roggero Fossati, artist. " + about.get("preface", ""), cls="home")
 
 
 # ---------- works: the index, no pictures until you choose ----------
@@ -225,19 +225,26 @@ def works_index(key="works", ch="1", label="Works", lst=None):
   </header>
   <ol class="works-list">{''.join(rows)}</ol>
 </article>"""
-    return page(label, body, r="../", active=key, cls="inner works-index")
+    return page(label, body, r="../", active=key, desc=(f"Works by Bea Roggero Fossati, {min(w['year'] for w in lst)}–{max(w['year'] for w in lst)}: sculpture, video and installation." if key == "works" else "Commissioned works by Bea Roggero Fossati: " + " and ".join(w["title"] for w in lst) + "."), cls="inner works-index")
 
 
 # ---------- work page ----------
+def clip(t, n=158):
+    t = " ".join(t.split())
+    return t if len(t) <= n else t[:n].rsplit(" ", 1)[0].rstrip(",;:") + "…"
+
+
 def work_page(i, w, lst=None, ch="1", key="works", back="index.html", back_label="All works"):
     r = "../"
     lst = works if lst is None else lst
     prev_w = lst[i - 1] if i > 0 else None
     next_w = lst[i + 1] if i + 1 < len(lst) else None
     n = len(w["images"])
-    def leaf(k, lazy=True):
-        return f'<figure class="leaf">{img(w["slug"], k, alt_of(w["slug"], k), r=r, lazy=lazy, sizes="100vw")}</figure>'
+    def leaf(k, lazy=True, cap=""):
+        return f'<figure class="leaf">{img(w["slug"], k, alt_of(w["slug"], k), r=r, lazy=lazy, sizes="100vw")}{cap}</figure>'
     text = "".join(f"<p>{E(p)}</p>" for p in w["text"])
+    first_cap = (f'<figcaption class="first-cap" aria-hidden="true"><span class="no">{catno(i, lst, ch)}</span> {E(w["title"])}, {w["year"]}</figcaption>'
+                 '<span class="scroll-cue" aria-hidden="true"><svg width="12" height="34" viewBox="0 0 12 34"><path d="M6 0v32M1 27l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1"/></svg></span>')
     video = ""
     if w.get("video_file"):
         pw, ph = jpeg_size(ROOT / "assets" / "img" / f'{w["slug"]}-{w.get("poster", 1)}.jpg')
@@ -262,7 +269,7 @@ def work_page(i, w, lst=None, ch="1", key="works", back="index.html", back_label
     nav += "</nav>"
     body = f"""
 <article class="work">
-  {leaf(1, lazy=False)}
+  {leaf(1, lazy=False, cap=first_cap)}
   <div class="work-intro">
     <div class="work-head">
       <p class="catno">{catno(i, lst, ch)}</p>
@@ -280,7 +287,7 @@ def work_page(i, w, lst=None, ch="1", key="works", back="index.html", back_label
   {nav}
   <p class="back"><a href="{back}">{back_label}</a></p>
 </article>"""
-    return page(w["title"], body, r=r, active=key, desc=w["text"][0][:155], cls="inner work-page")
+    return page(w["title"], body, r=r, active=key, desc=clip(f"{w['title']} ({w['year']}), {w.get('tech_short') or w['medium']}. {w['text'][0]}"), cls="inner work-page")
 
 
 # ---------- about ----------
@@ -299,7 +306,7 @@ def about_page():
     <section class="cv" aria-labelledby="edu"><h2 id="edu">Education</h2><ol>{edu}</ol></section>
   </div>
 </article>"""
-    return page("About", body, active="about", cls="inner")
+    return page("About", body, active="about", desc="About Bea Roggero Fossati: statement, education and residencies.", cls="inner")
 
 
 def exhibitions_page():
@@ -315,7 +322,7 @@ def exhibitions_page():
   <section class="cv" aria-label="Exhibitions"><ol class="list">{''.join(rows)}</ol></section>
   <section class="cv" aria-labelledby="res"><h2 id="res">Residencies and curatorial work</h2><ol class="list">{res}</ol></section>
 </article>"""
-    return page("Exhibitions", body, active="exhibitions", cls="inner")
+    return page("Exhibitions", body, active="exhibitions", desc="Solo and group exhibitions of work by Bea Roggero Fossati.", cls="inner")
 
 
 def journal_index():
@@ -330,7 +337,7 @@ def journal_index():
   <p class="intro">Notes from the studio, residencies and walks.</p>
   <ol class="posts">{''.join(items)}</ol>
 </article>"""
-    return page("Journal", body, r="../", active="journal", cls="inner")
+    return page("Journal", body, r="../", active="journal", desc="Journal of Bea Roggero Fossati: notes, places and work in progress.", cls="inner")
 
 
 def post_page(p):
@@ -354,7 +361,7 @@ def contact_page():
     <li><a href="{about['instagram']}" rel="noopener">Instagram</a></li>
   </ul>
 </article>"""
-    return page("Contact", body, active="contact", cls="inner")
+    return page("Contact", body, active="contact", desc="Contact Bea Roggero Fossati by email or on Instagram.", cls="inner")
 
 
 def notfound():

@@ -148,3 +148,10 @@ document.querySelectorAll('.film-box').forEach(function (box) {
   window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
   top.addEventListener('focusin', function () { top.classList.remove('away'); });
 })();
+
+// work pages: hide the scroll cue once the reader has started scrolling
+(function () {
+  if (!document.querySelector('.scroll-cue')) return;
+  function f() { document.documentElement.classList.toggle('scrolled', window.scrollY > 40); }
+  window.addEventListener('scroll', f, { passive: true }); f();
+})();

@@ -28,7 +28,7 @@
   --ground: #000;
   --ink: #e4e1ea;
   --ink-2: #8f8c9f;
-  --ink-3: #5d5b6b;
+  --ink-3: #7a7889;
   --hair: rgba(228, 225, 234, 0.16);
   --serif: "Cardo", "Iowan Old Style", Georgia, serif;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
@@ -345,3 +345,15 @@ body.home { position: relative; }
 .top.away { transform: translateY(-101%); }
 @media (prefers-reduced-motion: reduce) { .top { transition: none; } }
 .contact-page .links a.mail { font-size: clamp(1.3rem, 3vw, 2.4rem); overflow-wrap: anywhere; }
+
+/* work pages: a quiet caption and scroll cue on the opening photograph (desktop) */
+.work > .leaf:first-child { position: relative; }
+.first-cap, .scroll-cue { display: none; }
+@media (min-width: 761px) {
+  .first-cap { display: block; position: absolute; left: var(--pad); bottom: 1.4rem; margin: 0; font-size: 0.95rem; color: var(--ink-2); text-shadow: 0 0 12px #000, 0 0 3px #000; }
+  .first-cap .no { color: var(--ink-3); margin-right: 0.5em; }
+  .scroll-cue { display: block; position: absolute; right: var(--pad); bottom: 1.4rem; color: var(--ink-2); opacity: 0.8; transition: opacity 0.6s var(--ease); animation: cue 2.8s var(--ease) infinite; }
+  .scrolled .scroll-cue { opacity: 0; }
+}
+@keyframes cue { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .scroll-cue { animation: none; } }
