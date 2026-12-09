@@ -357,3 +357,10 @@ body.home { position: relative; }
 }
 @keyframes cue { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
 @media (prefers-reduced-motion: reduce) { .scroll-cue { animation: none; } }
+/* the caption gets its own strip under the photograph, so it never sits on the image */
+@media (min-width: 761px) {
+  .work > .leaf:first-child { box-sizing: border-box; padding-bottom: 4rem; }
+  .scroll-cue svg { display: block; }
+  .work > .leaf:first-child img { height: 100%; }
+  .first-cap, .scroll-cue { bottom: 1.3rem; }
+}
