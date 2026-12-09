@@ -15,8 +15,9 @@ SITE = "Bea Roggero Fossati"
 E = html.escape
 
 all_works = json.loads((C / "works.json").read_text())
-works = [w for w in all_works if not w.get("commissioned")]
+works = [w for w in all_works if not w.get("commissioned") and not w.get("project")]
 commissions = [w for w in all_works if w.get("commissioned")]
+projects = [w for w in all_works if w.get("project")]
 about = json.loads((C / "about.json").read_text())
 shows = json.loads((C / "exhibitions.json").read_text())
 
@@ -66,10 +67,12 @@ def nice_date(d):
 
 # ---------- page shell ----------
 NAV = [("works", "1", "Works", "works/index.html"), ("commissions", "2", "Commissions", "works/commissions.html"),
-       ("about", "3", "About", "about.html"), ("exhibitions", "4", "Exhibitions", "exhibitions.html"),
-       ("journal", "5", "Journal", "journal/index.html"), ("contact", "6", "Contact", "contact.html")]
+       ("projects", "3", "Projects", "works/projects.html"),
+       ("about", "4", "About", "about.html"), ("exhibitions", "5", "Exhibitions", "exhibitions.html"),
+       ("journal", "6", "Journal", "journal/index.html"), ("contact", "7", "Contact", "contact.html")]
 # the two catalogues: key, chapter number, title, list, index file (inside works/)
-GROUPS = [("works", "1", "Works", works, "index.html"), ("commissions", "2", "Commissions", commissions, "commissions.html")]
+GROUPS = [("works", "1", "Works", works, "index.html"), ("commissions", "2", "Commissions", commissions, "commissions.html"),
+          ("projects", "3", "Projects", projects, "projects.html")]
 
 
 YEAR = __import__("datetime").date.today().year
@@ -172,10 +175,11 @@ def home():
     toc = [
         ("1", "Works", "works/index.html", ""),
         ("2", "Commissions", "works/commissions.html", ""),
-        ("3", "About", "about.html", ""),
-        ("4", "Exhibitions", "exhibitions.html", ""),
-        ("5", "Journal", "journal/index.html", ""),
-        ("6", "Contact", "contact.html", ""),
+        ("3", "Projects", "works/projects.html", ""),
+        ("4", "About", "about.html", ""),
+        ("5", "Exhibitions", "exhibitions.html", ""),
+        ("6", "Journal", "journal/index.html", ""),
+        ("7", "Contact", "contact.html", ""),
     ]
     rows = "".join(f'<li><a href="{h}"><span class="no">{n}</span><span class="t">{t}</span><span class="s">{E(sub)}</span></a></li>'
                    for n, t, h, sub in toc)
@@ -225,7 +229,7 @@ def works_index(key="works", ch="1", label="Works", lst=None):
   </header>
   <ol class="works-list">{''.join(rows)}</ol>
 </article>"""
-    return page(label, body, r="../", active=key, desc=(f"Works by Bea Roggero Fossati, {min(w['year'] for w in lst)}–{max(w['year'] for w in lst)}: sculpture, video and installation." if key == "works" else "Commissioned works by Bea Roggero Fossati: " + " and ".join(w["title"] for w in lst) + "."), cls="inner works-index")
+    return page(label, body, r="../", active=key, desc=(f"Works by Bea Roggero Fossati, {min(w['year'] for w in lst)}–{max(w['year'] for w in lst)}: sculpture, video and installation." if key == "works" else ("Commissioned works" if key == "commissions" else "Projects") + " by Bea Roggero Fossati: " + " and ".join(w["title"] for w in lst) + "."), cls="inner works-index")
 
 
 # ---------- work page ----------
@@ -299,7 +303,7 @@ def about_page():
 <article class="about">
   <figure class="portrait">{img('bea-portrait', 1, 'Bea Roggero Fossati, self-portrait in a mirror', sizes='(min-width: 900px) 30vw, 100vw', lazy=False)}</figure>
   <div class="about-main">
-    <h1><span class="no">3</span> About</h1>
+    <h1><span class="no">4</span> About</h1>
     <p class="born">{E(about['born'])}</p>
     <section class="prose statement" aria-labelledby="st"><h2 id="st">Statement</h2>{st}</section>
     <section class="prose" aria-labelledby="bio"><h2 id="bio">Biography</h2><p>{E(about['bio'])}</p></section>
@@ -318,7 +322,7 @@ def exhibitions_page():
         rows.append(f"<li>{yr}<span class='what'><b>{E(t)}</b><span>{E(place)}</span><em>{E(kind)}</em></span></li>")
     body = f"""
 <article class="exhibitions">
-  <h1><span class="no">4</span> Exhibitions</h1>
+  <h1><span class="no">5</span> Exhibitions</h1>
   <section class="cv" aria-label="Exhibitions"><ol class="list">{''.join(rows)}</ol></section>
   <section class="cv" aria-labelledby="res"><h2 id="res">Residencies and curatorial work</h2><ol class="list">{res}</ol></section>
 </article>"""
@@ -333,7 +337,7 @@ def journal_index():
   <span class="d">{nice_date(p['date'])}</span><span class="lt">{E(p['title'])}</span><span class="ex">{E(p['excerpt'])}</span></a></li>""")
     body = f"""
 <article class="journal">
-  <h1><span class="no">5</span> Journal</h1>
+  <h1><span class="no">6</span> Journal</h1>
   <p class="intro">Notes from the studio, residencies and walks.</p>
   <ol class="posts">{''.join(items)}</ol>
 </article>"""
@@ -355,7 +359,7 @@ def post_page(p):
 def contact_page():
     body = f"""
 <article class="contact-page">
-  <h1><span class="no">6</span> Contact</h1>
+  <h1><span class="no">7</span> Contact</h1>
   <ul class="links">
     <li><a class="mail" href="mailto:{about['email']}">{E(about['email'])}</a></li>
     <li><a href="{about['instagram']}" rel="noopener">Instagram</a></li>
@@ -378,7 +382,7 @@ def main():
     for key, ch, label, lst, idx in GROUPS:
         for i, w in enumerate(lst):
             (OUT / "works" / f"{w['slug']}.html").write_text(
-                work_page(i, w, lst, ch, key, idx, "All works" if key == "works" else "All commissions"))
+                work_page(i, w, lst, ch, key, idx, {"works": "All works", "commissions": "All commissions", "projects": "All projects"}[key]))
         (OUT / "works" / idx).write_text(works_index(key, ch, label, lst))
     (OUT / "about.html").write_text(about_page())
     (OUT / "exhibitions.html").write_text(exhibitions_page())
