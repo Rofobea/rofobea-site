@@ -118,6 +118,36 @@
     "project": true
   },
   {
+    "slug": "a-ghost-forest",
+    "title": "A Ghost Forest",
+    "year": 2021,
+    "project": true,
+    "medium": "Proposal for an installation. Scale model in plastic, clear resin, string and clear glue; full-scale trees 170–190 cm tall.",
+    "images": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "text": [
+      "For the ancient Greeks, public space was a place to give oneself, to build a shared discourse on what concerned all citizens. As Hannah Arendt describes in The Human Condition (1958), it has slowly become a place to put oneself on show. The urge to accumulate space, objects and resources has cost us control over the consequences of our actions, on society and above all on our natural habitat.",
+      "A Ghost Forest reconsiders the space we live in by including natural space within it: a path through a forest of forms and impressions that constantly recall trees, yet whose bodies and boundaries can never quite be told apart. An intricate labyrinth of canvas, mesh, clear resin, mirrors and reflective surfaces, where visitors lose themselves among reflections and transparencies, meeting forms that hold something of themselves and of others.",
+      "This universe of almost invisible echoes, shaped by the incidence of light, refers to the layered, molecular world of matter and to quantum mechanics, where the interaction between two elements is what establishes the existence of matter itself. Following Mircea Eliade’s The Sacred and the Profane (1957), the forest is a sacred space, qualitatively different from the profane one outside it, and the tree skeletons become relics: organic remains made eternal.",
+      "The trees are traced from real trunks and branches, keeping their shape, knots, curves and proportions, but they have no crowns, to stress the idea of a ghost forest."
+    ],
+    "tech_short": "proposal for an installation",
+    "alts": [
+      "A Ghost Forest, proposal. Three translucent tree trunks of resin, plastic and string glowing against the light on a wooden board",
+      "A Ghost Forest, proposal. Shadows of the model trees stretching across pale wood, seen from above",
+      "A Ghost Forest, proposal. A forked translucent trunk of clear plastic and resin in sunlight on a wooden table",
+      "A Ghost Forest, proposal. A clear resin cast of a forked branch beside the original branch",
+      "A Ghost Forest, proposal. Three dry branches laid on granite, the models for the trees",
+      "A Ghost Forest, proposal. The resin trunk beside a human silhouette, showing the full-scale height"
+    ]
+  },
+  {
     "slug": "shelter-shone",
     "title": "Shelter/Shone",
     "year": 2021,
@@ -125,7 +155,8 @@
     "medium": "Proposal for a site-specific installation in the Armentara meadows. Nylon mesh tent, net with gold and silver emergency-blanket discs, 145×205×100 cm.",
     "images": [
       1,
-      2
+      2,
+      3
     ],
     "text": [
       "Shelter/Shone explores the fragility of our human vessel in relation to the mountains, telling the story of precarious protections and meditative remedies. It takes the shape of a simple camping tent, the basic tool of climbers and hikers, made of nylon mesh: a durable material that gives no shelter at all. Sun, rain and cold winds pass through it, and there is no privacy from the creatures of night and day, or from the mountains themselves.",
@@ -135,8 +166,11 @@
     "tech_short": "proposal for a site-specific installation",
     "alts": [
       "Shelter/Shone, proposal. Gold and silver emergency-blanket discs on a net, shining against a blue sky",
-      "Shelter/Shone, proposal. Drawing of a dome camping tent made entirely of mesh, white lines on black"
-    ]
+      "Shelter/Shone, proposal. Drawing of a dome camping tent made entirely of mesh, white lines on black",
+      "Shelter/Shone, proposal. Video still: gold and silver discs fluttering on a net against the sky"
+    ],
+    "video_file": "assets/video/shelter-shone.mp4",
+    "poster": 3
   },
   {
     "slug": "de-alimenti-urgentia",
