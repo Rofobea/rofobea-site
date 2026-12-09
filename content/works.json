@@ -118,6 +118,27 @@
     "project": true
   },
   {
+    "slug": "shelter-shone",
+    "title": "Shelter/Shone",
+    "year": 2021,
+    "project": true,
+    "medium": "Proposal for a site-specific installation in the Armentara meadows. Nylon mesh tent, net with gold and silver emergency-blanket discs, 145×205×100 cm.",
+    "images": [
+      1,
+      2
+    ],
+    "text": [
+      "Shelter/Shone explores the fragility of our human vessel in relation to the mountains, telling the story of precarious protections and meditative remedies. It takes the shape of a simple camping tent, the basic tool of climbers and hikers, made of nylon mesh: a durable material that gives no shelter at all. Sun, rain and cold winds pass through it, and there is no privacy from the creatures of night and day, or from the mountains themselves.",
+      "And yet the see-through walls become a womb, a primordial shelter in constant touch with the elements around it. The meadow under the tent keeps its sun and rain, the wind becomes a gentle breeze, and the fauna and the mountains keep their ancient views.",
+      "Above the tent, a rain fly of gold and silver circles cut from emergency thermal blankets forms a shining mandala that reflects and deflects the sunlight. Moving in the wind, the circles send continuous signals that each passer-by reads in their own way: a greeting, a distress message, a flashing presence. Visitors can rest inside for a moment, meditating on the shimmering canopy and the sky above."
+    ],
+    "tech_short": "proposal for a site-specific installation",
+    "alts": [
+      "Shelter/Shone, proposal. Gold and silver emergency-blanket discs on a net, shining against a blue sky",
+      "Shelter/Shone, proposal. Drawing of a dome camping tent made entirely of mesh, white lines on black"
+    ]
+  },
+  {
     "slug": "de-alimenti-urgentia",
     "title": "De Alimenti Urgentia",
     "year": 2024,
