@@ -95,15 +95,18 @@
     "slug": "wishing-you-well",
     "title": "Wishing You Well",
     "year": 2025,
-    "medium": "Environmental installation. Render of installation, work in progress of the well and one of the frames.",
+    "medium": "Environmental installation. Work in progress of the well and one of the frames, renders and sketch of the installation.",
     "images": [
-      15,
-      14,
-      16,
-      17
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
     ],
     "text": [
       "“Wishing You Well” is an environmental installation that explores the paradox between the natural and the artificial within a garden setting. This human-made space, often perceived as a sanctuary, is in reality a battlefield where nature is under strict control.",
+      "At the centre of an octagonal room stands a well of dry wisteria, honeylocust and tree of heaven branches, woven into a dense web of twigs and thorns. Looking inside, visitors find a hidden source: a circular lenticular print of murky, churning water, the chaos underground. Around it, as in an Italian formal garden, four beds of dry lawn are laid out ornamentally, and alchemical symbols growing from a symbolic tree are painted across them and onto the floor with artificial green lawn dye. From the ceiling hang four ornamental frames of wisteria, couch grass, tree of heaven, honeylocust and iron, holding lenticular prints of the fury of the elements.",
       "Chemical interventions to manage invasive species like wisteria, honeylocust, and tree of heaven, introduced but now suffocating the ecosystem, reveal an ongoing struggle that ultimately pollutes the very environment it seeks to protect.",
       "By subverting the traditional symbolism of the garden, the work questions our notions of perfection and control, revealing the fragility of these illusions. The title, a play on the word “well” (both as in a water source and an expression of good wishes), suggests a sense of irony and resentment. It implies that the struggle being staged is a human construction destined for failure.",
       "Ultimately, the work interrogates our presumed separation from nature and the consequences of our desire to dominate the entire ecosystem."
@@ -111,8 +114,10 @@
     "tech_short": "environmental installation",
     "alts": [
       "A well woven from vines and twigs on a lawn, with a curved branch arching over it",
-      "Render: a glass pavilion with a white well at its centre",
       "The woven vine well with its arching branch in front of a farmhouse wall",
+      "Render: a glass pavilion with a white well at its centre",
+      "Render: the octagonal room with the woven well at the centre, four beds of dry lawn and frames hanging from the ceiling",
+      "Sketch on the floor plan of the octagonal room: lawn beds, the well at the centre and a green alchemical tree drawn across the floor",
       "Work in progress: vines shaped on a wooden board on a workbench"
     ],
     "project": true
