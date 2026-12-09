@@ -291,7 +291,7 @@ def work_page(i, w, lst=None, ch="1", key="works", back="index.html", back_label
   {nav}
   <p class="back"><a href="{back}">{back_label}</a></p>
 </article>"""
-    return page(w["title"], body, r=r, active=key, desc=clip(f"{w['title']} ({w['year']}), {w.get('tech_short') or w['medium']}. {w['text'][0]}"), cls="inner work-page")
+    return page(w["title"], body, r=r, active=key, desc=clip(f"{w['title']} ({w['year']}), {w.get('tech_short') or w['medium']}. {(w['text'] or [''])[0]}"), cls="inner work-page")
 
 
 # ---------- about ----------

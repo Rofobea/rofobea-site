@@ -507,6 +507,22 @@
     ]
   },
   {
+    "slug": "wave-function",
+    "title": "Wave Function",
+    "year": 2021,
+    "medium": "Mirror film, matte film, digital print on paper, 150×90 cm.",
+    "images": [
+      1,
+      2
+    ],
+    "text": [],
+    "tech_short": "mirror film and print",
+    "alts": [
+      "A crumpled mirror film pierced with holes, reflecting sky and trees, green print showing through",
+      "Close-up of the mirror surface: torn openings reveal a green and violet print beneath"
+    ]
+  },
+  {
     "slug": "chain-interruption",
     "title": "Chain Interruption",
     "year": 2020,
@@ -553,6 +569,88 @@
       "From above: the resin-studded branch and coloured resin pools with moss",
       "Close-up of clear resin pyramids, one enclosing a seed pod",
       "The sculpture on a white photo backdrop, between studio lights"
+    ]
+  },
+  {
+    "slug": "quel-che-resta",
+    "title": "Quel che resta (What Remains)",
+    "year": 2020,
+    "medium": "Assemblage of polished alabaster and marble scraps. Dimensions variable.",
+    "images": [
+      1
+    ],
+    "text": [],
+    "tech_short": "alabaster and marble",
+    "alts": [
+      "Two marble blocks topped by translucent alabaster fragments, in a raking beam of light"
+    ]
+  },
+  {
+    "slug": "somma-quiete",
+    "title": "Somma quiete (Profound Stillness)",
+    "year": 2020,
+    "medium": "Slate, resin, and other materials, 63×52×9.8 cm.",
+    "images": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "text": [],
+    "tech_short": "slate and resin",
+    "alts": [
+      "Two slate slabs and a resin panel full of seed fluff, leaning on a white backdrop",
+      "Stained slate slabs behind a clear resin panel thick with pale seed fluff",
+      "Close-up: water marks on the slate above the resin and seeds",
+      "Macro of the resin edge, seeds and fine filaments caught inside"
+    ]
+  },
+  {
+    "slug": "sur-oeste-ii",
+    "title": "Sur-Oeste II (Habitat Fragmentation)",
+    "year": 2019,
+    "medium": "Collage of laser prints, 217×294 cm.",
+    "images": [
+      1
+    ],
+    "text": [],
+    "tech_short": "laser print collage",
+    "alts": [
+      "A large grey photo of branches patched with green fragments, hung between tiled walls"
+    ]
+  },
+  {
+    "slug": "the-mind-is-its-own-place",
+    "title": "The Mind Is Its Own Place",
+    "year": 2018,
+    "medium": "Steel, two-way acrylic mirror, aquarium props, 40×60×120 cm.",
+    "images": [
+      1,
+      2,
+      3
+    ],
+    "text": [],
+    "tech_short": "steel, acrylic mirror, aquarium props",
+    "alts": [
+      "A dark mirrored pyramid on a steel stand, on a white backdrop in an old factory hall",
+      "The pyramid on its slender steel frame, plastic aquarium plants glimpsed inside",
+      "Close-up of the two-way mirror, artificial plants faintly visible within"
+    ]
+  },
+  {
+    "slug": "dusk-light",
+    "title": "Dusk (Light)",
+    "year": 2018,
+    "medium": "Digital print on paper, 200×280 cm.",
+    "images": [
+      1,
+      2
+    ],
+    "text": [],
+    "tech_short": "digital print",
+    "alts": [
+      "A large deep-blue print hung from the wall and curling onto the floor",
+      "The blue image: pale streaks and specks scattered like light in water"
     ]
   }
 ]
