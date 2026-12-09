@@ -243,7 +243,7 @@ def work_page(i, w, lst=None, ch="1", key="works", back="index.html", back_label
     def leaf(k, lazy=True, cap=""):
         return f'<figure class="leaf">{img(w["slug"], k, alt_of(w["slug"], k), r=r, lazy=lazy, sizes="100vw")}{cap}</figure>'
     text = "".join(f"<p>{E(p)}</p>" for p in w["text"])
-    first_cap = (f'<figcaption class="first-cap" aria-hidden="true"><span class="no">{catno(i, lst, ch)}</span> {E(w["title"])}, {w["year"]}</figcaption>'
+    first_cap = (f'<figcaption class="first-cap" aria-hidden="true"><span class="no">{catno(i, lst, ch)}</span> {E(w["title"])}, {w["year"]}<span class="cap-medium">{E(w["medium"])}</span></figcaption>'
                  '<span class="scroll-cue" aria-hidden="true"><svg width="12" height="34" viewBox="0 0 12 34"><path d="M6 0v32M1 27l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1"/></svg></span>')
     video = ""
     if w.get("video_file"):

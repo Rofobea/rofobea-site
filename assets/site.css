@@ -364,3 +364,10 @@ body.home { position: relative; }
   .work > .leaf:first-child img { height: 100%; }
   .first-cap, .scroll-cue { bottom: 1.3rem; }
 }
+/* the caption carries the medium too; below the photograph only the text remains (desktop) */
+.cap-medium { display: block; margin-top: 0.2rem; }
+@media (min-width: 761px) {
+  .work > .leaf:first-child { padding-bottom: 5.6rem; }
+  .first-cap { max-width: calc(100% - 2 * var(--pad) - 3rem); line-height: 1.35; }
+  .work-text .medium { display: none; }
+}
