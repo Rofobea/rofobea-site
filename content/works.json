@@ -433,7 +433,7 @@
       5
     ],
     "text": [
-      "Liquid.Static is a site-specific installation for the PostHOME showroom designer project in Milan. Translucent, mould-like stains are emerging from the walls, swarming with colourful blobs, as a kind of primordial soup made up of synthetic and recycled materials."
+      "Liquid.Static is a site-specific installation for PostHOME, the housing project in Milan conceived by [Thirtyone Design + Management](https://www.thirtyonedesign.it/). Translucent, mould-like stains are emerging from the walls, swarming with colourful blobs, as a kind of primordial soup made up of synthetic and recycled materials."
     ],
     "tech_short": "silicone, recycled plastic",
     "alts": [
@@ -443,7 +443,13 @@
       "Discs of silicone and coloured plastic around a door",
       "A silicone disc beside a round wire mirror on a dark green wall"
     ],
-    "commissioned": true
+    "commissioned": true,
+    "press": {
+      "Designtellers": "https://designtellers.it/interior/posthome2022-e-il-nuovo-progetto-firmato-thirtyone-design-che-reinterpreta-le-logiche-abitative-post-pandemia/",
+      "Arscriven": "https://www.arscriven.it/progetto-posthome-a-milano-residenza-bea-roggero-fossati/",
+      "Small Zine": "https://www.smallzine.it/posthome-riflette-su-sostenibilita-e-circolarita-bea-roggero-fossati-in-urban-residency/",
+      "Estila": "https://estila.co/news/posthome-thirtyone-design/"
+    }
   },
   {
     "slug": "lunar-mantle",

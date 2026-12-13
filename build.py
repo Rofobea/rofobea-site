@@ -282,7 +282,7 @@ def work_page(i, w, lst=None, ch="1", key="works", back="index.html", back_label
     n = len(w["images"])
     def leaf(k, lazy=True, cap=""):
         return f'<figure class="leaf">{img(w["slug"], k, alt_of(w["slug"], k), r=r, lazy=lazy, sizes="100vw")}{cap}</figure>'
-    text = "".join(f"<p>{E(p)}</p>" for p in w["text"])
+    text = "".join(f"<p>{inline(p)}</p>" for p in w["text"])
     first_cap = (f'<figcaption class="first-cap" aria-hidden="true"><span class="no">{catno(i, lst, ch)}</span> {E(w["title"])}, {w["year"]}<span class="cap-medium">{E(w["medium"])}</span></figcaption>'
                  '<span class="scroll-cue" aria-hidden="true"><svg width="12" height="34" viewBox="0 0 12 34"><path d="M6 0v32M1 27l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1"/></svg></span>')
     video = ""
@@ -295,6 +295,8 @@ def work_page(i, w, lst=None, ch="1", key="works", back="index.html", back_label
                  f'<svg width="22" height="26" viewBox="0 0 22 26"><path d="M1 1l20 12L1 25z" fill="none" stroke="currentColor" stroke-width="1.2"/></svg><span>Play</span></span></button>'
                  f'</div></figure>')
     credit = f'<p class="credit">{inline(w["credit"])}</p>' if w.get("credit") else ""
+    if w.get("press"):
+        credit += '<p class="credit">Press: ' + ", ".join(f'<a href="{u}" rel="noopener">{E(n)}</a>' for n, u in w["press"].items()) + "</p>"
     skip = w.get("poster", 1) if w.get("video_file") else None
     rest = "".join(leaf(k) for k in range(2, n + 1) if k != skip)
     nav = '<nav class="pager" aria-label="More works">'
@@ -327,7 +329,7 @@ def work_page(i, w, lst=None, ch="1", key="works", back="index.html", back_label
   {nav}
   <p class="back"><a href="{back}">{back_label}</a></p>
 </article>"""
-    return page(w["title"], body, r=r, active=key, desc=clip(f"{w['title']} ({w['year']}), {w.get('tech_short') or w['medium']}. {(w['text'] or [''])[0]}"), cls="inner work-page", og=next((f for f in (f"assets/img/{w['slug']}-{w.get('poster')}.jpg", f"assets/img/{w['slug']}-{w['images'][0]}.jpg") if (ROOT / f).exists()), OG_DEFAULT))
+    return page(w["title"], body, r=r, active=key, desc=clip(f"{w['title']} ({w['year']}), {w.get('tech_short') or w['medium']}. {re.sub(r'\[(.+?)\]\(.+?\)', r'\1', (w['text'] or [''])[0])}"), cls="inner work-page", og=next((f for f in (f"assets/img/{w['slug']}-{w.get('poster')}.jpg", f"assets/img/{w['slug']}-{w['images'][0]}.jpg") if (ROOT / f).exists()), OG_DEFAULT))
 
 
 # ---------- about ----------
