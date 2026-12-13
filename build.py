@@ -83,7 +83,25 @@ def _v(name):
 
 
 
-def page(title, body, *, r="", active="", desc="", cls=""):
+BASE = "https://rofobea.com/"
+OG_DEFAULT = "assets/img/perverse-all-monstrous-10.jpg"  # landscape: previews are wide
+
+
+def og_tags(full, desc, image):
+    """Open Graph + Twitter card tags: how a shared link looks on WhatsApp, Instagram, LinkedIn, Slack..."""
+    img = BASE + image
+    try:
+        w, h = jpeg_size(ROOT / image)
+        size = f'<meta property="og:image:width" content="{w}"><meta property="og:image:height" content="{h}">'
+    except Exception:
+        size = ""
+    return (f'<meta property="og:type" content="website"><meta property="og:site_name" content="{E(SITE)}">'
+            f'<meta property="og:title" content="{E(full)}"><meta property="og:description" content="{E(desc)}">'
+            f'<meta property="og:image" content="{img}">{size}'
+            f'<meta name="twitter:card" content="summary_large_image">')
+
+
+def page(title, body, *, r="", active="", desc="", cls="", og=OG_DEFAULT):
     nav = "".join(
         f'<a href="{r}{href}"{" aria-current=\"page\"" if key == active else ""}><span class="no">{no}</span> <span class="l">{label}</span></a>'
         for key, no, label, href in NAV)
@@ -99,6 +117,7 @@ def page(title, body, *, r="", active="", desc="", cls=""):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(full)}</title>
 <meta name="description" content="{E(desc or 'Bea Roggero Fossati, artist.')}">
+{og_tags(full, desc or 'Bea Roggero Fossati, artist.', og)}
 <link rel="preload" href="{r}assets/fonts/cardo-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{r}assets/site.css?v={_v('site.css')}">
 <link rel="icon" href="{r}assets/favicon.ico" sizes="any"><link rel="icon" href="{r}assets/favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="{r}assets/apple-touch-icon.png">
@@ -291,7 +310,7 @@ def work_page(i, w, lst=None, ch="1", key="works", back="index.html", back_label
   {nav}
   <p class="back"><a href="{back}">{back_label}</a></p>
 </article>"""
-    return page(w["title"], body, r=r, active=key, desc=clip(f"{w['title']} ({w['year']}), {w.get('tech_short') or w['medium']}. {(w['text'] or [''])[0]}"), cls="inner work-page")
+    return page(w["title"], body, r=r, active=key, desc=clip(f"{w['title']} ({w['year']}), {w.get('tech_short') or w['medium']}. {(w['text'] or [''])[0]}"), cls="inner work-page", og=next((f for f in (f"assets/img/{w['slug']}-{w.get('poster')}.jpg", f"assets/img/{w['slug']}-{w['images'][0]}.jpg") if (ROOT / f).exists())))
 
 
 # ---------- about ----------
@@ -353,7 +372,7 @@ def post_page(p):
   <figure class="post-cover">{img(slug, n, alt_of(slug, n), r='../', sizes='(min-width: 900px) 60vw, 100vw', lazy=False)}</figure>
   <div class="prose">{md(p['body'])}</div>
 </article>"""
-    return page(p["title"], body, r="../", active="journal", desc=p["excerpt"], cls="inner")
+    return page(p["title"], body, r="../", active="journal", desc=p["excerpt"], cls="inner", og=f"assets/img/{p['cover']}.jpg")
 
 
 def contact_page():
