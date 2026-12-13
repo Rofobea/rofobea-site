@@ -390,4 +390,6 @@ body.home { position: relative; }
 .uva .meta a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
 .uva .prose a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
 .uva-figs figcaption { margin-top: 0.5rem; font-size: 0.92rem; color: var(--ink-2); }
+.uva-part { margin-top: clamp(3rem, 8vh, 4.5rem); padding-top: 1rem; border-top: 1px solid var(--hair); font-size: 0.78rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-3); }
+.uva-part + .uva-figs { margin-top: 1.2rem; }
 .uva .photo-credit { margin-top: 1rem; font-size: 0.92rem; color: var(--ink-3); }

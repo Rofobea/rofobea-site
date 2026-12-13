@@ -351,12 +351,13 @@ def exhibitions_page():
 
 def uva_page():
     u = uva
-    def fig(n, alt, cap="", sizes="(min-width: 760px) 45vw, 100vw", lazy=True):
+    def fig(n, alt, cap="", sizes="(min-width: 760px) 45vw, 100vw", lazy=True, sound=False):
         c = f"<figcaption>{E(cap)}</figcaption>" if cap else ""
         if (ROOT / "assets" / "video" / f"uva-{n}.mp4").exists():
             w, h = jpeg_size(ROOT / "assets" / "img" / f"uva-{n}.jpg")
             return (f'<figure><video width="{w}" height="{h}" style="--ar:{w / h:.4f}" src="assets/video/uva-{n}.mp4" '
-                    f'poster="assets/img/uva-{n}-s.jpg" autoplay muted loop playsinline preload="metadata" aria-label="{E(alt)}"></video>{c}</figure>')
+                    f'poster="assets/img/uva-{n}-s.jpg" ' + ('controls playsinline preload="none"' if sound else 'autoplay muted loop playsinline preload="metadata"')
+                    + f' aria-label="{E(alt)}"></video>{c}</figure>')
         return f'<figure>{img("uva", n, alt, sizes=sizes, lazy=lazy)}{c}</figure>'
     intro = "".join(f"<p>{E(p)}</p>" for p in u["intro"])
     place = "".join(fig(*x) for x in u["place"])
@@ -373,12 +374,21 @@ def uva_page():
         text = "".join(f"<p>{E(p)}</p>" for p in e.get("text", []))
         for name, url in u.get("links", {}).items():
             text = text.replace(E(name), f'<a href="{url}" rel="noopener">{E(name)}</a>')
-        figs = "".join(fig(*x) for x in e.get("images", []))
+        groups = [["", []]]
+        for x in e.get("images", []):
+            if isinstance(x, str):
+                groups.append([x, []])
+            else:
+                groups[-1][1].append(x)
+        figs = "".join(
+            (f'<p class="uva-part">{E(lab)}</p>' if lab else '')
+            + f'<div class="uva-figs">{"".join(fig(*x[:3], sound=x[3:] == ["sound"]) for x in xs)}</div>'
+            for lab, xs in groups if xs)
         eds.append(f'''<section class="edition" aria-labelledby="e{e['year']}">
   <h2 id="e{e['year']}"><span class="when">{e['year']}</span> {E(e['title'])}</h2>
   {f'<p class="meta">{meta}</p>' if meta else ''}
   <div class="prose">{text}</div>{people}
-  {f'<div class="uva-figs">{figs}</div>' if figs else ''}
+  {figs}
   {f'<p class="photo-credit">Photos: {E(e["photos"])}</p>' if e.get("photos") else ''}
 </section>''')
     hero_n, hero_alt = u["hero"]
