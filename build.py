@@ -375,6 +375,7 @@ def uva_page():
   {f'<p class="meta">{meta}</p>' if meta else ''}
   <div class="prose">{text}</div>{people}
   {f'<div class="uva-figs">{figs}</div>' if figs else ''}
+  {f'<p class="photo-credit">Photos: {E(e["photos"])}</p>' if e.get("photos") else ''}
 </section>''')
     hero_n, hero_alt = u["hero"]
     body = f'''

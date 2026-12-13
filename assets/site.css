@@ -390,3 +390,4 @@ body.home { position: relative; }
 .uva .meta a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
 .uva .prose a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
 .uva-figs figcaption { margin-top: 0.5rem; font-size: 0.92rem; color: var(--ink-2); }
+.uva .photo-credit { margin-top: 1rem; font-size: 0.92rem; color: var(--ink-3); }
