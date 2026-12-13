@@ -2,7 +2,7 @@ title: A perpetual new beginning
 date: 2026-12-13
 excerpt: Mushrooms can help us navigate the ends of our worlds.
 cover: a-perpetual-new-beginning-1
-images: 2 3 4 5 6 7 8 9 10 11 12
+images: 2 3 4 5 6 7 9 10 11 12
 alts: A hand holding a small white mushroom with a long thin stem, in the woods | A cluster of pale mushrooms growing at the foot of a tree | A dead pigeon opened in the grass, among its feathers | The same pigeon seen from above, red feet and grey wings | A red leaf in the grass, lit from behind | Clover in the grass | A four-leaf clover in the grass | A net of pale branches and a small round mirror hanging among trees | Light reflected through water on a stone surface | A cloud at sunset, its edge lit gold above a dark hedge | Two people walking at the foot of a hill with vineyards in winter light | A ginger cat at night, eyes shining in the flash
 ---
 *Mushrooms can help us navigate the ends of our worlds*
