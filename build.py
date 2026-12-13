@@ -423,6 +423,7 @@ def takes_page():
   <p class="meta">{link(E(t['meta']))}</p>
   <div class="prose uva-intro">{text}</div>
   <div class="uva-figs">{figs}</div>
+  {f'<p class="meta uva-credit">{E(t["credit"])}</p>' if t.get("credit") else ""}
 </article>'''
     return page(t["title"], body, active="exhibitions", desc=f"{t['title']}, {t['subtitle']}. " + t["text"][0][:110], cls="inner", og=f"assets/img/{t['slug']}-{n0}.jpg")
 
