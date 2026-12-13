@@ -178,11 +178,45 @@
     "poster": 3
   },
   {
+    "slug": "the-freaks",
+    "title": "The Freaks",
+    "year": 2025,
+    "medium": "Set design. Plastic sheeting, branches, light. Dimensions variable.",
+    "credit": "Set design for StudioNotte and AgX Photolab, photographed by Consiglio Manni. Technical assistance by Nicola De Cecchi, set assistance by Irene Belingheri. Behind the scenes photos by Consiglio Manni and Bea Roggero Fossati.",
+    "images": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "text": [],
+    "tech_short": "set design",
+    "alts": [
+      "A photo studio with a frame of plastic sheets hung from a metal bar, lights and stands around it, a branch at the foot",
+      "Translucent plastic sheets with branches and leaves behind them, lit from within",
+      "A lamp with a hammered metal disc and a chain-mail stem in the plastic set",
+      "The lamp glowing on a white plinth among plastic sheets and leaves",
+      "The lamp on a plinth draped in plastic, inside the set",
+      "A leafy branch on a stand in front of plastic sheets",
+      "Folds of plastic sheeting in warm light",
+      "The empty set: plastic sheets hung from a bar in a white studio",
+      "A crew member crouching on the plastic-covered floor of the set",
+      "A photographer shooting the set with studio lights"
+    ],
+    "commissioned": true
+  },
+  {
     "slug": "de-alimenti-urgentia",
     "title": "De Alimenti Urgentia",
     "year": 2024,
     "medium": "Series of 70. Photographic paper, 16×18 cm.",
-    "credit": "Part of a project curated for and commissioned by AGX Photolab, an analog laboratory in Milan.",
+    "credit": "Part of a project curated for and commissioned by AgX Photolab, an analog laboratory in Milan.",
     "images": [
       18,
       19
