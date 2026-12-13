@@ -69,9 +69,9 @@ def nice_date(d):
 
 # ---------- page shell ----------
 NAV = [("works", "1", "Works", "works/index.html"), ("commissions", "2", "Commissions", "works/commissions.html"),
-       ("projects", "3", "Projects", "works/projects.html"),
-       ("about", "4", "About", "about.html"), ("exhibitions", "5", "Exhibitions", "exhibitions.html"),
-       ("journal", "6", "Journal", "journal/index.html"), ("contact", "7", "Contact", "contact.html")]
+       ("projects", "3", "Projects", "works/projects.html"), ("curatorial", "4", "Curatorial", "curatorial.html"),
+       ("about", "5", "About", "about.html"), ("exhibitions", "6", "Exhibitions", "exhibitions.html"),
+       ("journal", "7", "Journal", "journal/index.html"), ("contact", "8", "Contact", "contact.html")]
 # the two catalogues: key, chapter number, title, list, index file (inside works/)
 GROUPS = [("works", "1", "Works", works, "index.html"), ("commissions", "2", "Commissions", commissions, "commissions.html"),
           ("projects", "3", "Projects", projects, "projects.html")]
@@ -197,10 +197,11 @@ def home():
         ("1", "Works", "works/index.html", ""),
         ("2", "Commissions", "works/commissions.html", ""),
         ("3", "Projects", "works/projects.html", ""),
-        ("4", "About", "about.html", ""),
-        ("5", "Exhibitions", "exhibitions.html", ""),
-        ("6", "Journal", "journal/index.html", ""),
-        ("7", "Contact", "contact.html", ""),
+        ("4", "Curatorial", "curatorial.html", ""),
+        ("5", "About", "about.html", ""),
+        ("6", "Exhibitions", "exhibitions.html", ""),
+        ("7", "Journal", "journal/index.html", ""),
+        ("8", "Contact", "contact.html", ""),
     ]
     rows = "".join(f'<li><a href="{h}"><span class="no">{n}</span><span class="t">{t}</span><span class="s">{E(sub)}</span></a></li>'
                    for n, t, h, sub in toc)
@@ -251,6 +252,26 @@ def works_index(key="works", ch="1", label="Works", lst=None):
   <ol class="works-list">{''.join(rows)}</ol>
 </article>"""
     return page(label, body, r="../", active=key, desc=(f"Works by Bea Roggero Fossati, {min(w['year'] for w in lst)}–{max(w['year'] for w in lst)}: sculpture, video and installation." if key == "works" else ("Commissioned works" if key == "commissions" else "Projects") + " by Bea Roggero Fossati: " + " and ".join(w["title"] for w in lst) + "."), cls="inner works-index")
+
+
+# ---------- curatorial: UVA and Takes, Untold ----------
+CURATORIAL = [("uva.html", "UVA Programme", "Artist residency, Nizza Monferrato", "2022–2025", "uva-12"),
+              ("takes-untold.html", "Takes, Untold", "Focus AgX 01, exhibition of Luca Baioni", "2025", "takes-untold-1")]
+
+
+def curatorial_page():
+    rows = "".join(f"""<li><a href="{h}" data-ghost="assets/img/{g}-s.jpg">
+  <span class="no">4.{i + 1:02d}</span><span class="t">{E(t)}</span><span class="m">{E(m)}</span><span class="y">{y}</span></a></li>"""
+                   for i, (h, t, m, y, g) in enumerate(CURATORIAL))
+    body = f"""
+<div class="ghost" aria-hidden="true"></div>
+<article class="index">
+  <header class="index-head">
+    <h1><span class="no">4</span> Curatorial</h1>
+  </header>
+  <ol class="works-list">{rows}</ol>
+</article>"""
+    return page("Curatorial", body, active="curatorial", desc="Curatorial projects by Bea Roggero Fossati: " + " and ".join(c[1] for c in CURATORIAL) + ".", cls="inner works-index")
 
 
 # ---------- work page ----------
@@ -324,7 +345,7 @@ def about_page():
 <article class="about">
   <figure class="portrait">{img('bea-portrait', 1, 'Bea Roggero Fossati, self-portrait in a mirror', sizes='(min-width: 900px) 30vw, 100vw', lazy=False)}</figure>
   <div class="about-main">
-    <h1><span class="no">4</span> About</h1>
+    <h1><span class="no">5</span> About</h1>
     <p class="born">{E(about['born'])}</p>
     <section class="prose statement" aria-labelledby="st"><h2 id="st">Statement</h2>{st}</section>
     <section class="prose" aria-labelledby="bio"><h2 id="bio">Biography</h2><p>{E(about['bio'])}</p></section>
@@ -343,7 +364,7 @@ def exhibitions_page():
         rows.append(f"<li>{yr}<span class='what'><b>{E(t)}</b><span>{E(place)}</span><em>{E(kind)}</em></span></li>")
     body = f"""
 <article class="exhibitions">
-  <h1><span class="no">5</span> Exhibitions</h1>
+  <h1><span class="no">6</span> Exhibitions</h1>
   <section class="cv" aria-label="Exhibitions"><ol class="list">{''.join(rows)}</ol></section>
   <section class="cv" aria-labelledby="res"><h2 id="res">Residencies and curatorial work</h2><ol class="list">{res}</ol></section>
 </article>"""
@@ -402,7 +423,7 @@ def uva_page():
   {''.join(eds)}
   <p class="uva-links"><a href="{u['instagram']}" rel="noopener">UVA on Instagram</a></p>
 </article>'''
-    return page("UVA Programme", body, active="exhibitions", desc="UVA Programme, a contemporary art residency in a farmhouse in Nizza Monferrato, Piedmont, founded by Bea Roggero Fossati in 2022.", cls="inner", og=f"assets/img/uva-{hero_n}.jpg")
+    return page("UVA Programme", body, active="curatorial", desc="UVA Programme, a contemporary art residency in a farmhouse in Nizza Monferrato, Piedmont, founded by Bea Roggero Fossati in 2022.", cls="inner", og=f"assets/img/uva-{hero_n}.jpg")
 
 
 def takes_page():
@@ -425,7 +446,7 @@ def takes_page():
   <div class="uva-figs">{figs}</div>
   {f'<p class="meta uva-credit">{E(t["credit"])}</p>' if t.get("credit") else ""}
 </article>'''
-    return page(t["title"], body, active="exhibitions", desc=f"{t['title']}, {t['subtitle']}. " + t["text"][0][:110], cls="inner", og=f"assets/img/{t['slug']}-{n0}.jpg")
+    return page(t["title"], body, active="curatorial", desc=f"{t['title']}, {t['subtitle']}. " + t["text"][0][:110], cls="inner", og=f"assets/img/{t['slug']}-{n0}.jpg")
 
 
 def journal_index():
@@ -436,7 +457,7 @@ def journal_index():
   <span class="d">{nice_date(p['date'])}</span><span class="lt">{E(p['title'])}</span><span class="ex">{E(p['excerpt'])}</span></a></li>""")
     body = f"""
 <article class="journal">
-  <h1><span class="no">6</span> Journal</h1>
+  <h1><span class="no">7</span> Journal</h1>
   <p class="intro">Notes from the studio, residencies and walks.</p>
   <ol class="posts">{''.join(items)}</ol>
 </article>"""
@@ -458,7 +479,7 @@ def post_page(p):
 def contact_page():
     body = f"""
 <article class="contact-page">
-  <h1><span class="no">7</span> Contact</h1>
+  <h1><span class="no">8</span> Contact</h1>
   <ul class="links">
     <li><a class="mail" href="mailto:{about['email']}">{E(about['email'])}</a></li>
     <li><a href="{about['instagram']}" rel="noopener">Instagram</a></li>
@@ -485,6 +506,7 @@ def main():
         (OUT / "works" / idx).write_text(works_index(key, ch, label, lst))
     (OUT / "about.html").write_text(about_page())
     (OUT / "exhibitions.html").write_text(exhibitions_page())
+    (OUT / "curatorial.html").write_text(curatorial_page())
     (OUT / "uva.html").write_text(uva_page())
     (OUT / "takes-untold.html").write_text(takes_page())
     (OUT / "contact.html").write_text(contact_page())
