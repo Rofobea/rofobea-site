@@ -25,6 +25,18 @@ takes = json.loads((C / "takes-untold.json").read_text())
 planespotting = json.loads((C / "planespotting.json").read_text())
 
 
+# photographers: their name links to their Instagram in every photo credit
+PHOTOGRAPHERS = {"Nicola De Cecchi": "https://www.instagram.com/nicoladececchi/",
+                 "Stefano Camera": "https://www.instagram.com/ste_room/",
+                 "Leonardo Ventura": "https://www.instagram.com/leonardo.ventura/"}
+
+
+def photo_links(h):
+    for name, url in PHOTOGRAPHERS.items():
+        h = re.sub(re.escape(E(name)) + r"(?![^<]*</a>)", f'<a href="{url}" rel="noopener">{E(name)}</a>', h)
+    return h
+
+
 # ---------- tiny markdown ----------
 def inline(s):
     s = E(s, quote=False)
@@ -296,7 +308,7 @@ def work_page(i, w, lst=None, ch="1", key="works", back="index.html", back_label
                  f'<button type="button" class="film-play" aria-label="Play the video of {E(w["title"])}"><span class="play" aria-hidden="true">'
                  f'<svg width="22" height="26" viewBox="0 0 22 26"><path d="M1 1l20 12L1 25z" fill="none" stroke="currentColor" stroke-width="1.2"/></svg><span>Play</span></span></button>'
                  f'</div></figure>')
-    credit = f'<p class="credit">{inline(w["credit"])}</p>' if w.get("credit") else ""
+    credit = f'<p class="credit">{photo_links(inline(w["credit"]))}</p>' if w.get("credit") else ""
     if w.get("press"):
         credit += '<p class="credit">Press: ' + ", ".join(f'<a href="{u}" rel="noopener">{E(n)}</a>' for n, u in w["press"].items()) + "</p>"
     skip = w.get("poster", 1) if w.get("video_file") else None
@@ -419,7 +431,7 @@ def uva_page():
   {f'<p class="meta">{meta}</p>' if meta else ''}
   <div class="prose">{text}</div>{people}
   {figs}
-  {f'<p class="photo-credit">Photos: {E(e["photos"])}</p>' if e.get("photos") else ''}
+  {f'<p class="photo-credit">Photos: {photo_links(E(e["photos"]))}</p>' if e.get("photos") else ''}
 </section>''')
     hero_n, hero_alt = u["hero"]
     body = f'''
@@ -456,7 +468,7 @@ def takes_page(t=takes):
   {essay if t.get("essay_first") else ""}
   <div class="uva-figs">{figs}</div>
   {"" if t.get("essay_first") else essay}
-  {f'<p class="meta uva-credit">{E(t["credit"])}</p>' if t.get("credit") else ""}
+  {f'<p class="meta uva-credit">{photo_links(E(t["credit"]))}</p>' if t.get("credit") else ""}
   {press}
 </article>'''
     return page(t["title"], body, active="curatorial", desc=f"{t['title']}, {t['subtitle']}. " + t["text"][0][:110], cls="inner", og=f"assets/img/{t['slug']}-{n0}.jpg")
