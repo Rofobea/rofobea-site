@@ -397,3 +397,6 @@ body.home { position: relative; }
 .works-list .y { white-space: nowrap; }
 .uva-essay { margin-top: clamp(3rem, 8vh, 5rem); max-width: 38rem; }
 .uva-essay .meta { font-size: 0.85rem; margin-top: 1.5rem; }
+.about section.cv.shows { margin-top: clamp(2.5rem, 7vh, 4rem); }
+.about .cv.shows ol.list { margin-top: 0; }
+.about .cv.shows li b { font-weight: 400; font-size: 1.2rem; line-height: 1.3; }

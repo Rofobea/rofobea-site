@@ -68,10 +68,13 @@ def nice_date(d):
 
 
 # ---------- page shell ----------
-NAV = [("works", "1", "Works", "works/index.html"), ("commissions", "2", "Commissions", "works/commissions.html"),
-       ("projects", "3", "Projects", "works/projects.html"), ("curatorial", "4", "Curatorial", "curatorial.html"),
-       ("about", "5", "About", "about.html"), ("exhibitions", "6", "Exhibitions", "exhibitions.html"),
-       ("journal", "7", "Journal", "journal/index.html"), ("contact", "8", "Contact", "contact.html")]
+# chapters, numbered in order; Journal appears only once there is a post
+_CH = [("works", "Works", "works/index.html"), ("commissions", "Commissions", "works/commissions.html"),
+       ("projects", "Projects", "works/projects.html"), ("curatorial", "Curatorial", "curatorial.html"),
+       ("about", "About", "about.html")] + ([("journal", "Journal", "journal/index.html")] if posts else []) + [
+       ("contact", "Contact", "contact.html")]
+NAV = [(k, str(i + 1), l, h) for i, (k, l, h) in enumerate(_CH)]
+CH = {k: n for k, n, l, h in NAV}
 # the two catalogues: key, chapter number, title, list, index file (inside works/)
 GROUPS = [("works", "1", "Works", works, "index.html"), ("commissions", "2", "Commissions", commissions, "commissions.html"),
           ("projects", "3", "Projects", projects, "projects.html")]
@@ -193,16 +196,7 @@ def home():
     hw = next(w for w in all_works if w["slug"] == hs)
     first, last = works[-1]["year"], works[0]["year"]
     latest = posts[0]["title"] if posts else "Notes from the studio"
-    toc = [
-        ("1", "Works", "works/index.html", ""),
-        ("2", "Commissions", "works/commissions.html", ""),
-        ("3", "Projects", "works/projects.html", ""),
-        ("4", "Curatorial", "curatorial.html", ""),
-        ("5", "About", "about.html", ""),
-        ("6", "Exhibitions", "exhibitions.html", ""),
-        ("7", "Journal", "journal/index.html", ""),
-        ("8", "Contact", "contact.html", ""),
-    ]
+    toc = [(n, l, h, "") for k, n, l, h in NAV]
     rows = "".join(f'<li><a href="{h}"><span class="no">{n}</span><span class="t">{t}</span><span class="s">{E(sub)}</span></a></li>'
                    for n, t, h, sub in toc)
     body = f"""
@@ -345,30 +339,40 @@ def about_page():
 <article class="about">
   <figure class="portrait">{img('bea-portrait', 1, 'Bea Roggero Fossati, self-portrait in a mirror', sizes='(min-width: 900px) 30vw, 100vw', lazy=False)}</figure>
   <div class="about-main">
-    <h1><span class="no">5</span> About</h1>
+    <h1><span class="no">{CH["about"]}</span> About</h1>
     <p class="born">{E(about['born'])}</p>
     <section class="prose statement" aria-labelledby="st"><h2 id="st">Statement</h2>{st}</section>
     <section class="prose" aria-labelledby="bio"><h2 id="bio">Biography</h2><p>{E(about['bio'])}</p></section>
+    <section class="cv shows" id="exhibitions" aria-labelledby="ex"><h2 id="ex">Exhibitions</h2><ol class="list">{shows_list()}</ol></section>
+    <section class="cv shows" id="residencies" aria-labelledby="res"><h2 id="res">Residencies and curatorial work</h2><ol class="list">{residencies_list()}</ol></section>
     <section class="cv" aria-labelledby="edu"><h2 id="edu">Education</h2><ol>{edu}</ol></section>
   </div>
 </article>"""
-    return page("About", body, active="about", desc="About Bea Roggero Fossati: statement, education and residencies.", cls="inner")
+    return page("About", body, active="about", desc="About Bea Roggero Fossati: statement, biography, exhibitions, residencies and education.", cls="inner")
 
 
-def exhibitions_page():
-    res = "".join(f"<li><span class='when'>{a}</span><span class='what'><b>{('<a href=\"uva.html\">' + E(b) + '</a>') if b.startswith('UVA') else ('<a href=\"takes-untold.html\">' + E(b) + '</a>') if b.startswith('Focus AgX') else E(b)}</b><em>{E(c)}</em></span></li>" for a, b, c in about["residencies"])
+def residencies_list():
+    def name(b):
+        if b.startswith("UVA"):
+            return '<a href="uva.html">' + E(b) + "</a>"
+        if b.startswith("Focus AgX"):
+            return '<a href="takes-untold.html">' + E(b) + "</a>"
+        return E(b)
+    return "".join(f"<li><span class='when'>{a}</span><span class='what'><b>{name(b)}</b><em>{E(c)}</em></span></li>" for a, b, c in about["residencies"])
+
+
+def shows_list():
     rows, last = [], None
     for y, t, place, kind in shows:
         yr = f'<span class="when">{y}</span>' if y != last else '<span class="when" aria-hidden="true"></span>'
         last = y
         rows.append(f"<li>{yr}<span class='what'><b>{E(t)}</b><span>{E(place)}</span><em>{E(kind)}</em></span></li>")
-    body = f"""
-<article class="exhibitions">
-  <h1><span class="no">6</span> Exhibitions</h1>
-  <section class="cv" aria-label="Exhibitions"><ol class="list">{''.join(rows)}</ol></section>
-  <section class="cv" aria-labelledby="res"><h2 id="res">Residencies and curatorial work</h2><ol class="list">{res}</ol></section>
-</article>"""
-    return page("Exhibitions", body, active="exhibitions", desc="Solo and group exhibitions of work by Bea Roggero Fossati.", cls="inner")
+    return "".join(rows)
+
+
+def exhibitions_redirect():
+    # old address: exhibitions now live inside About
+    return '<!doctype html><meta charset="utf-8"><title>Exhibitions</title><link rel="canonical" href="about.html#exhibitions"><meta http-equiv="refresh" content="0; url=about.html#exhibitions"><a href="about.html#exhibitions">Exhibitions</a>'
 
 
 def uva_page():
@@ -462,7 +466,7 @@ def journal_index():
   <span class="d">{nice_date(p['date'])}</span><span class="lt">{E(p['title'])}</span><span class="ex">{E(p['excerpt'])}</span></a></li>""")
     body = f"""
 <article class="journal">
-  <h1><span class="no">7</span> Journal</h1>
+  <h1><span class="no">{CH.get("journal", "")}</span> Journal</h1>
   <p class="intro">Notes from the studio, residencies and walks.</p>
   <ol class="posts">{''.join(items)}</ol>
 </article>"""
@@ -484,7 +488,7 @@ def post_page(p):
 def contact_page():
     body = f"""
 <article class="contact-page">
-  <h1><span class="no">8</span> Contact</h1>
+  <h1><span class="no">{CH["contact"]}</span> Contact</h1>
   <ul class="links">
     <li><a class="mail" href="mailto:{about['email']}">{E(about['email'])}</a></li>
     <li><a href="{about['instagram']}" rel="noopener">Instagram</a></li>
@@ -510,12 +514,13 @@ def main():
                 work_page(i, w, lst, ch, key, idx, {"works": "All works", "commissions": "All commissions", "projects": "All projects"}[key]))
         (OUT / "works" / idx).write_text(works_index(key, ch, label, lst))
     (OUT / "about.html").write_text(about_page())
-    (OUT / "exhibitions.html").write_text(exhibitions_page())
+    (OUT / "exhibitions.html").write_text(exhibitions_redirect())
     (OUT / "curatorial.html").write_text(curatorial_page())
     (OUT / "uva.html").write_text(uva_page())
     (OUT / "takes-untold.html").write_text(takes_page())
     (OUT / "contact.html").write_text(contact_page())
-    (OUT / "journal" / "index.html").write_text(journal_index())
+    if posts:
+        (OUT / "journal" / "index.html").write_text(journal_index())
     for p in posts:
         (OUT / "journal" / f"{p['slug']}.html").write_text(post_page(p))
     (OUT / "404.html").write_text(notfound())
