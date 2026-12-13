@@ -20,6 +20,7 @@ commissions = [w for w in all_works if w.get("commissioned")]
 projects = [w for w in all_works if w.get("project")]
 about = json.loads((C / "about.json").read_text())
 shows = json.loads((C / "exhibitions.json").read_text())
+uva = json.loads((C / "uva.json").read_text())
 
 
 # ---------- tiny markdown ----------
@@ -333,7 +334,7 @@ def about_page():
 
 
 def exhibitions_page():
-    res = "".join(f"<li><span class='when'>{a}</span><span class='what'><b>{E(b)}</b><em>{E(c)}</em></span></li>" for a, b, c in about["residencies"])
+    res = "".join(f"<li><span class='when'>{a}</span><span class='what'><b>{('<a href=\"uva.html\">' + E(b) + '</a>') if b.startswith('UVA') else E(b)}</b><em>{E(c)}</em></span></li>" for a, b, c in about["residencies"])
     rows, last = [], None
     for y, t, place, kind in shows:
         yr = f'<span class="when">{y}</span>' if y != last else '<span class="when" aria-hidden="true"></span>'
@@ -346,6 +347,41 @@ def exhibitions_page():
   <section class="cv" aria-labelledby="res"><h2 id="res">Residencies and curatorial work</h2><ol class="list">{res}</ol></section>
 </article>"""
     return page("Exhibitions", body, active="exhibitions", desc="Solo and group exhibitions of work by Bea Roggero Fossati.", cls="inner")
+
+
+def uva_page():
+    u = uva
+    def fig(n, alt, sizes="(min-width: 760px) 45vw, 100vw", lazy=True):
+        return f'<figure>{img("uva", n, alt, sizes=sizes, lazy=lazy)}</figure>'
+    intro = "".join(f"<p>{E(p)}</p>" for p in u["intro"])
+    place = "".join(fig(n, a) for n, a in u["place"])
+    eds = []
+    for e in u["editions"]:
+        meta = " · ".join(E(x) for x in (e.get("when"), e.get("curated")) if x)
+        people = ""
+        if e.get("artists"):
+            people += f'<p class="people"><span>Artists</span> {E(e["artists"])}</p>'
+        if e.get("guests"):
+            people += f'<p class="people"><span>Guests</span> {E(e["guests"])}</p>'
+        text = "".join(f"<p>{E(p)}</p>" for p in e.get("text", []))
+        figs = "".join(fig(n, a) for n, a in e.get("images", []))
+        eds.append(f'''<section class="edition" aria-labelledby="e{e['year']}">
+  <h2 id="e{e['year']}"><span class="when">{e['year']}</span> {E(e['title'])}</h2>
+  {f'<p class="meta">{meta}</p>' if meta else ''}
+  <div class="prose">{text}</div>{people}
+  {f'<div class="uva-figs">{figs}</div>' if figs else ''}
+</section>''')
+    hero_n, hero_alt = u["hero"]
+    body = f'''
+<article class="uva">
+  <h1>{E(u['title'])}</h1>
+  <figure class="uva-hero">{img("uva", hero_n, hero_alt, sizes="100vw", lazy=False)}</figure>
+  <div class="prose uva-intro">{intro}</div>
+  <div class="uva-figs">{place}</div>
+  {''.join(eds)}
+  <p class="uva-links"><a href="{u['instagram']}" rel="noopener">UVA on Instagram</a></p>
+</article>'''
+    return page("UVA Programme", body, active="exhibitions", desc="UVA Programme, a contemporary art residency in a farmhouse in Nizza Monferrato, Piedmont, founded by Bea Roggero Fossati in 2022.", cls="inner", og=f"assets/img/uva-{hero_n}.jpg")
 
 
 def journal_index():
@@ -405,6 +441,7 @@ def main():
         (OUT / "works" / idx).write_text(works_index(key, ch, label, lst))
     (OUT / "about.html").write_text(about_page())
     (OUT / "exhibitions.html").write_text(exhibitions_page())
+    (OUT / "uva.html").write_text(uva_page())
     (OUT / "contact.html").write_text(contact_page())
     (OUT / "journal" / "index.html").write_text(journal_index())
     for p in posts:

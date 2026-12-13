@@ -1,0 +1,101 @@
+{
+  "title": "UVA Programme",
+  "instagram": "https://www.instagram.com/uvaprog/",
+  "hero": [
+    1,
+    "The main room of the farmhouse: brick vaulted ceiling, a wooden table and works in progress on the floor"
+  ],
+  "intro": [
+    "UVA Programme is a contemporary art residency founded in 2022 by Bea Roggero Fossati in a farmhouse in the hills of Nizza Monferrato, in rural Piedmont. Each edition, under a different curatorial direction, hosts emerging Italian and international artists for a period of research and production, ending in group exhibitions, publications, films or festivals. Artists are selected by open call or by invitation.",
+    "The residency works in close relation with the place: its people, its geography and its materials. Beyond the tourist image of a wine region, it looks for new stories about what an agricultural province is, through works that are as site-specific as possible, in their ideas and in their materials. Scholars and local residents, photographers, musicians and experts in techniques such as clay firing and metal casting join the artists along the way.",
+    "From the first edition, the residency has looked at the contact zones of the place: relations between neighbours, between landowners and seasonal workers, between long-time residents and newcomers; the vineyard monoculture and the heat and drought that are changing it; the music and village feasts that bring people together. Rather than repeating the official image of a territory with a single, saleable identity, UVA listens to the many voices that already live there.",
+    "The farmhouse has indoor and outdoor workshops for wood, metal and ceramics, electric and raku kilns, a forge for metal casting, a relief press and chemicals for cyanotype, with natural clay and found materials at hand."
+  ],
+  "place": [
+    [
+      2,
+      "The farmhouse seen through the trees, with a woven branch screen at a window"
+    ],
+    [
+      3,
+      "Rows of vines on the hills around Nizza Monferrato"
+    ]
+  ],
+  "editions": [
+    {
+      "year": "2022",
+      "title": "Tenants",
+      "when": "July 2022",
+      "curated": "Curated by Arianna Tremolanti and Alessia Baranello",
+      "artists": "Federico Arani, Giovanni Blandino, Sofia Bordin, Roberto Casti, Ginevra Collini, HARDCHITEPTURE (Lorenzo Conforti, Andrea Luzi, Vittorio Zeppillo), Gabriele Longega, Giulia Longoni, Stefano Melissa, Margherita Mezzetti, Niccolò Moronato",
+      "guests": "Isabella Pinto, Lorenzo Bernini, Elvira Vannini, Luca Vitone, Andrea Staid, Stefano De Matteis",
+      "text": [
+        "A month-long residency on neighbourhood, borders, secrecy and public life. It led to Mal d’Uve, a festival and group exhibition of mostly performative, installation and relational works in the courtyard of the oratory in Nizza Monferrato (29 September – 1 October 2022).",
+        "The publication Mal d’Uve (Scania Edizioni, 2023) gathers critical essays and photographs from the residency and the exhibition, and was presented at the independent publishing fairs Habitat, Paper and Sprint in 2023. Succo, a documentary by filmmaker Giulia Crivellaro made from found footage of the residency, was screened at Terredafilm Festival (2023) and at Circolo Kokè in Rome (2024)."
+      ],
+      "images": [
+        [
+          4,
+          "Artists at work under the farmhouse porch, a large star-shaped sculpture hanging from a beam"
+        ],
+        [
+          5,
+          "A sculpture of roots and branches coated in coloured wax, photographed at night"
+        ],
+        [
+          6,
+          "An artist painting a large portrait on a board leaning against the farmhouse wall"
+        ],
+        [
+          7,
+          "Cover of the publication Mal d’Uve"
+        ],
+        [
+          8,
+          "Pages of Mal d’Uve: an essay beside a photograph of a root sculpture"
+        ]
+      ]
+    },
+    {
+      "year": "2023",
+      "title": "Worthless Piece",
+      "when": "May 2023",
+      "curated": "Curated by Bea Roggero Fossati",
+      "artists": "Laura Bianchi, Bislacchi, Tom Sewell, Sebastian Thomas",
+      "guests": "Andrea Luzi, Lu Haustin, Arianna Tremolanti, Dorotea Tocco",
+      "text": [
+        "A group of artists from London worked with local materials and specific techniques, researching the resources of the land and the relationship between people and an exploited environment, with a focus on the severe drought that has hit Piedmont in recent years.",
+        "Each artist adapted their practice to what the fields around the farmhouse could offer: dry wood from dead and pruned trees, the natural clay of the Monferrato hills, forms taken from nature and cast in aluminium, cyanotype and printing on plant-dyed fabric. Berlin-based curator Lu Haustin led the workshop River Crossing, and the residency closed with a group exhibition inside the farmhouse."
+      ],
+      "images": [
+        [
+          9,
+          "A glazed black ceramic lattice with small white eyes"
+        ],
+        [
+          10,
+          "Pieces of plant-dyed fabric with cyanotype prints laid on a wooden table"
+        ],
+        [
+          11,
+          "Two artists in aprons and gloves casting aluminium in the outdoor workshop"
+        ]
+      ]
+    },
+    {
+      "year": "2024",
+      "title": "3rd edition",
+      "curated": "Co-curated with the collective Two Hours Ago I Fell In Love",
+      "text": [
+        "Resistance stories and local legends from a post-human eco-feminist perspective."
+      ]
+    },
+    {
+      "year": "2025",
+      "title": "4th edition",
+      "text": [
+        "Artists and professors from UAL explored the materials and ways of living of rural Piedmont from an everyday-life perspective."
+      ]
+    }
+  ]
+}
