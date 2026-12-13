@@ -22,6 +22,7 @@ about = json.loads((C / "about.json").read_text())
 shows = json.loads((C / "exhibitions.json").read_text())
 uva = json.loads((C / "uva.json").read_text())
 takes = json.loads((C / "takes-untold.json").read_text())
+planespotting = json.loads((C / "planespotting.json").read_text())
 
 
 # ---------- tiny markdown ----------
@@ -250,7 +251,8 @@ def works_index(key="works", ch="1", label="Works", lst=None):
 
 # ---------- curatorial: UVA and Takes, Untold ----------
 CURATORIAL = [("uva.html", "UVA Programme", "Artist residency, Nizza Monferrato", "2022–2025", "uva-12"),
-              ("takes-untold.html", "Takes, Untold", "Focus AgX 01, exhibition of Luca Baioni", "2025", "takes-untold-1")]
+              ("takes-untold.html", "Takes, Untold", "Focus AgX 01, exhibition of Luca Baioni", "2025", "takes-untold-1"),
+              ("planespotting.html", "Planespotting", "Critical text for the exhibition of Leonardo Ventura", "2025", "planespotting-1")]
 
 
 def curatorial_page():
@@ -265,7 +267,7 @@ def curatorial_page():
   </header>
   <ol class="works-list">{rows}</ol>
 </article>"""
-    return page("Curatorial", body, active="curatorial", desc="Curatorial projects by Bea Roggero Fossati: " + " and ".join(c[1] for c in CURATORIAL) + ".", cls="inner works-index")
+    return page("Curatorial", body, active="curatorial", desc="Curatorial projects by Bea Roggero Fossati: " + ", ".join(c[1] for c in CURATORIAL[:-1]) + " and " + CURATORIAL[-1][1] + ".", cls="inner works-index")
 
 
 # ---------- work page ----------
@@ -432,8 +434,7 @@ def uva_page():
     return page("UVA Programme", body, active="curatorial", desc="UVA Programme, a contemporary art residency in a farmhouse in Nizza Monferrato, Piedmont, founded by Bea Roggero Fossati in 2022.", cls="inner", og=f"assets/img/uva-{hero_n}.jpg")
 
 
-def takes_page():
-    t = takes
+def takes_page(t=takes):
     def link(h):
         for name, url in t.get("links", {}).items():
             h = h.replace(E(name), f'<a href="{url}" rel="noopener">{E(name)}</a>', 1)
@@ -452,8 +453,9 @@ def takes_page():
   <figure class="uva-hero">{img(t["slug"], n0, alt0, sizes="100vw", lazy=False)}{f"<figcaption>{E(cap0)}</figcaption>" if cap0 else ""}</figure>
   <p class="meta">{link(E(t['meta']))}</p>
   <div class="prose uva-intro">{text}</div>
+  {essay if t.get("essay_first") else ""}
   <div class="uva-figs">{figs}</div>
-  {essay}
+  {"" if t.get("essay_first") else essay}
   {f'<p class="meta uva-credit">{E(t["credit"])}</p>' if t.get("credit") else ""}
   {press}
 </article>'''
@@ -526,6 +528,7 @@ def main():
     (OUT / "curatorial.html").write_text(curatorial_page())
     (OUT / "uva.html").write_text(uva_page())
     (OUT / "takes-untold.html").write_text(takes_page())
+    (OUT / "planespotting.html").write_text(takes_page(planespotting))
     (OUT / "contact.html").write_text(contact_page())
     if posts:
         (OUT / "journal" / "index.html").write_text(journal_index())
