@@ -387,3 +387,4 @@ body.home { position: relative; }
 .uva .people span { display: block; font-size: 0.78rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 0.2rem; }
 .uva-links { margin-top: clamp(3rem, 8vh, 5rem); }
 .cv .what b a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.uva .meta a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }

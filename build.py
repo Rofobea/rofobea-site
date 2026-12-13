@@ -358,6 +358,8 @@ def uva_page():
     eds = []
     for e in u["editions"]:
         meta = " · ".join(E(x) for x in (e.get("when"), e.get("curated")) if x)
+        for name, url in u.get("links", {}).items():
+            meta = meta.replace(E(name), f'<a href="{url}" rel="noopener">{E(name)}</a>')
         people = ""
         if e.get("artists"):
             people += f'<p class="people"><span>Artists</span> {E(e["artists"])}</p>'
