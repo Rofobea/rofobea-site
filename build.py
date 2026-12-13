@@ -21,6 +21,7 @@ projects = [w for w in all_works if w.get("project")]
 about = json.loads((C / "about.json").read_text())
 shows = json.loads((C / "exhibitions.json").read_text())
 uva = json.loads((C / "uva.json").read_text())
+takes = json.loads((C / "takes-untold.json").read_text())
 
 
 # ---------- tiny markdown ----------
@@ -334,7 +335,7 @@ def about_page():
 
 
 def exhibitions_page():
-    res = "".join(f"<li><span class='when'>{a}</span><span class='what'><b>{('<a href=\"uva.html\">' + E(b) + '</a>') if b.startswith('UVA') else E(b)}</b><em>{E(c)}</em></span></li>" for a, b, c in about["residencies"])
+    res = "".join(f"<li><span class='when'>{a}</span><span class='what'><b>{('<a href=\"uva.html\">' + E(b) + '</a>') if b.startswith('UVA') else ('<a href=\"takes-untold.html\">' + E(b) + '</a>') if b.startswith('Focus AgX') else E(b)}</b><em>{E(c)}</em></span></li>" for a, b, c in about["residencies"])
     rows, last = [], None
     for y, t, place, kind in shows:
         yr = f'<span class="when">{y}</span>' if y != last else '<span class="when" aria-hidden="true"></span>'
@@ -404,6 +405,28 @@ def uva_page():
     return page("UVA Programme", body, active="exhibitions", desc="UVA Programme, a contemporary art residency in a farmhouse in Nizza Monferrato, Piedmont, founded by Bea Roggero Fossati in 2022.", cls="inner", og=f"assets/img/uva-{hero_n}.jpg")
 
 
+def takes_page():
+    t = takes
+    def link(h):
+        for name, url in t.get("links", {}).items():
+            h = h.replace(E(name), f'<a href="{url}" rel="noopener">{E(name)}</a>', 1)
+        return h
+    text = link("".join(f"<p>{E(p)}</p>" for p in t["text"]))
+    figs = "".join(f'<figure>{img(t["slug"], n, alt, sizes="(min-width: 760px) 45vw, 100vw")}' + (f"<figcaption>{E(cap)}</figcaption>" if cap else "") + "</figure>"
+                   for n, alt, cap in t["images"][1:])
+    n0, alt0, cap0 = t["images"][0]
+    body = f'''
+<article class="uva">
+  <h1>{E(t['title'])}</h1>
+  <p class="meta">{E(t['year'])} · {E(t['subtitle'])}</p>
+  <figure class="uva-hero">{img(t["slug"], n0, alt0, sizes="100vw", lazy=False)}</figure>
+  <p class="meta">{link(E(t['meta']))}</p>
+  <div class="prose uva-intro">{text}</div>
+  <div class="uva-figs">{figs}</div>
+</article>'''
+    return page(t["title"], body, active="exhibitions", desc=f"{t['title']}, {t['subtitle']}. " + t["text"][0][:110], cls="inner", og=f"assets/img/{t['slug']}-{n0}.jpg")
+
+
 def journal_index():
     items = []
     for p in posts:
@@ -462,6 +485,7 @@ def main():
     (OUT / "about.html").write_text(about_page())
     (OUT / "exhibitions.html").write_text(exhibitions_page())
     (OUT / "uva.html").write_text(uva_page())
+    (OUT / "takes-untold.html").write_text(takes_page())
     (OUT / "contact.html").write_text(contact_page())
     (OUT / "journal" / "index.html").write_text(journal_index())
     for p in posts:
