@@ -464,25 +464,31 @@ def journal_index():
     items = []
     for p in posts:
         items.append(f"""<li><a href="{p['slug']}.html">
-  <figure>{img(p['cover'].rsplit('-', 1)[0], p['cover'].rsplit('-', 1)[1], alt_of(*p['cover'].rsplit('-', 1)), r='../', sizes='(min-width: 760px) 30vw, 100vw')}</figure>
+  <figure>{img(p['cover'].rsplit('-', 1)[0], p['cover'].rsplit('-', 1)[1], post_alt(p, p['cover'].rsplit('-', 1)[1]), r='../', sizes='(min-width: 760px) 30vw, 100vw')}</figure>
   <span class="d">{nice_date(p['date'])}</span><span class="lt">{E(p['title'])}</span><span class="ex">{E(p['excerpt'])}</span></a></li>""")
     body = f"""
 <article class="journal">
   <h1><span class="no">{CH.get("journal", "")}</span> Journal</h1>
-  <p class="intro">Notes from the studio, residencies and walks.</p>
   <ol class="posts">{''.join(items)}</ol>
 </article>"""
     return page("Journal", body, r="../", active="journal", desc="Journal of Bea Roggero Fossati: notes, places and work in progress.", cls="inner")
 
 
+def post_alt(p, n):
+    a = [x.strip() for x in p.get("alts", "").split("|")]
+    return a[int(n) - 1] if int(n) <= len(a) else ""
+
+
 def post_page(p):
     slug, n = p["cover"].rsplit("-", 1)
+    figs = "".join(f'<figure>{img(slug, k, post_alt(p, k), r="../", sizes="(min-width: 760px) 30vw, 100vw")}</figure>' for k in p.get("images", "").split())
     body = f"""
 <article class="post">
   <p class="d"><a href="index.html">Journal</a> · {nice_date(p['date'])}</p>
   <h1>{E(p['title'])}</h1>
-  <figure class="post-cover">{img(slug, n, alt_of(slug, n), r='../', sizes='(min-width: 900px) 60vw, 100vw', lazy=False)}</figure>
+  <figure class="post-cover">{img(slug, n, post_alt(p, n) or alt_of(slug, n), r='../', sizes='(min-width: 900px) 60vw, 100vw', lazy=False)}</figure>
   <div class="prose">{md(p['body'])}</div>
+  {f'<div class="uva-figs">{figs}</div>' if figs else ''}
 </article>"""
     return page(p["title"], body, r="../", active="journal", desc=p["excerpt"], cls="inner", og=f"assets/img/{p['cover']}.jpg")
 

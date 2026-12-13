@@ -193,7 +193,7 @@ ol.cv.list { margin-top: 2.5rem; }
 .post { max-width: 62rem; }
 .post h1 { margin-top: 1rem; max-width: 20ch; }
 .post-cover { margin: 2.5rem 0; }
-.post-cover img { width: 100%; max-height: 75vh; object-fit: cover; }
+.post-cover img { width: auto; max-width: 100%; max-height: 85vh; }
 .nf { min-height: 60vh; display: grid; align-content: center; gap: 1.5rem; }
 
 /* ---------- images surface slowly out of the dark ---------- */
