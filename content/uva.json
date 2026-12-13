@@ -37,6 +37,26 @@
           "Margherita Mezzetti, Careful of the wishes, at Mal d’Uve"
         ],
         [
+          55,
+          "A portal of branches in the dark courtyard, guarded by two hooded figures in masks",
+          "Gabriele Longega, Verso il piacere, trappola o inganno, at Mal d’Uve"
+        ],
+        [
+          56,
+          "A hooded guardian in a wet raincoat with a glazed ceramic mask lit in red",
+          "Gabriele Longega, Verso il piacere, trappola o inganno"
+        ],
+        [
+          53,
+          "A tall house-cage of wooden pallets beside a plane tree at night",
+          "Sofia Bordin, I sometimes wish to be eaten up (and swallowed whole), at Mal d’Uve"
+        ],
+        [
+          54,
+          "Hens perched inside the wooden cage, lit by a lamp",
+          "Sofia Bordin, I sometimes wish to be eaten up (and swallowed whole)"
+        ],
+        [
           26,
           "A Pro Loco food stall under a white gazebo with a checked tablecloth, two volunteers smiling",
           "Pro Loco di Nizza Monferrato at Mal d’Uve"
@@ -107,7 +127,7 @@
         [
           2,
           "Panels of woven branches on a wire grid at a window of the farmhouse",
-          "Bislacchi"
+          "Bislacchi, Facciata"
         ],
         [
           23,
@@ -115,9 +135,34 @@
           "Bislacchi, Facciata"
         ],
         [
-          9,
-          "A glazed black ceramic lattice with small white eyes",
-          "Sebastian Thomas"
+          64,
+          "An artist leaning over a sketchbook on the bonnet of a Land Rover in the farmhouse yard",
+          "Bislacchi working on Facciata"
+        ],
+        [
+          57,
+          "A sculpture of vine stocks, a white post and green wire against a blue sky above the vineyards",
+          "Tom Sewell, Pan"
+        ],
+        [
+          58,
+          "Two cyanotypes and small vine fragments pinned on a white wall",
+          "Tom Sewell, cyanotypes"
+        ],
+        [
+          28,
+          "An artist in a blue cap sitting at a school desk in the bare workshop room",
+          "Tom Sewell"
+        ],
+        [
+          60,
+          "A collar ruff of dyed fabric strips hanging on a coat stand in a room of the farmhouse",
+          "Laura Bianchi, Many hands collar ruff"
+        ],
+        [
+          59,
+          "A drawing of hands in orange lines over grey stains on paper",
+          "Laura Bianchi"
         ],
         [
           10,
@@ -125,25 +170,40 @@
           "Laura Bianchi"
         ],
         [
-          27,
-          "A small symmetrical painting crowded with mouths, teeth, palm trees, a dolphin and beads on the surface",
-          "Andrea Luzi"
+          9,
+          "A glazed black ceramic lattice with small white eyes",
+          "Sebastian Thomas"
+        ],
+        [
+          61,
+          "A hand holding an aluminium lattice with small eyes",
+          "Sebastian Thomas, aluminium casting"
         ],
         [
           11,
           "Two artists in aprons and gloves casting aluminium in the outdoor workshop"
         ],
         [
-          21,
-          "Artists and guests around a lunch table in a large bare room of the farmhouse"
+          62,
+          "Clay vessels and figures on bricks and stones in the corner of a bare room",
+          "Sebastian Thomas, wild clay from the Belbo river"
         ],
         [
-          28,
-          "An artist in a blue cap sitting at a school desk in the bare workshop room",
-          "Tom Sewell"
+          63,
+          "A print of white and pale blue maze-like shapes on green",
+          "Sebastian Thomas, print"
+        ],
+        [
+          27,
+          "A small symmetrical painting crowded with mouths, teeth, palm trees, a dolphin and beads on the surface",
+          "Andrea Luzi"
+        ],
+        [
+          21,
+          "Artists and guests around a lunch table in a large bare room of the farmhouse"
         ]
       ],
-      "photos": "Nicola De Cecchi"
+      "photos": "Nicola De Cecchi and Arianna Tremolanti"
     },
     {
       "year": "2024",
