@@ -23,6 +23,7 @@
       "text": [
         "A month-long residency on the social geography of Nizza Monferrato, shaped by the privatisation of land and by relations between neighbours. Fences, enclosures and cultivated fields seem at first to define the place, with very little wild or abandoned land left to cross. Seen through the binoculars a neighbour used to watch the valley, the town appeared instead as a large horizontal condominium, full of generative conflicts and spontaneous collaborations between unexpected tenants: ex-votos left to farmer saints, music carried by the wind from one farmhouse to another, roe deer and frogs taking over the hill roads at sunset.",
         "The residency closed with Mal d’Uve, a three-day festival in the courtyard of the former Oratorio Don Bosco in Nizza Monferrato (30 September – 2 October 2022), where the works made during the residency were shown together with performances, DJ sets, live music and food and wine from local producers. Neither a village feast, nor an exhibition, nor a free party, but an unexpected mix of the three.",
+        "For the festival Scania Trasporti also printed the Malduve Journal, a mock local newspaper of UVA Programme: a truffle thief on the loose in the Monferrato, the artists sorted into the “houses” of Nizza Monferrato, letters to the editor and TV listings.",
         "The publication Mal d’Uve (Scania Edizioni, 2023), by Scania Trasporti, gathers critical essays and photographs from the residency and the festival, and was presented at the independent publishing fairs Habitat, Paper and Sprint in 2023. Succo, a documentary by filmmaker Giulia Crivellaro made from found footage of the residency, was screened at Terredafilm Festival (2023) and at Circolo Kokè in Rome (2024)."
       ],
       "images": [
@@ -90,6 +91,18 @@
           6,
           "An artist painting a large portrait on a board leaning against the farmhouse wall",
           "Margherita Mezzetti, work in progress"
+        ],
+        [
+          78,
+          "Front page of the Malduve Journal: “Crisi climatica o ladra di tartufi?”"
+        ],
+        [
+          79,
+          "A page of the Malduve Journal: objects from the “criminological archive of Canelli”"
+        ],
+        [
+          80,
+          "A page of the Malduve Journal with photographs from the residency"
         ],
         [
           7,
@@ -396,6 +409,7 @@
   "links": {
     "Arianna Tremolanti": "https://instagram.com/benebene_",
     "Two Hours Ago I Fell In Love": "https://www.instagram.com/twohoursagoifellinlove/",
-    "Scania Trasporti": "https://www.instagram.com/scania.trasp/"
+    "Scania Trasporti": "https://www.instagram.com/scania.trasp/",
+    "Malduve Journal": "assets/doc/malduve-journal.pdf"
   }
 }
