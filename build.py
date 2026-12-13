@@ -436,15 +436,20 @@ def takes_page():
     figs = "".join(f'<figure>{img(t["slug"], n, alt, sizes="(min-width: 760px) 45vw, 100vw")}' + (f"<figcaption>{E(cap)}</figcaption>" if cap else "") + "</figure>"
                    for n, alt, cap in t["images"][1:])
     n0, alt0, cap0 = t["images"][0]
+    es = t.get("essay")
+    essay = (f'<section class="prose uva-essay">' + "".join(f"<p>{E(p)}</p>" for p in es["text"]) + f'<p class="meta">Text by {E(es["by"])}</p></section>') if es else ""
+    press = ('<p class="meta">Press: ' + ", ".join(f'<a href="{u}" rel="noopener">{E(n)}</a>' for n, u in t["press"].items()) + "</p>") if t.get("press") else ""
     body = f'''
 <article class="uva">
   <h1>{E(t['title'])}</h1>
   <p class="meta">{E(t['year'])} · {E(t['subtitle'])}</p>
-  <figure class="uva-hero">{img(t["slug"], n0, alt0, sizes="100vw", lazy=False)}</figure>
+  <figure class="uva-hero">{img(t["slug"], n0, alt0, sizes="100vw", lazy=False)}{f"<figcaption>{E(cap0)}</figcaption>" if cap0 else ""}</figure>
   <p class="meta">{link(E(t['meta']))}</p>
   <div class="prose uva-intro">{text}</div>
   <div class="uva-figs">{figs}</div>
+  {essay}
   {f'<p class="meta uva-credit">{E(t["credit"])}</p>' if t.get("credit") else ""}
+  {press}
 </article>'''
     return page(t["title"], body, active="curatorial", desc=f"{t['title']}, {t['subtitle']}. " + t["text"][0][:110], cls="inner", og=f"assets/img/{t['slug']}-{n0}.jpg")
 

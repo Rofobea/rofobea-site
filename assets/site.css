@@ -395,3 +395,5 @@ body.home { position: relative; }
 .uva .photo-credit { margin-top: 1rem; font-size: 0.92rem; color: var(--ink-3); }
 .uva-credit { margin-top: clamp(2.5rem, 6vh, 4rem); }
 .works-list .y { white-space: nowrap; }
+.uva-essay { margin-top: clamp(3rem, 8vh, 5rem); max-width: 38rem; }
+.uva-essay .meta { font-size: 0.85rem; margin-top: 1.5rem; }

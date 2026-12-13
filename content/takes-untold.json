@@ -20,64 +20,124 @@
   "images": [
     [
       1,
-      "The title Takes, Untold on a white wall beside a framed colour print of two faces pressed together",
-      "Takes, Untold, exhibition view"
+      "The title Takes, Untold on a white wall beside a large framed print of two faces kissing, made of nine pinned prints",
+      "Composite image of nine C-type prints on Fuji Crystal Archive, 180 × 120 cm"
     ],
     [
       2,
-      "Four framed red prints of draped bodies in a row on a white wall",
-      ""
+      "A long white wall with the large print, a row of four red prints and two rows of three framed colour prints",
+      "Takes, Untold, exhibition view"
     ],
     [
       3,
-      "Three framed colour prints of faces smeared and distorted, on a white wall",
-      ""
+      "Three framed colour prints of figures whose faces melt into pale, liquid shapes",
+      "C-type prints on Fuji Crystal Archive, 40 × 60 cm each"
     ],
     [
       4,
-      "Three more framed prints of distorted figures and faces on a white wall",
-      ""
+      "Four framed red prints of draped bodies in a row",
+      "C-type prints on Fuji Crystal Archive, 40 × 60 cm each"
     ],
     [
       5,
-      "A framed black-and-white print on a stained concrete wall striped with shadows",
-      ""
+      "Three framed colour prints of distorted figures and faces on a white wall",
+      "C-type prints on Fuji Crystal Archive, 40 × 60 cm each"
     ],
     [
       6,
-      "Framed prints on a concrete wall in raking light",
-      ""
+      "A small colour print mounted on clear plexiglass, hanging on cables in front of a concrete wall",
+      "Diptych mounted on plexiglass, recto and verso, C-type prints, approx. 10 × 29.7 cm each"
     ],
     [
       7,
-      "Luca Baioni kneeling on the floor among synthesizers and speakers during a live set",
-      "Luca Baioni, live set"
+      "A framed blurred black-and-white portrait on a concrete wall crossed by diagonal shadows",
+      "Takes, Untold, exhibition view"
     ],
     [
       8,
-      "Modular synthesizers and cables on a white floor",
+      "Framed prints and a hanging plexiglass panel along a stained concrete wall in raking light",
       ""
     ],
     [
       9,
+      "Two framed black-and-white prints, a rose and a smiling face covered by a pale shape, below dripping graffiti",
+      ""
+    ],
+    [
+      10,
+      "A framed black-and-white print of a dark tree trunk on a concrete wall striped with shadows",
+      "Silver gelatin print on baryta paper, 30 × 40 cm"
+    ],
+    [
+      11,
+      "A framed blurred black-and-white figure on a grey concrete wall striped with shadows",
+      "Silver gelatin print on baryta paper, 30 × 40 cm"
+    ],
+    [
+      12,
+      "A framed black-and-white print of a man in a tuxedo beside a dissolving dancer",
+      "Silver gelatin print on baryta paper, 30 × 40 cm"
+    ],
+    [
+      13,
+      "A framed black-and-white print of a ceramic cat on a peeling black and grey wall",
+      "Silver gelatin print on baryta paper, 30 × 40 cm"
+    ],
+    [
+      14,
+      "A framed black-and-white portrait whose face is smeared away, on a concrete wall in sunlight",
+      "Silver gelatin print on baryta paper, 30 × 40 cm"
+    ],
+    [
+      15,
+      "Luca Baioni kneeling on the floor among synthesizers and speakers during a live set",
+      "Luca Baioni, live set"
+    ],
+    [
+      16,
+      "Modular synthesizers and cables on a white floor",
+      ""
+    ],
+    [
+      17,
       "Portrait of Luca Baioni against a blue sky",
       "Luca Baioni"
     ],
     [
-      10,
+      18,
       "The publication Takes, Untold, with a blurred red and pink photograph on the cover",
       "Takes, Untold, publication"
     ],
     [
-      11,
+      19,
       "The publication open on a distorted photograph of a figure in white and blue",
       ""
     ],
     [
-      12,
+      20,
       "A black box with the title Takes, Untold on the cover and spine",
       ""
     ]
   ],
-  "credit": "Photos by Mirco Tea and Laura Vivaldi."
+  "credit": "Photos by Mirco Tea and Laura Vivaldi.",
+  "essay": {
+    "by": "Bea Roggero Fossati and Luca Vianello",
+    "text": [
+      "Baioni (born 1984), an artist originally from Milan, develops his artistic practice through the photographic medium. He constrains and deforms it, abandoning the traditional relationship of narrative use (storytelling) to embrace a new method, capable of communicating directly with the viewer through colours and representations that lead to abstraction.",
+      "His photographs are often associated with a pictorial mode. Baioni’s modus operandi, in fact, scratches and overturns the conventions of photography, projecting himself into an imaginary world dominated by the emotional tensions of the author.",
+      "Forms no longer recognisable, or animated by unusual attitudes, inhabit his images and tell us sensations that do not seek welcome or comfort, but that emerge from the deepest part of our unconscious.",
+      "The viewer thus appears as a sleeping figure, overshadowed and observed by the presence and continuous vibration of something unconscious and unknown, just like in the famous painting The Nightmare by Füssli.",
+      "In this way, Baioni makes us participants in his inner world and the complex realm that runs through him, showing himself before us like an unconscious dream that we can hardly grasp.",
+      "Kisses and bodies float within this cacophonous narrative, which delicately leads us to live and breathe a photographic narrative with a pictorial breath.",
+      "In this sense, Baioni’s work is situated in that liminal territory where the image, emptied of its representative task, becomes pure sensitive force.",
+      "As in Gilles Deleuze’s The Logic of Sensation, where Bacon’s painting abandons illustrative narration to give form to the invisible forces that run through the body, so Baioni, with his painting-photographs, imprints on the surface of the image the vibration of unmediated emotional intensities.",
+      "The result is an experience that does not ask to be deciphered but felt, in which each figure, blurred, deformed, unrecognisable, becomes the living flesh of an expression that overwhelms the senses, leaving us immersed in a dreamlike, disturbing, and ineluctably human dimension."
+    ]
+  },
+  "press": {
+    "KUBAPARIS": "https://kubaparis.com/submission/517441",
+    "The Italian Art Guide": "https://theitalianartguide.com/takes-untold/",
+    "Zero": "https://zero.eu/en/eventi/337853-luca-baioni-takes-untold,milano/",
+    "Exibart": "https://www.exibart.com/evento-arte/takes-untold/"
+  }
 }
