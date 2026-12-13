@@ -351,10 +351,11 @@ def exhibitions_page():
 
 def uva_page():
     u = uva
-    def fig(n, alt, sizes="(min-width: 760px) 45vw, 100vw", lazy=True):
-        return f'<figure>{img("uva", n, alt, sizes=sizes, lazy=lazy)}</figure>'
+    def fig(n, alt, cap="", sizes="(min-width: 760px) 45vw, 100vw", lazy=True):
+        c = f"<figcaption>{E(cap)}</figcaption>" if cap else ""
+        return f'<figure>{img("uva", n, alt, sizes=sizes, lazy=lazy)}{c}</figure>'
     intro = "".join(f"<p>{E(p)}</p>" for p in u["intro"])
-    place = "".join(fig(n, a) for n, a in u["place"])
+    place = "".join(fig(*x) for x in u["place"])
     eds = []
     for e in u["editions"]:
         meta = " · ".join(E(x) for x in (e.get("when"), e.get("curated")) if x)
@@ -368,7 +369,7 @@ def uva_page():
         text = "".join(f"<p>{E(p)}</p>" for p in e.get("text", []))
         for name, url in u.get("links", {}).items():
             text = text.replace(E(name), f'<a href="{url}" rel="noopener">{E(name)}</a>')
-        figs = "".join(fig(n, a) for n, a in e.get("images", []))
+        figs = "".join(fig(*x) for x in e.get("images", []))
         eds.append(f'''<section class="edition" aria-labelledby="e{e['year']}">
   <h2 id="e{e['year']}"><span class="when">{e['year']}</span> {E(e['title'])}</h2>
   {f'<p class="meta">{meta}</p>' if meta else ''}
