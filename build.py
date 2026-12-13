@@ -526,6 +526,9 @@ def main():
     for p in posts:
         (OUT / "journal" / f"{p['slug']}.html").write_text(post_page(p))
     (OUT / "404.html").write_text(notfound())
+    # pages that changed address
+    for old, new in {"works/the-freaks.html": "set-for-studionotte.html"}.items():
+        (OUT / old).write_text(f'<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url={new}"><link rel="canonical" href="{new}"><a href="{new}">{new}</a>')
     (OUT / "CNAME").write_text("rofobea.com\n")
     print(f"built {len(works)} works, {len(posts)} posts -> {OUT}")
 
