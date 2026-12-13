@@ -388,3 +388,4 @@ body.home { position: relative; }
 .uva-links { margin-top: clamp(3rem, 8vh, 5rem); }
 .cv .what b a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
 .uva .meta a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.uva .prose a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }

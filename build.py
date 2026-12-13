@@ -366,6 +366,8 @@ def uva_page():
         if e.get("guests"):
             people += f'<p class="people"><span>Guests</span> {E(e["guests"])}</p>'
         text = "".join(f"<p>{E(p)}</p>" for p in e.get("text", []))
+        for name, url in u.get("links", {}).items():
+            text = text.replace(E(name), f'<a href="{url}" rel="noopener">{E(name)}</a>')
         figs = "".join(fig(n, a) for n, a in e.get("images", []))
         eds.append(f'''<section class="edition" aria-labelledby="e{e['year']}">
   <h2 id="e{e['year']}"><span class="when">{e['year']}</span> {E(e['title'])}</h2>
