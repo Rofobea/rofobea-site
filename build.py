@@ -381,7 +381,7 @@ def uva_page():
   <h1>{E(u['title'])}</h1>
   <figure class="uva-hero">{img("uva", hero_n, hero_alt, sizes="100vw", lazy=False)}</figure>
   <div class="prose uva-intro">{intro}</div>
-  <div class="uva-figs">{place}</div>
+  {f'<div class="uva-figs">{place}</div>' if place else ''}
   {''.join(eds)}
   <p class="uva-links"><a href="{u['instagram']}" rel="noopener">UVA on Instagram</a></p>
 </article>'''
