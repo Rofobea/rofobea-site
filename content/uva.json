@@ -2,8 +2,8 @@
   "title": "UVA Programme",
   "instagram": "https://www.instagram.com/uvaprog/",
   "hero": [
-    1,
-    "The main room of the farmhouse: brick vaulted ceiling, a wooden table and works in progress on the floor"
+    2,
+    "The farmhouse seen through the trees, with a woven branch screen at a window"
   ],
   "intro": [
     "UVA Programme is a contemporary art residency founded in 2022 by Bea Roggero Fossati in a farmhouse in the hills of Nizza Monferrato, in rural Piedmont. Each edition, under a different curatorial direction, hosts emerging Italian and international artists for a period of research and production, ending in group exhibitions, publications, films or festivals. Artists are selected by open call or by invitation.",
@@ -12,10 +12,6 @@
     "The farmhouse has indoor and outdoor workshops for wood, metal and ceramics, electric and raku kilns, a forge for metal casting, a relief press and chemicals for cyanotype, with natural clay and found materials at hand."
   ],
   "place": [
-    [
-      2,
-      "The farmhouse seen through the trees, with a woven branch screen at a window"
-    ],
     [
       3,
       "Rows of vines on the hills around Nizza Monferrato"
@@ -68,6 +64,10 @@
         "Each artist adapted their practice to what the fields around the farmhouse could offer: dry wood from dead and pruned trees, the natural clay of the Monferrato hills, forms taken from nature and cast in aluminium, cyanotype and printing on plant-dyed fabric. Berlin-based curator Lu Haustin led the workshop River Crossing, and the residency closed with a group exhibition inside the farmhouse."
       ],
       "images": [
+        [
+          1,
+          "Worthless Piece, exhibition view in the farmhouse: a brick vaulted room with works on the walls, a coat stand and glass forms on the floor"
+        ],
         [
           9,
           "A glazed black ceramic lattice with small white eyes"
