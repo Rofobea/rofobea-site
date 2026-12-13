@@ -353,6 +353,10 @@ def uva_page():
     u = uva
     def fig(n, alt, cap="", sizes="(min-width: 760px) 45vw, 100vw", lazy=True):
         c = f"<figcaption>{E(cap)}</figcaption>" if cap else ""
+        if (ROOT / "assets" / "video" / f"uva-{n}.mp4").exists():
+            w, h = jpeg_size(ROOT / "assets" / "img" / f"uva-{n}.jpg")
+            return (f'<figure><video width="{w}" height="{h}" style="--ar:{w / h:.4f}" src="assets/video/uva-{n}.mp4" '
+                    f'poster="assets/img/uva-{n}-s.jpg" autoplay muted loop playsinline preload="metadata" aria-label="{E(alt)}"></video>{c}</figure>')
         return f'<figure>{img("uva", n, alt, sizes=sizes, lazy=lazy)}{c}</figure>'
     intro = "".join(f"<p>{E(p)}</p>" for p in u["intro"])
     place = "".join(fig(*x) for x in u["place"])

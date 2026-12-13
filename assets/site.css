@@ -375,7 +375,7 @@ body.home { position: relative; }
 /* UVA Programme */
 .uva { max-width: 72rem; }
 .uva-hero { margin: clamp(1.8rem, 5vh, 3rem) 0 0; }
-.uva-hero img, .uva-figs img { display: block; width: 100%; height: auto; }
+.uva-hero img, .uva-figs img, .uva-figs video { display: block; width: 100%; height: auto; }
 .uva-intro { margin-top: clamp(2rem, 6vh, 3.5rem); }
 .uva-figs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: var(--gap); margin-top: clamp(2rem, 5vh, 3rem); align-items: start; }
 .uva-figs figure { margin: 0; }
