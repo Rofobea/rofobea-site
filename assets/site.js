@@ -47,7 +47,7 @@ document.documentElement.classList.add('js');
 
 // images surface slowly out of the dark
 (function () {
-  var els = document.querySelectorAll('.leaf, .post-cover, .portrait, .posts figure');
+  var els = document.querySelectorAll('.leaf, .post-cover, .portrait, .posts figure, .uva-hero, .uva-figs figure');
   var cover = document.querySelector('.cover-img');
   if (cover) {
     cover.classList.add('rise');
@@ -154,4 +154,47 @@ document.querySelectorAll('.film-box').forEach(function (box) {
   if (!document.querySelector('.scroll-cue')) return;
   function f() { document.documentElement.classList.toggle('scrolled', window.scrollY > 40); }
   window.addEventListener('scroll', f, { passive: true }); f();
+})();
+
+// lines of text settle into place as they come into view (exhibition lists, UVA editions)
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var els = document.querySelectorAll('.cv li, .uva .edition > h2, .uva-part, .posts li');
+  if (!els.length) return;
+  var io = new IntersectionObserver(function (entries) {
+    var n = 0;
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.style.transitionDelay = Math.min(n++ * 70, 420) + 'ms';
+      e.target.classList.add('in');
+      io.unobserve(e.target);
+    });
+  }, { rootMargin: '0px 0px -6% 0px' });
+  Array.prototype.forEach.call(els, function (el) { el.classList.add('settle'); io.observe(el); });
+})();
+
+// back to top: a quiet arrow in the corner of long pages, once the reader is well down
+(function () {
+  var main = document.getElementById('main');
+  if (!main || document.body.classList.contains('home')) return;
+  var b = document.createElement('button');
+  b.type = 'button'; b.className = 'to-top'; b.setAttribute('aria-label', 'Back to top');
+  b.innerHTML = '<svg width="12" height="22" viewBox="0 0 12 22" aria-hidden="true"><path d="M6 22V2M1 7l5-5 5 5" fill="none" stroke="currentColor" stroke-width="1"/></svg>';
+  document.body.appendChild(b);
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var ticking = false;
+  function update() {
+    var h = window.innerHeight, long = document.documentElement.scrollHeight > h * 2.5;
+    b.classList.toggle('on', long && window.scrollY > h * 1.2);
+    ticking = false;
+  }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  window.addEventListener('resize', update);
+  b.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: still.matches ? 'auto' : 'smooth' });
+    main.setAttribute('tabindex', '-1');
+    main.focus({ preventScroll: true });
+  });
+  update();
 })();
