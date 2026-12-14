@@ -1,0 +1,415 @@
+{
+  "title": "UVA Programme",
+  "instagram": "https://www.instagram.com/uvaprog/",
+  "hero": [
+    12,
+    "Rows of vines on the hills around Nizza Monferrato"
+  ],
+  "intro": [
+    "UVA Programme is a contemporary art residency founded in 2022 by Bea Roggero Fossati in a farmhouse in the hills of Nizza Monferrato, in rural Piedmont. Each edition, under a different curatorial direction, hosts emerging Italian and international artists for a period of research and production, ending in group exhibitions, publications, films or festivals. Artists are selected by open call or by invitation.",
+    "The residency works in close relation with the place: its people, its geography and its materials. Beyond the tourist image of a wine region, it looks for new stories about what an agricultural province is, through works that are as site-specific as possible, in their ideas and in their materials. Scholars and local residents, photographers, musicians and experts in techniques such as clay firing and metal casting join the artists along the way.",
+    "From the first edition, the residency has looked at the contact zones of the place: relations between neighbours, between landowners and seasonal workers, between long-time residents and newcomers; the vineyard monoculture and the heat and drought that are changing it; the music and village feasts that bring people together. Rather than repeating the official image of a territory with a single, saleable identity, UVA listens to the many voices that already live there.",
+    "The farmhouse has indoor and outdoor workshops for wood, metal and ceramics, electric and raku kilns, a forge for metal casting, a relief press and chemicals for cyanotype, with natural clay and found materials at hand."
+  ],
+  "place": [],
+  "editions": [
+    {
+      "year": "2022",
+      "title": "Tenants",
+      "when": "4–31 July 2022",
+      "curated": "Curated by Scania Trasporti (Arianna Tremolanti and Alessia Baranello)",
+      "artists": "Federico Arani, Giovanni Blandino, Sofia Bordin, Roberto Casti, Ginevra Collini, HARDCHITEPTURE (Lorenzo Conforti, Andrea Luzi, Vittorio Zeppillo), Gabriele Longega, Giulia Longoni, Ste Melissa, Margherita Mezzetti, Niccolò Moronato",
+      "guests": "Lorenzo Bernini, Arturo Galansino, Stefano De Matteis, Alessandro Manfrin, Isabella Pinto, Presa Multipla, Andrea Staid, Elvira Vannini, Luca Vitone",
+      "text": [
+        "A month-long residency on the social geography of Nizza Monferrato, shaped by the privatisation of land and by relations between neighbours. Fences, enclosures and cultivated fields seem at first to define the place, with very little wild or abandoned land left to cross. Seen through the binoculars a neighbour used to watch the valley, the town appeared instead as a large horizontal condominium, full of generative conflicts and spontaneous collaborations between unexpected tenants: ex-votos left to farmer saints, music carried by the wind from one farmhouse to another, roe deer and frogs taking over the hill roads at sunset.",
+        "The residency closed with Mal d’Uve, a three-day festival in the courtyard of the former Oratorio Don Bosco in Nizza Monferrato (30 September – 2 October 2022), where the works made during the residency were shown together with performances, DJ sets, live music and food and wine from local producers. Neither a village feast, nor an exhibition, nor a free party, but an unexpected mix of the three.",
+        "For the festival Scania Trasporti also printed the Malduve Journal, a mock local newspaper of UVA Programme: a truffle thief on the loose in the Monferrato, the artists sorted into the “houses” of Nizza Monferrato, letters to the editor and TV listings.",
+        "The publication Mal d’Uve (Scania Edizioni, 2023), by Scania Trasporti, gathers critical essays and photographs from the residency and the festival, and was presented at the independent publishing fairs Habitat, Paper and Sprint in 2023. Succo, a documentary by filmmaker Giulia Crivellaro made from found footage of the residency, was screened at Terredafilm Festival (2023) and at Circolo Kokè in Rome (2024)."
+      ],
+      "images": [
+        [
+          18,
+          "A large papier-mâché star piñata hanging in a courtyard at dusk, a person about to strike it with a stick",
+          "Giulia Longoni, Stellona Grandi Sogni da Spaccare, at Mal d’Uve"
+        ],
+        [
+          20,
+          "A tent-like frame of red and black metal at night, a printed banner with portraits hung on it with chains and ropes",
+          "Margherita Mezzetti, Careful of the wishes, at Mal d’Uve"
+        ],
+        [
+          55,
+          "A portal of branches in the dark courtyard, guarded by two hooded figures in masks",
+          "Gabriele Longega, Verso il piacere, trappola o inganno, at Mal d’Uve"
+        ],
+        [
+          56,
+          "A hooded guardian in a wet raincoat with a glazed ceramic mask lit in red",
+          "Gabriele Longega, Verso il piacere, trappola o inganno"
+        ],
+        [
+          53,
+          "A tall house-cage of wooden pallets beside a plane tree at night",
+          "Sofia Bordin, I sometimes wish to be eaten up (and swallowed whole), at Mal d’Uve"
+        ],
+        [
+          54,
+          "Hens perched inside the wooden cage, lit by a lamp",
+          "Sofia Bordin, I sometimes wish to be eaten up (and swallowed whole)"
+        ],
+        [
+          26,
+          "A Pro Loco food stall under a white gazebo with a checked tablecloth, two volunteers smiling",
+          "Pro Loco di Nizza Monferrato at Mal d’Uve"
+        ],
+        [
+          31,
+          "A night screening projected on a sheet hung from an old wooden cart, people watching in a courtyard",
+          "Mal d’Uve"
+        ],
+        [
+          33,
+          "Musicians playing in a courtyard against a brick wall, gold tinsel, a sewing machine and a hand-painted sign",
+          "The Boys and Kifer, Each Other Again, at Mal d’Uve"
+        ],
+        [
+          4,
+          "Artists at work under the farmhouse porch, a large star-shaped sculpture hanging from a beam",
+          "Giulia Longoni, work in progress"
+        ],
+        [
+          24,
+          "An artist at work at a table crowded with glass vessels and objects, in front of a bright window",
+          "Ste Melissa, work in progress"
+        ],
+        [
+          5,
+          "A sculpture of roots and branches coated in coloured wax, photographed at night",
+          "Hardchitepture, Nnerchjia. La mensa della cascina"
+        ],
+        [
+          6,
+          "An artist painting a large portrait on a board leaning against the farmhouse wall",
+          "Margherita Mezzetti, work in progress"
+        ],
+        [
+          78,
+          "Front page of the Malduve Journal: “Crisi climatica o ladra di tartufi?”"
+        ],
+        [
+          79,
+          "A page of the Malduve Journal: objects from the “criminological archive of Canelli”"
+        ],
+        [
+          80,
+          "A page of the Malduve Journal with photographs from the residency"
+        ],
+        [
+          7,
+          "Cover of the publication Mal d’Uve"
+        ],
+        [
+          22,
+          "An open book seen from above: a double-page photograph of a banquet table laden with food, flowers and glass",
+          "Ste Melissa, Eat Me First Daddy, in the publication Mal d’Uve"
+        ],
+        [
+          8,
+          "Pages of Mal d’Uve: an essay beside a photograph of a root sculpture"
+        ]
+      ],
+      "photos": "Nicola De Cecchi and Stefano Camera"
+    },
+    {
+      "year": "2023",
+      "title": "Worthless Piece",
+      "when": "May 2023",
+      "curated": "Curated by Bea Roggero Fossati and Arianna Tremolanti",
+      "artists": "Laura Bianchi, Bislacchi, Tom Sewell, Sebastian Thomas",
+      "guests": "Andrea Luzi, Lu Haustin, Dorotea Tocco",
+      "text": [
+        "A group of artists from London worked with local materials and specific techniques, researching the resources of the land and the relationship between people and an exploited environment, with a focus on the severe drought that has hit Piedmont in recent years.",
+        "Each artist adapted their practice to what the fields around the farmhouse could offer: dry wood from dead and pruned trees, the natural clay of the Monferrato hills, forms taken from nature and cast in aluminium, cyanotype and printing on plant-dyed fabric. Berlin-based curator Lu Haustin led the workshop River Crossing, and the residency closed with a group exhibition inside the farmhouse."
+      ],
+      "images": [
+        [
+          1,
+          "Worthless Piece, exhibition view in the farmhouse: a brick vaulted room with works on the walls, a coat stand and glass forms on the floor",
+          "Worthless Piece, exhibition view"
+        ],
+        [
+          2,
+          "Panels of woven branches on a wire grid at a window of the farmhouse",
+          "Bislacchi, Facciata"
+        ],
+        [
+          23,
+          "Shadows of a lattice of branches cast on a stained white floor",
+          "Bislacchi, Facciata"
+        ],
+        [
+          64,
+          "An artist leaning over a sketchbook on the bonnet of a Land Rover in the farmhouse yard",
+          "Bislacchi working on Facciata"
+        ],
+        [
+          57,
+          "A sculpture of vine stocks, a white post and green wire against a blue sky above the vineyards",
+          "Tom Sewell, Pan"
+        ],
+        [
+          58,
+          "Two cyanotypes and small vine fragments pinned on a white wall",
+          "Tom Sewell, cyanotypes"
+        ],
+        [
+          28,
+          "An artist in a blue cap sitting at a school desk in the bare workshop room",
+          "Tom Sewell"
+        ],
+        [
+          60,
+          "A collar ruff of dyed fabric strips hanging on a coat stand in a room of the farmhouse",
+          "Laura Bianchi, Many hands collar ruff"
+        ],
+        [
+          59,
+          "A drawing of hands in orange lines over grey stains on paper",
+          "Laura Bianchi, The book of heads"
+        ],
+        [
+          10,
+          "Pieces of plant-dyed fabric with prints laid on a wooden table",
+          "Laura Bianchi"
+        ],
+        [
+          9,
+          "A glazed black ceramic lattice with small white eyes",
+          "Sebastian Thomas"
+        ],
+        [
+          61,
+          "A hand holding an aluminium lattice with small eyes",
+          "Sebastian Thomas, aluminium casting"
+        ],
+        [
+          11,
+          "Two artists in aprons and gloves casting aluminium in the outdoor workshop",
+          "Nicola De Cecchi and Sebastian Thomas casting aluminium"
+        ],
+        [
+          62,
+          "Clay vessels and figures on bricks and stones in the corner of a bare room",
+          "Sebastian Thomas, wild clay from the Belbo river"
+        ],
+        [
+          63,
+          "A print of white and pale blue maze-like shapes on green",
+          "Sebastian Thomas, print"
+        ],
+        [
+          27,
+          "A small symmetrical painting crowded with mouths, teeth, palm trees, a dolphin and beads on the surface",
+          "Andrea Luzi"
+        ],
+        [
+          21,
+          "Artists and guests around a lunch table in a large bare room of the farmhouse"
+        ]
+      ],
+      "photos": "Nicola De Cecchi and Arianna Tremolanti"
+    },
+    {
+      "year": "2024",
+      "title": "3rd edition",
+      "curated": "Creative direction by Bea Roggero Fossati and Arianna Tremolanti",
+      "artists": "peakay (Klara Vith and Paul Wardski), Sebastian Thomas, Andrea Luzi, Giacomo Incannella; Franca Fungo, Livia Bertacca, Nemo, Regina Suicidio, Wiqi, altre500persone",
+      "text": [
+        "The residency ran in two parts. In the first, the main guests were the duo peakay (Klara Vith and Paul Wardski), together with Sebastian Thomas, Andrea Luzi and Giacomo Incannella. During their two-week stay peakay made My Classic 10-Step Skincare Routine (clay, microcontroller, audio), a site-specific work built from parts of moka pots void of function: a lid scraping on a pot when someone passes, like a heavy stone door opening, and the steady swell of boiling coffee drowned by the sounds of the vineyard outside. Their installation filled the hut at the top of the hill.",
+        "The second part was curated by the collective Two Hours Ago I Fell In Love (Sveva Crisafulli, Alice Minervini and Ilaria Leonetti) and explored resistance stories and local legends from a post-human eco-feminist perspective, with stories of local partisans told by Dedo (Alfredo Roggero Fossati) and Palestinian poems of resistance from the archives of Casa Cicca Museum, brought by Giulia Curra and Pinky Rossi."
+      ],
+      "images": [
+        "peakay, Sebastian Thomas, Andrea Luzi, Giacomo Incannella",
+        [
+          19,
+          "A clay sculpture shaped like a moka pot rising from a broken stone base, wires and a motion sensor attached, against a brick wall",
+          "peakay (Klara Vith and Paul Wardski), My Classic 10-Step Skincare Routine"
+        ],
+        [
+          77,
+          "Video of a moka pot fixed to a block of wood in the stone hut, with the sound of the installation",
+          "peakay, My Classic 10-Step Skincare Routine, video with sound",
+          "sound"
+        ],
+        [
+          66,
+          "Two artists standing against a stone wall beside a white clay form on a wooden stump",
+          "Klara Vith and Paul Wardski (peakay) with their installation"
+        ],
+        [
+          34,
+          "Small clay cones lined up on a stone shelf against a sunlit wall",
+          "peakay, installation in the hut at the top of the hill"
+        ],
+        [
+          68,
+          "An artist crouching to adjust a white clay form on a wooden stump",
+          "Klara Vith"
+        ],
+        [
+          69,
+          "An artist sitting on a red chair holding a red bowl in the stone hut",
+          "Paul Wardski"
+        ],
+        [
+          37,
+          "A painting of green hills framed by clay shutters on a bare wall, clay objects on the floor below"
+        ],
+        [
+          39,
+          "A round clay form set into a hole in the wall, in dappled light"
+        ],
+        [
+          65,
+          "A painting of tangled brown bodies in blue light hanging on a cracked wall",
+          "Giacomo Incannella"
+        ],
+        "Two Hours Ago I Fell In Love",
+        [
+          71,
+          "Dinner at a long table under the trees"
+        ],
+        [
+          72,
+          "People sitting in a circle under the porch, with the hills behind"
+        ],
+        [
+          13,
+          "Artists and guests sitting in a circle under the farmhouse porch, vineyards on the hills behind"
+        ],
+        [
+          14,
+          "An artist spray-painting the inside of a camping tent in red under the porch",
+          "Livia Bertacca and Nemo, installation"
+        ],
+        [
+          15,
+          "A curtain of red metallic strips at a doorway of the farmhouse, the garden beyond"
+        ],
+        [
+          16,
+          "An artist working at night at a trestle table under the brick vaulted ceiling",
+          "Wiqi, work in progress"
+        ],
+        [
+          73,
+          "A lamp lighting a brick plinth on a bare floor under the porch at dusk",
+          "Regina Suicidio, installation"
+        ],
+        [
+          25,
+          "A performer in pink fabric costume and chain headdress with blue and pink face make-up, at night",
+          "Franca Fungo"
+        ],
+        [
+          29,
+          "A masked performer with long black and orange appendages beside a woman on a plastic chair, at night",
+          "Wiqi, performance"
+        ],
+        [
+          30,
+          "A performer painted as a cow, with horned headpiece and pink skirt, crouching in front of a small shed at night",
+          "altre500persone, performance"
+        ],
+        [
+          32,
+          "The cow performer sitting on the ground under the farmhouse porch at night",
+          "altre500persone, performance"
+        ],
+        [
+          75,
+          "A table at night lit by a neon heart and a red lamp"
+        ],
+        [
+          76,
+          "A hand pressed against a lit window in a dark wall at night"
+        ],
+        [
+          17,
+          "A pink zine titled Two Hours Ago I Fell In Love on a wooden table beside a coffee cup",
+          "Two Hours Ago I Fell In Love, publication"
+        ]
+      ],
+      "photos": "Ilaria De Cecchi, Nicola De Cecchi and Alice Minervini"
+    },
+    {
+      "year": "2025",
+      "title": "4th edition",
+      "text": [
+        "UVA hosted Jo Love and Leora Brook, researchers and lecturers at the University of the Arts London, and together with Bea Roggero Fossati they set up a research project on the materials and ways of living of rural Piedmont, seen from an everyday-life perspective.",
+        "Working among the vineyards and along the river in the summer heat, they looked at how the landscape has been shaped through time and history, and asked how images can be made about it at all. Conversations moved between honesty, the moon plant with its translucent seed pods, rivers and projections, while earth, stones and pigments from the fields turned into drawings and prints."
+      ],
+      "images": [
+        [
+          40,
+          "Rows of vines on a steep hillside, trees at the top"
+        ],
+        [
+          46,
+          "Walking through tall grass towards the river, sun high in the sky"
+        ],
+        [
+          "river",
+          "The river seen through the trees on its bank, moving slowly"
+        ],
+        [
+          47,
+          "A translucent seed pod of honesty against the light"
+        ],
+        [
+          "honesty-lizard",
+          "Dried honesty pods swaying, a small lizard among them"
+        ],
+        [
+          "honesty-light",
+          "Honesty pods and their shadows in green projected light"
+        ],
+        [
+          48,
+          "Two artists looking at a phone beside a projector at night"
+        ],
+        [
+          49,
+          "Trees lit at night in the garden"
+        ],
+        [
+          50,
+          "Earth samples, stones and stained papers laid out on a table"
+        ],
+        [
+          51,
+          "Slabs of clay and charts of earth pigment swatches on the floor"
+        ],
+        [
+          52,
+          "Slabs of dried clay stained with dark earth"
+        ],
+        [
+          43,
+          "A dark grey patch of earth pigment on cracked ground"
+        ],
+        [
+          44,
+          "A stone and a lump of charcoal on a white sheet laid on the grass"
+        ]
+      ],
+      "photos": "Jo Love and Bea Roggero Fossati"
+    }
+  ],
+  "links": {
+    "Arianna Tremolanti": "https://instagram.com/benebene_",
+    "Two Hours Ago I Fell In Love": "https://www.instagram.com/twohoursagoifellinlove/",
+    "Scania Trasporti": "https://www.instagram.com/scania.trasp/",
+    "Malduve Journal": "assets/doc/malduve-journal.pdf"
+  }
+}

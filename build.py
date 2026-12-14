@@ -20,6 +20,21 @@ commissions = [w for w in all_works if w.get("commissioned")]
 projects = [w for w in all_works if w.get("project")]
 about = json.loads((C / "about.json").read_text())
 shows = json.loads((C / "exhibitions.json").read_text())
+uva = json.loads((C / "uva.json").read_text())
+takes = json.loads((C / "takes-untold.json").read_text())
+planespotting = json.loads((C / "planespotting.json").read_text())
+
+
+# photographers: their name links to their Instagram in every photo credit
+PHOTOGRAPHERS = {"Nicola De Cecchi": "https://www.instagram.com/nicoladececchi/",
+                 "Stefano Camera": "https://www.instagram.com/ste_room/",
+                 "Leonardo Ventura": "https://www.instagram.com/leonardo.ventura/"}
+
+
+def photo_links(h):
+    for name, url in PHOTOGRAPHERS.items():
+        h = re.sub(re.escape(E(name)) + r"(?![^<]*</a>)", f'<a href="{url}" rel="noopener">{E(name)}</a>', h)
+    return h
 
 
 # ---------- tiny markdown ----------
@@ -66,10 +81,13 @@ def nice_date(d):
 
 
 # ---------- page shell ----------
-NAV = [("works", "1", "Works", "works/index.html"), ("commissions", "2", "Commissions", "works/commissions.html"),
-       ("projects", "3", "Projects", "works/projects.html"),
-       ("about", "4", "About", "about.html"), ("exhibitions", "5", "Exhibitions", "exhibitions.html"),
-       ("journal", "6", "Journal", "journal/index.html"), ("contact", "7", "Contact", "contact.html")]
+# chapters, numbered in order; Journal appears only once there is a post
+_CH = [("works", "Works", "works/index.html"), ("commissions", "Commissions", "works/commissions.html"),
+       ("projects", "Projects", "works/projects.html"), ("curatorial", "Curatorial", "curatorial.html"),
+       ("about", "About", "about.html")] + ([("journal", "Journal", "journal/index.html")] if posts else []) + [
+       ("contact", "Contact", "contact.html")]
+NAV = [(k, str(i + 1), l, h) for i, (k, l, h) in enumerate(_CH)]
+CH = {k: n for k, n, l, h in NAV}
 # the two catalogues: key, chapter number, title, list, index file (inside works/)
 GROUPS = [("works", "1", "Works", works, "index.html"), ("commissions", "2", "Commissions", commissions, "commissions.html"),
           ("projects", "3", "Projects", projects, "projects.html")]
@@ -191,15 +209,7 @@ def home():
     hw = next(w for w in all_works if w["slug"] == hs)
     first, last = works[-1]["year"], works[0]["year"]
     latest = posts[0]["title"] if posts else "Notes from the studio"
-    toc = [
-        ("1", "Works", "works/index.html", ""),
-        ("2", "Commissions", "works/commissions.html", ""),
-        ("3", "Projects", "works/projects.html", ""),
-        ("4", "About", "about.html", ""),
-        ("5", "Exhibitions", "exhibitions.html", ""),
-        ("6", "Journal", "journal/index.html", ""),
-        ("7", "Contact", "contact.html", ""),
-    ]
+    toc = [(n, l, h, "") for k, n, l, h in NAV]
     rows = "".join(f'<li><a href="{h}"><span class="no">{n}</span><span class="t">{t}</span><span class="s">{E(sub)}</span></a></li>'
                    for n, t, h, sub in toc)
     body = f"""
@@ -251,6 +261,27 @@ def works_index(key="works", ch="1", label="Works", lst=None):
     return page(label, body, r="../", active=key, desc=(f"Works by Bea Roggero Fossati, {min(w['year'] for w in lst)}–{max(w['year'] for w in lst)}: sculpture, video and installation." if key == "works" else ("Commissioned works" if key == "commissions" else "Projects") + " by Bea Roggero Fossati: " + " and ".join(w["title"] for w in lst) + "."), cls="inner works-index")
 
 
+# ---------- curatorial: UVA and Takes, Untold ----------
+CURATORIAL = [("uva.html", "UVA Programme", "Artist residency, Nizza Monferrato", "2022–2025", "uva-12"),
+              ("takes-untold.html", "Takes, Untold", "Focus AgX 01, exhibition of Luca Baioni", "2025", "takes-untold-1"),
+              ("planespotting.html", "Planespotting", "Critical text for the exhibition of Leonardo Ventura", "2025", "planespotting-1")]
+
+
+def curatorial_page():
+    rows = "".join(f"""<li><a href="{h}" data-ghost="assets/img/{g}-s.jpg">
+  <span class="no">4.{i + 1:02d}</span><span class="t">{E(t)}</span><span class="m">{E(m)}</span><span class="y">{y}</span></a></li>"""
+                   for i, (h, t, m, y, g) in enumerate(CURATORIAL))
+    body = f"""
+<div class="ghost" aria-hidden="true"></div>
+<article class="index">
+  <header class="index-head">
+    <h1><span class="no">4</span> Curatorial</h1>
+  </header>
+  <ol class="works-list">{rows}</ol>
+</article>"""
+    return page("Curatorial", body, active="curatorial", desc="Curatorial projects by Bea Roggero Fossati: " + ", ".join(c[1] for c in CURATORIAL[:-1]) + " and " + CURATORIAL[-1][1] + ".", cls="inner works-index")
+
+
 # ---------- work page ----------
 def clip(t, n=158):
     t = " ".join(t.split())
@@ -265,7 +296,7 @@ def work_page(i, w, lst=None, ch="1", key="works", back="index.html", back_label
     n = len(w["images"])
     def leaf(k, lazy=True, cap=""):
         return f'<figure class="leaf">{img(w["slug"], k, alt_of(w["slug"], k), r=r, lazy=lazy, sizes="100vw")}{cap}</figure>'
-    text = "".join(f"<p>{E(p)}</p>" for p in w["text"])
+    text = "".join(f"<p>{inline(p)}</p>" for p in w["text"])
     first_cap = (f'<figcaption class="first-cap" aria-hidden="true"><span class="no">{catno(i, lst, ch)}</span> {E(w["title"])}, {w["year"]}<span class="cap-medium">{E(w["medium"])}</span></figcaption>'
                  '<span class="scroll-cue" aria-hidden="true"><svg width="12" height="34" viewBox="0 0 12 34"><path d="M6 0v32M1 27l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1"/></svg></span>')
     video = ""
@@ -277,7 +308,9 @@ def work_page(i, w, lst=None, ch="1", key="works", back="index.html", back_label
                  f'<button type="button" class="film-play" aria-label="Play the video of {E(w["title"])}"><span class="play" aria-hidden="true">'
                  f'<svg width="22" height="26" viewBox="0 0 22 26"><path d="M1 1l20 12L1 25z" fill="none" stroke="currentColor" stroke-width="1.2"/></svg><span>Play</span></span></button>'
                  f'</div></figure>')
-    credit = f'<p class="credit">{inline(w["credit"])}</p>' if w.get("credit") else ""
+    credit = f'<p class="credit">{photo_links(inline(w["credit"]))}</p>' if w.get("credit") else ""
+    if w.get("press"):
+        credit += '<p class="credit">Press: ' + ", ".join(f'<a href="{u}" rel="noopener">{E(n)}</a>' for n, u in w["press"].items()) + "</p>"
     skip = w.get("poster", 1) if w.get("video_file") else None
     rest = "".join(leaf(k) for k in range(2, n + 1) if k != skip)
     nav = '<nav class="pager" aria-label="More works">'
@@ -310,7 +343,7 @@ def work_page(i, w, lst=None, ch="1", key="works", back="index.html", back_label
   {nav}
   <p class="back"><a href="{back}">{back_label}</a></p>
 </article>"""
-    return page(w["title"], body, r=r, active=key, desc=clip(f"{w['title']} ({w['year']}), {w.get('tech_short') or w['medium']}. {(w['text'] or [''])[0]}"), cls="inner work-page", og=next((f for f in (f"assets/img/{w['slug']}-{w.get('poster')}.jpg", f"assets/img/{w['slug']}-{w['images'][0]}.jpg") if (ROOT / f).exists()), OG_DEFAULT))
+    return page(w["title"], body, r=r, active=key, desc=clip(f"{w['title']} ({w['year']}), {w.get('tech_short') or w['medium']}. {re.sub(r'\[(.+?)\]\(.+?\)', r'\1', (w['text'] or [''])[0])}"), cls="inner work-page", og=next((f for f in (f"assets/img/{w['slug']}-{w.get('poster')}.jpg", f"assets/img/{w['slug']}-{w['images'][0]}.jpg") if (ROOT / f).exists()), OG_DEFAULT))
 
 
 # ---------- about ----------
@@ -322,55 +355,154 @@ def about_page():
 <article class="about">
   <figure class="portrait">{img('bea-portrait', 1, 'Bea Roggero Fossati, self-portrait in a mirror', sizes='(min-width: 900px) 30vw, 100vw', lazy=False)}</figure>
   <div class="about-main">
-    <h1><span class="no">4</span> About</h1>
+    <h1><span class="no">{CH["about"]}</span> About</h1>
     <p class="born">{E(about['born'])}</p>
     <section class="prose statement" aria-labelledby="st"><h2 id="st">Statement</h2>{st}</section>
     <section class="prose" aria-labelledby="bio"><h2 id="bio">Biography</h2><p>{E(about['bio'])}</p></section>
+    <section class="cv shows" id="exhibitions" aria-labelledby="ex"><h2 id="ex">Exhibitions</h2><ol class="list">{shows_list()}</ol></section>
+    <section class="cv shows" id="residencies" aria-labelledby="res"><h2 id="res">Residencies and curatorial work</h2><ol class="list">{residencies_list()}</ol></section>
     <section class="cv" aria-labelledby="edu"><h2 id="edu">Education</h2><ol>{edu}</ol></section>
   </div>
 </article>"""
-    return page("About", body, active="about", desc="About Bea Roggero Fossati: statement, education and residencies.", cls="inner")
+    return page("About", body, active="about", desc="About Bea Roggero Fossati: statement, biography, exhibitions, residencies and education.", cls="inner")
 
 
-def exhibitions_page():
-    res = "".join(f"<li><span class='when'>{a}</span><span class='what'><b>{E(b)}</b><em>{E(c)}</em></span></li>" for a, b, c in about["residencies"])
+def residencies_list():
+    def name(b):
+        if b.startswith("UVA"):
+            return '<a href="uva.html">' + E(b) + "</a>"
+        if b.startswith("Focus AgX"):
+            return '<a href="takes-untold.html">' + E(b) + "</a>"
+        return E(b)
+    return "".join(f"<li><span class='when'>{a}</span><span class='what'><b>{name(b)}</b><em>{E(c)}</em></span></li>" for a, b, c in about["residencies"])
+
+
+def shows_list():
     rows, last = [], None
     for y, t, place, kind in shows:
         yr = f'<span class="when">{y}</span>' if y != last else '<span class="when" aria-hidden="true"></span>'
         last = y
         rows.append(f"<li>{yr}<span class='what'><b>{E(t)}</b><span>{E(place)}</span><em>{E(kind)}</em></span></li>")
-    body = f"""
-<article class="exhibitions">
-  <h1><span class="no">5</span> Exhibitions</h1>
-  <section class="cv" aria-label="Exhibitions"><ol class="list">{''.join(rows)}</ol></section>
-  <section class="cv" aria-labelledby="res"><h2 id="res">Residencies and curatorial work</h2><ol class="list">{res}</ol></section>
-</article>"""
-    return page("Exhibitions", body, active="exhibitions", desc="Solo and group exhibitions of work by Bea Roggero Fossati.", cls="inner")
+    return "".join(rows)
+
+
+def exhibitions_redirect():
+    # old address: exhibitions now live inside About
+    return '<!doctype html><meta charset="utf-8"><title>Exhibitions</title><link rel="canonical" href="about.html#exhibitions"><meta http-equiv="refresh" content="0; url=about.html#exhibitions"><a href="about.html#exhibitions">Exhibitions</a>'
+
+
+def uva_page():
+    u = uva
+    def fig(n, alt, cap="", sizes="(min-width: 760px) 45vw, 100vw", lazy=True, sound=False):
+        c = f"<figcaption>{E(cap)}</figcaption>" if cap else ""
+        if (ROOT / "assets" / "video" / f"uva-{n}.mp4").exists():
+            w, h = jpeg_size(ROOT / "assets" / "img" / f"uva-{n}.jpg")
+            return (f'<figure><video width="{w}" height="{h}" style="--ar:{w / h:.4f}" src="assets/video/uva-{n}.mp4" '
+                    f'poster="assets/img/uva-{n}-s.jpg" ' + ('controls playsinline preload="none"' if sound else 'autoplay muted loop playsinline preload="metadata"')
+                    + f' aria-label="{E(alt)}"></video>{c}</figure>')
+        return f'<figure>{img("uva", n, alt, sizes=sizes, lazy=lazy)}{c}</figure>'
+    intro = "".join(f"<p>{E(p)}</p>" for p in u["intro"])
+    place = "".join(fig(*x) for x in u["place"])
+    eds = []
+    for e in u["editions"]:
+        meta = " · ".join(E(x) for x in (e.get("when"), e.get("curated")) if x)
+        for name, url in u.get("links", {}).items():
+            meta = meta.replace(E(name), f'<a href="{url}" rel="noopener">{E(name)}</a>')
+        people = ""
+        if e.get("artists"):
+            people += f'<p class="people"><span>Artists</span> {E(e["artists"])}</p>'
+        if e.get("guests"):
+            people += f'<p class="people"><span>Guests</span> {E(e["guests"])}</p>'
+        text = "".join(f"<p>{E(p)}</p>" for p in e.get("text", []))
+        for name, url in u.get("links", {}).items():
+            text = text.replace(E(name), f'<a href="{url}" rel="noopener">{E(name)}</a>')
+        groups = [["", []]]
+        for x in e.get("images", []):
+            if isinstance(x, str):
+                groups.append([x, []])
+            else:
+                groups[-1][1].append(x)
+        figs = "".join(
+            (f'<p class="uva-part">{E(lab)}</p>' if lab else '')
+            + f'<div class="uva-figs">{"".join(fig(*x[:3], sound=x[3:] == ["sound"]) for x in xs)}</div>'
+            for lab, xs in groups if xs)
+        eds.append(f'''<section class="edition" aria-labelledby="e{e['year']}">
+  <h2 id="e{e['year']}"><span class="when">{e['year']}</span> {E(e['title'])}</h2>
+  {f'<p class="meta">{meta}</p>' if meta else ''}
+  <div class="prose">{text}</div>{people}
+  {figs}
+  {f'<p class="photo-credit">Photos: {photo_links(E(e["photos"]))}</p>' if e.get("photos") else ''}
+</section>''')
+    hero_n, hero_alt = u["hero"]
+    body = f'''
+<article class="uva">
+  <h1>{E(u['title'])}</h1>
+  <figure class="uva-hero">{img("uva", hero_n, hero_alt, sizes="100vw", lazy=False)}</figure>
+  <div class="prose uva-intro">{intro}</div>
+  {f'<div class="uva-figs">{place}</div>' if place else ''}
+  {''.join(eds)}
+  <p class="uva-links"><a href="{u['instagram']}" rel="noopener">UVA on Instagram</a></p>
+</article>'''
+    return page("UVA Programme", body, active="curatorial", desc="UVA Programme, a contemporary art residency in a farmhouse in Nizza Monferrato, Piedmont, founded by Bea Roggero Fossati in 2022.", cls="inner", og=f"assets/img/uva-{hero_n}.jpg")
+
+
+def takes_page(t=takes):
+    def link(h):
+        for name, url in t.get("links", {}).items():
+            h = h.replace(E(name), f'<a href="{url}" rel="noopener">{E(name)}</a>', 1)
+        return h
+    text = link("".join(f"<p>{E(p)}</p>" for p in t["text"]))
+    figs = "".join(f'<figure>{img(t["slug"], n, alt, sizes="(min-width: 760px) 45vw, 100vw")}' + (f"<figcaption>{E(cap)}</figcaption>" if cap else "") + "</figure>"
+                   for n, alt, cap in t["images"][1:])
+    n0, alt0, cap0 = t["images"][0]
+    es = t.get("essay")
+    essay = (f'<section class="prose uva-essay">' + "".join(f"<p>{E(p)}</p>" for p in es["text"]) + f'<p class="meta">Text by {E(es["by"])}</p></section>') if es else ""
+    press = ('<p class="meta">Press: ' + ", ".join(f'<a href="{u}" rel="noopener">{E(n)}</a>' for n, u in t["press"].items()) + "</p>") if t.get("press") else ""
+    body = f'''
+<article class="uva">
+  <h1>{E(t['title'])}</h1>
+  <p class="meta">{E(t['year'])} · {E(t['subtitle'])}</p>
+  <figure class="uva-hero">{img(t["slug"], n0, alt0, sizes="100vw", lazy=False)}{f"<figcaption>{E(cap0)}</figcaption>" if cap0 else ""}</figure>
+  <p class="meta">{link(E(t['meta']))}</p>
+  <div class="prose uva-intro">{text}</div>
+  {essay if t.get("essay_first") else ""}
+  <div class="uva-figs">{figs}</div>
+  {"" if t.get("essay_first") else essay}
+  {f'<p class="meta uva-credit">{photo_links(E(t["credit"]))}</p>' if t.get("credit") else ""}
+  {press}
+</article>'''
+    return page(t["title"], body, active="curatorial", desc=f"{t['title']}, {t['subtitle']}. " + t["text"][0][:110], cls="inner", og=f"assets/img/{t['slug']}-{n0}.jpg")
 
 
 def journal_index():
     items = []
     for p in posts:
         items.append(f"""<li><a href="{p['slug']}.html">
-  <figure>{img(p['cover'].rsplit('-', 1)[0], p['cover'].rsplit('-', 1)[1], alt_of(*p['cover'].rsplit('-', 1)), r='../', sizes='(min-width: 760px) 30vw, 100vw')}</figure>
+  <figure>{img(p['cover'].rsplit('-', 1)[0], p['cover'].rsplit('-', 1)[1], post_alt(p, p['cover'].rsplit('-', 1)[1]), r='../', sizes='(min-width: 760px) 30vw, 100vw')}</figure>
   <span class="d">{nice_date(p['date'])}</span><span class="lt">{E(p['title'])}</span><span class="ex">{E(p['excerpt'])}</span></a></li>""")
     body = f"""
 <article class="journal">
-  <h1><span class="no">6</span> Journal</h1>
-  <p class="intro">Notes from the studio, residencies and walks.</p>
+  <h1><span class="no">{CH.get("journal", "")}</span> Journal</h1>
   <ol class="posts">{''.join(items)}</ol>
 </article>"""
     return page("Journal", body, r="../", active="journal", desc="Journal of Bea Roggero Fossati: notes, places and work in progress.", cls="inner")
 
 
+def post_alt(p, n):
+    a = [x.strip() for x in p.get("alts", "").split("|")]
+    return a[int(n) - 1] if int(n) <= len(a) else ""
+
+
 def post_page(p):
     slug, n = p["cover"].rsplit("-", 1)
+    figs = "".join(f'<figure>{img(slug, k, post_alt(p, k), r="../", sizes="(min-width: 760px) 30vw, 100vw")}</figure>' for k in p.get("images", "").split())
     body = f"""
 <article class="post">
   <p class="d"><a href="index.html">Journal</a> · {nice_date(p['date'])}</p>
   <h1>{E(p['title'])}</h1>
-  <figure class="post-cover">{img(slug, n, alt_of(slug, n), r='../', sizes='(min-width: 900px) 60vw, 100vw', lazy=False)}</figure>
+  <figure class="post-cover">{img(slug, n, post_alt(p, n) or alt_of(slug, n), r='../', sizes='(min-width: 900px) 60vw, 100vw', lazy=False)}</figure>
   <div class="prose">{md(p['body'])}</div>
+  {f'<div class="uva-figs">{figs}</div>' if figs else ''}
 </article>"""
     return page(p["title"], body, r="../", active="journal", desc=p["excerpt"], cls="inner", og=f"assets/img/{p['cover']}.jpg")
 
@@ -378,7 +510,7 @@ def post_page(p):
 def contact_page():
     body = f"""
 <article class="contact-page">
-  <h1><span class="no">7</span> Contact</h1>
+  <h1><span class="no">{CH["contact"]}</span> Contact</h1>
   <ul class="links">
     <li><a class="mail" href="mailto:{about['email']}">{E(about['email'])}</a></li>
     <li><a href="{about['instagram']}" rel="noopener">Instagram</a></li>
@@ -404,12 +536,20 @@ def main():
                 work_page(i, w, lst, ch, key, idx, {"works": "All works", "commissions": "All commissions", "projects": "All projects"}[key]))
         (OUT / "works" / idx).write_text(works_index(key, ch, label, lst))
     (OUT / "about.html").write_text(about_page())
-    (OUT / "exhibitions.html").write_text(exhibitions_page())
+    (OUT / "exhibitions.html").write_text(exhibitions_redirect())
+    (OUT / "curatorial.html").write_text(curatorial_page())
+    (OUT / "uva.html").write_text(uva_page())
+    (OUT / "takes-untold.html").write_text(takes_page())
+    (OUT / "planespotting.html").write_text(takes_page(planespotting))
     (OUT / "contact.html").write_text(contact_page())
-    (OUT / "journal" / "index.html").write_text(journal_index())
+    if posts:
+        (OUT / "journal" / "index.html").write_text(journal_index())
     for p in posts:
         (OUT / "journal" / f"{p['slug']}.html").write_text(post_page(p))
     (OUT / "404.html").write_text(notfound())
+    # pages that changed address
+    for old, new in {"works/the-freaks.html": "set-for-studionotte.html"}.items():
+        (OUT / old).write_text(f'<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url={new}"><link rel="canonical" href="{new}"><a href="{new}">{new}</a>')
     (OUT / "CNAME").write_text("rofobea.com\n")
     print(f"built {len(works)} works, {len(posts)} posts -> {OUT}")
 

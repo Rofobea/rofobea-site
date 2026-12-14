@@ -178,22 +178,63 @@
     "poster": 3
   },
   {
+    "slug": "set-for-studionotte",
+    "title": "Set for StudioNotte",
+    "year": 2025,
+    "medium": "Set design. Plastic sheeting, branches, light. Dimensions variable.",
+    "credit": "Set design for [StudioNotte](https://www.studionotte.design/) and [AgX Photolab](https://agxphotolab.com/), photographed by [Consiglio Manni](https://www.consigliomanni.it/). Technical assistance by Nicola De Cecchi, set assistance by Irene Belingheri. Behind the scenes photos by Consiglio Manni, [Circus Studios](https://www.circustudios.com/) and Bea Roggero Fossati.",
+    "images": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "text": [
+      "Set design for the shoot of a StudioNotte lamp, made with AgX Photolab and photographed by Consiglio Manni. The starting point was the way fungi grow as networks: plastic sheeting, branches and light build a web around the lamp."
+    ],
+    "tech_short": "set design",
+    "alts": [
+      "A photo studio with a frame of plastic sheets hung from a metal bar, lights and stands around it, a branch at the foot",
+      "Translucent plastic sheets with branches and leaves behind them, lit from within",
+      "A lamp with a hammered metal disc and a chain-mail stem in the plastic set",
+      "The lamp glowing on a white plinth among plastic sheets and leaves",
+      "Bea Roggero Fossati and Irene Belingheri seen from behind, looking at the plastic set",
+      "A crew member crouching on the plastic-covered floor of the set",
+      "A photographer shooting the set with studio lights",
+      "Consiglio Manni sitting with his camera beside a woman from StudioNotte at the monitor",
+      "A woman from StudioNotte holding a perforated sheet over the lamp",
+      "A woman from StudioNotte bending to photograph the lamp inside the plastic set"
+    ],
+    "commissioned": true
+  },
+  {
     "slug": "de-alimenti-urgentia",
     "title": "De Alimenti Urgentia",
     "year": 2024,
-    "medium": "Series of 70. Photographic paper, 16×18 cm.",
-    "credit": "Part of a project curated for and commissioned by AGX Photolab, an analog laboratory in Milan.",
+    "medium": "Series of 70 photograms. Alimurgic plants, organic elements and kitchen film on photographic paper, 16×18 cm.",
+    "credit": "Part of De Alimenti Urgentia | Spremunti, a project conceived and produced by [Circus Studios](https://www.circustudios.com/) and [AgX Photolab](https://agxphotolab.com/), an analog laboratory in Milan, with chef Nino Rossi of Qafiz restaurant in Aspromonte, Calabria. Launch dinner at Circus Studios photographed by Tommaso Zucchetti, event design by [Clementina Dal Lago](https://clementinadallago.com/agx-dinner).",
     "images": [
       18,
-      19
+      19,
+      20,
+      4
     ],
     "text": [
-      "Observing, foraging, adapting, and staying with the trouble."
+      "Observing, foraging, adapting, and staying with the trouble.",
+      "The photograms were made with the wild edible plants of the forests, undergrowth and stream banks around Qafiz, where Nino Rossi and his team cook with foraged, alimurgic plants. They were made in the AgX Photolab darkroom for the launch of the lab, celebrated with a dinner by Qafiz, and are part of a larger photographic project on Calabria, its wild landscape and its people."
     ],
     "tech_short": "photographic paper",
     "alts": [
       "Rows of black photograms of leaves and flowers laid out to dry",
-      "Black-and-white photograms of plants in a darkroom tray and pinned on the wall"
+      "Black-and-white photograms of plants in a darkroom tray and pinned on the wall",
+      "De Alimenti Urgentia LVI, a black-and-white photogram of petals, stems and crumpled kitchen film, signed on the margin",
+      "De Alimenti Urgentia, photograms. Two framed photograms among the campaign photographs on a white table at the AgX Photolab launch dinner."
     ],
     "commissioned": true
   },
@@ -396,7 +437,7 @@
       5
     ],
     "text": [
-      "Liquid.Static is a site-specific installation for the PostHOME showroom designer project in Milan. Translucent, mould-like stains are emerging from the walls, swarming with colourful blobs, as a kind of primordial soup made up of synthetic and recycled materials."
+      "Liquid.Static is a site-specific installation for POSThome, the housing project in Milan conceived by [Thirtyone Design + Management](https://www.thirtyonedesign.it/). Translucent, mould-like stains are emerging from the walls, swarming with colourful blobs, as a kind of primordial soup made up of synthetic and recycled materials."
     ],
     "tech_short": "silicone, recycled plastic",
     "alts": [
@@ -406,7 +447,14 @@
       "Discs of silicone and coloured plastic around a door",
       "A silicone disc beside a round wire mirror on a dark green wall"
     ],
-    "commissioned": true
+    "commissioned": true,
+    "press": {
+      "Designtellers": "https://designtellers.it/interior/posthome2022-e-il-nuovo-progetto-firmato-thirtyone-design-che-reinterpreta-le-logiche-abitative-post-pandemia/",
+      "Arscriven": "https://www.arscriven.it/progetto-posthome-a-milano-residenza-bea-roggero-fossati/",
+      "Small Zine": "https://www.smallzine.it/posthome-riflette-su-sostenibilita-e-circolarita-bea-roggero-fossati-in-urban-residency/",
+      "Estila": "https://estila.co/news/posthome-thirtyone-design/"
+    },
+    "credit": "Photos by Nicola De Cecchi."
   },
   {
     "slug": "lunar-mantle",
