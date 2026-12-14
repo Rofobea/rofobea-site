@@ -398,7 +398,7 @@ def uva_page():
         if (ROOT / "assets" / "video" / f"uva-{n}.mp4").exists():
             w, h = jpeg_size(ROOT / "assets" / "img" / f"uva-{n}.jpg")
             return (f'<figure><video width="{w}" height="{h}" style="--ar:{w / h:.4f}" src="assets/video/uva-{n}.mp4" '
-                    f'poster="assets/img/uva-{n}-s.jpg" ' + ('controls playsinline preload="none"' if sound else 'autoplay muted loop playsinline preload="metadata"')
+                    f'poster="assets/img/uva-{n}-s.jpg" ' + 'controls playsinline preload="none"'
                     + f' aria-label="{E(alt)}"></video>{c}</figure>')
         return f'<figure>{img("uva", n, alt, sizes=sizes, lazy=lazy)}{c}</figure>'
     intro = "".join(f"<p>{E(p)}</p>" for p in u["intro"])
@@ -437,6 +437,7 @@ def uva_page():
     body = f'''
 <article class="uva">
   <h1>{E(u['title'])}</h1>
+  <nav class="uva-index" aria-label="Editions">{''.join(f'<a href="#e{e["year"]}">{E(e["year"])}</a>' for e in u["editions"])}</nav>
   <figure class="uva-hero">{img("uva", hero_n, hero_alt, sizes="100vw", lazy=False)}</figure>
   <div class="prose uva-intro">{intro}</div>
   {f'<div class="uva-figs">{place}</div>' if place else ''}

@@ -385,6 +385,11 @@ body.home { position: relative; }
 .uva .meta { color: var(--ink-2); margin: 0.6rem 0 1.4rem; }
 .uva .people { max-width: 62ch; color: var(--ink-2); margin-top: 1.1rem; line-height: 1.55; }
 .uva .people span { display: block; font-size: 0.78rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 0.2rem; }
+/* jump links to each edition: the page is very long on a phone */
+.uva-index { display: flex; flex-wrap: wrap; gap: 0.4rem 1.8rem; margin-top: 1rem; font-size: 1.15rem; font-variant-numeric: lining-nums tabular-nums; }
+.uva-index a { color: var(--ink-2); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; padding: 0.5rem 0; transition: color 0.4s var(--ease); }
+.uva-index a:hover, .uva-index a:focus-visible { color: var(--ink); }
+.uva .edition { scroll-margin-top: 1rem; }
 .uva-links { margin-top: clamp(3rem, 8vh, 5rem); }
 .cv .what b a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
 .uva .meta a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
