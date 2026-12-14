@@ -58,7 +58,7 @@ a:focus-visible { outline: 1px solid var(--ink); outline-offset: 4px; }
 
 /* small caps labels, the way a book names its parts */
 .preface h2, .toc h2, .index-head p, .catno {
-  font-size: 0.8rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-2);
+  font-size: 0.9rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-2);
 }
 
 /* ---------- running head (inner pages) ---------- */
@@ -105,7 +105,7 @@ a:focus-visible { outline: 1px solid var(--ink); outline-offset: 4px; }
 .toc .t { font-size: clamp(1.3rem, 1.9vw, 1.75rem); line-height: 1.2; transition: color 0.5s var(--ease); }
 .toc .s { color: var(--ink-2); font-size: 0.95rem; text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .toc a:hover .t { text-decoration: underline; }
-.cover-cap { margin-top: 2rem; justify-self: end; font-size: 0.85rem; color: var(--ink-2); font-style: italic; }
+.cover-cap { margin-top: 2rem; justify-self: end; font-size: 0.95rem; color: var(--ink-2); font-style: italic; }
 .cover-cap a { text-decoration: none; }
 .cover-cap a:hover { color: var(--ink); }
 
@@ -162,10 +162,10 @@ a:focus-visible { outline: 1px solid var(--ink); outline-offset: 4px; }
 /* ---------- about ---------- */
 .about { display: grid; grid-template-columns: minmax(14rem, 0.8fr) minmax(0, 2fr); gap: var(--gap); align-items: start; }
 .portrait { position: sticky; top: 2.5rem; }
-.portrait figcaption { font-size: 0.85rem; color: var(--ink-2); margin-top: 0.7rem; font-style: italic; }
+.portrait figcaption { font-size: 0.95rem; color: var(--ink-2); margin-top: 0.7rem; font-style: italic; }
 .born { margin-top: 1.4rem; font-size: 1.25rem; max-width: 40ch; color: var(--ink-2); }
 .about section { margin-top: clamp(2.8rem, 7vh, 4.5rem); }
-.about h2, .cv h2 { font-size: 0.8rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-2); margin: 0 0 1.1rem; }
+.about h2, .cv h2 { font-size: 0.9rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-2); margin: 0 0 1.1rem; }
 .statement p:first-of-type { font-size: 1.45rem; line-height: 1.42; }
 .cv ol, ol.cv.list { list-style: none; margin: 0; padding: 0; max-width: 60rem; }
 .cv li { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 1.5rem; padding: 0.95rem 0; border-top: 1px solid var(--hair); }
@@ -329,7 +329,7 @@ ol.cv.list { margin-top: 2.5rem; }
 }
 /* colophon: her name, small, at the foot of every page */
 .colophon { padding: 3rem 1.5rem 1.6rem; text-align: center; }
-.colophon p { margin: 0; font-size: 0.78rem; letter-spacing: 0.08em; color: var(--ink-3); }
+.colophon p { margin: 0; font-size: 0.88rem; letter-spacing: 0.08em; color: var(--ink-3); }
 .home .colophon { position: absolute; left: 0; right: 0; bottom: 0; padding: 0 1.5rem 1.1rem; z-index: 2; pointer-events: none; }
 @media (max-width: 760px) { .home .colophon { position: static; padding: 0 1.5rem 1.4rem; } }
 @media (min-width: 761px) { .home .cover-in { padding-bottom: 3.6rem; } }
