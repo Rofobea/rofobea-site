@@ -198,3 +198,35 @@ document.querySelectorAll('.film-box').forEach(function (box) {
   });
   update();
 })();
+
+// UVA: once the list of years has scrolled away, a thin strip of years stays at the top,
+// so any edition is one tap away; the year being read is lit
+(function () {
+  var idx = document.querySelector('.uva-index');
+  if (!idx || !('IntersectionObserver' in window)) return;
+  var top = document.querySelector('.top');
+  var bar = document.createElement('nav');
+  bar.className = 'uva-years'; bar.setAttribute('aria-label', 'Editions');
+  bar.innerHTML = idx.innerHTML;
+  document.body.appendChild(bar);
+  var links = bar.querySelectorAll('a');
+  function place() {
+    var off = top && !top.classList.contains('away') ? top.offsetHeight : 0;
+    bar.style.transform = 'translateY(' + off + 'px)';
+  }
+  if (top) new MutationObserver(place).observe(top, { attributes: true, attributeFilter: ['class'] });
+  window.addEventListener('resize', place); place();
+  new IntersectionObserver(function (es) {
+    es.forEach(function (e) { bar.classList.toggle('on', !e.isIntersecting && e.boundingClientRect.top < 0); });
+  }).observe(idx);
+  var eds = Array.prototype.map.call(links, function (a) { return document.querySelector(a.getAttribute('href')); });
+  var ticking = false;
+  function current() {
+    var line = window.innerHeight * 0.35, cur = -1;
+    eds.forEach(function (el, i) { if (el && el.getBoundingClientRect().top < line) cur = i; });
+    links.forEach(function (a, i) { if (i === cur) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    ticking = false;
+  }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(current); } }, { passive: true });
+  current();
+})();
