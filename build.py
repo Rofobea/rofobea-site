@@ -190,7 +190,12 @@ def alt_of(slug, n):
 
 
 # ---------- home: a cover and a table of contents ----------
-HERO = ("perverse-all-monstrous", 8)
+# the cover photo changes at every visit, picked among these (chosen by Bea, 15/12/2026)
+HEROES = [("perverse-all-monstrous", 8), ("perverse-all-monstrous", 4), ("perverse-all-monstrous", 6),
+          ("a-long-journey-through-the-night", 2), ("a-long-journey-through-the-night", 3),
+          ("teach-light-to-counterfeit-the-gloom", 5), ("teach-light-to-counterfeit-the-gloom", 8),
+          ("of-another-realm", 1), ("fruiting-bodies-hungry-ghosts", 2), ("fruiting-bodies-hungry-ghosts", 1)]
+HERO = HEROES[0]
 INTRO = ["perverse-all-monstrous-8", "of-another-realm-1", "fading-into-1", "teach-light-to-counterfeit-the-gloom-7", "the-depth-immeasurable-1"]
 
 
@@ -206,7 +211,16 @@ def short_medium(m):
 
 def home():
     hs, hn = HERO
-    hw = next(w for w in all_works if w["slug"] == hs)
+    import json as _j
+    heroes = []
+    for a, b in HEROES:
+        base = f"assets/img/{a}-{b}"
+        w0, h0 = jpeg_size(ROOT / "assets" / "img" / f"{a}-{b}.jpg")
+        ws = jpeg_size(ROOT / "assets" / "img" / f"{a}-{b}-s.jpg")[0]
+        heroes.append({"src": f"{base}.jpg", "srcset": f"{base}-s.jpg {ws}w, {base}.jpg {w0}w", "alt": alt_of(a, b), "w": w0, "h": h0})
+    hero_js = ("<script>(function(){var H=" + _j.dumps(heroes, ensure_ascii=False).replace("</", "<\\/") +
+               ",h=H[Math.floor(Math.random()*H.length)],i=document.querySelector('.cover-img img');"
+               "if(!i)return;i.srcset=h.srcset;i.src=h.src;i.alt=h.alt;i.width=h.w;i.height=h.h;i.style.setProperty('--ar',(h.w/h.h).toFixed(4));})();</script>")
     first, last = works[-1]["year"], works[0]["year"]
     latest = posts[0]["title"] if posts else "Notes from the studio"
     toc = [(n, l, h, "") for k, n, l, h in NAV]
@@ -218,7 +232,7 @@ def home():
   <p class="intro-name">Bea Roggero Fossati</p>
 </div>
 <section class="cover">
-  <figure class="cover-img rise">{img(hs, hn, alt_of(hs, hn), sizes='100vw', lazy=False)}</figure>
+  <figure class="cover-img rise">{img(hs, hn, alt_of(hs, hn), sizes='100vw', lazy=False)}</figure>{hero_js}
   <div class="cover-in">
     <h1 class="title">Bea Roggero Fossati</h1>
     <div class="cover-foot">
