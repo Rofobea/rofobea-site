@@ -509,15 +509,28 @@ def post_page(p):
 
 
 def contact_page():
+    key = about.get("web3forms_key", "")
     body = f"""
 <article class="contact-page">
   <h1><span class="no">{CH["contact"]}</span> Contact</h1>
-  <ul class="links">
-    <li><a class="mail" href="mailto:{about['email']}">{E(about['email'])}</a></li>
-    <li><a href="{about['instagram']}" rel="noopener">Instagram</a></li>
-  </ul>
+  <form class="contact-form" action="https://api.web3forms.com/submit" method="POST" data-mail="{about['email']}">
+    <input type="hidden" name="access_key" value="{key}">
+    <input type="hidden" name="subject" value="New message from rofobea.com">
+    <input type="hidden" name="from_name" value="rofobea.com">
+    <input type="hidden" name="redirect" value="https://rofobea.com/contact.html#sent">
+    <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label><span>Name</span><input type="text" name="name" autocomplete="name" required></label>
+    <label><span>Email</span><input type="email" name="email" autocomplete="email" required></label>
+    <label><span>Message</span><textarea name="message" rows="6" required></textarea></label>
+    <button type="submit">Send</button>
+    <p class="form-status" role="status" aria-live="polite"></p>
+  </form>
+  <div class="contact-more">
+    <p>Or write to me at <a class="mail" href="mailto:{about['email']}">{E(about['email'])}</a></p>
+    <p>Follow my work <a href="{about['instagram']}" rel="noopener">on Instagram</a></p>
+  </div>
 </article>"""
-    return page("Contact", body, active="contact", desc="Contact Bea Roggero Fossati by email or on Instagram.", cls="inner")
+    return page("Contact", body, active="contact", desc="Contact Bea Roggero Fossati: write a message, send an email or follow her work on Instagram.", cls="inner")
 
 
 def notfound():

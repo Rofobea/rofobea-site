@@ -230,3 +230,29 @@ document.querySelectorAll('.film-box').forEach(function (box) {
   window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(current); } }, { passive: true });
   current();
 })();
+
+// contact form: send without leaving the page; with no access key, fall back to the mail app
+(function () {
+  var f = document.querySelector('.contact-form');
+  if (!f) return;
+  var st = f.querySelector('.form-status'), btn = f.querySelector('button');
+  if (location.hash === '#sent') st.textContent = 'Thank you, your message has been sent.';
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var d = new FormData(f);
+    if (!d.get('access_key')) {
+      location.href = 'mailto:' + f.dataset.mail + '?subject=' + encodeURIComponent('Message from ' + d.get('name')) +
+        '&body=' + encodeURIComponent(d.get('message') + '\n\n' + d.get('name') + ' <' + d.get('email') + '>');
+      return;
+    }
+    btn.disabled = true; st.textContent = 'Sending…';
+    fetch(f.action, { method: 'POST', body: d, headers: { Accept: 'application/json' } })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (j.success) { f.reset(); st.textContent = 'Thank you, your message has been sent.'; }
+        else { st.textContent = 'Something went wrong. Please write to ' + f.dataset.mail + '.'; }
+      })
+      .catch(function () { st.textContent = 'Something went wrong. Please write to ' + f.dataset.mail + '.'; })
+      .then(function () { btn.disabled = false; });
+  });
+})();
