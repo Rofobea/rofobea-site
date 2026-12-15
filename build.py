@@ -522,12 +522,12 @@ def contact_page():
     <label><span>Name</span><input type="text" name="name" autocomplete="name" required></label>
     <label><span>Email</span><input type="email" name="email" autocomplete="email" required></label>
     <label><span>Message</span><textarea name="message" rows="6" required></textarea></label>
-    <button type="submit">Send</button>
+    <button type="submit"><span class="lbl">Send</span><span class="arr" aria-hidden="true">→</span></button>
     <p class="form-status" role="status" aria-live="polite"></p>
   </form>
   <div class="contact-more">
-    <p>Or write to me at <a class="mail" href="mailto:{about['email']}">{E(about['email'])}</a></p>
-    <p>Follow my work <a href="{about['instagram']}" rel="noopener">on Instagram</a></p>
+    <p>Or write to me at<br><a class="mail" href="mailto:{about['email']}">{E(about['email'])}</a></p>
+    <p>Follow my work<br><a href="{about['instagram']}" rel="noopener">on Instagram</a></p>
   </div>
 </article>"""
     return page("Contact", body, active="contact", desc="Contact Bea Roggero Fossati: write a message, send an email or follow her work on Instagram.", cls="inner")

@@ -464,12 +464,14 @@ main a:hover, main a:focus-visible { text-decoration-color: currentColor; }
 .contact-form input:focus, .contact-form textarea:focus { outline: none; border-bottom-color: var(--ink-2); }
 .contact-form input:focus-visible, .contact-form textarea:focus-visible { outline: 1px solid var(--ink-3); outline-offset: 4px; }
 .contact-form .hp { display: none; }
-.contact-form button { justify-self: start; font: inherit; font-size: 1.25rem; font-style: italic; color: var(--ink); background: transparent; border: 0; border-bottom: 1px solid var(--hair); padding: 0 0 0.1rem; cursor: pointer; transition: border-color 0.6s var(--ease); }
-.contact-form button:hover, .contact-form button:focus-visible { border-color: var(--ink-2); }
+.contact-form button { justify-self: start; display: inline-flex; align-items: center; gap: 0.9rem; margin-top: 0.6rem; font: inherit; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.22em; color: var(--ink); background: transparent; border: 1px solid var(--ink-3); padding: 0.95rem 1.6rem 0.95rem 1.9rem; cursor: pointer; transition: background-color 0.6s var(--ease), color 0.6s var(--ease), border-color 0.6s var(--ease); }
+.contact-form button .arr { letter-spacing: 0; font-size: 1.1rem; transition: transform 0.6s var(--ease); }
+.contact-form button:hover, .contact-form button:focus-visible { background: var(--ink); color: #000; border-color: var(--ink); }
+.contact-form button:hover .arr, .contact-form button:focus-visible .arr { transform: translateX(0.3rem); }
 .contact-form button[disabled] { opacity: 0.5; cursor: default; }
 .form-status { margin: 0; min-height: 1.5em; color: var(--ink-2); font-style: italic; }
-.contact-more { max-width: 40rem; margin-top: clamp(1.5rem, 5vh, 3rem); padding-top: 1.6rem; border-top: 1px solid var(--hair); font-size: 1.25rem; }
-.contact-more p { margin: 0 0 0.6rem; }
-.contact-more a { text-decoration: none; border-bottom: 1px solid var(--hair); transition: border-color 0.6s var(--ease); }
-.contact-more a:hover { border-color: var(--ink-2); }
+.contact-more { max-width: 52rem; margin-top: clamp(1.5rem, 5vh, 3rem); padding-top: 1.6rem; border-top: 1px solid var(--hair); }
+.contact-more p { margin: 0 0 clamp(1.4rem, 3.5vh, 2.2rem); font-size: 1rem; color: var(--ink-2); letter-spacing: 0.01em; }
+.contact-more a { display: inline-block; margin-top: 0.35rem; font-size: clamp(1.7rem, 3.4vw, 2.8rem); line-height: 1.15; color: var(--ink); letter-spacing: 0; text-decoration: none; border-bottom: 1px solid var(--hair); transition: border-color 0.6s var(--ease), color 0.6s var(--ease); }
+.contact-more a:hover, .contact-more a:focus-visible { border-color: var(--ink-2); font-style: italic; }
 .contact-more a.mail { overflow-wrap: anywhere; }
