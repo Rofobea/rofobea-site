@@ -464,8 +464,8 @@ main a:hover, main a:focus-visible { text-decoration-color: currentColor; }
 .contact-form input:focus, .contact-form textarea:focus { outline: none; border-bottom-color: var(--ink-2); }
 .contact-form input:focus-visible, .contact-form textarea:focus-visible { outline: 1px solid var(--ink-3); outline-offset: 4px; }
 .contact-form .hp { display: none; }
-.contact-form button { justify-self: start; font: inherit; font-size: 1.25rem; font-style: italic; color: var(--ink); background: transparent; border: 1px solid var(--hair); padding: 0.55rem 1.6rem; cursor: pointer; transition: border-color 0.6s var(--ease), padding 0.6s var(--ease); }
-.contact-form button:hover { border-color: var(--ink-2); padding-left: 2rem; padding-right: 2rem; }
+.contact-form button { justify-self: start; font: inherit; font-size: 1.25rem; font-style: italic; color: var(--ink); background: transparent; border: 0; border-bottom: 1px solid var(--hair); padding: 0 0 0.1rem; cursor: pointer; transition: border-color 0.6s var(--ease); }
+.contact-form button:hover, .contact-form button:focus-visible { border-color: var(--ink-2); }
 .contact-form button[disabled] { opacity: 0.5; cursor: default; }
 .form-status { margin: 0; min-height: 1.5em; color: var(--ink-2); font-style: italic; }
 .contact-more { max-width: 40rem; margin-top: clamp(1.5rem, 5vh, 3rem); padding-top: 1.6rem; border-top: 1px solid var(--hair); font-size: 1.25rem; }
