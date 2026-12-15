@@ -37,7 +37,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scrollbar-color: var(--ink-3) var(--ground); }
+html { overflow-x: clip; -webkit-text-size-adjust: 100%; scrollbar-color: var(--ink-3) var(--ground); }
 body {
   margin: 0; background: var(--ground); color: var(--ink);
   font: 400 1.0625rem/1.55 var(--serif);
@@ -117,7 +117,7 @@ a:focus-visible { outline: 1px solid var(--ink); outline-offset: 4px; }
 .works-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--hair); position: relative; z-index: 1; }
 .works-list li { border-bottom: 1px solid var(--hair); }
 .works-list a {
-  display: grid; grid-template-columns: 4.5rem minmax(0, 1.25fr) minmax(0, 1fr) 4rem; align-items: baseline; gap: 0 2rem;
+  display: grid; grid-template-columns: 4.5rem minmax(0, 1.25fr) minmax(0, 1fr) 6rem; align-items: baseline; gap: 0 2rem;
   padding: 0.95rem 0; text-decoration: none;
   transition: padding 0.6s var(--ease);
 }
@@ -384,7 +384,7 @@ body.home { position: relative; }
 .uva .edition h2 .when { color: var(--ink-3); font-size: 0.55em; vertical-align: 0.35em; margin-right: 0.5em; font-variant-numeric: lining-nums tabular-nums; }
 .uva .meta { color: var(--ink-2); margin: 0.6rem 0 1.4rem; }
 .uva .people { max-width: 62ch; color: var(--ink-2); margin-top: 1.1rem; line-height: 1.55; }
-.uva .people span { display: block; font-size: 0.78rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 0.2rem; }
+.uva .people span { display: block; font-size: 0.9rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 0.2rem; }
 /* jump links to each edition: the page is very long on a phone */
 .uva-index { display: flex; flex-wrap: wrap; gap: 0.4rem 1.8rem; margin-top: 1rem; font-size: 1.15rem; font-variant-numeric: lining-nums tabular-nums; }
 .uva-index a { color: var(--ink-2); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; padding: 0.5rem 0; transition: color 0.4s var(--ease); }
@@ -395,13 +395,13 @@ body.home { position: relative; }
 .uva .meta a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
 .uva .prose a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
 .uva-figs figcaption { margin-top: 0.5rem; font-size: 0.92rem; color: var(--ink-2); }
-.uva-part { margin-top: clamp(3rem, 8vh, 4.5rem); padding-top: 1rem; border-top: 1px solid var(--hair); font-size: 0.78rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-3); }
+.uva-part { margin-top: clamp(3rem, 8vh, 4.5rem); padding-top: 1rem; border-top: 1px solid var(--hair); font-size: 0.9rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-3); }
 .uva-part + .uva-figs { margin-top: 1.2rem; }
 .uva .photo-credit { margin-top: 1rem; font-size: 0.92rem; color: var(--ink-3); }
 .uva-credit { margin-top: clamp(2.5rem, 6vh, 4rem); }
 .works-list .y { white-space: nowrap; }
 .uva-essay { margin-top: clamp(3rem, 8vh, 5rem); max-width: 38rem; }
-.uva-essay .meta { font-size: 0.85rem; margin-top: 1.5rem; }
+.uva-essay .meta { font-size: 0.95rem; margin-top: 1.5rem; }
 .about section.cv.shows { margin-top: clamp(2.5rem, 7vh, 4rem); }
 .about .cv.shows ol.list { margin-top: 0; }
 .about .cv.shows li b { font-weight: 400; font-size: 1.2rem; line-height: 1.3; }
@@ -475,3 +475,10 @@ main a:hover, main a:focus-visible { text-decoration-color: currentColor; }
 .contact-more a { display: inline-block; margin-top: 0.35rem; font-size: clamp(1.4rem, 2.2vw, 1.75rem); line-height: 1.2; color: var(--ink); letter-spacing: 0; text-decoration: none; border-bottom: 1px solid var(--hair); transition: border-color 0.6s var(--ease), color 0.6s var(--ease); }
 .contact-more a:hover, .contact-more a:focus-visible { border-color: var(--ink-2); font-style: italic; }
 .contact-more a.mail { overflow-wrap: anywhere; }
+/* one alignment line: on index pages the chapter number hangs in the same column as the list numbers */
+.index-head h1 .no { display: inline-block; width: 6.5rem; margin-right: -0.56em; font-size: 0.45em; }
+@media (max-width: 760px) { .index-head h1 .no { width: 4.2rem; } }
+/* opening quote marks hang outside the text edge (Safari) */
+.prose, .statement, .uva-essay { hanging-punctuation: first; }
+/* a visible ring for keyboard users on every control */
+button:focus-visible, summary:focus-visible { outline: 1px solid var(--ink); outline-offset: 4px; }
