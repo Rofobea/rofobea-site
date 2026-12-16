@@ -1,0 +1,201 @@
+{
+  "variant": "cantina",
+  "site": {
+    "name": "Cantina Esempio",
+    "url": "https://www.cantinaesempio.it/",
+    "languages": ["it", "en"],
+    "tagline": {"it": "Vini del Monferrato dalle nostre vigne", "en": "Monferrato wines from our own vineyards"},
+    "description": {
+      "it": "Azienda vinicola a conduzione familiare nel Monferrato: Barbera d'Asti, Nizza, Grignolino e Moscato. Vendita diretta e visite in cantina su prenotazione.",
+      "en": "Family-run winery in Monferrato: Barbera d'Asti, Nizza, Grignolino and Moscato. Direct sales and cellar visits by appointment."
+    },
+    "og_image": ""
+  },
+  "contact": {
+    "phone": "+39 000 000 0000",
+    "whatsapp": "390000000000",
+    "email": "info@cantinaesempio.it",
+    "address": {"street": "Strada Esempio 1", "zip": "14049", "city": "Nizza Monferrato", "province": "AT"},
+    "geo": {"lat": 44.7736, "lng": 8.3636},
+    "maps_url": "",
+    "map_embed": false,
+    "hours": [
+      {"days": {"it": "Lunedì – Sabato", "en": "Monday – Saturday"}, "time": "9:00 – 12:30, 14:30 – 18:30"},
+      {"days": {"it": "Domenica", "en": "Sunday"}, "time": "10:00 – 13:00"}
+    ],
+    "instagram": "https://www.instagram.com/cantinaesempio/",
+    "facebook": ""
+  },
+  "legal": {"company": "Società Agricola Esempio s.s.", "vat": "[[00000000000]]", "rea": "[[AT-000000]]"},
+  "booking": {
+    "mode": "whatsapp",
+    "url": "",
+    "message": {
+      "it": "Buongiorno, vorrei prenotare una visita in cantina {subject}. Giorno: … Persone: …",
+      "en": "Hello, I'd like to book a visit to the winery {subject}. Day: … People: …"
+    }
+  },
+  "analytics": {"goatcounter": ""},
+  "credit": {"text": {"it": "Sito di [[Il tuo nome]]", "en": "Website by [[Your name]]"}, "url": "https://rofobea.com"},
+  "theme": {"vars": {}},
+
+  "home": {
+    "hero": {
+      "title": {"it": "Barbera, Nizza e Grignolino dalle nostre vigne", "en": "Barbera, Nizza and Grignolino from our own vines"},
+      "lead": {
+        "it": "Tre generazioni sulle stesse colline, [[12]] ettari a conduzione familiare. Si assaggia in cantina, su prenotazione.",
+        "en": "Three generations on the same hills, [[12]] hectares farmed by the family. Tastings in the cellar, by appointment."
+      },
+      "image": "ph:hills:4",
+      "alt": {"it": "Le vigne al tramonto", "en": "The vines at sunset"},
+      "secondary_label": {"it": "I nostri vini", "en": "Our wines"},
+      "secondary_page": "wines"
+    },
+    "facts": [
+      {"it": "Vendita diretta", "en": "Direct sales"},
+      {"it": "Visite su prenotazione", "en": "Visits by appointment"},
+      {"it": "Spedizioni in Italia e in Europa", "en": "Shipping across Italy and Europe"}
+    ],
+    "wines_title": {"it": "I vini", "en": "The wines"},
+    "story": {
+      "title": {"it": "Una famiglia, queste colline", "en": "One family, these hills"},
+      "text": [
+        {"it": "Coltiviamo le nostre vigne dal [[1962]]. Oggi le seguiamo in [[tre]] persone, dalla potatura all'imbottigliamento, e facciamo solo vini che berremmo a tavola con la famiglia.", "en": "We have worked our vineyards since [[1962]]. Today [[three]] of us follow them from pruning to bottling, and we only make wines we would drink at the family table."}
+      ],
+      "link_label": {"it": "La cantina", "en": "The winery"},
+      "image": "ph:hills:6",
+      "alt": {"it": "I filari in autunno", "en": "The rows in autumn"}
+    },
+    "visit": {
+      "title": {"it": "Vieni a trovarci in cantina", "en": "Come and see us at the winery"},
+      "text": {"it": "Si visita la cantina e si assaggia nel locale di degustazione. Meglio prenotare: ci basta un messaggio.", "en": "You see the cellar and taste in the tasting room. Booking is best: a message is enough."},
+      "link_label": {"it": "Visite e degustazioni", "en": "Visits & tastings"},
+      "image": "ph:hills:7",
+      "alt": {"it": "La sala di degustazione", "en": "The tasting room"}
+    }
+  },
+
+  "wines": [
+    {"id": "barbera-dasti", "group": "rossi", "type": "red", "featured": true,
+     "name": {"it": "Barbera d'Asti", "en": "Barbera d'Asti"}, "appellation": {"it": "Barbera d'Asti DOCG", "en": "Barbera d'Asti DOCG"},
+     "grape": {"it": "Barbera 100%", "en": "100% Barbera"}, "year": "2022", "abv": "14%",
+     "formats": "0,75 l", "price": "", "datasheet": "",
+     "notes": {"it": "Il vino di tutti i giorni: frutta rossa, acidità viva, nessun legno.", "en": "The everyday wine: red fruit, lively acidity, no oak."},
+     "pairing": {"it": "Salumi, agnolotti, formaggi giovani", "en": "Cured meats, agnolotti, young cheeses"}},
+    {"id": "nizza", "group": "rossi", "type": "red", "featured": true,
+     "name": {"it": "Nizza", "en": "Nizza"}, "appellation": {"it": "Nizza DOCG", "en": "Nizza DOCG"},
+     "grape": {"it": "Barbera 100%", "en": "100% Barbera"}, "year": "2020", "abv": "14,5%",
+     "formats": "0,75 l · 1,5 l", "price": "", "datasheet": "",
+     "notes": {"it": "Da vigne vecchie, affinato in botte grande. Profondo, speziato, con un lungo finale.", "en": "From old vines, aged in large oak. Deep, spicy, with a long finish."},
+     "pairing": {"it": "Brasati, selvaggina, formaggi stagionati", "en": "Braised meats, game, aged cheeses"}},
+    {"id": "grignolino", "group": "rossi", "type": "rose", "featured": true,
+     "name": {"it": "Grignolino", "en": "Grignolino"}, "appellation": {"it": "Grignolino d'Asti DOC", "en": "Grignolino d'Asti DOC"},
+     "grape": {"it": "Grignolino 100%", "en": "100% Grignolino"}, "year": "2023", "abv": "13%",
+     "formats": "0,75 l", "price": "", "datasheet": "",
+     "notes": {"it": "Rosso chiaro, leggero e speziato. Si serve appena fresco.", "en": "Pale red, light and peppery. Serve lightly chilled."},
+     "pairing": {"it": "Vitello tonnato, antipasti, pollo", "en": "Vitello tonnato, starters, chicken"}},
+    {"id": "monferrato-bianco", "group": "bianchi", "type": "white",
+     "name": {"it": "Bianco del Monferrato", "en": "Monferrato White"}, "appellation": {"it": "Monferrato Bianco DOC", "en": "Monferrato Bianco DOC"},
+     "grape": {"it": "[[vitigno]]", "en": "[[grape]]"}, "year": "2023", "abv": "12,5%",
+     "formats": "0,75 l", "price": "", "datasheet": "",
+     "notes": {"it": "Fresco, floreale, con una nota di mandorla in chiusura.", "en": "Fresh, floral, with a note of almond on the finish."},
+     "pairing": {"it": "Pesce di lago, verdure, risotti", "en": "Lake fish, vegetables, risottos"}},
+    {"id": "moscato", "group": "dolci", "type": "sweet", "featured": true,
+     "name": {"it": "Moscato d'Asti", "en": "Moscato d'Asti"}, "appellation": {"it": "Moscato d'Asti DOCG", "en": "Moscato d'Asti DOCG"},
+     "grape": {"it": "Moscato bianco 100%", "en": "100% Moscato Bianco"}, "year": "2023", "abv": "5%",
+     "formats": "0,75 l", "price": "", "datasheet": "",
+     "notes": {"it": "Leggermente frizzante, profumato, con poco alcol. Da fine pasto o con la frutta.", "en": "Lightly sparkling, aromatic, low in alcohol. For the end of a meal or with fruit."},
+     "pairing": {"it": "Dolci da forno, frutta, nocciole", "en": "Baked sweets, fruit, hazelnuts"}}
+  ],
+
+  "pages": {
+    "wines": {
+      "title": {"it": "I vini", "en": "The wines"},
+      "lead": {"it": "Poche etichette, fatte con le uve delle nostre vigne. Se vuoi acquistare, scrivici o passa in cantina.", "en": "A few labels, made with grapes from our own vineyards. To buy, write to us or call at the winery."},
+      "groups": [
+        {"id": "rossi", "title": {"it": "Rossi", "en": "Reds"}},
+        {"id": "bianchi", "title": {"it": "Bianchi", "en": "Whites"}},
+        {"id": "dolci", "title": {"it": "Dolci e frizzanti", "en": "Sweet & sparkling"}}
+      ],
+      "cta_title": {"it": "Vuoi assaggiarli?", "en": "Want to taste them?"},
+      "cta_text": {"it": "Prenota una visita o chiedici un assortimento.", "en": "Book a visit or ask us for a mixed case."}
+    },
+    "winery": {
+      "title": {"it": "La cantina", "en": "The winery"},
+      "lead": {"it": "Poche vigne, lavorate con cura, e una cantina dove ogni cosa ha il suo posto.", "en": "A few vineyards, carefully tended, and a cellar where everything has its place."},
+      "sections": [
+        {"title": {"it": "Le vigne", "en": "The vineyards"},
+         "text": [{"it": "[[Descrivi in poche righe dove sono le vigne, l'età delle viti, l'esposizione e il suolo.]]", "en": "[[Describe in a few lines where the vineyards are, the age of the vines, the exposure and the soil.]]"}],
+         "image": "ph:hills:61", "alt": {"it": "Le vigne", "en": "The vineyards"}},
+        {"title": {"it": "In cantina", "en": "In the cellar"},
+         "text": [{"it": "[[Come lavorate: fermentazione, affinamento, botti. Poche parole, concrete.]]", "en": "[[How you work: fermentation, ageing, barrels. A few concrete words.]]"}],
+         "image": "ph:hills:62", "alt": {"it": "La cantina", "en": "The cellar"}},
+        {"title": {"it": "Chi siamo", "en": "Who we are"},
+         "text": [{"it": "[[Nomi, ruoli, una frase di storia di famiglia.]]", "en": "[[Names, roles, one line of family history.]]"}],
+         "image": "ph:hills:63", "alt": {"it": "La famiglia", "en": "The family"}}
+      ],
+      "numbers": {
+        "title": {"it": "In numeri", "en": "In figures"},
+        "items": [
+          {"label": {"it": "Vigne", "en": "Vineyards"}, "value": {"it": "[[12]] ettari", "en": "[[12]] hectares"}},
+          {"label": {"it": "Bottiglie all'anno", "en": "Bottles a year"}, "value": {"it": "[[50.000]]", "en": "[[50,000]]"}},
+          {"label": {"it": "Altitudine", "en": "Altitude"}, "value": {"it": "[[200–300]] m s.l.m.", "en": "[[200–300]] m a.s.l."}},
+          {"label": {"it": "Conduzione", "en": "Farming"}, "value": {"it": "[[Biologica / convenzionale]]", "en": "[[Organic / conventional]]"}}
+        ]
+      },
+      "cta_title": {"it": "Vieni a vedere le vigne", "en": "Come and see the vineyards"}
+    },
+    "visits": {
+      "title": {"it": "Visite e degustazioni", "en": "Visits & tastings"},
+      "lead": {"it": "Su prenotazione, anche per gruppi piccoli. Scrivici il giorno e il numero di persone.", "en": "By appointment, small groups welcome. Send us the day and the number of people."},
+      "options": [
+        {"title": {"it": "Degustazione base", "en": "Classic tasting"}, "duration": {"it": "45 minuti", "en": "45 minutes"}, "includes": {"it": "3 vini", "en": "3 wines"},
+         "text": {"it": "Si assaggiano tre vini al banco, con un po' di salumi e formaggi.", "en": "Three wines at the bar, with some cured meats and cheeses."}, "price": "€ [[15]]"},
+        {"title": {"it": "Visita e degustazione", "en": "Visit & tasting"}, "duration": {"it": "1 ora e mezza", "en": "1.5 hours"}, "includes": {"it": "visita + 5 vini", "en": "visit + 5 wines"},
+         "text": {"it": "Visita della cantina e delle vigne vicine, poi degustazione di cinque vini.", "en": "Tour of the cellar and nearby vineyards, then a tasting of five wines."}, "price": "€ [[25]]"},
+        {"title": {"it": "Pranzo in vigna", "en": "Lunch among the vines"}, "duration": {"it": "3 ore", "en": "3 hours"}, "includes": {"it": "visita + pranzo + vini", "en": "visit + lunch + wines"},
+         "text": {"it": "Su richiesta, da maggio a settembre, per gruppi da [[8]] persone.", "en": "On request, May to September, for groups of [[8]] or more."}, "price": "€ [[55]]"}
+      ],
+      "info": {
+        "title": {"it": "Informazioni utili", "en": "Practical information"},
+        "items": [
+          {"label": {"it": "Prenotazione", "en": "Booking"}, "value": {"it": "Consigliata, entro il giorno prima", "en": "Recommended, by the day before"}},
+          {"label": {"it": "Lingue", "en": "Languages"}, "value": {"it": "Italiano, English", "en": "Italian, English"}},
+          {"label": {"it": "Gruppi", "en": "Groups"}, "value": {"it": "Fino a [[15]] persone", "en": "Up to [[15]] people"}},
+          {"label": {"it": "Accessibilità", "en": "Accessibility"}, "value": {"it": "[[Sala degustazione al piano terra, accessibile]]", "en": "[[Tasting room on the ground floor, accessible]]"}},
+          {"label": {"it": "Animali", "en": "Pets"}, "value": {"it": "[[Ammessi]]", "en": "[[Welcome]]"}},
+          {"label": {"it": "Acquisto", "en": "Buying"}, "value": {"it": "Vendita diretta in cantina, spedizioni su richiesta", "en": "Direct sales at the winery, shipping on request"}}
+        ]
+      },
+      "cta_title": {"it": "Scegli un giorno", "en": "Pick a day"}
+    },
+    "contact": {
+      "title": {"it": "Contatti", "en": "Contact"},
+      "lead": {"it": "Per visite, ordini e informazioni: scrivici su WhatsApp o chiamaci.", "en": "For visits, orders and information: write to us on WhatsApp or give us a call."},
+      "directions": {
+        "title": {"it": "Come arrivare", "en": "Getting here"},
+        "text": [
+          {"it": "**In auto.** Da Nizza Monferrato seguire [[indicazioni stradali]]. Parcheggio davanti alla cantina.", "en": "**By car.** From Nizza Monferrato follow [[directions]]. Parking in front of the winery."},
+          {"it": "**Con un autista.** Possiamo consigliarti chi contattare per transfer e tour in zona.", "en": "**With a driver.** We can suggest who to contact for transfers and tours in the area."}
+        ]
+      }
+    },
+    "privacy": {
+      "title": {"it": "Privacy", "en": "Privacy"},
+      "updated": {"it": "[[data]]", "en": "[[date]]"},
+      "sections": [
+        {"title": {"it": "Titolare del trattamento", "en": "Data controller"},
+         "text": [{"it": "[[Ragione sociale]], [[indirizzo]], P.IVA [[numero]]. Contatto: [[email]].", "en": "[[Company name]], [[address]], VAT no. [[number]]. Contact: [[email]]."}]},
+        {"title": {"it": "Cosa raccogliamo", "en": "What we collect"},
+         "text": [
+           {"it": "Questo sito non usa cookie e non utilizza strumenti di tracciamento pubblicitario. [[Se attivi GoatCounter: raccogliamo statistiche di visita aggregate e anonime, senza cookie.]]", "en": "This site does not use cookies or advertising trackers. [[If GoatCounter is on: we collect aggregated, anonymous visit statistics, without cookies.]]"},
+           {"it": "Se ci contatti per telefono, WhatsApp o email, usiamo i dati che ci invii (nome, recapito, giorno della visita) solo per risponderti e gestire la prenotazione o l'ordine, e li conserviamo per il tempo necessario agli obblighi di legge.", "en": "If you contact us by phone, WhatsApp or email, we use the details you send (name, contact, visit day) only to reply and manage your booking or order, and keep them for as long as the law requires."}
+         ]},
+        {"title": {"it": "Servizi esterni", "en": "External services"},
+         "text": [{"it": "I link a WhatsApp, Instagram e alle mappe portano a siti di terzi, che hanno le proprie informative. Il sito è ospitato su [[servizio di hosting]].", "en": "Links to WhatsApp, Instagram and maps lead to third-party sites with their own policies. The site is hosted on [[hosting provider]]."}]},
+        {"title": {"it": "I tuoi diritti", "en": "Your rights"},
+         "text": [{"it": "Puoi chiedere accesso, rettifica o cancellazione dei tuoi dati scrivendo a [[email]]. Puoi anche rivolgerti al Garante per la protezione dei dati personali.", "en": "You can ask for access, correction or deletion of your data by writing to [[email]]. You may also contact your data protection authority."}]}
+      ]
+    }
+  }
+}

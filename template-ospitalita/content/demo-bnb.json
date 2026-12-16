@@ -1,0 +1,210 @@
+{
+  "variant": "bnb",
+  "site": {
+    "name": "Casa Esempio",
+    "url": "https://www.casaesempio.it/",
+    "languages": ["it", "en"],
+    "tagline": {"it": "B&B tra le colline di Nizza Monferrato", "en": "Bed & breakfast in the hills of Nizza Monferrato"},
+    "description": {
+      "it": "Quattro camere in una casa di campagna a pochi minuti da Nizza Monferrato, tra vigne e boschi. Colazione con prodotti locali e parcheggio gratuito.",
+      "en": "Four rooms in a country house a few minutes from Nizza Monferrato, among vineyards and woods. Breakfast with local products and free parking."
+    },
+    "og_image": ""
+  },
+  "contact": {
+    "phone": "+39 000 000 0000",
+    "whatsapp": "390000000000",
+    "email": "info@casaesempio.it",
+    "address": {"street": "Strada Esempio 1", "zip": "14049", "city": "Nizza Monferrato", "province": "AT"},
+    "geo": {"lat": 44.7736, "lng": 8.3636},
+    "maps_url": "",
+    "map_embed": false,
+    "instagram": "https://www.instagram.com/casaesempio/",
+    "facebook": ""
+  },
+  "legal": {"company": "Casa Esempio di [[Nome Cognome]]", "vat": "[[00000000000]]", "cin": "[[IT005xxxxxxxxx]]", "rea": ""},
+  "stay": {"checkin": "15:00", "checkout": "10:30"},
+  "booking": {
+    "mode": "whatsapp",
+    "url": "",
+    "message": {
+      "it": "Buongiorno, vorrei sapere se avete disponibilità {subject}. Date: dal … al … Ospiti: …",
+      "en": "Hello, I'd like to know if you have availability {subject}. Dates: from … to … Guests: …"
+    }
+  },
+  "analytics": {"goatcounter": ""},
+  "credit": {"text": {"it": "Sito di [[Il tuo nome]]", "en": "Website by [[Your name]]"}, "url": "https://rofobea.com"},
+  "theme": {"vars": {}},
+
+  "home": {
+    "hero": {
+      "title": {"it": "Dormire tra le vigne, a cinque minuti da Nizza", "en": "Sleep among the vineyards, five minutes from Nizza"},
+      "lead": {
+        "it": "Quattro camere in una casa di campagna sulle colline del Monferrato. Colazione con prodotti del territorio, silenzio la sera, e tutto il resto a pochi minuti d'auto.",
+        "en": "Four rooms in a country house in the Monferrato hills. Breakfast with local products, quiet evenings, and everything else a short drive away."
+      },
+      "image": "ph:hills:3",
+      "alt": {"it": "Le colline del Monferrato viste dalla casa", "en": "The Monferrato hills seen from the house"},
+      "secondary_label": {"it": "Vedi le camere", "en": "See the rooms"},
+      "secondary_page": "rooms"
+    },
+    "facts": [
+      {"it": "4 camere", "en": "4 rooms"},
+      {"it": "Colazione inclusa", "en": "Breakfast included"},
+      {"it": "Parcheggio gratuito", "en": "Free parking"},
+      {"it": "5 minuti da Nizza Monferrato", "en": "5 minutes from Nizza Monferrato"}
+    ],
+    "intro": {
+      "title": {"it": "Una casa di campagna, aperta agli ospiti", "en": "A country house, open to guests"},
+      "text": [
+        {"it": "Siamo [[Nome e Nome]]. La casa è di famiglia: l'abbiamo sistemata con calma, tenendo i pavimenti originali e le finestre ad arco che guardano le vigne.", "en": "We are [[Name and Name]]. The house has been in the family for years: we restored it slowly, keeping the original floors and the arched windows that look out over the vines."},
+        {"it": "Qui si viene per camminare, per andare in cantina, per mangiare bene e per dormire. Al resto pensiamo noi: consigli, prenotazioni di ristoranti e visite, qualche chilometro in bici.", "en": "People come here to walk, to visit wineries, to eat well and to sleep. We take care of the rest: recommendations, restaurant and winery bookings, a few kilometres by bike."}
+      ],
+      "image": "ph:hills:5",
+      "alt": {"it": "La casa e il giardino", "en": "The house and the garden"}
+    },
+    "rooms_title": {"it": "Le camere", "en": "The rooms"},
+    "feature": {
+      "title": {"it": "La colazione si fa con calma", "en": "Breakfast is unhurried"},
+      "text": [
+        {"it": "Pane e torte fatte in casa, marmellate, uova di un vicino, salumi e formaggi del Monferrato. Se vuoi, in giardino.", "en": "Home-made bread and cakes, jams, eggs from a neighbour, local cured meats and cheeses. In the garden, if you like."}
+      ],
+      "link_label": {"it": "Colazione e servizi", "en": "Breakfast & services"},
+      "image": "ph:hills:8",
+      "alt": {"it": "Il tavolo della colazione", "en": "The breakfast table"}
+    },
+    "around_title": {"it": "Il Monferrato a portata di mano", "en": "Monferrato within reach"},
+    "around_text": {"it": "Cantine, borghi e le Langhe a un'ora: ecco cosa c'è intorno e quanto ci vuole.", "en": "Wineries, villages and the Langhe an hour away: what's nearby and how long it takes."},
+    "around_link": {"it": "Tutti i dintorni", "en": "All the surroundings"},
+    "cta_title": {"it": "Scrivici le date che hai in mente", "en": "Tell us the dates you have in mind"},
+    "cta_text": {"it": "Rispondiamo di solito entro poche ore.", "en": "We usually reply within a few hours."}
+  },
+
+  "rooms": [
+    {
+      "id": "barbera", "name": {"it": "Camera Barbera", "en": "Barbera room"},
+      "guests": 2, "size": 22, "beds": {"it": "letto matrimoniale", "en": "double bed"}, "price_from": 95,
+      "summary": {"it": "La più luminosa: finestra ad arco sulla vigna e bagno con doccia grande.", "en": "The brightest: an arched window onto the vineyard and a bathroom with a large shower."},
+      "text": [{"it": "Al primo piano, con vista sulle vigne. Letto matrimoniale (o due letti singoli su richiesta), scrivania e un piccolo salotto vicino alla finestra.", "en": "On the first floor, with a view over the vines. Double bed (or two single beds on request), a desk and a small seating corner by the window."}],
+      "amenities": [{"it": "Aria condizionata", "en": "Air conditioning"}, {"it": "Wi-Fi", "en": "Wi-Fi"}, {"it": "Bagno privato", "en": "Private bathroom"}, {"it": "Asciugacapelli", "en": "Hairdryer"}, {"it": "Zanzariere", "en": "Mosquito screens"}, {"it": "Bollitore e tè", "en": "Kettle and tea"}],
+      "images": ["ph:window:11", "ph:hills:12", "ph:hills:13"],
+      "alt": {"it": "Camera Barbera", "en": "Barbera room"}
+    },
+    {
+      "id": "moscato", "name": {"it": "Camera Moscato", "en": "Moscato room"},
+      "guests": 3, "size": 28, "beds": {"it": "matrimoniale + singolo", "en": "double + single bed"}, "price_from": 120,
+      "summary": {"it": "Adatta a tre persone o a una famiglia, con accesso diretto al giardino.", "en": "Suits three guests or a family, with direct access to the garden."},
+      "text": [{"it": "Al piano terra, con porta-finestra sul giardino. Un letto matrimoniale e un letto singolo, spazio per un lettino su richiesta.", "en": "On the ground floor, with a glazed door onto the garden. A double bed and a single bed, room for a cot on request."}],
+      "amenities": [{"it": "Aria condizionata", "en": "Air conditioning"}, {"it": "Wi-Fi", "en": "Wi-Fi"}, {"it": "Bagno privato", "en": "Private bathroom"}, {"it": "Accesso al giardino", "en": "Garden access"}, {"it": "Lettino su richiesta", "en": "Cot on request"}],
+      "images": ["ph:window:21", "ph:hills:22", "ph:hills:23"],
+      "alt": {"it": "Camera Moscato", "en": "Moscato room"}
+    },
+    {
+      "id": "grignolino", "name": {"it": "Camera Grignolino", "en": "Grignolino room"},
+      "guests": 2, "size": 20, "beds": {"it": "letto matrimoniale", "en": "double bed"}, "price_from": 90,
+      "summary": {"it": "Raccolta e tranquilla, sul lato del bosco.", "en": "Snug and quiet, on the woodland side."},
+      "text": [{"it": "Più piccola ma con un bel soffitto a volta. Si affaccia sul lato del bosco: la mattina si sentono solo gli uccelli.", "en": "Smaller but with a lovely vaulted ceiling. It faces the woods: in the morning all you hear are birds."}],
+      "amenities": [{"it": "Aria condizionata", "en": "Air conditioning"}, {"it": "Wi-Fi", "en": "Wi-Fi"}, {"it": "Bagno privato", "en": "Private bathroom"}],
+      "images": ["ph:window:31", "ph:hills:32"],
+      "alt": {"it": "Camera Grignolino", "en": "Grignolino room"}
+    },
+    {
+      "id": "freisa", "name": {"it": "Camera Freisa", "en": "Freisa room"},
+      "guests": 4, "size": 36, "beds": {"it": "due camere comunicanti", "en": "two connecting rooms"}, "price_from": 160,
+      "summary": {"it": "Due ambienti comunicanti per quattro persone, con bagno doppio.", "en": "Two connecting rooms for four guests, with two bathrooms."},
+      "text": [{"it": "La soluzione per famiglie o amici: due camere con un ingresso in comune e due bagni.", "en": "The solution for families or friends: two bedrooms with a shared entrance and two bathrooms."}],
+      "amenities": [{"it": "Aria condizionata", "en": "Air conditioning"}, {"it": "Wi-Fi", "en": "Wi-Fi"}, {"it": "Due bagni privati", "en": "Two private bathrooms"}, {"it": "Terrazzino", "en": "Small terrace"}],
+      "images": ["ph:window:41", "ph:hills:42", "ph:hills:43"],
+      "alt": {"it": "Camera Freisa", "en": "Freisa room"}
+    }
+  ],
+
+  "around": [
+    {"name": {"it": "Nizza Monferrato", "en": "Nizza Monferrato"}, "distance": {"it": "5 min", "en": "5 min"},
+     "text": {"it": "Il paese: mercato, enoteche, ristoranti e la stazione. Tutto a piedi dal centro.", "en": "The town: market, wine bars, restaurants and the station. Everything within walking distance of the centre."}},
+    {"name": {"it": "Canelli e le cantine storiche", "en": "Canelli and the historic cellars"}, "distance": {"it": "15 min", "en": "15 min"},
+     "text": {"it": "Le grandi cantine di spumante e i loro sotterranei.", "en": "The big sparkling-wine houses and their underground cellars."}},
+    {"name": {"it": "Asti", "en": "Asti"}, "distance": {"it": "35 min", "en": "35 min"},
+     "text": {"it": "Centro storico, musei, mercato del sabato.", "en": "Historic centre, museums, Saturday market."}},
+    {"name": {"it": "Acqui Terme", "en": "Acqui Terme"}, "distance": {"it": "35 min", "en": "35 min"},
+     "text": {"it": "Le terme e il centro storico.", "en": "The thermal baths and the old town."}},
+    {"name": {"it": "Alba e le Langhe", "en": "Alba and the Langhe"}, "distance": {"it": "50 min", "en": "50 min"},
+     "text": {"it": "Vigneti e borghi del Barolo e del Barbaresco.", "en": "Vineyards and villages of Barolo and Barbaresco."}},
+    {"name": {"it": "Torino", "en": "Turin"}, "distance": {"it": "1 h 15", "en": "1 h 15"},
+     "text": {"it": "Musei, caffè, mercati. Una giornata ben spesa.", "en": "Museums, cafés, markets. A day well spent."}}
+  ],
+
+  "pages": {
+    "rooms": {
+      "title": {"it": "Le camere", "en": "The rooms"},
+      "lead": {"it": "Quattro camere, ognuna con bagno privato. Prezzi per camera a notte, colazione inclusa.", "en": "Four rooms, each with a private bathroom. Prices per room per night, breakfast included."},
+      "cta_title": {"it": "Quale camera fa per te?", "en": "Which room suits you?"}
+    },
+    "services": {
+      "title": {"it": "Colazione e servizi", "en": "Breakfast & services"},
+      "lead": {"it": "Quello che trovi in casa, e quello che puoi chiederci.", "en": "What you'll find in the house, and what you can ask us for."},
+      "breakfast": {
+        "title": {"it": "La colazione", "en": "Breakfast"},
+        "text": [
+          {"it": "Dalle 8 alle 10, in sala o in giardino. Dolce e salato: pane, torte e marmellate fatte da noi, yogurt, frutta, uova, salumi e formaggi di produttori vicini.", "en": "From 8 to 10, in the dining room or the garden. Sweet and savoury: bread, cakes and jams made by us, yoghurt, fruit, eggs, cured meats and cheeses from nearby producers."},
+          {"it": "Diteci in anticipo se avete intolleranze o seguite una dieta vegetariana o vegana.", "en": "Please tell us in advance about intolerances or a vegetarian or vegan diet."}
+        ],
+        "image": "ph:hills:51", "alt": {"it": "La colazione", "en": "Breakfast"}
+      },
+      "services_title": {"it": "Servizi", "en": "Services"},
+      "services": [
+        {"title": {"it": "Parcheggio", "en": "Parking"}, "text": {"it": "Gratuito, dentro la proprietà.", "en": "Free, inside the property."}},
+        {"title": {"it": "Giardino", "en": "Garden"}, "text": {"it": "Sedie, ombra e tavolino per l'aperitivo.", "en": "Chairs, shade and a little table for an aperitif."}},
+        {"title": {"it": "Biciclette", "en": "Bikes"}, "text": {"it": "Due bici a disposizione, su richiesta.", "en": "Two bikes available on request."}},
+        {"title": {"it": "Visite in cantina", "en": "Winery visits"}, "text": {"it": "Ti aiutiamo a prenotare presso produttori della zona.", "en": "We help you book at local producers."}},
+        {"title": {"it": "Ristoranti", "en": "Restaurants"}, "text": {"it": "Consigli e prenotazioni per cena.", "en": "Recommendations and dinner bookings."}},
+        {"title": {"it": "Wi-Fi", "en": "Wi-Fi"}, "text": {"it": "In tutta la casa.", "en": "Throughout the house."}}
+      ],
+      "house": {
+        "title": {"it": "Regole della casa", "en": "House information"},
+        "items": [
+          {"label": {"it": "Check-in", "en": "Check-in"}, "value": {"it": "dalle 15:00 alle 20:00 (altri orari su accordo)", "en": "from 3 pm to 8 pm (other times by arrangement)"}},
+          {"label": {"it": "Check-out", "en": "Check-out"}, "value": {"it": "entro le 10:30", "en": "by 10:30 am"}},
+          {"label": {"it": "Animali", "en": "Pets"}, "value": {"it": "Ammessi su richiesta", "en": "Welcome on request"}},
+          {"label": {"it": "Fumo", "en": "Smoking"}, "value": {"it": "Non si fuma all'interno", "en": "No smoking indoors"}},
+          {"label": {"it": "Cancellazione", "en": "Cancellation"}, "value": {"it": "Gratuita fino a [[7]] giorni prima dell'arrivo", "en": "Free up to [[7]] days before arrival"}},
+          {"label": {"it": "Imposta di soggiorno", "en": "Tourist tax"}, "value": {"it": "[[€ 1,50 a persona a notte, se prevista dal Comune]]", "en": "[[€ 1.50 per person per night, if applicable]]"}}
+        ]
+      },
+      "cta_title": {"it": "Hai una domanda?", "en": "Any questions?"}
+    },
+    "around": {
+      "title": {"it": "Dintorni", "en": "Around here"},
+      "lead": {"it": "Distanze in auto, indicative. Se ti serve un consiglio per la giornata, chiedi pure.", "en": "Driving times, approximate. If you'd like advice for the day, just ask."},
+      "cta_title": {"it": "Ti aiutiamo a organizzare i giorni", "en": "We'll help you plan your days"}
+    },
+    "contact": {
+      "title": {"it": "Contatti", "en": "Contact"},
+      "lead": {"it": "Il modo più veloce è WhatsApp: scrivici le date e il numero di persone.", "en": "The quickest way is WhatsApp: send us your dates and the number of guests."},
+      "directions": {
+        "title": {"it": "Come arrivare", "en": "Getting here"},
+        "text": [
+          {"it": "**In auto.** Da Nizza Monferrato seguire [[indicazioni stradali]]. C'è parcheggio gratuito in cortile.", "en": "**By car.** From Nizza Monferrato follow [[directions]]. Free parking in the courtyard."},
+          {"it": "**In treno.** La stazione di Nizza Monferrato è a [[x]] minuti: possiamo venirti a prendere, avvisaci l'orario.", "en": "**By train.** Nizza Monferrato station is [[x]] minutes away: we can pick you up, let us know your arrival time."}
+        ]
+      }
+    },
+    "privacy": {
+      "title": {"it": "Privacy", "en": "Privacy"},
+      "updated": {"it": "[[data]]", "en": "[[date]]"},
+      "sections": [
+        {"title": {"it": "Titolare del trattamento", "en": "Data controller"},
+         "text": [{"it": "[[Nome o ragione sociale]], [[indirizzo]], P.IVA [[numero]]. Contatto: [[email]].", "en": "[[Name or company name]], [[address]], VAT no. [[number]]. Contact: [[email]]."}]},
+        {"title": {"it": "Cosa raccogliamo", "en": "What we collect"},
+         "text": [
+           {"it": "Questo sito non usa cookie e non utilizza strumenti di tracciamento pubblicitario. [[Se attivi GoatCounter: raccogliamo statistiche di visita aggregate e anonime, senza cookie.]]", "en": "This site does not use cookies or advertising trackers. [[If GoatCounter is on: we collect aggregated, anonymous visit statistics, without cookies.]]"},
+           {"it": "Se ci contatti per telefono, WhatsApp o email, usiamo i dati che ci invii (nome, recapito, date) solo per risponderti e gestire la prenotazione, e li conserviamo per il tempo necessario agli obblighi di legge.", "en": "If you contact us by phone, WhatsApp or email, we use the details you send (name, contact, dates) only to reply and manage the booking, and keep them for as long as the law requires."}
+         ]},
+        {"title": {"it": "Servizi esterni", "en": "External services"},
+         "text": [{"it": "I link a WhatsApp, Instagram e alle mappe portano a siti di terzi, che hanno le proprie informative. Il sito è ospitato su [[servizio di hosting]].", "en": "Links to WhatsApp, Instagram and maps lead to third-party sites with their own policies. The site is hosted on [[hosting provider]]."}]},
+        {"title": {"it": "I tuoi diritti", "en": "Your rights"},
+         "text": [{"it": "Puoi chiedere accesso, rettifica o cancellazione dei tuoi dati scrivendo a [[email]]. Puoi anche rivolgerti al Garante per la protezione dei dati personali.", "en": "You can ask for access, correction or deletion of your data by writing to [[email]]. You may also contact your data protection authority."}]}
+      ]
+    }
+  }
+}
