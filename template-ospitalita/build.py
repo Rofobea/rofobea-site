@@ -126,6 +126,8 @@ ICON = {
     "chat": _ic('<path d="M4 5h16v11H9l-5 4z"/>'),
     "pin": _ic('<path d="M12 21s-6-5.6-6-11a6 6 0 0 1 12 0c0 5.4-6 11-6 11z"/><circle cx="12" cy="10" r="2"/>'),
     "arrow": _ic('<path d="M4 12h15M13 6l6 6-6 6"/>'),
+    "menu": _ic('<path d="M4 8h16M4 16h16"/>').replace('class="ic"', 'class="ic i-menu"'),
+    "close": _ic('<path d="M6 6l12 12M18 6L6 18"/>').replace('class="ic"', 'class="ic i-close"'),
     "mail": _ic('<path d="M3 6h18v12H3z"/><path d="M3 7l9 6 9-6"/>'),
 }
 
@@ -400,7 +402,7 @@ def room_meta(c, r):
 
 
 def facts_list(c, items):
-    return '<ul class="facts">' + "".join(f"<li>{c.Te(x)}</li>" for x in items) + "</ul>"
+    return '<ul class="facts" data-stagger>' + "".join(f"<li>{c.Te(x)}</li>" for x in items) + "</ul>"
 
 
 def hero(c, h, extra=""):
@@ -437,7 +439,7 @@ def page_home_bnb(c):
             f'<div class="txt"><h3><a href="{c.href("rooms", frag="#" + r["id"])}">{c.Te(r["name"])}</a></h3>'
             f'<p class="meta">{room_meta(c, r)}</p><p>{c.p(r["summary"])}</p>'
             f'<p class="price">{c.ui["from"]} <strong>€ {r["price_from"]}</strong> {c.ui["per_night"]}</p></div></article>')
-    out.append(sec(f'<h2>{c.Te(h["rooms_title"])}</h2><div class="rows">{"".join(rows)}</div>'
+    out.append(sec(f'<h2>{c.Te(h["rooms_title"])}</h2><div class="rows" data-stagger>{"".join(rows)}</div>'
                    f'<p class="more">{c.btn(c.ui["see_all_rooms"], c.href("rooms"), "ghost")}</p>', "rooms-sec"))
     f = h["feature"]
     out.append(f'<section class="sec panel"><div class="wrap"><div class="split rev"><div class="pic">{c.img(f.get("image"), f.get("alt"))}</div>'
@@ -447,7 +449,7 @@ def page_home_bnb(c):
     items = "".join(f'<li><span>{c.Te(a["name"])}</span><span class="dist">{c.Te(a["distance"])}</span></li>' for a in around)
     out.append(sec(f'<div class="split"><div class="txt"><h2>{c.Te(h["around_title"])}</h2><p>{c.p(h["around_text"])}</p>'
                    f'<p>{c.btn(c.T(h["around_link"]), c.href("around"), "ghost")}</p></div>'
-                   f'<ul class="dist-list">{items}</ul></div>'))
+                   f'<ul class="dist-list" data-stagger>{items}</ul></div>'))
     out.append(cta_band(c, h["cta_title"], h.get("cta_text", "")))
     return "".join(out)
 
@@ -477,7 +479,7 @@ def page_services(c):
     out.append(sec(f'<div class="split"><div class="pic">{c.img(b.get("image"), b.get("alt"))}</div>'
                    f'<div class="txt"><h2>{c.Te(b["title"])}</h2>{paragraphs(c, b["text"])}</div></div>'))
     sv = "".join(f'<li><h3>{c.Te(x["title"])}</h3><p>{c.p(x["text"])}</p></li>' for x in pg["services"])
-    out.append(sec(f'<h2>{c.Te(pg["services_title"])}</h2><ul class="svc">{sv}</ul>'))
+    out.append(sec(f'<h2>{c.Te(pg["services_title"])}</h2><ul class="svc" data-stagger>{sv}</ul>'))
     hr = pg["house"]
     kv = "".join(f'<div><dt>{c.Te(x["label"])}</dt><dd>{c.Te(x["value"])}</dd></div>' for x in hr["items"])
     out.append(f'<section class="sec panel"><div class="wrap"><h2>{c.Te(hr["title"])}</h2><dl class="kv">{kv}</dl></div></section>')
@@ -491,7 +493,7 @@ def page_around(c):
     pl = "".join(
         f'<li class="place"><div><h2>{c.Te(a["name"])}</h2><p>{c.p(a["text"])}</p></div><p class="dist">{c.Te(a["distance"])}</p></li>'
         for a in c.d["around"])
-    out.append(sec(f'<ul class="places">{pl}</ul>'))
+    out.append(sec(f'<ul class="places" data-stagger>{pl}</ul>'))
     out.append(cta_band(c, pg["cta_title"]))
     return "".join(out)
 
@@ -506,7 +508,7 @@ def page_home_cantina(c):
         f'<li><a href="{c.href("wines", frag="#" + w["id"])}"><span class="bt">{c.img("ph:bottle:" + w.get("type", "red"), None, sizes="8rem")}</span>'
         f'<span class="nm">{c.Te(w["name"])}</span><span class="ap">{c.Te(w["appellation"])}</span></a></li>'
         for w in picks)
-    out.append(sec(f'<h2>{c.Te(h["wines_title"])}</h2><ul class="shelf">{cards}</ul>'
+    out.append(sec(f'<h2>{c.Te(h["wines_title"])}</h2><ul class="shelf" data-stagger>{cards}</ul>'
                    f'<p class="more">{c.btn(c.ui["all_wines"], c.href("wines"), "ghost")}</p>'))
     i = h["story"]
     out.append(f'<section class="sec panel"><div class="wrap"><div class="split"><div class="pic">{c.img(i.get("image"), i.get("alt"))}</div>'
@@ -543,7 +545,7 @@ def page_wines(c):
                         f'<div class="wine-main"><h3>{c.Te(w["name"])}</h3><p class="ap">{c.Te(w["appellation"])}</p>'
                         f'<p>{c.p(w["notes"])}</p></div>'
                         f'<div class="wine-spec"><dl class="kv">{"".join(kv)}</dl>{price}{sheet}</div></article>')
-        out.append(sec(f'<h2>{c.Te(g["title"])}</h2><div class="wines">{"".join(rows)}</div>'))
+        out.append(sec(f'<h2>{c.Te(g["title"])}</h2><div class="wines" data-stagger>{"".join(rows)}</div>'))
     out.append(cta_band(c, pg["cta_title"], pg.get("cta_text", "")))
     return "".join(out)
 
@@ -569,7 +571,7 @@ def page_visits(c):
         opts.append(f'<li class="opt"><div><h2>{c.Te(o["title"])}</h2><p class="meta">{meta}</p><p>{c.p(o["text"])}</p>'
                     f'<p>{c.book_btn(c.T(o["title"]), "ghost")}</p></div>'
                     f'<p class="price"><strong>{c.Te(o["price"])}</strong><br><span>{c.ui["per_person"]}</span></p></li>')
-    out.append(sec(f'<ul class="opts">{"".join(opts)}</ul>'))
+    out.append(sec(f'<ul class="opts" data-stagger>{"".join(opts)}</ul>'))
     kv = "".join(f'<div><dt>{c.Te(x["label"])}</dt><dd>{c.Te(x["value"])}</dd></div>' for x in pg["info"]["items"])
     out.append(f'<section class="sec panel"><div class="wrap"><h2>{c.Te(pg["info"]["title"])}</h2><dl class="kv">{kv}</dl></div></section>')
     out.append(cta_band(c, pg["cta_title"]))
@@ -707,7 +709,7 @@ def shell(c, title, desc, body, v):
 <a class="skip" href="#main">{E(c.ui["skip"])}</a>
 <div class="top wrap">
   <a class="brand" href="{c.href("home")}">{E(site["name"])}</a>
-  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav">{E(c.ui["menu"])}</button>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav"><span class="swap">{ICON["menu"]}{ICON["close"]}</span><span>{E(c.ui["menu"])}</span></button>
   <nav id="nav" class="nav" aria-label="Menu">{nav}<span class="lang">{langsw}</span></nav>
 </div>
 <main id="main">{body}</main>
@@ -720,10 +722,7 @@ def shell(c, title, desc, body, v):
   <p class="fine">© {date.today().year} {company}</p>{credit}
 </div></footer>
 {quick}
-<script>
-(function(){{var b=document.querySelector('.nav-toggle'),n=document.getElementById('nav');if(!b)return;
-b.addEventListener('click',function(){{var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)}});}})();
-</script>
+<script src="{c.asset("assets/site.js")}?v={ver}" defer></script>
 {analytics}
 </body>
 </html>
@@ -751,8 +750,9 @@ def build(content_path, out, serve=False):
     (out / "assets" / "img").mkdir(parents=True)
     shutil.copytree(ROOT / "assets" / "fonts", out / "assets" / "fonts")
     shutil.copy(ROOT / "assets" / "site.css", out / "assets" / "site.css")
+    shutil.copy(ROOT / "assets" / "site.js", out / "assets" / "site.js")
     (out / "assets" / "theme.css").write_text(theme_css(s), encoding="utf-8")
-    ver = hashlib.md5((ROOT / "assets" / "site.css").read_bytes() + theme_css(s).encode()).hexdigest()[:8]
+    ver = hashlib.md5((ROOT / "assets" / "site.css").read_bytes() + (ROOT / "assets" / "site.js").read_bytes() + theme_css(s).encode()).hexdigest()[:8]
 
     urls = []
     for key, slugs, _ in s.pages:
