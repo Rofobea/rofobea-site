@@ -10,6 +10,7 @@ Nessuna foto, nessun cookie, nessun servizio esterno, nessuna libreria.
 - Fotografie: un mirino che colora il disegno, scatta e lascia le stampe.
 - Componete il vostro: interruttori che cambiano un sito in prova.
 - Pulsanti: su "Parliamone" sta posata un'upupa che vola fino ai contatti, "Scattate" è una macchina fotografica, "Piantate una vite" un annaffiatoio.
+- Progetti: per ora "Coming soon", con una lepre che insegue una farfalla; in un boschetto; toccandolo, la farfalla arriva lì.
 - Contatti: si pianta una vite dove si tocca; in fondo il nome, con le lettere che si ingrossano sotto il puntatore.
 
 Con "riduci movimento" attivo i disegni sono già completi e la pagina scorre in modo normale.

@@ -15,7 +15,7 @@
 <a class="salta" href="#servizi">Vai ai servizi</a>
 <header>
   <a class="nome" href="index.html">Terzo Filare Studio</a>
-  <nav aria-label="Principale"><a href="cosa-facciamo.html" aria-current="page">Cosa facciamo</a><a href="index.html#contatti">Contatti</a></nav>
+  <nav aria-label="Principale"><a href="cosa-facciamo.html" aria-current="page">Cosa facciamo</a><a href="index.html#progetti">Progetti</a><a href="index.html#contatti">Contatti</a></nav>
 </header>
 <main>
 <section class="apertura">
@@ -64,6 +64,18 @@
   <footer><p>Terzo Filare Studio, siti web e fotografie nel Monferrato</p><p class="biscotti">Qui niente cookie, solo uva.</p><p>P. IVA <span class="manca">da inserire</span></p></footer>
 </section>
 </main>
+<script>
+// Il menu segue chi scorre, e sottolinea la parte in cui si è
+(function () {
+  var voci = [].map.call(document.querySelectorAll('nav a[href^="#"]'), function (a) { return [a, document.querySelector(a.hash)]; });
+  function segui() {
+    document.documentElement.classList.toggle('giu', scrollY > 40); var qui = null;
+    voci.forEach(function (v) { if (v[1].getBoundingClientRect().top < innerHeight * .4) qui = v[0]; });
+    voci.forEach(function (v) { if (v[0] === qui) v[0].setAttribute('aria-current', 'true'); else v[0].removeAttribute('aria-current'); });
+  }
+  addEventListener('scroll', segui, { passive: true }); segui();
+})();
+</script>
 <script>
 // I disegni spuntano dalla terra quando arrivano sullo schermo
 (function () {

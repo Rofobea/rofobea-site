@@ -1096,7 +1096,7 @@ var largo = aColori.tela.clientWidth, x = m.x + via;
         bordo(tel, .3, fermo, function () { return p > .5; })];
       var lista = anno.pali.map(function (z, k) { return { o: z[0], p: palo_(k) }; }).concat([].map.call(hh, function (h, i) { return { o: h.parentNode.offsetLeft + h.offsetLeft + 60, p: lettera(h, [8, 7, 6, 1][i]) }; })).sort(function (a, b) { return a.o - b.o; });
       lista.forEach(function (z) { posti_.push(z.p); });
-      posti_.push(lettera(id('titolo-foto'), 3), bordo(provini[1], .55, provini[1].parentNode), bordo(id('scatta').querySelector('span'), .85, id('scatta').parentNode), lettera(document.querySelector('.componi h2'), 11), bordo(leve[1], .4, leve[1].parentNode), bordo(finto, .62, finto.parentNode), lettera(document.querySelector('.contatti h2'), 9));
+      posti_.push(lettera(id('titolo-foto'), 3), bordo(provini[1], .55, provini[1].parentNode), bordo(id('scatta').querySelector('span'), .85, id('scatta').parentNode), lettera(document.querySelector('.componi h2'), 11), bordo(leve[1], .4, leve[1].parentNode), bordo(finto, .62, finto.parentNode), lettera(document.querySelector('.progetti h2'), 6), lettera(document.querySelector('.contatti h2'), 9));
       posti_.push({ casa: prato, dove: function () { var r = arr.getBoundingClientRect(), a = arrivo.getBoundingClientRect(); return [a.left + a.width / 2, a.bottom - a.width * .165]; }, m: function () { return arrivo.getBoundingClientRect().width; } }); ultimoPosto = posti_.length - 1;
       posti_.push(lettera(document.querySelectorAll('.insegna span')[7], 0));
       if (stato === 'posa') attacca(Math.min(qui, ultimoPosto));
@@ -1205,9 +1205,67 @@ var largo = aColori.tela.clientWidth, x = m.x + via;
     return true;
   }
 
+  // 5. I progetti, per ora: la lepre insegue una farfalla. Non la prende mai
+  var inseguimento = (function () {
+    var prato_ = document.querySelector('.pascolo'), lettere = [].slice.call(prato_.querySelectorAll('.lettere span')), NS = 'http://www.w3.org/2000/svg';
+    var terreno = document.createElementNS(NS, 'svg'); terreno.setAttribute('class', 'terreno'); terreno.setAttribute('aria-hidden', 'true'); prato_.insertBefore(terreno, prato_.firstChild); var primo = terreno.cloneNode(); primo.setAttribute('class', 'terreno primo'); prato_.appendChild(primo);
+    var L = new Bestia('lepre', prato_), F = document.createElementNS(NS, 'svg'); F.setAttribute('class', 'farfalla'); F.setAttribute('viewBox', '-40 -36 80 72'); F.setAttribute('aria-hidden', 'true');
+    var ala = tr('M2 -2C6 -26 24 -36 34 -26C42 -16 32 0 4 2Z', '#f08a7e') + tr('M3 2C22 0 32 10 27 20C21 30 7 22 2 6Z', '#fbeae4') + cerchio(25, -18, 5, '#fbeae4', 'stroke="none"') + cerchio(19, 13, 3.4, '#f08a7e', 'stroke="none"');
+    F.innerHTML = '<g class="ala">' + ala + '</g><g class="ala">' + ala + '</g>' + tr('M-3 -13Q-6 -25 -13 -26M3 -13Q6 -25 13 -26') + '<ellipse cx="0" cy="5" rx="5" ry="13" fill="#7b4a38"/>' + cerchio(0, -9, 8, '#cfa07c') + occhio(-3, -9.5, 1.7) + occhio(3, -9.5, 1.7) + tr('M-2 -5.500Q0 -3.500 2 -5.500', '', 'stroke-width="1.4"');
+    prato_.appendChild(F);
+    var ali = F.querySelectorAll('.ala'), W = 0, H = 0, terra = 0, f = 0, vista = false, raf = 0, prima = 0, t = 0;
+    var x = 0, y = 0, vx = 0, vy = 0, meta = [0, 0], lato = 1, sosta = 0, salto = -1, riposo = 0, balzo = [];
+    // il boschetto: betulle dietro la scritta, querce e abeti ai lati, felci e funghi davanti
+    function nuvola(cx, cy, rx, ry, n, col) { var d = '', k, a, p, o; for (k = 0; k <= n; k++) { a = k / n * 6.2832 - 1.5; p = [cx + rx * Math.cos(a), cy + ry * Math.sin(a)]; if (!k) d = 'M' + p; else { var g_ = Math.hypot(p[0] - o[0], p[1] - o[1]) * .56; d += 'A' + g_ + ' ' + g_ + ' 0 0 1 ' + p; } o = p; } return tr(d + 'Z', col); }
+    function viso(cx, cy, g) { return occhio(cx - 9 * g, cy, 2.7 * g) + occhio(cx + 9 * g, cy, 2.7 * g) + tr('M' + (cx - 3.5 * g) + ' ' + (cy + 4 * g) + 'q' + 3.5 * g + ' ' + 4 * g + ' ' + 7 * g + ' 0') + [-1, 1].map(function (s) { return '<ellipse cx="' + (cx + s * 16 * g) + '" cy="' + (cy + 5 * g) + '" rx="' + 4 * g + '" ry="' + 2.6 * g + '" fill="#f08a7e" stroke="none" opacity=".8"/>'; }).join(''); }
+    function fusto(cx, base, l, a, col) { return tr('M' + (cx - l * .5) + ' ' + (base - a) + 'C' + [cx - l * .4, base - a * .4, cx - l * .5, base - a * .15, cx - l, base].join(' ') + 'H' + (cx + l) + 'C' + [cx + l * .5, base - a * .15, cx + l * .4, base - a * .4, cx + l * .5, base - a].join(' ') + 'Z', col); }
+    function betulla(cx, base, a, col, faccia_) { var l = a * .055, s = fusto(cx, base, l, a * .7, '#f7fbf9'), k; for (k = 0; k < 6; k++) s += tr('M' + (cx + (k % 2 ? l * .42 : -l * .42)) + ' ' + (base - a * (.08 + k * .075)) + 'h' + (k % 2 ? -l * .5 : l * .5)); return s + nuvola(cx, base - a * .74, a * .17, a * .24, 9, col) + (faccia_ ? viso(cx, base - a * .72, a / 230) : ''); }
+    function quercia(cx, base, a, col, faccia_) { return fusto(cx, base, a * .085, a * .55, '#a97a5b') + nuvola(cx, base - a * .68, a * .3, a * .25, 9, col) + (faccia_ ? viso(cx, base - a * .66, a / 190) : ''); }
+    function abete(cx, base, a, col) { var s = fusto(cx, base, a * .045, a * .3, '#a97a5b'); [[.16, .27, .4], [.38, .22, .36], [.6, .16, .38]].forEach(function (z) { var y0 = base - a * z[0], l = a * z[1]; s += tr('M' + cx + ' ' + (y0 - a * z[2]) + 'C' + [cx + l * .3, y0 - a * z[2] * .5, cx + l * .7, y0 - a * .1, cx + l, y0].join(' ') + 'Q' + cx + ' ' + (y0 + a * .07) + ' ' + (cx - l) + ' ' + y0 + 'C' + [cx - l * .7, y0 - a * .1, cx - l * .3, y0 - a * z[2] * .5, cx, y0 - a * z[2]].join(' ') + 'Z', col); }); return s; }
+    function fungo(cx, base, g) { return tr('M' + (cx - 5 * g) + ' ' + base + 'Q' + (cx - 3 * g) + ' ' + (base - 12 * g) + ' ' + (cx - 5 * g) + ' ' + (base - 16 * g) + 'H' + (cx + 5 * g) + 'Q' + (cx + 3 * g) + ' ' + (base - 12 * g) + ' ' + (cx + 5 * g) + ' ' + base + 'Z', '#f7fbf9') + tr('M' + (cx - 15 * g) + ' ' + (base - 15 * g) + 'C' + [cx - 14 * g, base - 38 * g, cx + 14 * g, base - 38 * g, cx + 15 * g, base - 15 * g].join(' ') + 'Q' + cx + ' ' + (base - 10 * g) + ' ' + (cx - 15 * g) + ' ' + (base - 15 * g) + 'Z', '#d9694f') + [[-6, -22, 2.6], [5, -26, 3], [8, -18, 2]].map(function (z) { return cerchio(cx + z[0] * g, base + z[1] * g, z[2] * g, '#f7fbf9', 'stroke="none"'); }).join(''); }
+    function felce(cx, base, a, giro) { var s = '', k; for (k = -2; k <= 2; k++) { var an = (k * 27 + giro) / 57.3, ex = cx + Math.sin(an) * a, ey = base - Math.cos(an) * a * .9; s += tr('M' + cx + ' ' + base + 'Q' + (cx + Math.sin(an) * a * .25) + ' ' + (base - a * .7) + ' ' + ex + ' ' + ey + 'Q' + (cx + Math.sin(an) * a * .75) + ' ' + (base - a * .35) + ' ' + cx + ' ' + base + 'Z', k % 2 ? '#6fa55d' : '#86bb70'); } return s; }
+    function altrove() { lato = -lato; meta = [W * (.5 + lato * (.2 + Math.random() * .22)), H * (.16 + Math.random() * .3)]; sosta = 0; }
+    function suolo(px) { return terra - Math.sin(Math.max(0, Math.min(1, px / W)) * 3.1416) * H * .035; }
+    function mostra(batte) {
+      var a = calmo ? .85 : .28 + .72 * Math.abs(Math.sin(t * 13)); ali[0].setAttribute('transform', 'scale(' + a + ' 1)'); ali[1].setAttribute('transform', 'scale(' + -a + ' 1)');
+      F.style.transform = 'translate(' + (x - f / 2) + 'px,' + (y - f * .45 + (batte ? Math.sin(t * 6) * f * .1 : 0)) + 'px) rotate(' + Math.max(-28, Math.min(28, vx / W * 45)) + 'deg)';
+    }
+    function giro_(ora) {
+      raf = 0; var dt = prima ? Math.min(.04, (ora - prima) / 1000) : .016; prima = ora; t += dt;
+      // la farfalla: va verso la meta ondeggiando, poi aspetta lì
+      var dx = meta[0] - x, dy = meta[1] - y, d = Math.hypot(dx, dy) || 1, vmax = W * (W < 720 ? .62 : .42), k = Math.min(1, d / (W * .16));
+      vx += (dx / d * vmax * k + Math.sin(t * 2.3) * W * .05 - vx) * Math.min(1, dt * 2.6); vy += (dy / d * vmax * k + Math.cos(t * 3.1) * H * .12 - vy) * Math.min(1, dt * 2.6); x += vx * dt; y += vy * dt;
+      if (d < W * .07) sosta += dt; if (sosta > 5) altrove();
+      // la lepre: corre finché le è sotto, poi si siede, poi salta
+      var m = L.largo, lx = x - L.x, corri = salto < 0 && Math.abs(lx) > (L.v ? m * .16 : m * .5), su = 0;
+      if (salto >= 0) { salto += dt / .62; su = Math.max(0, 4 * salto * (1 - salto)) * H * .3; if (salto >= 1) { salto = -1; riposo = .5; L.v = 0; L.molla(); } }
+      else if (corri) { L.v += (Math.sign(lx) * Math.min(W * (W < 720 ? .85 : .5), Math.abs(lx) * 2.6 + m * .5) - L.v) * Math.min(1, dt * 5); riposo = .55; }
+      else { if (L.v) { L.v = 0; L.molla(); } riposo -= dt; if (riposo < 0 && Math.abs(vx) < W * .12) { salto = 0; L.v = (Math.sign(lx) || L.verso) * m * .35; setTimeout(altrove, 230); } }
+      L.x = Math.max(m * .45, Math.min(W - m * .45, L.x + L.v * dt)); L.muovi(dt, suolo(L.x) - su, salto < 0 && !corri);
+      if (su < 4 && Math.abs(L.v) > 20) lettere.forEach(function (s, i) { var c = s.offsetLeft + s.offsetWidth / 2 + s.offsetParent.offsetLeft; if (Math.abs(c - L.x) < m * .2 && t - (balzo[i] || -9) > 1.1) { balzo[i] = t; s.animate([{ transform: 'none' }, { transform: 'translateY(-.17em) rotate(' + (L.v > 0 ? 7 : -7) + 'deg)', offset: .35 }, { transform: 'scale(1.05,.93)', offset: .75 }, { transform: 'none' }], { duration: 560, easing: 'ease-out' }); } });
+      mostra(true); if (vista) raf = requestAnimationFrame(giro_);
+    }
+    prato_.addEventListener('pointerdown', function (e) { if (calmo) return; var r = prato_.getBoundingClientRect(); meta = [Math.max(f, Math.min(W - f, e.clientX - r.left)), Math.max(f * .6, Math.min(H * .62, e.clientY - r.top))]; lato = meta[0] < W / 2 ? -1 : 1; sosta = 0; });
+    if (!calmo) new IntersectionObserver(function (v) { vista = v[0].isIntersecting; prima = 0; if (vista && !raf && W) raf = requestAnimationFrame(giro_); }).observe(prato_);
+    return { misura: function () {
+      var nuova = !W; W = prato_.clientWidth; H = prato_.clientHeight; terra = H * .9; f = Math.max(54, Math.min(104, W * .075)); F.style.setProperty('--f', f + 'px'); L.misura(Math.max(118, Math.min(250, W * .17)));
+      var r = dado(29), g = '', q, px, py, orlo = 'M-9 ' + H * .8 + 'C' + [W * .28, H * .68, W * .7, H * .66, W + 9, H * .8].join(' '), n = Math.round(W / 26);
+      for (q = 0; q < n; q++) { px = W * (q + r()) / n; py = H * (.84 + r() * .14); g += 'M' + px + ' ' + py + 'l-3 -9M' + (px + 5) + ' ' + py + 'l1 -11M' + (px + 10) + ' ' + py + 'l4 -8'; }
+      g = tr(orlo + 'V' + (H + 9) + 'H-9Z', '#c3e0b8') + tr(g, '', 'opacity=".5"');
+      for (q = 0; q < Math.max(4, W / 170); q++) { px = W * (q + .15 + r() * .7) / Math.max(4, W / 170); py = H * (.95 + r() * .02); g += tr('M' + px + ' ' + py + 'q3 -12 0 -24', '') + [0, 72, 144, 216, 288].map(function (a) { a += q * 20; return cerchio(px + 6 * Math.cos(a / 57.3), py - 25 + 6 * Math.sin(a / 57.3), 4.6, '#f7fbf9', 'stroke-width="1.3"'); }).join('') + cerchio(px, py - 25, 3.8, '#f08a7e', 'stroke-width="1.3"'); }
+      var stretto = W < 720, dietro = '', u = Math.min(H * .6, W * (stretto ? .92 : .5)), dorso = function (px) { return H * (.8 - .1 * Math.sin(px / W * 3.1416)) + 6; }, lontani = stretto ? 6 : 13, v = ['#b7d9a6', '#a3cd95', '#c6e0ae'];
+      for (q = 0; q < lontani; q++) { px = W * (q + .5 + (r() - .5) * .4) / lontani; dietro += '<g opacity=".38">' + (q % 3 === 1 ? abete : quercia)(px, dorso(px), u * (.74 + r() * .2), '#9cc79b') + '</g>'; }
+      (stretto ? [.3, .52, .73] : [.2, .33, .46, .585, .7, .81]).forEach(function (z, i) { px = W * z; dietro += betulla(px, dorso(px) + 4, u * [1.02, .9, 1.06, .94][i % 4], v[i % 3], i % 3 === 1); });
+      dietro += abete(W * (stretto ? .1 : .115), H * .82, u * .92, '#5f9c6d') + quercia(W * (stretto ? .93 : .91), H * .82, u * .98, '#7fb36a', true) + (stretto ? '' : quercia(W * .025, H * .84, u * .96, '#8fc07a', true) + abete(W * .985, H * .84, u * .8, '#5f9c6d'));
+      terreno.setAttribute('viewBox', '0 0 ' + W + ' ' + H); terreno.innerHTML = dietro + g; primo.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+      var gg_ = L.largo / 150; primo.innerHTML = felce(W * .04, H + 4, 74 * gg_, 12) + fungo(W * .15, H * .975, 1.15 * gg_) + fungo(W * .15 + 26 * gg_, H * .985, .75 * gg_) + felce(W * .97, H + 4, 82 * gg_, -14) + (stretto ? '' : felce(W * .62, H + 6, 60 * gg_, 0) + fungo(W * .8, H * .98, .95 * gg_));
+      if (nuova) { L.x = W * .22; x = W * .55; y = H * .3; altrove(); } L.x = Math.min(L.x, W - L.largo * .5); L.muovi(0, suolo(L.x), true); if (calmo) { x = W * .42; y = H * .3; } mostra(false); if (vista && !raf && !calmo) raf = requestAnimationFrame(giro_);
+    } };
+  })();
+
   var attesa;
   function tutto() { if (!calmo) annata.style.height = fila.clientHeight + 3 * fila.clientWidth * (fila.clientWidth < 720 ? .85 : 1) + 'px';
-    disegni.forEach(function (d) { d.misura(); }); pronto = true; stelle(); tane.forEach(function (z) { z.misura(); }); if (compagno) compagno.misura(); bozze.fatte = false; visto = qVisto = -1; if (calmo) splende(0, 0); fermata = ''; mete(); if (prova) ritratti(); }
+    disegni.forEach(function (d) { d.misura(); }); pronto = true; stelle(); tane.forEach(function (z) { z.misura(); }); if (compagno) compagno.misura(); bozze.fatte = false; visto = qVisto = -1; if (calmo) splende(0, 0); fermata = ''; mete(); if (prova) ritratti(); inseguimento.misura(); }
   addEventListener('scroll', mete, { passive: true });
   addEventListener('resize', function () { clearTimeout(attesa); attesa = setTimeout(tutto, 150); });
   // il titolo decide dove cominciano le colline: si aspetta il carattere giusto, ma non troppo
