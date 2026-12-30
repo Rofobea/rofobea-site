@@ -1,50 +1,80 @@
 (function () {
-  var ore = [].slice.call(document.querySelectorAll('.ora'));
-  var cifre = document.querySelectorAll('.orologio span');
-  var largo = matchMedia('(min-width:60rem)');
-  var minuti = ore.map(function (o) { return +o.dataset.min; });
-  var inizio = [], attesa = false, ultimo = '';
+  var radice = document.documentElement, ore = [].slice.call(document.querySelectorAll('.ora'));
+  var testi = ore.map(function (o) { return o.querySelector('.testo'); });
+  var figure = ore.map(function (o) { return o.querySelector('figure'); });
+  var stanze = document.querySelector('.stanze'), finestra = document.querySelector('.finestra');
+  var tema = document.querySelector('meta[name=theme-color]');
+  var largo = matchMedia('(min-width:60rem)'), inizio = [], attesa = false;
 
+  // Il giorno. t è la sezione: 0 mattina, 1 giro, 2 giardino, 3 tramonto, 4 camere, 5 prenota.
+  // parete e luce sono colori; a = intensità; x,y = centro (in % della parete); k = inclinazione; l,h = quanto si allunga
+  var giorno = [
+    { t: 0,   parete: '#c9d5d2', luce: '#f6faf8', a: .85, x: 30, y: 56, k: -24, l: 1,    h: .95 },
+    { t: 1,   parete: '#e3e9e8', luce: '#ffffff', a: 1,   x: 50, y: 58, k: -6,  l: .92,  h: .7 },
+    { t: 2,   parete: '#cbd6b4', luce: '#edf3d9', a: .9,  x: 62, y: 57, k: 16,  l: 1.05, h: .85 },
+    { t: 2.5, parete: '#dcb6a9', luce: '#fbdfd3', a: .92, x: 68, y: 55, k: 28,  l: 1.2,  h: .95 },
+    { t: 3,   parete: '#dd9384', luce: '#ffc3ad', a: .95, x: 74, y: 52, k: 38,  l: 1.35, h: 1.1 },
+    { t: 3.4, parete: '#5f6672', luce: '#e0998f', a: .35, x: 88, y: 46, k: 48,  l: 1.6,  h: 1.2 },
+    { t: 3.7, parete: '#33435a', luce: '#33435a', a: 0,   x: 98, y: 42, k: 52,  l: 1.7,  h: 1.2 },
+    { t: 4,   parete: '#141d2e', luce: '#8fa9d0', a: 0,   x: 30, y: 50, k: -30, l: 1.1,  h: 1 },
+    { t: 5,   parete: '#0e1524', luce: '#8fa9d0', a: .16, x: 46, y: 48, k: -18, l: 1.1,  h: 1 }
+  ];
+
+  function tra(v) { return Math.max(0, Math.min(1, v)); }
+  function dolce(v) { v = tra(v); return v * v * (3 - 2 * v); }
   function misura() {
     inizio = ore.map(function (o) { return o.getBoundingClientRect().top + scrollY; });
     aggiorna();
   }
-  function dolce(x) { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }
 
   function aggiorna() {
     attesa = false;
-    var h = innerHeight, y = scrollY, m = minuti[0], ora = 0;
-    // il tempo corre mentre la foto nuova sale, e si ferma quando è arrivata
+    var h = innerHeight, y = scrollY, pc = largo.matches, t = 0;
     for (var i = 1; i < ore.length; i++) {
-      var p = (y - (inizio[i] - h * .95)) / (h * (largo.matches ? .95 : .7));
-      if (p > 0) m = minuti[i - 1] + (minuti[i] - minuti[i - 1]) * dolce(p);
-      if (p > .5) ora = i;
+      var p = dolce((y - (inizio[i] - h * (pc ? 1 : .55))) / (h * (pc ? 1 : .6)));
+      t += p;
+      figure[i].style.setProperty('--f', dolce((p - .15) / .7));
     }
-    m = Math.round(m / 5) * 5 % 1440;
-    var t = ('0' + Math.floor(m / 60)).slice(-2) + ('0' + m % 60).slice(-2);
-    if (t !== ultimo) { for (var k = 0; k < 4; k++) cifre[k].textContent = t[k]; ultimo = t; }
-    if (document.body.dataset.ora !== String(ora)) document.body.dataset.ora = ora;
-    // sul computer i testi si danno il cambio nello stesso punto
-    ore.forEach(function (o, i) {
-      var testo = o.querySelector('.testo'), v = 1;
-      if (largo.matches) {
-        var entra = i ? 1 - (inizio[i] - y) / (h * .3) : 1;
-        var esce = i < ore.length - 1 ? (inizio[i + 1] - h * .7 - y) / (h * .25) : 1;
-        v = Math.max(0, Math.min(1, entra, esce));
+    var n = 1; while (n < giorno.length - 1 && giorno[n].t < t) n++;
+    var A = giorno[n - 1], B = giorno[n], q = tra((t - A.t) / (B.t - A.t));
+    function v(c) { return A[c] + (B[c] - A[c]) * q; }
+    function col(c) { return 'color-mix(in oklab,' + A[c] + ',' + B[c] + ' ' + (q * 100).toFixed(1) + '%)'; }
+    radice.style.setProperty('--bg', col('parete'));
+    radice.style.setProperty('--ink', t > 3.22 ? '#eef0f6' : '#16211d');
+    radice.style.colorScheme = t > 3.22 ? 'dark' : 'light';
+    tema.content = giorno[q < .5 ? n - 1 : n].parete;
+    var L = finestra.parentNode;
+    finestra.style.setProperty('--sole', col('luce'));
+    finestra.style.opacity = v('a');
+    finestra.style.transform = 'translate(' + (L.clientWidth * v('x') / 100 - finestra.offsetWidth / 2) + 'px,' + (L.clientHeight * v('y') / 100 - finestra.offsetHeight / 2) + 'px) skewX(' + v('k') + 'deg) scale(' + v('l') + ',' + v('h') + ')';
+
+    // si entra nelle camere al buio; la luce si accende quando si arriva
+    var arrivo = inizio[4] - h * (pc ? .12 : .1);
+    if (y < inizio[4] - h * .95) stanze.classList.add('spenta'); else if (y > arrivo) stanze.classList.remove('spenta');
+
+    testi.forEach(function (x, i) {
+      var o = 1;
+      if (pc) {
+        var entra = i ? 1 - (inizio[i] - y) / (h * .22) : 1;
+        var esce = i < ore.length - 1 ? (inizio[i + 1] - h * .78 - y) / (h * .2) : 1;
+        o = tra(Math.min(entra, esce));
       }
-      testo.style.setProperty('--o', v);
-      testo.classList.toggle('via', v === 0);
+      x.style.setProperty('--o', o);
+      x.classList.toggle('via', o === 0);
     });
   }
+  stanze.classList.add('spenta');
+  if (scrollY > 10 || location.hash || !largo.matches) radice.classList.remove('apre');
+  figure[0].addEventListener('animationend', function (e) { if (e.target === figure[0]) radice.classList.remove('apre'); });
   addEventListener('scroll', function () { if (!attesa) { attesa = true; requestAnimationFrame(aggiorna); } }, { passive: true });
   addEventListener('resize', misura); addEventListener('load', misura); misura();
 
-  // camere: la foto scelta entra di lato sopra quella di prima
+  // camere: scegliendo un nome si accende la luce in quella stanza
   var foto = document.querySelectorAll('.stanze img'), tasti = document.querySelectorAll('.elenco button');
   function scegli(n) {
+    stanze.classList.remove('spenta');
     if (foto[n].classList.contains('su')) return;
-    foto.forEach(function (f) { f.classList.toggle('prima', f.classList.contains('su')); f.classList.remove('su'); });
-    foto[n].classList.remove('prima'); foto[n].getBoundingClientRect(); foto[n].classList.add('su');
+    foto.forEach(function (f, i) { f.classList.toggle('su', i === n); });
     tasti.forEach(function (t, i) { t.setAttribute('aria-pressed', i === n); });
     document.querySelector('select[name=camera]').selectedIndex = n;
   }

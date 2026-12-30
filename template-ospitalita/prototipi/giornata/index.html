@@ -4,22 +4,22 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Casa Esempio, camere tra le vigne a Nizza Monferrato</title>
 <meta name="description" content="Quattro camere tra le vigne, a cinque minuti da Nizza Monferrato.">
-<meta name="claude:search" content="Prototipo di sito per un B&amp;B del Monferrato raccontato come una giornata: un orologio avanza scorrendo la pagina e il colore segue la luce, dalla colazione alle camere di notte. Contenuti di esempio e foto di prova, uso interno.">
-<meta name="theme-color" content="#C9D4CC">
+<meta name="claude:search" content="Prototipo di sito per un B&amp;B del Monferrato che passa dal giorno alla notte: scorrendo, la luce di una finestra attraversa la parete, i colori scuriscono e le camere si accendono quando le scegli. Contenuti di esempio e foto di prova, uso interno.">
+<meta name="theme-color" content="#d3dcd8">
 <link rel="preload" href="bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="stile.css">
-<script>document.documentElement.className='js'</script>
+<script>document.documentElement.className='js apre'</script>
 </head>
-<body data-ora="0">
+<body>
 <a class="salta" href="#camere">Vai alle camere</a>
 <header class="testata">
   <a class="nome" href="#mattina">Casa Esempio</a>
   <nav aria-label="Principale"><a href="#camere">Camere</a><a href="#prenota">Prenota</a></nav>
 </header>
-<div class="orologio" aria-hidden="true"><span>0</span><span>8</span><i>:</i><span>3</span><span>0</span></div>
+<div class="luce" aria-hidden="true"><div class="finestra"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
 
 <main>
-<section class="ora" id="mattina" data-min="510">
+<section class="ora" id="mattina">
   <figure><img src="foto/mattina.jpg" alt="Torte e tazze sul tavolo della colazione, con la luce del mattino" width="2000" height="1125" style="object-position:62% 50%" fetchpriority="high"></figure>
   <div class="testo">
     <h1>Quattro camere tra le vigne, a cinque minuti da Nizza Monferrato</h1>
@@ -28,7 +28,7 @@
   </div>
 </section>
 
-<section class="ora" id="giro" data-min="660">
+<section class="ora" id="giro">
   <figure><img src="foto/strada.jpg" alt="Un vicolo in salita nel centro di Acqui Terme" width="768" height="1024" loading="lazy"></figure>
   <div class="testo">
     <h2>In mezz'ora siete ad Acqui, ad Asti o nelle Langhe</h2>
@@ -36,7 +36,7 @@
   </div>
 </section>
 
-<section class="ora" id="giardino" data-min="990">
+<section class="ora" id="giardino">
   <figure><img src="foto/giardino.jpg" alt="Le sdraio accanto alla piscina, viste tra le foglie" width="1300" height="1733" loading="lazy"></figure>
   <div class="testo">
     <h2>Il pomeriggio la piscina è vostra</h2>
@@ -44,7 +44,7 @@
   </div>
 </section>
 
-<section class="ora" id="sera" data-min="1260">
+<section class="ora" id="sera">
   <figure><img src="foto/tramonto.jpg" alt="Tramonto rosa sulle colline, dal bordo della piscina" width="1024" height="768" loading="lazy" style="object-position:78% 50%"></figure>
   <div class="testo">
     <h2>A giugno il sole tramonta dopo le nove</h2>
@@ -52,12 +52,12 @@
   </div>
 </section>
 
-<section class="ora notte" id="camere" data-min="1380">
+<section class="ora notte" id="camere">
   <figure class="stanze">
     <img src="foto/camera-1.jpg" alt="Camera Barbera: letto matrimoniale sotto il soffitto dipinto" width="1200" height="1340" loading="lazy" class="su">
     <img src="foto/camera-2.jpg" alt="Camera Moscato: testiera a fiori e stampe antiche" width="1200" height="1340" loading="lazy">
-    <img src="foto/camera-3.jpg" alt="Camera Grignolino: letto accanto alla finestra" width="1200" height="800" loading="lazy">
-    <img src="foto/camera-4.jpg" alt="Camera Freisa: la stanza più grande, con salottino" width="1200" height="800" loading="lazy" style="object-position:75% 50%">
+    <img src="foto/camera-3.jpg" alt="Camera Grignolino: letto accanto alla finestra" width="1200" height="800" loading="lazy" style="object-position:75% 50%">
+    <img src="foto/camera-4.jpg" alt="Camera Freisa: la stanza più grande, con salottino" width="1200" height="1340" loading="lazy">
   </figure>
   <div class="testo">
     <h2>Le camere</h2>
@@ -71,8 +71,8 @@
   </div>
 </section>
 
-<section class="ora" id="prenota" data-min="1950">
-  <figure><img src="foto/domani.jpg" alt="Il tavolo della colazione apparecchiato, prima luce" width="1300" height="1733" loading="lazy" style="object-position:50% 80%"></figure>
+<section class="ora" id="prenota">
+  <figure><img src="foto/domani.jpg" alt="Il tavolo apparecchiato, con la luce bassa" width="1300" height="1733" loading="lazy" style="object-position:50% 80%"></figure>
   <div class="testo">
     <h2>Quando arrivate?</h2>
     <form>

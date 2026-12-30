@@ -1,21 +1,17 @@
-/* La giornata: il colore della pagina è l'ora. Un solo carattere, Bodoni (nato a Saluzzo). */
 @font-face{font-family:"Bodoni Moda";src:url(bodoni-moda.woff2) format("woff2");font-weight:400 900;font-display:swap}
 *,*::before,*::after{box-sizing:border-box}
-:root{--c0:#c9d4cc;--c1:#bdd3e4;--c2:#b9c894;--c3:#eda79c;--c4:#161b2e;--c5:#c9d4cc;
-  --ink:#16211d;--pan:42vw;--m:clamp(1.25rem,3vw,3rem);--ease:cubic-bezier(.16,1,.3,1)}
+/* --bg, --ink e la finestra li muove giornata.js seguendo lo scorrimento */
+:root{--bg:#d3dcd8;--ink:#16211d;--pan:42vw;--m:clamp(1.25rem,3vw,3rem);--ease:cubic-bezier(.16,1,.3,1)}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;color:var(--ink);background:var(--c0);font:500 1.1875rem/1.5 "Bodoni Moda",Georgia,serif;font-optical-sizing:auto;
-  transition:background-color 1.1s var(--ease),color .6s}
-body[data-ora="1"]{background:var(--c1)}body[data-ora="2"]{background:var(--c2)}body[data-ora="3"]{background:var(--c3)}
-body[data-ora="4"]{background:var(--c4);--ink:#eef0f6}body[data-ora="5"]{background:var(--c5)}
+body{margin:0;color:var(--ink);background:var(--bg);font:500 1.1875rem/1.5 "Bodoni Moda",Georgia,serif;font-optical-sizing:auto;}
 h1,h2{margin:0 0 1rem;font-weight:500;font-size:clamp(1.9rem,2.75vw,3rem);line-height:1.12;text-wrap:balance}
 p{margin:0 0 1rem;max-width:30rem;text-wrap:pretty}
 a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
 img{display:block}
 :focus-visible{outline:2px solid currentColor;outline-offset:4px}
-.salta{position:absolute;left:-99rem}.salta:focus{left:1rem;top:1rem;z-index:20;background:var(--c4);color:#fff;padding:.75rem}
+.salta{position:absolute;left:-99rem}.salta:focus{left:1rem;top:1rem;z-index:20;background:#0b101b;color:#fff;padding:.75rem}
 figure{margin:0}
-.bottone{display:inline-flex;align-items:center;min-height:3.25rem;padding:.5rem 1.5rem;border:0;border-radius:0;background:var(--ink);color:var(--c0);
+.bottone{display:inline-flex;align-items:center;min-height:3.25rem;padding:.5rem 1.5rem;border:0;border-radius:0;background:var(--ink);color:var(--bg);
   font:inherit;font-weight:600;text-decoration:none;cursor:pointer;transition:padding .5s var(--ease)}
 .bottone:hover{padding-inline:2rem}
 .azioni{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.5rem;margin-top:1.5rem}
@@ -24,9 +20,12 @@ figure{margin:0}
 nav{display:flex;gap:1.5rem}nav a:hover{text-decoration:underline}
 .nota{font-size:1rem;margin-top:1rem}
 
-/* orologio: ogni cifra ha la stessa larghezza, così non balla */
-.orologio{display:flex;line-height:.8;font-weight:500;letter-spacing:0;user-select:none}
-.orologio span{width:.6em;text-align:center}.orologio i{width:.26em;text-align:center;font-style:normal;transform:translateY(-.06em)}
+/* la luce della finestra sulla parete */
+.luce{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.finestra{position:absolute;left:0;top:0;width:calc(var(--pan)*.62);aspect-ratio:3/4;display:grid;grid-template-columns:1fr 1fr;gap:4.5%;filter:blur(5px);transform-origin:50% 50%;will-change:transform}
+.finestra i{background:var(--sole,#fff)}
+main{position:relative;z-index:1}
+.testata{position:relative;z-index:4}
 
 /* camere */
 .elenco{list-style:none;margin:0;padding:0}
@@ -38,49 +37,57 @@ nav{display:flex;gap:1.5rem}nav a:hover{text-decoration:underline}
 .elenco button:hover,.elenco button[aria-pressed=true]{opacity:1}
 .elenco button[aria-pressed=true]{padding-left:1.25rem}
 .stanze{position:relative}
-.js .stanze img{position:absolute;inset:0;clip-path:inset(0 0 0 100%);transition:clip-path 0s .9s}
-.js .stanze img.prima{clip-path:inset(0);z-index:1}
-.js .stanze img.su{clip-path:inset(0);z-index:2;transition:clip-path .9s var(--ease)}
+/* di notte: ogni camera è al buio finché non la si sceglie */
+.stanze{background:#0b101b}
+.js .stanze img{position:absolute;inset:0;opacity:0;filter:brightness(.1) saturate(.4)}
+.js .stanze img.su{opacity:1;z-index:1;filter:brightness(.86) sepia(.16) saturate(1.1);animation:accendi 1.1s var(--ease)}
+.js .stanze.spenta img.su{animation:none;filter:brightness(.22) saturate(.5)}
+@keyframes accendi{0%{filter:brightness(.08) saturate(.3)}18%{filter:brightness(.42) saturate(.8)}26%{filter:brightness(.2) saturate(.6)}100%{filter:brightness(.86) sepia(.16) saturate(1.1)}}
 
 form{display:grid;grid-template-columns:1fr 1fr;gap:1rem;max-width:30rem}
 label{display:grid;gap:.25rem;font-size:1rem;min-width:0}label:nth-of-type(3),form .bottone{grid-column:1/-1}
 form .bottone{justify-content:center}
 input,select{width:100%;min-height:3rem;padding:.25rem 0;border:0;border-bottom:1.5px solid currentColor;border-radius:0;background:transparent;color:inherit;font:inherit}
 a[href^=tel]{white-space:nowrap}
-footer{position:relative;z-index:3;background:var(--c4);color:#eef0f6;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 3rem;padding:2rem var(--m);font-size:1rem}
+footer{position:relative;z-index:3;background:#0b101b;color:#eef0f6;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 3rem;padding:2rem var(--m);font-size:1rem}
 footer p{margin:0}
 
-/* computer: pannello a sinistra con l'orologio fermo, foto a tutta altezza a destra */
+/* computer: a sinistra la parete con la luce, a destra le foto che sfumano una nell'altra */
 @media (min-width:60rem){
-  .testata{position:fixed;z-index:4;top:0;left:0;width:var(--pan);padding:1rem var(--m);display:flex;justify-content:space-between}
-  .orologio{position:fixed;z-index:2;left:calc(var(--m) - .04em);top:15svh;font-size:min(calc((var(--pan) - 2*var(--m))/2.66),34svh)}
-  .ora{position:relative;height:155svh}
+  .testata{position:fixed;top:0;left:0;width:var(--pan);padding:1rem var(--m);display:flex;justify-content:space-between}
+  .luce{right:auto;width:var(--pan)}
+  .ora{position:relative;height:175svh}
   .ora:last-child{height:100svh}
   .ora figure{position:sticky;top:0;margin-left:var(--pan);height:100svh;overflow:hidden}
   .ora figure img{width:100%;height:100%;object-fit:cover}
-  .testo{position:sticky;top:0;height:100svh;margin-top:-100svh;width:var(--pan);padding:0 var(--m) 2.5rem;display:flex;flex-direction:column;justify-content:flex-end;opacity:var(--o,1)}
-  .testo.via{visibility:hidden}
+  .testo{position:sticky;z-index:2;top:0;height:100svh;margin-top:-100svh;width:var(--pan);padding:15svh var(--m) 2.5rem;display:flex;flex-direction:column;opacity:var(--o,1)}
+  .testo>:nth-child(2){margin-top:auto}
+  .testo.via{pointer-events:none}
+  h1,h2{font-size:min(4.3vw,8.6svh);line-height:1.04}
+  .js .ora{position:static}
+  .js .ora figure{position:fixed;left:var(--pan);right:0;margin:0;opacity:var(--f,0)}
+  .js .testo{margin-top:0}
+  .js #mattina figure{--f:1}
   .no-js .ora{height:100svh}
-  /* apertura: la foto riempie lo schermo, poi si ritira e scopre il pannello */
   @media (prefers-reduced-motion:no-preference){
-    #mattina figure{z-index:5;animation:apri 1.5s .7s var(--ease) both}
-    #mattina img{animation:posa 2.4s var(--ease) both}
-    @keyframes apri{from{margin-left:0}to{margin-left:var(--pan)}}
+    .apre #mattina figure{z-index:5;animation:apri 1.5s .7s var(--ease) both}
+    .apre #mattina img{animation:posa 2.2s var(--ease) both}
+    @keyframes apri{from{left:0}to{left:var(--pan)}}
     @keyframes posa{from{transform:scale(1.08)}to{transform:none}}
   }
 }
-@media (min-width:60rem) and (max-height:760px){.elenco span{font-size:.9375rem;margin:0}.elenco button{padding-block:.3rem}.orologio{top:11svh}.testo{padding-bottom:1.5rem}}
+@media (min-width:60rem) and (max-height:760px){.elenco span{font-size:.9375rem;margin:0}.elenco button{padding-block:.3rem}.testo{padding-bottom:1.5rem;padding-top:12svh}}
 
-/* telefono: l'orologio resta in cima, la foto occupa quasi tutto lo schermo */
+/* telefono: la luce passa dietro ai testi, a tutta larghezza */
 @media (max-width:59.99rem){
   .testata{display:flex;justify-content:space-between;padding:.5rem var(--m)}
-  .orologio{position:sticky;top:0;z-index:4;padding:.75rem var(--m) .85rem;margin-left:-.04em;font-size:calc((100vw - 2*var(--m))/2.66);line-height:.8;background:inherit}
-  body>.orologio{background-color:inherit}
-  .ora figure img{width:100%;height:118vw;max-height:78svh;object-fit:cover}
-  .testo{padding:1.5rem var(--m) 5rem}
-  .stanze{height:118vw;max-height:78svh}
-  .js .stanze img{height:100%}
+  .finestra{width:74vw}
+  .ora figure img{width:100%;height:118vw;max-height:74svh;object-fit:cover}
+  .testo{padding:2rem var(--m) 6rem}
+  h1,h2{font-size:clamp(2.1rem,10vw,3.5rem);line-height:1.06}
+  .stanze{position:sticky;top:0;z-index:2;height:44svh}
+  #camere .stanze img{height:100%;max-height:none}
+  #camere .testo{padding-top:1.25rem;padding-bottom:5rem}
   .elenco b{font-size:2.5rem}
-  .ora{scroll-margin-top:calc((100vw - 2*var(--m))*.3 + 1.6rem)}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition-duration:.01s!important}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition-duration:.01s!important;animation:none!important}}
