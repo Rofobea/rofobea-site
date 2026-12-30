@@ -254,3 +254,5 @@ h1 i{font-style:normal;display:inline-block}
 .compagno{z-index:5}.compagno .civetta,.compagno.di-sera .upupa:not(.civetta){display:none}.compagno.di-sera .civetta{display:block}
 .compagno .upupa{--u:var(--uc)}
 @media(max-width:45rem){.foto .prova{margin-top:4rem}}
+.voci>p{margin-bottom:1.5rem}
+.voci .tutto{margin:1.75rem 0 0;font-size:1.25rem;font-weight:650}.tutto a{display:inline-block;padding:.5rem 0}

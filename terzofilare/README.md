@@ -1,6 +1,6 @@
 # Terzo Filare Studio
 
-Landing page statica: `index.html`, `stile.css`, `filari.js` (i disegni a matita) e il font Winky Sans, ospitato qui (licenza OFL).
+Due pagine statiche: la landing (`index.html`, `stile.css`, `filari.js` per i disegni a matita) e "Cosa facciamo" (`cosa-facciamo.html`, con `stile.css` più `cosa-facciamo.css`) e il font Winky Sans, ospitato qui (licenza OFL).
 Nessuna foto, nessun cookie, nessun servizio esterno, nessuna libreria.
 
 ## Che cosa si muove
