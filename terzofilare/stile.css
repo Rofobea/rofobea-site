@@ -306,3 +306,4 @@ nav [aria-current]{text-decoration:underline;text-decoration-thickness:2px}
 .progetti{transition:background 1.2s ease,color 1.2s ease}.progetti.notte{background:#1f4650;color:#eef7f4}
 .presto{transition:color 1.2s ease}.notte .presto{color:#f6bfb1;-webkit-text-stroke-color:#17383f}
 @media(prefers-reduced-motion:reduce){.stella,.lumino,.bagliore{animation:none}.lumino{opacity:.8}.terreno *,.notturno,.farfalla,.progetti,.presto{transition:none!important}}
+footer .piva{align-self:center;font-size:.75rem;font-weight:450}

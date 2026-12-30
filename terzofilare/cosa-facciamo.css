@@ -39,3 +39,5 @@
 .notte .pagina{background:#1f4650;color:#eef7f4}.notte .apertura{background:#1f4650}.notte .servizi,.notte .chiusa{background:#3c6a67}.notte .servizi>div{border-color:#a9cfc6}
 .notte .per-chi,.notte #agriturismi{background:#2c5963}.notte #cantine{background:#38655a}.notte #bb{background:#28525f}.notte #trattorie{background:#416c5d}.notte #produttori{background:#30605f}
 .pagina .ora{z-index:6}
+/* sotto il piè di pagina, il posto per l'interruttore */
+@media(min-width:45.01rem),(max-width:23rem){.pagina footer{padding-bottom:6.25rem}}
