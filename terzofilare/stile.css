@@ -183,7 +183,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:bas
 .notte .buio{opacity:.94}.notte .scena>svg{opacity:1;transition-delay:.7s}
 .inizio .testo,header,.telefono{transition:color 1.2s ease}
 .notte .testo,header.notte,.notte .telefono{color:#eef7f4}
-.ora{position:absolute;z-index:3;left:var(--m);top:calc(100svh - 4.75rem);gap:.75rem;min-height:3rem;padding:.4rem 1.25rem .4rem .45rem;border-radius:2rem;background:var(--ink)}
+.ora{position:fixed;z-index:3;left:var(--m);top:calc(100svh - 4.75rem);gap:.75rem;min-height:3rem;padding:.4rem 1.25rem .4rem .45rem;border-radius:2rem;background:var(--ink)}
 .ora em{font-style:normal;white-space:nowrap}
 /* la leva: supera un po' il punto e torna indietro */
 .leva{flex:none;display:block;width:3.75rem;height:2.25rem;padding:.25rem;border-radius:2rem;background:color-mix(in srgb,currentColor 28%,transparent);transition:background .4s}
@@ -233,3 +233,23 @@ h1 i{font-style:normal;display:inline-block}
 @media(prefers-reduced-motion:reduce){.buio,.astro svg,.scena>svg,.leva>span,.sole,.luna,.lingue,.figura canvas+canvas,.sotto .voci .voce{transition:none!important}}
 .contatti h2{font-weight:640}
 @media(max-width:45rem){.provini{order:-1}}
+
+/* di sera anche il filare e i contatti: lo stesso velo blu delle colline, le scritte chiare */
+.ora{transition:opacity .4s,visibility .4s,background .3s}.ora.via{opacity:0;visibility:hidden}
+.nastro,.prato{position:relative;isolation:isolate}
+.annata canvas,.prato canvas{z-index:1}.prato canvas{position:relative}
+.nastro>.buio,.prato>.buio{z-index:2;pointer-events:none}
+.passi{position:relative;z-index:4;transition:color 1.2s ease}.annata.notte .passi{color:#eef7f4}
+.stelle{position:absolute;inset:0;z-index:2;width:100%;height:100%;fill:#fff3dc;opacity:0;pointer-events:none;transition:opacity .9s}.notte .stelle{opacity:.85;transition-delay:.7s}
+.contatti{transition:background 1.4s ease,color 1.2s ease}.contatti.notte{background:#224b4e;color:#eef7f4}.contatti.notte .oggetto{color:#eef7f4}
+.prato{background:#c3e0b8}.arrivo{z-index:4}
+.contatti h2{position:relative;z-index:3}.passi h2,.foto h2,.componi h2,.provini button,.componi .sotto,.sotto .prova,.voce,dd{position:relative}
+/* le creature: la lepre corre dietro i ceppi, quelle della sera davanti */
+.creatura{position:absolute;left:0;top:0;z-index:0;pointer-events:none;will-change:transform;transition:opacity .7s}
+.creatura.di-notte{z-index:3;opacity:0}.notte .creatura.di-notte{opacity:1}.notte .creatura.di-giorno{opacity:0}
+.bestia{display:block;overflow:visible;stroke:#2b1015;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lepre .ferma .orecchie{transform-origin:108px 44px}.lepre .ferma .capo-b{transform-origin:112px 72px}.lepre .ferma{transform-origin:70px 131px}
+.cinghiale .orecchie,.cinghialino .orecchie{transform-origin:144px 48px}.tasso .orecchie{transform-origin:138px 54px}
+.compagno{z-index:5}.compagno .civetta,.compagno.di-sera .upupa:not(.civetta){display:none}.compagno.di-sera .civetta{display:block}
+.compagno .upupa{--u:var(--uc)}
+@media(max-width:45rem){.foto .prova{margin-top:4rem}}

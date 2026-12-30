@@ -154,7 +154,8 @@
       });
 
       if (tipo !== 'vuoto') for (x = primo - passo + u * .5; x < w + u; x += passo / 3) ceppo(f, x, u, terra, tipo === 'annata' ? stagione(x + u * .3) : tipo, quando);
-      for (x = primo; x < w + 20; x += passo) palo(f, x, terra(x) + 2, u, Math.max(3, u * .028), quando(x) + .002);
+      f.pali = [];
+      for (x = primo; x < w + 20; x += passo) { f.pali.push([x, terra(x) + 2 - u - Math.max(3, u * .028) * .1]); palo(f, x, terra(x) + 2, u, Math.max(3, u * .028), quando(x) + .002); }
 
       if (tipo === 'annata') { // d'autunno cadono le foglie
         f.fogliame = ['autunno', 'autunno2', 'autunno3'];
@@ -561,7 +562,7 @@
       penne.forEach(function (c, l) { tele[l].width = w * d; tele[l].height = h * d; c.setTransform(d, 0, 0, d, 0, cielo * d); c.lineCap = c.lineJoin = 'round'; });
       var matita = grafite(penne[0], vero ? '#2b2420' : v('--matita'));
       colori = { carte: apertura ? [v('--c0'), v('--c1'), v('--c2'), v('--c3')] : [v('--carta')], matita: matita, viso: vero || annata || apertura ? '#2a0d16' : v('--matita'), uva: vero ? matita : grafite(penne[0], v('--uva')) };
-      foglio = Foglio(w, h - cielo, scena()[1]); scena()[0](foglio);
+      foglio = Foglio(w, h - cielo, scena()[1]); scena()[0](foglio); io.terra = foglio.terra; io.u = foglio.u; io.pali = foglio.pali || [];
       segni = ordina(foglio.segni); fatto = 0;
       if (apertura) foglio.profili.forEach(function (y, l) { // ogni collina è un campo di colore pieno
         var c = penne[l]; c.fillStyle = colori.carte[l]; c.beginPath(); c.moveTo(0, h);
@@ -627,6 +628,7 @@
       var m = calmo || d.apertura || fine ? 1 : d.vero ? (r.top < vh * 1.3 ? 1 : 0) : (vh * .92 - r.top) / (vh * .62);
       d.meta = Math.max(d.meta, lim(m));
     });
+    id('ora').classList.toggle('via', scrollY > annata.offsetTop + annata.offsetHeight - vh * .7);
     sveglia();
   }
   function passo(ora) {
@@ -644,6 +646,8 @@
     id('titolo-foto').style.setProperty('--g', Math.round(mix(420, 640, estate.ora)));
     prova_(function () { return !calmo && telefono(dt); });
     prova_(function () { return !calmo && cammina(dt); });
+    prova_(function () { return !calmo && tane.map(function (z) { return z.vai(dt, diSera()); }).some(Boolean); });
+    prova_(function () { return compagno && !inViaggio && compagno.vai(dt); });
     prova_(function () { return scrivi(ora); });
     prova_(function () { return mirino(ora, dt); });
     if (ancora && !giro) giro = requestAnimationFrame(passo);
@@ -839,7 +843,7 @@ var largo = aColori.tela.clientWidth, x = m.x + via;
   function curva(a, b, c, d, t) { var n = 1 - t; return n * n * n * a + 3 * n * n * t * b + 3 * n * t * t * c + t * t * t * d; }
   posatoio.addEventListener('click', function (e) {
     var sera = diSera(); if (calmo) { arrivo.classList.toggle('di-sera', sera); arrivo.classList.add('qui'); return; }
-    e.preventDefault(); if (inViaggio) return; inViaggio = true;
+    e.preventDefault(); if (inViaggio) return; compagno.torna(); inViaggio = true;
     var ferma = posatoio.querySelector(sera ? '.civetta' : '.upupa'), chi = document.createElement('div'), velo = document.createElement('div'), saltato = false, DURA = sera ? 3700 : 3300, meta = .5;
     // si abbassa sulle zampe, poi si stacca
     ferma.querySelector('.ferma').animate([{ transform: 'none' }, { transform: 'scale(1.05,.86)' }], { duration: 230, easing: 'cubic-bezier(.3,0,.3,1)', fill: 'forwards' });
@@ -866,14 +870,218 @@ var largo = aColori.tela.clientWidth, x = m.x + via;
         piega += (punta - piega) * Math.min(1, dt * 8); var s = mix(da.width, a ? a.width : da.width, saltato ? z : 0) / base * (1 + .3 * Math.sin(Math.pow(t, .9) * Math.PI)), m = base * s;
         chi.style.transform = 'translate(' + x + 'px,' + y + 'px) translate(' + m * .5 + 'px,' + m * .45 + 'px) rotate(' + piega + 'deg) translate(' + -m * .5 + 'px,' + -m * .45 + 'px) scale(' + s + ')';
         if (t < 1) return requestAnimationFrame(vola);
-        arrivo.classList.add('qui'); chi.remove(); velo.remove(); ferma.style.visibility = ''; ferma.querySelector('.ferma').getAnimations().forEach(function (n) { n.cancel(); }); inViaggio = false; contatti.focus({ preventScroll: true });
+        var giu = compagno.arriva(); chi.remove(); velo.remove(); ferma.style.visibility = ''; ferma.querySelector('.ferma').getAnimations().forEach(function (n) { n.cancel(); }); inViaggio = false; contatti.focus({ preventScroll: true });
         // tocca terra, molleggia; l'upupa apre la cresta come fa sempre quando si posa
-        var giu = arrivo.querySelector(sera ? '.civetta' : '.upupa'); giu.querySelector('.ferma').animate([{ transform: 'translateY(-3px) scale(.98,1.03)' }, { transform: 'scale(1.06,.88)', offset: .3 }, { transform: 'scale(.99,1.03)', offset: .65 }, { transform: 'none' }], { duration: 520, easing: 'ease-out' });
+        giu.querySelector('.ferma').animate([{ transform: 'translateY(-3px) scale(.98,1.03)' }, { transform: 'scale(1.06,.88)', offset: .3 }, { transform: 'scale(.99,1.03)', offset: .65 }, { transform: 'none' }], { duration: 520, easing: 'ease-out' });
         if (!sera) { giu.classList.add('cresta-su'); setTimeout(function () { giu.classList.remove('cresta-su'); }, 1700); }
       }
       requestAnimationFrame(vola);
     }, 230);
   });
+
+  // Le creature del filare. Di giorno una lepre, di sera una cinghialina coi piccoli e un tasso.
+  // Corrono davvero: ogni zampa ha coscia e stinco, e il passo segue la strada fatta.
+  function cerchio(x, y, r, col, altro) { return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + col + '" ' + (altro === undefined ? 'stroke="none"' : altro) + '/>'; }
+  function tr(d, col, altro) { return '<path d="' + d + '" fill="' + (col || 'none') + '" ' + (altro || '') + '/>'; }
+  function occhio(x, y, r) { return '<g class="occhio">' + cerchio(x, y, r, '#2a1a1c') + cerchio(x + r * .35, y - r * .35, r * .34, '#fff') + '</g>'; }
+  function svgBestia(classe, quadro_, dentro) { return '<svg class="bestia ' + classe + '" viewBox="' + quadro_ + '">' + dentro + '</svg>'; }
+  function disegnaLepre() {
+    var P = '#cfa07c', S = '#b5835f', C = '#f7e8db', testa_ = function (or) {
+      return '<g class="capo-b"><g class="orecchie">' + or + '</g>' + tr('M94 58C93 44 104 35 118 36C130 37 140 47 141 57C141 68 131 76 117 76C103 76 95 69 94 58Z', P) + tr('M124 63C131 58 140 58 140.500 60C139 69 130 75 121 75.500C118 71 119 66 124 63Z', C, 'stroke="none"') +
+        tr('M137 55Q142 55 141 59Q138 61 136 58Z', '#a5384a', 'stroke-width="1.2"') + tr('M136 61Q133 66 129 64') + occhio(121, 53, 4.2) + '<ellipse cx="113" cy="64" rx="5.500" ry="3.500" fill="#f4998f" stroke="none"/>' + tr('M131 67L143 71M130 69L140 76', '', 'stroke-width="1" opacity=".6"') + '</g>';
+    }, dritte = tr('M100 44C88 28 82 6 88 -8C99 -2 109 22 110 40Z', S) + tr('M112 40C106 20 108 -4 118 -14C127 -2 127 22 121 39Z', P) + tr('M115 32C112 16 113 2 118 -5C122 6 121 20 119 32Z', '#f4b9a8', 'stroke="none"') + tr('M88 -8C84 0 85 4 86 8L96 4C94 -1 92 -5 88 -8ZM118 -14C113 -8 111 -4 110.500 0L123 1C122.500 -5 121 -10 118 -14Z', '#4a3432', 'stroke="none"');
+    function zampa(cl, col, dietro) { return '<g class="' + cl + '">' + (dietro ? tr('M-12 -8C-14 8 -8 24 2 28C10 26 13 8 11 -6C6 -16 -8 -16 -12 -8Z', col) + '<g class="stinco">' + tr('M-3 -4C-6 6 -5 16 -3 20C2 24 16 25 19 21C19 16 10 14 5 12C5 6 5 0 4 -4Z', col) + '</g>' : tr('M-7 -6C-8 6 -6 16 -4 22L5 22C7 14 8 4 7 -6Z', col) + '<g class="stinco">' + tr('M-4 -3C-5 6 -4 14 -3 18C0 21 9 21 10 18C9 15 5 14 5 12L5 -3Z', col) + '</g>') + '</g>'; }
+    return svgBestia('lepre', '0 0 160 140', '<g class="ferma"><g class="coda-b">' + cerchio(33, 113, 10, C, '') + '</g>' + tr('M36 120C28 94 48 72 76 68C96 62 112 72 112 92C112 108 106 122 102 131L52 131C42 131 37 128 36 120Z', P) + tr('M104 73C110 78 113 90 111 104C104 100 100 84 104 73Z', C, 'stroke="none"') +
+      tr('M95 96C98 110 97 122 95 131C98 134 110 134 111 130C110 120 113 106 112 92', P) + tr('M46 131C34 108 52 90 70 96C88 102 88 122 78 131', P) + tr('M54 131C56 122 84 121 90 127C92 131 89 132 86 132H56Z', C) + testa_(dritte) + '</g>' +
+      '<g class="corre"><g class="busto">' + zampa('zd l', S, 1) + zampa('za l', S) + zampa('za v', P) + '<g class="coda-b">' + cerchio(0, 0, 9, C, '') + '</g><path class="schiena" fill="' + P + '"/>' + zampa('zd v', P, 1) + '<g class="collo"><g transform="translate(-100 -66)">' + testa_('<g transform="rotate(-62 106 42)">' + dritte + '</g>') + '</g></g></g></g>');
+  }
+  function gambe(col, zoccolo, lista, su, giu) { return lista.map(function (x, i) { return '<g class="gamba" data-x="' + x + '" data-y="' + su + '"><path fill="' + col + '" d="M-8 -8L-6 ' + (giu - 5) + 'C-5 ' + (giu - 2) + ' 6 ' + (giu - 2) + ' 7 ' + (giu - 5) + 'L10 -8Z"/><path fill="' + zoccolo + '" d="M-6.500 ' + (giu - 6) + 'H7.500C10 ' + (giu - 3) + ' 10 ' + giu + ' 7 ' + giu + 'H-5C-8 ' + giu + ' -8 ' + (giu - 3) + ' -6.500 ' + (giu - 6) + 'Z"/></g>'; }); }
+  function disegnaCinghiale(piccolo) {
+    var P = piccolo ? '#c99570' : '#94756a', S = piccolo ? '#a87654' : '#735851', K = '#4b3835', z = gambe(P, K, [62, 126], 96, 26), l = gambe(S, K, [76, 138], 96, 26), setole = 'M50 56', i;
+    for (i = 0; i < 9; i++) { var a = i / 9, b = (i + 1) / 9, y = function (v) { return 56 - 26 * Math.sin(Math.min(1, v * 1.15) * 1.75); }; setole += 'L' + (50 + a * 86 - 5) + ' ' + (y(a) - 11) + 'L' + (50 + b * 86) + ' ' + y(b); }
+    return svgBestia(piccolo ? 'cinghialino' : 'cinghiale', '0 0 210 130', l.join('') + z.join('') + '<g class="tronco"><g class="coda-b">' + tr('M42 70C30 66 26 74 30 82') + tr('M30 82L25 91L33 88Z', K) + '</g>' + (piccolo ? '' : tr(setole + 'Z', K)) +
+      tr('M38 78C36 46 68 29 104 30C138 30 160 50 160 76C160 98 138 105 100 105C60 105 40 99 38 78Z', P) + (piccolo ? tr('M50 58Q92 40 140 52M44 74Q90 58 142 70M50 90Q92 76 138 86', '', 'stroke="#f3dcc4" stroke-width="6"') : tr('M66 62l-5 9M84 52l-4 9M78 76l-5 9M100 66l-4 9M112 50l-4 8M96 86l-4 8M118 80l-4 8', '', 'opacity=".45"')) + '</g>' +
+      '<g class="capo-b">' + (piccolo ? '<g transform="translate(-24 -14) scale(1.17)">' : '<g>') + '<g class="orecchie">' + tr('M136 50C128 36 130 26 136 22C146 26 152 36 152 46Z', S) + '</g>' + tr('M126 66C124 48 140 38 156 43C168 47 176 60 194 68C201 72 201 88 194 91C182 95 172 100 156 99C138 98 128 86 126 66Z', P) + tr('M150 47C142 36 145 25 152 22C161 27 165 38 163 48Z', P) +
+      '<ellipse cx="196" cy="79.500" rx="6.500" ry="11.500" fill="#f0a99b"/>' + tr('M195 75v3M198 82v3', '', 'stroke-width="2.4"') + (piccolo ? '' : tr('M178 93C180 86 184 82 188 81C188 88 185 93 182 95Z', '#fdf6ee')) + tr('M172 90Q166 94 160 90') + occhio(164, 64, piccolo ? 6 : 4.8) + '<ellipse cx="154" cy="78" rx="7" ry="4.500" fill="#f4998f" stroke="none"/></g></g>');
+  }
+  function disegnaTasso() {
+    var G = '#a9b4b3', K = '#3d3437', B = '#f7fbf9', z = gambe(K, K, [54, 122], 92, 24), l = gambe('#2c2528', K, [68, 134], 92, 24);
+    return svgBestia('tasso', '0 0 210 124', l.join('') + z.join('') + '<g class="tronco"><g class="coda-b">' + tr('M34 76C22 72 12 78 10 86C18 92 30 92 38 88Z', '#dfe7e4') + '</g>' + tr('M30 80C28 52 62 40 98 42C134 42 152 58 152 80C152 98 132 103 92 103C52 103 32 98 30 80Z', G) + tr('M34 90C60 98 120 98 149 90C143 100 124 103 92 103C58 103 39 100 34 90Z', K, 'stroke="none"') +
+      tr('M56 58l-6 7M74 52l-5 8M94 54l-5 8M66 72l-6 7M88 72l-5 8M110 62l-5 8M108 80l-5 7', '', 'opacity=".45"') + '</g>' + '<g class="capo-b"><g class="orecchie">' + cerchio(136, 48, 8.5, K, '') + cerchio(135, 48, 3.6, '#f4b9a8') + '</g>' +
+      tr('M124 70C122 52 136 43 152 47C168 51 180 66 194 75C200 80 198 90 190 92C176 96 164 98 150 97C134 95 125 86 124 70Z', B) + tr('M128 56C140 52 160 58 186 74C190 78 188 84 182 84C164 80 144 76 126 78C123 70 124 62 128 56Z', K, 'stroke="none"') + tr('M124 70C122 52 136 43 152 47C168 51 180 66 194 75C200 80 198 90 190 92C176 96 164 98 150 97C134 95 125 86 124 70Z') + cerchio(195, 79, 6, K, '') + cerchio(193.5, 77, 1.6, '#fff') +
+      '<g class="occhio">' + cerchio(159, 69, 5.4, B) + cerchio(160, 69, 3.9, '#2a1a1c') + cerchio(161.4, 67.6, 1.3, '#fff') + '</g><ellipse cx="150" cy="87" rx="6.500" ry="4" fill="#f4998f" stroke="none"/>' + tr('M182 89Q176 93 171 89') + '</g>');
+  }
+  function Bestia(specie, casa_) {
+    var d = document.createElement('div'); d.className = 'creatura ' + (specie === 'lepre' ? 'di-giorno' : 'di-notte'); d.setAttribute('aria-hidden', 'true');
+    d.innerHTML = specie === 'lepre' ? disegnaLepre() : specie === 'tasso' ? disegnaTasso() : disegnaCinghiale(specie === 'piccolo'); casa_.appendChild(d);
+    var svg = d.firstChild, vb = svg.viewBox.baseVal, corre = svg.querySelector('.corre'), ferma = svg.querySelector('.ferma'), capo = svg.querySelector('.capo-b'), tronco = svg.querySelector('.tronco'), gg = [].slice.call(svg.querySelectorAll('.gamba')), io = this, vecchia = '';
+    var lepre = specie === 'lepre', zz = lepre && ['.zd.l', '.za.l', '.zd.v', '.za.v'].map(function (c) { var g = corre.querySelector(c); return [g, g.querySelector('.stinco')]; }), busto = lepre && corre.querySelector('.busto'), collo = lepre && corre.querySelector('.collo'), schiena = lepre && corre.querySelector('.schiena'), codino = lepre && corre.querySelector('.coda-b');
+    this.el = d; this.svg = svg; this.x = 0; this.v = 0; this.verso = 1; this.gira = 1; this.fase = Math.random() * 6; this.largo = 100;
+    this.misura = function (l) { io.largo = l; svg.style.width = l + 'px'; };
+    function posa_(n) { if (n === vecchia) return; vecchia = n; if (lepre) { corre.style.display = n === 'corre' ? '' : 'none'; ferma.style.display = n === 'corre' ? 'none' : ''; } }
+    // galoppo: raccolta con la schiena ad arco, poi lunga distesa in aria
+    var R = [22, 78, 30, 40, 70, 30, 96, 52, 108, 66, 104, 88, 70, 98, 26, 98], D = [6, 74, 26, 52, 70, 50, 104, 58, 122, 66, 118, 88, 74, 92, 12, 94];
+    function galoppo(f) {
+      var e = .5 + .5 * Math.sin(f), p = R.map(function (r, i) { return mix(r, D[i], e); }), aria = Math.max(0, Math.sin(f + .35)) * 15 + Math.max(0, -Math.sin(f + .2)) * 5, x0 = 12;
+      schiena.setAttribute('d', 'M' + p[0] + ' ' + p[1] + 'C' + [p[2], p[3], p[4], p[5], p[6], p[7]].join(' ') + 'C' + [p[8], p[9], p[10], p[11], p[12], p[13]].join(' ') + 'C' + [p[14], p[15], p[0] - 6, p[1] + 12, p[0], p[1]].join(' ') + 'Z');
+      busto.setAttribute('transform', 'translate(' + x0 + ' ' + (13 - aria) + ') rotate(' + (-7 * Math.cos(f)) + ' 62 74)'); codino.setAttribute('transform', 'translate(' + (p[0] - 3) + ' ' + (p[1] - 6) + ')');
+      collo.setAttribute('transform', 'translate(' + (p[8] - 11) + ' ' + (p[9] - 3) + ') rotate(' + (7 * Math.cos(f) + 3) + ')'); collo.querySelector('.orecchie').setAttribute('transform', 'rotate(' + (9 * Math.sin(f - 1)) + ' 108 44)');
+      zz.forEach(function (z, i) { var die = i % 2 === 0, ff = f - (i < 2 ? .45 : 0), q = Math.sin(ff), a = die ? mix(-52, 66, .5 + .5 * q) : mix(48, -64, .5 + .5 * q), b = die ? mix(34, 6, .5 + .5 * Math.sin(ff - .5)) : mix(52, -4, .5 + .5 * Math.sin(ff - .4));
+        z[0].setAttribute('transform', 'translate(' + (die ? p[0] + 14 : p[8] - 12) + ' ' + (die ? p[1] + 4 : p[9] + 18) + ') rotate(' + a + ')'); z[1].setAttribute('transform', 'translate(0 ' + (die ? 24 : 20) + ') rotate(' + b + ')'); });
+    }
+    function passo_(f, forza, muso) {
+      gg.forEach(function (g, i) { var ff = f + [0, 3.1416, 3.1416, 0][i], a = 26 * Math.sin(ff) * forza, su = Math.max(0, Math.cos(ff)) * 6 * forza; g.setAttribute('transform', 'translate(' + g.dataset.x + ' ' + (+g.dataset.y - su) + ') rotate(' + -a + ')'); });
+      var b = Math.abs(Math.sin(f)) * 2.6 * forza; tronco.setAttribute('transform', 'translate(0 ' + -b + ') rotate(' + Math.sin(f * 2 + .6) * .9 * forza + ' 100 80)');
+      capo.setAttribute('transform', 'translate(0 ' + (-b * 1.3) + ') rotate(' + (Math.sin(f * 2 - .5) * 2.2 * forza + muso) + ' 134 70)');
+    }
+    this.muso = 0; this.musoMeta = 0;
+    // y: terra sotto le zampe; corsa: quanta strada fa in un ciclo di passo
+    this.muovi = function (dt, y, ferma_) {
+      var va = Math.abs(io.v); if (va > 4) io.verso = io.v > 0 ? 1 : -1; io.gira += (io.verso - io.gira) * Math.min(1, dt * 13);
+      io.fase += dt * va / (io.largo * (lepre ? 1.25 : .5)) * 6.283; io.muso += (io.musoMeta - io.muso) * Math.min(1, dt * 6);
+      if (lepre) { posa_(ferma_ ? 'ferma' : 'corre'); if (!ferma_) galoppo(io.fase); } else passo_(io.fase, lim(va / (io.largo * .25)), io.muso + (io.muso > 8 ? 2.5 * Math.sin(performance.now() / 85) : 0));
+      var m = io.largo, alto = m * vb.height / vb.width, g = Math.abs(io.gira) < .12 ? .12 : io.gira;
+      d.style.transform = 'translate(' + (io.x - m / 2) + 'px,' + (y - alto * .955) + 'px) scaleX(' + g + ')'; d.style.transformOrigin = '50% 100%';
+    };
+    this.molla = function () { ferma.animate([{ transform: 'scale(1.1,.8)' }, { transform: 'scale(.96,1.06)', offset: .5 }, { transform: 'none' }], { duration: 380, easing: 'ease-out' }); };
+    this.gesto = function () {
+      [].forEach.call(svg.querySelectorAll('.occhio'), function (o) { o.animate([{ transform: 'scaleY(1)' }, { transform: 'scaleY(.08)' }, { transform: 'scaleY(1)' }], { duration: 170 }); });
+      var or = (ferma || svg).querySelector('.orecchie'), k = Math.random();
+      or.animate([{ transform: 'none' }, { transform: 'rotate(' + (k < .5 ? -13 : 9) + 'deg)' }, { transform: 'none' }, { transform: 'rotate(5deg)' }, { transform: 'none' }], { duration: 520, easing: 'ease-in-out' });
+      if (lepre && k > .4) ferma.querySelector('.capo-b').animate([{ transform: 'none' }, { transform: 'rotate(-9deg)', offset: .15 }, { transform: 'rotate(-9deg)', offset: .7 }, { transform: 'rotate(5deg)', offset: .85 }, { transform: 'none' }], { duration: 1500, easing: 'ease-in-out' });
+    };
+    if (!lepre) passo_(0, 0, 0);
+  }
+
+  // Un posto con le sue bestie: decide dove vanno, guardando la parte di filare che si vede
+  function Tana(sezione, casa_, dis, finestra, notturne) {
+    var lepre = new Bestia('lepre', casa_), notte_ = notturne.map(function (n) { return new Bestia(n, casa_); }), capo = notte_[0], vista = false, u = 0, su = 0, W = 0, pronta = false, io = this;
+    var L = { meta: 0, attesa: 2, gesto: 1.2, ferma: true }, N = { meta: 0, attesa: 1, gesto: 1 };
+    new IntersectionObserver(function (v) { vista = v[0].isIntersecting; sveglia(); }).observe(sezione);
+    function terra(x) { return su + dis.terra(Math.max(0, Math.min(casa_.clientWidth, x))); }
+    this.misura = function () {
+      if (!dis.u) return; u = dis.u; W = finestra().l; su = dis.tela.offsetTop; if (!calmo) su = casa_.clientHeight - dis.tela.clientHeight;
+      lepre.misura(Math.min(u * .44, 190)); notte_.forEach(function (b, i) { b.misura(Math.min(u * (notturne[i] === 'piccolo' ? .28 : notturne[i] === 'tasso' ? .5 : .62), notturne[i] === 'piccolo' ? 115 : 250, W * (notturne[i] === 'piccolo' ? .23 : .5))); });
+      if (!pronta) { pronta = true; var f = finestra(); lepre.x = L.meta = varco(f.x + W * .62); capo.x = N.meta = f.x + W * .3; notte_.forEach(function (b, i) { b.x = capo.x - i * b.largo; }); }
+      [lepre].concat(notte_).forEach(function (b) { b.muovi(0, terra(b.x), true); });
+    };
+    // lo spazio libero tra un ceppo e l'altro
+    function varco(x) { var p = u * 2.5 / 3, primo = u * .55 - u * 2.5 + u * .5 + p * .62; return Math.max(u * .25, Math.min(casa_.clientWidth - u * .25, primo + Math.round((x - primo) / p) * p)); }
+    this.spavento = function (x) { if (L.ferma && Math.abs(lepre.x - x) < lepre.largo * .75) { L.meta = varco(lepre.x + (lepre.x > x ? 1 : -1) * u * 1.4); L.ferma = false; } };
+    this.vai = function (dt, sera) {
+      if (!vista || !pronta) return false; var f = finestra(), sx = (lepre.x - f.x) / W, p = u * 2.5 / 3;
+      if (!sera) {
+        if (sx < -1 || sx > 2) { lepre.x = f.x + (sx < 0 ? -.2 : 1.2) * W; L.meta = varco(f.x + W * .6); L.ferma = false; }
+        if (L.ferma) {
+          L.attesa -= dt; L.gesto -= dt; if (L.gesto < 0) { lepre.gesto(); L.gesto = 1.3 + Math.random() * 2.2; }
+          var va = sx < .14 ? f.x + W * .78 : sx > 1.02 ? f.x + W * .5 : L.attesa < 0 ? f.x + W * (.2 + .65 * Math.random()) : null;
+          if (va !== null) { va = varco(va); L.attesa = 3.5 + Math.random() * 3; if (Math.abs(va - lepre.x) > p * .4) { L.meta = va; L.ferma = false; } }
+          lepre.v = 0;
+        } else {
+          if ((L.meta - f.x) / W < .1 && f.muove) L.meta = varco(f.x + W * .8);
+          var d = L.meta - lepre.x, vel = Math.max(u * 1.5, Math.min(u * 3.4, Math.abs(d) * 2.6)); lepre.v += (Math.sign(d) * vel - lepre.v) * Math.min(1, dt * 7);
+          if (Math.abs(d) < Math.abs(lepre.v) * dt + 2) { lepre.x = L.meta; lepre.v = 0; L.ferma = true; L.gesto = .7; L.attesa = 3.5 + Math.random() * 3; lepre.molla(); } else lepre.x += lepre.v * dt;
+        }
+        lepre.muovi(dt, terra(lepre.x), L.ferma);
+      } else {
+        var cx = (capo.x - f.x) / W; if (cx < -.9 || cx > 1.9) { var s = cx < 0 ? -1 : 1; capo.x = f.x + W * (s < 0 ? -.25 : 1.25); notte_.forEach(function (b, i) { b.x = capo.x + s * i * b.largo * 1.1; }); N.meta = f.x + W * .55; N.attesa = 0; }
+        var dn = N.meta - capo.x, lontana = cx < .05 || cx > .95;
+        if (Math.abs(dn) < 5) { // si ferma ad annusare
+          N.attesa -= dt; capo.musoMeta = 13; N.gesto -= dt; if (N.gesto < 0) { notte_[Math.floor(Math.random() * notte_.length)].gesto(); N.gesto = 1 + Math.random() * 1.6; }
+          if (N.attesa < 0 || lontana) { N.meta = f.x + W * (cx > .5 ? .18 + .2 * Math.random() : .62 + .22 * Math.random()); if (lontana) N.meta = f.x + W * .6; N.attesa = 2.4 + Math.random() * 2.4; }
+        } else { capo.musoMeta = 0; if (lontana && f.muove) N.meta = f.x + W * .6; }
+        var vn = Math.abs(dn) < 5 ? 0 : Math.sign(dn) * Math.min(u * (lontana ? 1.5 : .42), Math.abs(dn) * 2 + 12); capo.v += (vn - capo.v) * Math.min(1, dt * 5); capo.x += capo.v * dt; if (!vn) capo.v *= .8;
+        notte_.forEach(function (b, i) { // i piccoli trottano dietro, ognuno alla sua distanza
+          if (i) { var prima_ = notte_[i - 1], posto = prima_.x - capo.verso * (prima_.largo * .5 + b.largo * .52), e = posto - b.x, fermo_ = Math.abs(e) < b.largo * .12; b.v += ((fermo_ ? 0 : Math.sign(e) * Math.min(u * 1.8, Math.abs(e) * 3.2)) - b.v) * Math.min(1, dt * 7); b.x += b.v * dt; b.musoMeta = Math.abs(b.v) < 6 && Math.abs(capo.v) < 6 ? (i % 2 ? 15 : -7) : 0; if (Math.abs(b.v) < 6) b.verso = capo.verso; }
+          b.muovi(dt, terra(b.x) + u * .035, false);
+        });
+      }
+      return true;
+    };
+  }
+  annata.querySelector('canvas').classList.add('davanti'); [nastro, document.querySelector('.prato')].forEach(function (z) { var b = document.createElement('div'); b.className = 'buio'; z.appendChild(b); });
+  var prato = document.querySelector('.prato'), camera = 0;
+  var tane = [new Tana(annata, nastro, anno, function () { var W = fila.clientWidth, x = calmo ? 0 : 3 * W * q, m = Math.abs(x - camera) > .5; camera = x; return { x: x, l: W, muove: m }; }, ['cinghiale', 'piccolo', 'piccolo']),
+    new Tana(prato, prato, vuoto, function () { var W = prato.clientWidth; return { x: 0, l: W * .8, muove: false }; }, ['tasso'])];
+  if (matchMedia('(hover:hover)').matches && !calmo) [fila, prato].forEach(function (z, i) { z.addEventListener('pointermove', function (e) { tane[i].spavento(e.clientX - (i ? prato : nastro).getBoundingClientRect().left); }); });
+  function stelle() {
+    var s = nastro.querySelector('.stelle') || document.createElementNS('http://www.w3.org/2000/svg', 'svg'), w = nastro.clientWidth, h = nastro.clientHeight, r = dado(17), d = '', i, righe = [].map.call(nastro.querySelectorAll('h2,.passi p'), function (e) { return [e.offsetLeft - 12, e.offsetTop - 4, e.offsetLeft + e.offsetWidth + 12, e.offsetTop + e.offsetHeight + 4]; });
+    if (calmo) return; s.setAttribute('class', 'stelle'); s.setAttribute('viewBox', '0 0 ' + w + ' ' + h); nastro.appendChild(s);
+    for (i = 0; i < w / 13; i++) { var x = r() * w, y = r() * h * .5, g = .7 + r() * 1.2; if (!righe.some(function (q) { return x > q[0] && x < q[2] && y > q[1] && y < q[3]; })) d += 'M' + (x - g).toFixed(1) + ' ' + y.toFixed(1) + 'a' + g + ' ' + g + ' 0 1 0 ' + 2 * g + ' 0a' + g + ' ' + g + ' 0 1 0 ' + -2 * g + ' 0'; }
+    s.innerHTML = '<path d="' + d + '"/>';
+  }
+
+  // Upupa e civetta accompagnano chi legge: quando il posatoio esce dallo schermo si staccano e vanno al prossimo,
+  // una lettera, la testa di un palo, il bordo del telefono. Se non ce n'è uno in vista restano in volo accanto alla pagina.
+  function Compagno() {
+    var d = document.createElement('div'), casa_ = posatoio, stato = 'casa', qui = 0, meta = 0, io = this, x = 0, y = 0, vx = 0, vy = 0, s = 1, s0 = 1, t = 0, T = 1, P0, V0, fase = 1, plana = 0, piega = 0, gira = 1, verso = 1, ultimoY = scrollY, scende = 1, tempo = 0, grande = 100, ctx = document.createElement('canvas').getContext('2d');
+    d.className = 'viaggio compagno'; d.setAttribute('aria-hidden', 'true'); d.innerHTML = [].map.call(posatoio.querySelectorAll('svg'), function (v) { return v.outerHTML.replace(/(id="|url\(#)([alv]+)\d/g, '$1$28'); }).join('');
+    var figure_ = d.querySelectorAll('svg'), giorno_ = d.querySelector('.upupa:not(.civetta)'), gufo = d.querySelector('.civetta'), ali = [Ali(giorno_, false), Ali(gufo, true)]; d.style.display = 'none'; document.body.appendChild(d);
+    posata(giorno_, false, function () { return stato === 'posa' && !diSera(); }); posata(gufo, true, function () { return stato === 'posa' && diSera(); });
+    function lettera(h, i) { // la cima di una lettera, come posatoio
+      return { casa: h, dove: function () {
+        var n = h.firstChild, r = document.createRange(), c = getComputedStyle(h); r.setStart(n, i); r.setEnd(n, i + 1); r = r.getBoundingClientRect(); ctx.font = c.fontWeight + ' ' + c.fontSize + ' "Winky Sans"'; var m = ctx.measureText(n.data.charAt(i));
+        return [r.left + r.width * .5, r.top + (r.height - m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2 + m.fontBoundingBoxAscent - m.actualBoundingBoxAscent + 1];
+      } };
+    }
+    function bordo(el, q_, host, si) { return { casa: host, si: si, dove: function () { var r = el.getBoundingClientRect(); return [r.left + r.width * q_, r.top]; } }; }
+    function palo_(k) { return { casa: nastro, dove: function () { var p_ = anno.pali[k], r = nastro.getBoundingClientRect(); return p_ ? [r.left + p_[0], r.bottom - anno.tela.clientHeight + p_[1]] : [-999, -999]; } }; }
+    var leve = document.querySelectorAll('.voci .leva'), recapito = document.querySelector('dl div:last-child dd'), hh = annata.querySelectorAll('h2'), arr = arrivo.querySelector('.upupa'), posti_ = [], ultimoPosto;
+    this.misura = function () {
+      grande = innerWidth < 720 ? 88 : Math.max(104, Math.min(150, innerWidth * .092)); d.style.setProperty('--uc', grande + 'px');
+      posti_ = [{ casa: null, si: function () { return p < .035 && scrollY < innerHeight * .5; }, dove: function () { var r = posatoio.getBoundingClientRect(); return [r.left + r.width / 2, r.top]; }, m: function () { return giorno_ && posatoio.querySelector('.upupa').clientWidth || grande; } },
+        bordo(tel, .3, fermo, function () { return p > .5; })];
+      var lista = anno.pali.map(function (z, k) { return { o: z[0], p: palo_(k) }; }).concat([].map.call(hh, function (h, i) { return { o: h.parentNode.offsetLeft + h.offsetLeft + 60, p: lettera(h, [8, 7, 6, 1][i]) }; })).sort(function (a, b) { return a.o - b.o; });
+      lista.forEach(function (z) { posti_.push(z.p); });
+      posti_.push(lettera(id('titolo-foto'), 3), bordo(provini[1], .55, provini[1].parentNode), bordo(id('scatta').querySelector('span'), .85, id('scatta').parentNode), lettera(document.querySelector('.componi h2'), 11), bordo(leve[1], .4, leve[1].parentNode), bordo(finto, .62, finto.parentNode), lettera(document.querySelector('.contatti h2'), 9));
+      posti_.push({ casa: prato, dove: function () { var r = arr.getBoundingClientRect(), a = arrivo.getBoundingClientRect(); return [a.left + a.width / 2, a.bottom - a.width * .165]; }, m: function () { return arrivo.getBoundingClientRect().width; } }); ultimoPosto = posti_.length - 1;
+      posti_.push(bordo(recapito.firstElementChild, .8, recapito));
+      if (stato === 'posa') attacca(Math.min(qui, ultimoPosto));
+    };
+    function misuraDi(k) { return (posti_[k].m ? posti_[k].m() : grande) / grande; }
+    function buono(k, largo_) { var z = posti_[k]; if (!z || z.si && !z.si()) return false; if (!k) return true; var a = z.dove(), W = innerWidth, H = innerHeight; return largo_ ? a[0] > W * .03 && a[0] < W * .99 && a[1] > grande * .3 && a[1] < H * .99 : a[0] > W * .1 && a[0] < W * .92 && a[1] > grande * .62 && a[1] < H * .84; }
+    function cerca() { var k, m = -1, b = 1e9; for (k = 0; k < posti_.length; k++) if (k !== qui && buono(k)) { var e = (k - qui) * scende; e = e > 0 ? e : 40 - e; if (e < b) { b = e; m = k; } } return m; }
+    function interni(v) { posatoio.querySelectorAll('svg').forEach(function (e) { e.style.visibility = v ? '' : 'hidden'; }); }
+    function scrivi_(px_, py_, giro_) { var m = grande * s; d.style.transform = 'translate(' + (px_ - m * .5) + 'px,' + (py_ - m * .705) + 'px) translate(' + m * .5 + 'px,' + m * .45 + 'px) rotate(' + giro_ + 'deg) scaleX(' + gira + ') translate(' + -m * .5 + 'px,' + -m * .45 + 'px) scale(' + s + ')'; }
+    function libera() { if (d.parentNode !== document.body) document.body.appendChild(d); d.style.position = 'fixed'; d.style.display = ''; d.classList.add('in-volo'); }
+    function attacca(k) { // posata: sta dentro il suo posatoio, così scorre insieme alla pagina senza tremare
+      qui = k; stato = 'posa'; s = misuraDi(k); piega = 0; gira = verso; d.classList.remove('in-volo'); var z = posti_[k], c = z.casa; if (d.parentNode !== c) c.appendChild(d); d.style.position = 'absolute'; d.style.display = ''; segna_();
+    }
+    function segna_() { var z = posti_[qui], a = z.dove(), r = z.casa.getBoundingClientRect(); x = a[0]; y = a[1]; scrivi_(a[0] - r.left, a[1] - r.top, 0); }
+    function parte(k) { P0 = [x, y]; V0 = [vx, vy]; s0 = s; t = 0; meta = k; stato = 'volo'; var a = posti_[k].dove(); T = Math.max(.95, Math.min(2, .75 + Math.hypot(a[0] - x, a[1] - y) / (innerWidth < 720 ? 420 : 760))); }
+    this.torna = function () { stato = 'casa'; qui = 0; d.style.display = 'none'; interni(true); };
+    this.arriva = function () { interni(true); verso = gira = 1; attacca(ultimoPosto); return figure_[diSera() ? 1 : 0]; };
+    this.sparisce = function () { stato = 'via'; d.style.display = 'none'; };
+    this.sera = function (si) { d.classList.toggle('di-sera', si); if (stato === 'posa') molleggia(); };
+    function molleggia() { d.querySelector(diSera() ? '.civetta .ferma' : '.upupa:not(.civetta) .ferma').animate([{ transform: 'translateY(-3px) scale(.98,1.03)' }, { transform: 'scale(1.06,.88)', offset: .3 }, { transform: 'scale(.99,1.03)', offset: .65 }, { transform: 'none' }], { duration: 480, easing: 'ease-out' }); }
+    this.vai = function (dt) {
+      if (scrollY !== ultimoY) scende = scrollY > ultimoY ? 1 : -1; ultimoY = scrollY; if (stato === 'via' || !posti_.length) return false;
+      if (stato === 'casa') { if (buono(0)) return false; interni(false); var a0 = posti_[0].dove(); x = a0[0]; y = a0[1]; vx = innerWidth * .15; vy = -innerHeight * .55; s = misuraDi(0); verso = gira = 1; libera(); stato = 'aria'; }
+      if (stato === 'posa') { if (buono(qui, true)) { segna_(); return false; } segna_(); vx = 0; vy = -innerHeight * .45; libera(); stato = 'aria'; }
+      if (stato === 'aria') { x = Math.max(-grande * .4, Math.min(innerWidth + grande * .4, x)); y = Math.max(-grande * .4, Math.min(innerHeight * 1.05, y)); } // dopo un salto di pagina rientra dal bordo
+      var sera = diSera(), H = innerHeight, W = innerWidth, k, stacca = 0, arriva_ = 0, ox = x, oy = y; tempo += dt;
+      if (stato === 'volo' && !buono(meta, true)) { stato = 'aria'; y = Math.max(-grande * .4, Math.min(H * 1.05, y)); x = Math.max(-grande * .4, Math.min(W + grande * .4, x)); }
+      if (stato === 'aria') { k = cerca(); if (k < 0 && buono(qui)) k = qui; if (k >= 0) parte(k); }
+      if (stato === 'volo') {
+        t = Math.min(1, t + dt / T); var a = posti_[meta].dove(), b = t * t, c = b * t, lato = Math.sign(a[0] - P0[0]) || 1, V1 = [lato * W * .12, H * .1]; stacca = 1 - lim(t / .2); arriva_ = lim((t - .74) / .26);
+        x = (2 * c - 3 * b + 1) * P0[0] + (c - 2 * b + t) * T * V0[0] + (3 * b - 2 * c) * a[0] + (c - b) * V1[0]; y = (2 * c - 3 * b + 1) * P0[1] + (c - 2 * b + t) * T * V0[1] + (3 * b - 2 * c) * a[1] + (c - b) * V1[1] * 2.2; s = mix(s0, misuraDi(meta), t);
+        if (t >= 1) {
+          qui = meta; vx = vy = 0; if (!qui) { io.torna(); return false; } attacca(qui); molleggia();
+          if (!sera) { giorno_.classList.add('cresta-su'); setTimeout(function () { giorno_.classList.remove('cresta-su'); }, 1300); } return false;
+        }
+      } else { // niente dove posarsi: vola di fianco a chi legge
+        var tx = W * (.62 + .09 * Math.sin(tempo * .9)), ty = H * (.36 + .035 * Math.sin(tempo * 1.7)); vx += ((tx - x) * 7 - vx * 4.6) * dt; vy += ((ty - y) * 7 - vy * 4.6) * dt; x += vx * dt; y += vy * dt; if (y < H * .08) y += (H * .08 - y) * Math.min(1, dt * 8); s += (1 - s) * Math.min(1, dt * 3);
+      }
+      var ux = (x - ox) / Math.max(dt, .008), uy = (y - oy) / Math.max(dt, .008); if (stato === 'volo') { vx = Math.max(-W * .8, Math.min(W * .8, ux)); vy = Math.max(-H * .5, Math.min(H * .5, uy)); }
+      if (Math.abs(ux) > W * .11 && arriva_ < .5) verso = sera || ux > 0 ? 1 : -1; if (sera) verso = 1; gira += (verso - gira) * Math.min(1, dt * 10);
+      var ritmo = .5 + .5 * Math.sin(tempo * (sera ? 3.1 : 6.2)), vuole = stacca > 0 || arriva_ > .1 || uy < -H * .12 ? 0 : tratto(.45, .8, ritmo) * .85; plana += (vuole - plana) * Math.min(1, dt * 9);
+      fase += dt * 6.283 * (sera ? 3 : 6.2) * (1 - plana * .9) * (1 + .3 * stacca + .25 * arriva_);
+      ali[sera ? 1 : 0](fase + .3 * Math.sin(fase), mix(sera ? .85 : .95, .1, plana) * (1 + .15 * stacca), mix(.12, sera ? .16 : .3, plana) + .25 * arriva_, mix(1, .72, Math.max(0, Math.cos(fase)) * (1 - plana)) * mix(1, .55, tratto(.9, 1, stato === 'volo' ? t : 0)));
+      var punta = sera ? Math.max(-9, Math.min(9, ux * .012)) : Math.max(-24, Math.min(18, Math.atan2(uy, Math.max(90, Math.abs(ux))) * 26)) * verso; punta = mix(punta, sera ? 0 : -18 * verso, arriva_) * (1 - tratto(.93, 1, stato === 'volo' ? t : 0)); piega += (punta - piega) * Math.min(1, dt * 8);
+      scrivi_(x, y - Math.sin(fase + 1.2) * (sera ? 3.2 : 2.4) * (1 - plana) * (1 - arriva_), piega); return true;
+    };
+  }
+  var compagno = calmo ? null : new Compagno();
 
   // Le scritte cambiano una lettera alla volta e il pulsante si allarga da solo
   function muta(el, testo) {
@@ -889,7 +1097,7 @@ var largo = aColori.tela.clientWidth, x = m.x + via;
   }
   function parla(b, detto, poi) { muta(b, detto); clearTimeout(b.attesa); b.attesa = setTimeout(function () { muta(b, poi); }, 1500); }
   function interruttore(b, fa) { b.addEventListener('click', function () { var si = b.getAttribute('aria-checked') !== 'true'; b.setAttribute('aria-checked', si); fa(si); }); }
-  interruttore(id('ora'), function (si) { fermo.classList.toggle('notte', si); document.querySelector('header').classList.toggle('notte', si); muta(id('ora').querySelector('em'), si ? 'Sera' : 'Giorno'); muta(id('frase'), si ? 'Cenare sotto le stelle' : 'Svegliarsi tra le vigne'); });
+  interruttore(id('ora'), function (si) { [fermo, document.querySelector('header'), annata, contatti].forEach(function (z) { z.classList.toggle('notte', si); }); arrivo.classList.toggle('di-sera', si); if (compagno) compagno.sera(si); sveglia(); muta(id('ora').querySelector('em'), si ? 'Sera' : 'Giorno'); muta(id('frase'), si ? 'Cenare sotto le stelle' : 'Svegliarsi tra le vigne'); });
   interruttore(id('colori'), function (si) { pienoMeta = si ? 1 : 0; sveglia(); });
 
   // 3. Il sito da comporre: ogni interruttore accende un pezzo
@@ -936,7 +1144,7 @@ var largo = aColori.tela.clientWidth, x = m.x + via;
 
   var attesa;
   function tutto() { if (!calmo) annata.style.height = fila.clientHeight + 3 * fila.clientWidth * (fila.clientWidth < 720 ? 1.7 : 1) + 'px';
-    disegni.forEach(function (d) { d.misura(); }); pronto = true; bozze.fatte = false; visto = qVisto = -1; if (calmo) splende(0, 0); fermata = ''; mete(); if (prova) ritratti(); }
+    disegni.forEach(function (d) { d.misura(); }); pronto = true; stelle(); tane.forEach(function (z) { z.misura(); }); if (compagno) compagno.misura(); bozze.fatte = false; visto = qVisto = -1; if (calmo) splende(0, 0); fermata = ''; mete(); if (prova) ritratti(); }
   addEventListener('scroll', mete, { passive: true });
   addEventListener('resize', function () { clearTimeout(attesa); attesa = setTimeout(tutto, 150); });
   // il titolo decide dove cominciano le colline: si aspetta il carattere giusto, ma non troppo
