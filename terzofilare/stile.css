@@ -194,6 +194,8 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:bas
 button:active .leva>span{width:2.05rem}
 [aria-checked=true] .leva>span{transform:translateX(1.5rem)}
 [aria-checked=true] .leva{background:var(--accesa,var(--vino))}
+/* il pomello di giorno e sera, a colori invertiti rispetto al tondo TF */
+.ora .leva>span{background:#abdacf;transition:transform .55s cubic-bezier(.34,1.7,.5,1),width .25s,background .4s}.ora[aria-checked=true] .leva>span{background:var(--corallo)}
 .leva svg{width:1.25rem;height:1.25rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;overflow:visible}
 .sole,.luna{transform-origin:12px 12px;transition:transform .55s cubic-bezier(.16,1,.3,1),opacity .3s,filter .4s}
 .luna,[aria-checked=true] .sole{opacity:0;transform:rotate(70deg) scale(.4);filter:blur(3px)}
