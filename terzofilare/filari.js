@@ -628,6 +628,7 @@
   function passo(ora) {
     var dt = prima ? Math.min(.05, (ora - prima) / 1000) : .016, ancora = false; prima = ora; giro = 0;
     function prova_(f) { try { if (f()) ancora = true; } catch (e) { console.error(e); } } // un effetto che si rompe non ferma gli altri
+    if (estate.ora < 1 || !bozze.fatte) { if (!bozze.quando || ora - bozze.quando > 400 || estate.ora >= 1) { bozze.quando = ora; bozze(); } bozze.fatte = estate.ora >= 1; }
     disegni.forEach(function (d) {
       if (d.cresci(dt)) ancora = true;
       if (d.ora >= d.meta) return;
@@ -695,7 +696,7 @@
 
   // 2. Il mirino: dentro, il disegno prende colore. Un tocco e resta la foto
   var pieno = 0, pienoMeta = 0;
-  var campo = document.querySelector('.campo'), vetro = campo.querySelector('.mirino'), provini = document.querySelectorAll('.provini canvas'), inVista = false, dove = [.5, .45], verso = [.5, .45], libero = 0, scatti = 0, fermata = '';
+  var campo = document.querySelector('.campo'), vetro = campo.querySelector('.mirino'), provini = document.querySelectorAll('.provini canvas'), scattate = [], stanze = [[0, 1.1], [1.1, 2.34], [2.34, 3.54], [3.54, 4.58]].map(function (z) { return [z[0] / 4.58, z[1] / 4.58]; }), inVista = false, dove = [.5, .45], verso = [.5, .45], libero = 0, scatti = 0, fermata = '';
   new IntersectionObserver(function (v) { inVista = v[0].isIntersecting; sveglia(); }).observe(campo);
   function sposta(W) { return (aColori.tela.clientWidth - W) * lim((dove[0] - .06) / .88); } // quanto è scorsa la casa
   function misure() { var W = campo.clientWidth, H = campo.clientHeight, a = Math.min(H * .74, W * .46), l = a * 1.5; if (l > W * .8) { l = W * .8; a = l / 1.5; } l = mix(l, W - 28, pieno); a = mix(a, H - 28, pieno); return { W: W, H: H, l: l, a: a, x: 14 + lim((dove[0] * W - l / 2 - 14) / Math.max(1, W - l - 28)) * (W - l - 28), y: 14 + lim((dove[1] * H - a / 2 - 14) / Math.max(1, H - a - 28)) * (H - a - 28) }; }
@@ -714,13 +715,26 @@ var largo = aColori.tela.clientWidth, x = m.x + via;
     return !calmo;
   }
   function punta(e) { var r = campo.getBoundingClientRect(); verso = [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; libero = performance.now() + 3500; sveglia(); }
-  function scatta() {
-    var m = misure(), via = sposta(m.W), t = aColori.tela, d = t.width / t.clientWidth, l = Math.min(m.l, m.a * 1.5), a = l / 1.5, c = provini[scatti++ % provini.length]; c.width = 480; c.height = 320;
-    c.getContext('2d').drawImage(t, (m.x + via + (m.l - l) / 2) * d, (m.y + (m.a - a) / 2) * d, l * d, a * d, 0, 0, 480, 320); c.classList.add('fatta'); if (!macchina || !macchina.presa()) parla(id('scatta').querySelector('span'), 'Fatta', 'Scattate');
-    if (calmo) return;
-    vetro.firstElementChild.animate([{ opacity: .95 }, { opacity: 0 }], { duration: 520, easing: 'ease-out' });
-    c.animate([{ opacity: 0, transform: 'translateY(-40px) scale(1.12)' }, { opacity: 1, transform: 'none' }], { duration: 700, easing: 'cubic-bezier(.16,1,.3,1)' });
+  function ritaglio(i) { // la stanza intera, in formato 3:2
+    var t = aColori.tela, x0 = stanze[i][0] * t.width + (i ? t.height * .034 : 0), l = stanze[i][1] * t.width - x0 - (i === 3 ? t.height * .034 : 0), a = Math.min(t.height, l / 1.5), y = (t.height - a) * [.85, .8, .8, .75][i]; l = a * 1.5 < l ? a * 1.5 : l;
+    return [(x0 + stanze[i][1] * t.width - (i === 3 ? t.height * .034 : 0) - l) / 2, y, l, l / 1.5];
   }
+  function bozze() { [].forEach.call(provini, function (c, i) { if (scattate[i] || !estate.tela.width) return; var z = ritaglio(i), x = c.getContext('2d'); x.clearRect(0, 0, 480, 320); x.drawImage(estate.tela, z[0], z[1], z[2], z[3], 0, 0, 480, 320); }); }
+  function stampa(i, z) { // z: il pezzo inquadrato; senza, tutta la stanza
+    var c = provini[i], b = c.parentNode; z = z || ritaglio(i); scattate[i] = true; if (aColori.ora < 1) { aColori.ora = aColori.meta = 1; aColori.traccia(); }
+    c.getContext('2d').clearRect(0, 0, 480, 320); c.getContext('2d').drawImage(aColori.tela, z[0], z[1], z[2], z[3], 0, 0, 480, 320); b.classList.add('fatta');
+    if (!calmo) { c.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 900, easing: 'ease-out' }); b.animate([{ transform: 'scale(.94)' }, { transform: 'scale(1.03) rotate(-1deg)' }, { transform: 'none' }], { duration: 700, easing: 'cubic-bezier(.34,1.3,.5,1)' }); }
+  }
+  function scatta() {
+    var m = misure(), via = sposta(m.W), t = aColori.tela, d = t.width / t.clientWidth, l = Math.min(m.l, m.a * 1.5), a = l / 1.5, x = (m.x + via + (m.l - l) / 2) * d, centro = (x + l * d / 2) / t.width, i = 0;
+    while (i < 3 && centro > stanze[i][1]) i++;
+    stampa(i, [x, (m.y + (m.a - a) / 2) * d, l * d, a * d]); if (!macchina || !macchina.presa()) parla(id('scatta').querySelector('span'), 'Fatta', 'Scattate');
+    if (!calmo) vetro.firstElementChild.animate([{ opacity: .95 }, { opacity: 0 }], { duration: 520, easing: 'ease-out' });
+  }
+  [].forEach.call(provini, function (c, i) { c.parentNode.addEventListener('click', function () { // la macchina va alla stanza toccata
+    var W = campo.clientWidth, largo = aColori.tela.clientWidth, cx = (stanze[i][0] + stanze[i][1]) / 2 * largo, prima = dove, meglio = 1e9, k; for (k = 0; k <= 50; k++) { dove = [k / 50, .6]; var m = misure(), e = Math.abs(m.x + m.l / 2 + sposta(W) - cx); if (e < meglio) { meglio = e; verso = dove; } } dove = prima; libero = performance.now() + 3500; sveglia();
+    var r = c.getBoundingClientRect(); if (macchina) macchina.manda(r.left + r.width * .5, r.top + r.height * .5, function () { stampa(i); }); else stampa(i);
+  }); });
   campo.addEventListener('pointermove', punta);
   campo.addEventListener('click', function (e) { punta(e); if (macchina) macchina.usa(e, scatta); else scatta(); });
   id('scatta').addEventListener('click', function (e) {
@@ -769,30 +783,92 @@ var largo = aColori.tela.clientWidth, x = m.x + via;
   }
   var macchina = calmo ? null : new Attrezzo(id('scatta'), campo, document.querySelector('.foto'), [.02, .02], function () { return Math.min(.8, 84 / id('scatta').querySelector('svg').getBoundingClientRect().width); }, 'Inquadrate');
 
-  // L'upupa: dal pulsante ai contatti in un volo solo, mentre un velo copre il salto di pagina
+  // Upupa e civetta. Le ali sono una catena che si flette: la punta segue la spalla con un po' di ritardo.
+  var NS = 'http://www.w3.org/2000/svg';
+  function Ali(svg, notte) {
+    var N = 24, ali = [].slice.call(svg.querySelectorAll('.ala')), bande = notte ? [[.3, .42], [.56, .67]] : [[.2, .32], [.42, .54], [.64, .75], [.85, .92]];
+    ali.forEach(function (g) { g.innerHTML = ''; for (var i = 0; i <= bande.length + 1; i++) { var p = document.createElementNS(NS, 'path'); p.setAttribute('fill', !i ? (notte ? '#a98270' : '#2a1a1c') : i > bande.length ? 'none' : notte ? '#e6cfc4' : '#f7fbf9'); if (i && i <= bande.length) p.setAttribute('stroke', 'none'); g.appendChild(p); } });
+    // fase del battito, ampiezza, angolo medio, apertura (da chiusa 0 a distesa 1)
+    return function (fase, amp, medio, aperta) {
+      ali.forEach(function (g, n) {
+        var lato = n ? 1 : -1, R = (notte ? 98 : 86) * aperta, su = 0, fuori = 0, davanti = [], dietro = [], i;
+        for (i = 0; i <= N; i++) {
+          var s = i / N, an = medio + amp * Math.sin(fase - 1.25 * s) * (.55 + .6 * s), punta = Math.sqrt(Math.max(0, 1 - Math.pow(Math.max(0, (s - .5) / .5), 2.6)));
+          if (i) { su += Math.sin(an) / N; fuori += Math.cos(an) / N; }
+          if (notte) { var w = 46 * (.8 + .35 * s) * (.62 + .25 * Math.cos(an)), x = lato * R * fuori, y = -R * su - 7 * (1 - s), smusso = w * (1 - punta) * .5; davanti.push([x, y + smusso]); dietro.push([x - lato * 7 * s * punta, y + w - smusso]); }
+          else { var c = 47 * (.82 + .45 * s), sm = c * (1 - punta) * .5, xa = 17 - 24 * s * s, ya = -R * su + (n ? .3 : -.24) * R * fuori; davanti.push([xa - sm, ya]); dietro.push([xa - c + sm, ya + (5 * Math.cos(fase - 1.6) * s + 4) * punta]); }
+        }
+        function fetta(a, b) { var l = [], m = [], k; for (k = 0; k <= 4; k++) { var z = mix(a, b, k / 4) * N, i0 = Math.min(N - 1, Math.floor(z)), v = z - i0; l.push([mix(davanti[i0][0], davanti[i0 + 1][0], v), mix(davanti[i0][1], davanti[i0 + 1][1], v)]); m.unshift([mix(dietro[i0][0], dietro[i0 + 1][0], v), mix(dietro[i0][1], dietro[i0 + 1][1], v)]); } return l.concat(m); }
+        function d(l) { return 'M' + l.map(function (p) { return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join('L') + 'Z'; }
+        var tutta = d(davanti.concat(dietro.slice().reverse())); g.firstChild.setAttribute('d', tutta); g.lastChild.setAttribute('d', tutta);
+        bande.forEach(function (b, k) { g.childNodes[k + 1].setAttribute('d', d(fetta(b[0], b[1]))); });
+      });
+    };
+  }
+
+  // Posate: scatti brevi della testa e lunghe pause, come fanno gli uccelli, mai un movimento continuo
+  function posata(svg, notte, inScena) {
+    if (calmo) return; var testa = svg.querySelector('.ferma .testa'), volto = svg.querySelector('.ferma .volto'), coda = svg.querySelector('.ferma .coda'), corpo = svg.querySelector('.ferma'), occhi = svg.querySelectorAll('.ferma .occhio');
+    function gira(el, t, ms, curva) { if (!el) return; el.style.transition = 'transform ' + ms + 'ms ' + (curva || 'cubic-bezier(.3,0,.2,1)'); el.style.transform = t; }
+    function batti() { [].forEach.call(occhi, function (o) { o.animate([{ transform: 'scaleY(1)' }, { transform: 'scaleY(.08)' }, { transform: 'scaleY(1)' }], { duration: notte ? 300 : 150 }); }); }
+    function cresta(si) { svg.classList.toggle('cresta-su', si); }
+    var gesti = notte ? [
+      function () { gira(volto, 'translateX(-9px) scaleX(.92)', 420); return 1900; }, function () { gira(volto, 'translateX(9px) scaleX(.92)', 480); return 2200; },
+      function () { gira(volto, '', 420); gira(testa, 'rotate(-16deg)', 380); return 1500; }, function () { gira(testa, 'rotate(12deg) translateY(-2px)', 380); return 1300; },
+      function () { gira(volto, '', 380); gira(testa, '', 420); batti(); return 2400; }, function () { batti(); setTimeout(batti, 380); return 1700; },
+      function () { corpo.animate([{ transform: 'none' }, { transform: 'scale(1.06,.97)' }, { transform: 'rotate(1.5deg) scale(1.06,.98)' }, { transform: 'rotate(-1.5deg) scale(1.05,.98)' }, { transform: 'none' }], { duration: 750, easing: 'ease-in-out' }); return 2600; }
+    ] : [
+      function () { gira(testa, 'rotate(-9deg)', 110); return 800; }, function () { gira(testa, 'rotate(6deg) translateX(2px)', 100); return 650; }, function () { gira(testa, '', 130); batti(); return 1500; },
+      function () { gira(testa, 'rotate(24deg) translate(5px,5px)', 190); setTimeout(function () { gira(testa, 'rotate(17deg) translate(3px,3px)', 90); }, 260); setTimeout(function () { gira(testa, 'rotate(25deg) translate(5px,6px)', 80); }, 400); setTimeout(function () { gira(testa, '', 210); }, 620); return 1900; },
+      function () { cresta(true); setTimeout(function () { cresta(false); }, 1500); return 2700; },
+      function () { gira(coda, 'rotate(-7deg)', 100); setTimeout(function () { gira(coda, '', 260); }, 130); return 1100; },
+      function () { corpo.animate([{ transform: 'none' }, { transform: 'scale(1.03,.93)', offset: .25 }, { transform: 'translateY(-9px) scale(.98,1.04)', offset: .55 }, { transform: 'scale(1.03,.95)', offset: .82 }, { transform: 'none' }], { duration: 380 }); return 1800; }
+    ], ultimo = -1;
+    (function prossimo() { var k; do k = Math.floor(Math.random() * gesti.length); while (k === ultimo); ultimo = k; var r = svg.getBoundingClientRect(), attesa = !document.hidden && inScena() && r.bottom > 0 && r.top < innerHeight ? gesti[k]() : 900; setTimeout(prossimo, attesa * (.75 + Math.random() * .6)); })();
+  }
+
+  // Dal pulsante ai contatti in un volo solo, mentre un velo copre il salto di pagina
   var posatoio = document.querySelector('.posatoio'), arrivo = document.querySelector('.arrivo'), contatti = id('contatti'), inViaggio = false;
+  function diSera() { return fermo.classList.contains('notte'); }
+  posata(posatoio.querySelector('.upupa'), false, function () { return !diSera() && !inViaggio; }); posata(posatoio.querySelector('.civetta'), true, function () { return diSera() && !inViaggio; });
+  posata(arrivo.querySelector('.upupa'), false, function () { return arrivo.classList.contains('qui') && !arrivo.classList.contains('di-sera'); }); posata(arrivo.querySelector('.civetta'), true, function () { return arrivo.classList.contains('qui') && arrivo.classList.contains('di-sera'); });
+  function curva(a, b, c, d, t) { var n = 1 - t; return n * n * n * a + 3 * n * n * t * b + 3 * n * t * t * c + t * t * t * d; }
   posatoio.addEventListener('click', function (e) {
-    if (calmo) { arrivo.classList.toggle('di-sera', fermo.classList.contains('notte')); arrivo.classList.add('qui'); return; }
+    var sera = diSera(); if (calmo) { arrivo.classList.toggle('di-sera', sera); arrivo.classList.add('qui'); return; }
     e.preventDefault(); if (inViaggio) return; inViaggio = true;
-    var sera = fermo.classList.contains('notte'), ferma = posatoio.querySelector(sera ? '.civetta' : '.upupa'), da = ferma.getBoundingClientRect(), chi = document.createElement('div'), velo = document.createElement('div'), t0 = 0, saltato = false;
-    chi.innerHTML = ferma.outerHTML.replace(/(id="|url\(#)([alv]+)\d/g, '$1$29'); chi.className = 'viaggio in-volo'; velo.className = 'velo';
-    document.body.appendChild(velo); document.body.appendChild(chi); ferma.style.visibility = 'hidden'; arrivo.classList.remove('qui'); arrivo.classList.toggle('di-sera', sera);
-    var base = chi.getBoundingClientRect().width;
-    function vola(ora) {
-      if (!t0) t0 = ora; var t = lim((ora - t0) / 2500), W = innerWidth, H = innerHeight;
-      if (t > .46 && !saltato) { saltato = true; contatti.scrollIntoView({ behavior: 'instant' }); mete(); }
-      velo.style.opacity = tratto(.16, .42, t) - tratto(.52, .8, t);
-      var a = saltato ? arrivo.getBoundingClientRect() : { left: W * .7, top: H * .5, width: da.width }, m = t * t * (3 - 2 * t);
-      var cx = W * .5, x, y;
-      if (!saltato) { x = mix(da.left, cx, m * 1.05) ; y = mix(da.top, H * .24, Math.sin(m * Math.PI / 2 * 1.9)); fermo_ = [x, y]; }
-      else { var z = tratto(.46, 1, t); x = mix(fermo_[0], a.left, z); y = mix(fermo_[1], a.top, z * z) + Math.sin(z * Math.PI) * -H * .04; }
-      var s = mix(da.width, a.width, m) / base * (1 + .35 * Math.sin(m * Math.PI));
-      chi.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + s + ')';
-      if (t < 1) return requestAnimationFrame(vola);
-      arrivo.classList.add('qui'); chi.remove(); velo.remove(); ferma.style.visibility = ''; inViaggio = false; contatti.focus({ preventScroll: true });
-    }
-    var fermo_ = [da.left, da.top];
-    requestAnimationFrame(vola);
+    var ferma = posatoio.querySelector(sera ? '.civetta' : '.upupa'), chi = document.createElement('div'), velo = document.createElement('div'), saltato = false, DURA = sera ? 3700 : 3300, meta = .5;
+    // si abbassa sulle zampe, poi si stacca
+    ferma.querySelector('.ferma').animate([{ transform: 'none' }, { transform: 'scale(1.05,.86)' }], { duration: 230, easing: 'cubic-bezier(.3,0,.3,1)', fill: 'forwards' });
+    setTimeout(function () {
+      var da = ferma.getBoundingClientRect(), t0 = 0, prima = 0, fase = 1.4, plana = 0, px = da.left, py = da.top, piega = 0;
+      chi.innerHTML = ferma.outerHTML.replace(/(id="|url\(#)([alv]+)\d/g, '$1$29'); chi.className = 'viaggio in-volo'; velo.className = 'velo';
+      document.body.appendChild(velo); document.body.appendChild(chi); ferma.style.visibility = 'hidden'; arrivo.classList.remove('qui'); arrivo.classList.toggle('di-sera', sera);
+      var batti = Ali(chi.querySelector('svg'), sera), base = chi.getBoundingClientRect().width, W = innerWidth, H = innerHeight, mx = Math.min(W * .6, W - da.width * .9), my = H * .2;
+      function vola(ora) {
+        if (!t0) { t0 = prima = ora; } var dt = Math.min(.04, (ora - prima) / 1000), t = lim((ora - t0) / DURA); prima = ora;
+        if (t > meta && !saltato) { saltato = true; contatti.scrollIntoView({ behavior: 'instant' }); mete(); }
+        velo.style.opacity = tratto(.2, .46, t) - tratto(.54, .8, t);
+        var a = saltato ? arrivo.getBoundingClientRect() : null, x, y, z, arriva = lim((t - .8) / .2), stacca = 1 - lim(t / .14);
+        if (!saltato) { z = t / meta; z = (z < .4 ? z * z / .8 : z - .2) / .8; x = curva(da.left, da.left + W * .05, mix(da.left, mx, .55), mx, z); y = curva(da.top, da.top - H * .16, my - H * .06, my, z); }
+        else { z = (t - meta) / (1 - meta); z = 1 - Math.pow(1 - z, 1.9); x = curva(mx, mix(mx, a.left, .5) + W * .06, a.left - W * .05, a.left, z); y = curva(my, my + H * .08, a.top - H * (sera ? .02 : .1), a.top, z); }
+        // l'upupa va a ondate, qualche colpo d'ala e poi si lascia cadere; la civetta plana a lungo
+        var ritmo = sera ? .5 + .5 * Math.sin(t * DURA / 1000 * 3.1 - 1.2) : .5 + .5 * Math.sin(t * DURA / 1000 * 6.2 - .6), vuole = stacca > 0 || arriva > .1 ? 0 : tratto(.45, .8, ritmo) * (sera ? 1 : .85); plana += (vuole - plana) * Math.min(1, dt * 9);
+        y += (sera ? -5 : -15) * Math.sin(t * DURA / 1000 * (sera ? 3.1 : 6.2) - 1.9) * (1 - stacca) * (1 - arriva);
+        fase += dt * 6.283 * (sera ? 3 : 6.2) * (1 - plana * .92) * (1 + .3 * stacca + .25 * arriva);
+        var amp = mix(sera ? .85 : .95, .1, plana) * (1 + .15 * stacca), medio = mix(.12, sera ? .16 : .3, plana) + .25 * arriva, vx = (x - px) / Math.max(dt, .008), vy = (y - py) / Math.max(dt, .008); px = x; py = y;
+        y -= Math.sin(fase + 1.2) * (sera ? 3.4 : 2.6) * (1 - plana); // il corpo sale quando l'ala scende
+        batti(fase + .3 * Math.sin(fase), amp, medio, mix(1, .72, Math.max(0, Math.cos(fase)) * (1 - plana)) * mix(.62, 1, lim(t / .07)) * mix(1, .5, tratto(.93, 1, t)));
+        var punta = sera ? Math.max(-9, Math.min(9, vx * .012)) : Math.max(-26, Math.min(20, Math.atan2(vy, Math.max(60, vx)) * 28)); punta = mix(punta, sera ? 0 : -20, arriva * (1 - tratto(.95, 1, t))); if (t > .95) punta *= 1 - tratto(.95, 1, t);
+        piega += (punta - piega) * Math.min(1, dt * 8); var s = mix(da.width, a ? a.width : da.width, saltato ? z : 0) / base * (1 + .3 * Math.sin(Math.pow(t, .9) * Math.PI)), m = base * s;
+        chi.style.transform = 'translate(' + x + 'px,' + y + 'px) translate(' + m * .5 + 'px,' + m * .45 + 'px) rotate(' + piega + 'deg) translate(' + -m * .5 + 'px,' + -m * .45 + 'px) scale(' + s + ')';
+        if (t < 1) return requestAnimationFrame(vola);
+        arrivo.classList.add('qui'); chi.remove(); velo.remove(); ferma.style.visibility = ''; ferma.querySelector('.ferma').getAnimations().forEach(function (n) { n.cancel(); }); inViaggio = false; contatti.focus({ preventScroll: true });
+        // tocca terra, molleggia; l'upupa apre la cresta come fa sempre quando si posa
+        var giu = arrivo.querySelector(sera ? '.civetta' : '.upupa'); giu.querySelector('.ferma').animate([{ transform: 'translateY(-3px) scale(.98,1.03)' }, { transform: 'scale(1.06,.88)', offset: .3 }, { transform: 'scale(.99,1.03)', offset: .65 }, { transform: 'none' }], { duration: 520, easing: 'ease-out' });
+        if (!sera) { giu.classList.add('cresta-su'); setTimeout(function () { giu.classList.remove('cresta-su'); }, 1700); }
+      }
+      requestAnimationFrame(vola);
+    }, 230);
   });
 
   // Le scritte cambiano una lettera alla volta e il pulsante si allarga da solo
@@ -856,7 +932,7 @@ var largo = aColori.tela.clientWidth, x = m.x + via;
 
   var attesa;
   function tutto() { if (!calmo) annata.style.height = fila.clientHeight + 3 * fila.clientWidth * (fila.clientWidth < 720 ? 1.7 : 1) + 'px';
-    disegni.forEach(function (d) { d.misura(); }); pronto = true; visto = qVisto = -1; if (calmo) splende(0, 0); fermata = ''; mete(); if (prova) ritratti(); }
+    disegni.forEach(function (d) { d.misura(); }); pronto = true; bozze.fatte = false; visto = qVisto = -1; if (calmo) splende(0, 0); fermata = ''; mete(); if (prova) ritratti(); }
   addEventListener('scroll', mete, { passive: true });
   addEventListener('resize', function () { clearTimeout(attesa); attesa = setTimeout(tutto, 150); });
   // il titolo decide dove cominciano le colline: si aspetta il carattere giusto, ma non troppo

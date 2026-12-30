@@ -31,12 +31,10 @@ nav{display:flex;gap:1.5rem}
 .volo,.in-volo .ferma{display:none}.in-volo .volo{display:block}
 .piuma{transform:rotate(calc(-94deg + var(--i)*var(--p)));transition:transform .7s cubic-bezier(.34,1.5,.5,1)}
 .testa{transform-origin:128px 92px;transition:transform .7s cubic-bezier(.34,1.4,.5,1)}
-.posatoio:is(:hover,:focus-visible) .piuma,.arrivo .piuma{--p:14deg}
-.posatoio:is(:hover,:focus-visible) .testa{transform:rotate(9deg)}
-.mosso .posatoio:not(:hover) .piuma{animation:cresta 9s ease-in-out 2.5s infinite}
-@keyframes cresta{0%,22%,100%{transform:rotate(calc(-94deg + var(--i)*5deg))}7%,15%{transform:rotate(calc(-94deg + var(--i)*14deg))}}
-.mosso .ala{animation:batte .19s ease-in-out infinite alternate}
-@keyframes batte{from{transform:scaleY(1)}to{transform:scaleY(-.62)}}
+.upupa.cresta-su .piuma{--p:14deg}
+@media(hover:hover){.posatoio:is(:hover,:focus-visible) .piuma{--p:14deg}}
+.ferma{transform-box:view-box;transform-origin:50% 83%}.coda{transform-origin:72px 128px}.volto{transform-origin:109px 60px}
+.occhio{transform-box:fill-box;transform-origin:center}
 .viaggio{position:fixed;left:0;top:0;z-index:31;transform-origin:0 0;will-change:transform}
 .velo{position:fixed;inset:0;z-index:30;background:#c3e0b8;opacity:0;pointer-events:none}
 .prato{position:relative}
@@ -46,11 +44,7 @@ nav{display:flex;gap:1.5rem}
 .posatoio .civetta,.notte .posatoio .upupa:not(.civetta){opacity:0;transform:translateY(-1.6rem) scale(.9)}
 .notte .posatoio .civetta{opacity:1;transform:none}
 .arrivo .civetta,.arrivo.di-sera .upupa:not(.civetta){display:none}.arrivo.di-sera .civetta{display:block}
-.gufa{transform-origin:109px 84px}.posatoio:is(:hover,:focus-visible) .gufa{transform:rotate(17deg)}
-.occhio{transform-box:fill-box;transform-origin:center}
-.mosso .occhio{animation:ammicca 5.5s ease-in-out infinite}.mosso .posatoio:not(:hover) .gufa{animation:scruta 11s ease-in-out infinite}
-@keyframes ammicca{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
-@keyframes scruta{0%,30%,62%,100%{transform:none}36%,48%{transform:rotate(-13deg)}54%,58%{transform:rotate(9deg)}}
+.gufa{transform-origin:109px 84px}
 
 /* gli altri due sono oggetti: una macchina fotografica, un annaffiatoio */
 .oggetto svg{display:block;overflow:visible;stroke:#2b1015;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -132,8 +126,12 @@ nav{display:flex;gap:1.5rem}
 .sotto button:hover{background:#fff}
 .sotto .voce:hover{background:none}
 .provini{display:grid;grid-template-columns:1fr 1fr;gap:clamp(.5rem,1vw,1rem)}
-.provini canvas{height:auto;aspect-ratio:3/2;outline:1px dashed #7b1d2b88;outline-offset:-1px}
-.provini .fatta{outline:clamp(3px,.45vw,6px) solid #fff;outline-offset:0}
+.sotto .provini button{display:block;min-height:0;padding:0;background:none;color:var(--matita);text-align:left;font-size:1.1rem;line-height:1.3}
+.provini canvas{height:auto;aspect-ratio:3/2;border-radius:.9rem;background:#fff6;transition:background .5s,box-shadow .5s}
+.provini span{display:block;padding:.45rem .2rem .2rem}
+.provini button:hover canvas{background:#fffc}
+.istruzioni{margin-top:1rem;font-weight:700}
+.provini .fatta canvas{box-shadow:0 0 0 clamp(3px,.4vw,5px) #fff}
 
 .contatti{--carta:#c3e0b8;--matita:#17312f;--uva:#a5384a;padding-top:clamp(3.5rem,11svh,8rem)}
 .contatti h2{font-size:clamp(3.2rem,8.6vw,9.5rem);font-weight:260;text-wrap:balance}
@@ -234,3 +232,4 @@ h1 i{font-style:normal;display:inline-block}
 }
 @media(prefers-reduced-motion:reduce){.buio,.astro svg,.scena>svg,.leva>span,.sole,.luna,.lingue,.figura canvas+canvas,.sotto .voci .voce{transition:none!important}}
 .contatti h2{font-weight:640}
+@media(max-width:45rem){.provini{order:-1}}
