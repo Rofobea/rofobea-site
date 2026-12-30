@@ -1035,12 +1035,15 @@ var largo = aColori.tela.clientWidth, x = m.x + via;
         bordo(tel, .3, fermo, function () { return p > .5; })];
       var lista = anno.pali.map(function (z, k) { return { o: z[0], p: palo_(k) }; }).concat([].map.call(hh, function (h, i) { return { o: h.parentNode.offsetLeft + h.offsetLeft + 60, p: lettera(h, [8, 7, 6, 1][i]) }; })).sort(function (a, b) { return a.o - b.o; });
       lista.forEach(function (z) { posti_.push(z.p); });
-      posti_.push(lettera(id('titolo-foto'), 3), bordo(provini[1], .55, provini[1].parentNode), bordo(id('scatta').querySelector('span'), .85, id('scatta').parentNode), lettera(document.querySelector('.componi h2'), 11), bordo(leve[1], .4, leve[1].parentNode), bordo(finto, .62, finto.parentNode), lettera(document.querySelector('.progetti h2'), 6), lettera(document.querySelector('.contatti h2'), 9));
+      posti_.push(lettera(id('titolo-foto'), 3), bordo(provini[1], .55, provini[1].parentNode), bordo(id('scatta').querySelector('span'), .85, id('scatta').parentNode), lettera(document.querySelector('.stili h2'), 5), bordo(document.querySelector('.parole [data-stile=giocoso] span'), .7, document.querySelector('.parole'), function () { return innerWidth > 720; }), suStile('elegante', 800, 520), suStile('sobrio', 1212, 456), suStile('radicale', 1310, 84), suStile('giocoso', 987, 252), lettera(document.querySelector('.componi h2'), 11), bordo(leve[1], .4, leve[1].parentNode), bordo(finto, .62, finto.parentNode), lettera(document.querySelector('.progetti h2'), 6), lettera(document.querySelector('.contatti h2'), 9));
       posti_.push({ casa: prato, dove: function () { var r = arr.getBoundingClientRect(), a = arrivo.getBoundingClientRect(); return [a.left + a.width / 2, a.bottom - a.width * .165]; }, m: function () { return arrivo.getBoundingClientRect().width; } }); ultimoPosto = posti_.length - 1;
       var carta = id('cartolina'); posti_.push(bordo(carta, .3, carta), bordo(carta.querySelector('.spedite'), .8, carta));
       posti_.push(lettera(document.querySelectorAll('.insegna span')[7], 0));
       if (stato === 'posa') attacca(Math.min(qui, ultimoPosto));
     };
+    function suStile(n, px, py) { // un posatoio nel disegno, buono solo quando quello stile è acceso
+      var s_ = id('stili'), g = s_.querySelector('.vetrina .' + n + ' svg'); return { casa: s_, si: function () { return s_.dataset.stile === n && (n !== 'radicale' || innerWidth > 720); }, dove: function () { var q = g.getScreenCTM(); return [q.a * px + q.e, q.d * py + q.f]; } };
+    }
     function misuraDi(k) { return (posti_[k].m ? posti_[k].m() : grande) / grande; }
     function buono(k, largo_) { var z = posti_[k]; if (!z || z.si && !z.si()) return false; if (!k) return true; var a = z.dove(), W = innerWidth, H = innerHeight; return largo_ ? a[0] > W * .03 && a[0] < W * .99 && a[1] > grande * .3 && a[1] < H * .99 : a[0] > W * .1 && a[0] < W * .92 && a[1] > grande * .62 && a[1] < H * .84; }
     function cerca() { var k, m = -1, b = 1e9; for (k = 0; k < posti_.length; k++) if (k !== qui && buono(k)) { var e = (k - qui) * scende; e = e > 0 ? e : 40 - e; if (e < b) { b = e; m = k; } } return m; }
@@ -1100,7 +1103,7 @@ var largo = aColori.tela.clientWidth, x = m.x + via;
   }
   function parla(b, detto, poi) { muta(b, detto); clearTimeout(b.attesa); b.attesa = setTimeout(function () { muta(b, poi); }, 1500); }
   function interruttore(b, fa) { b.addEventListener('click', function () { var si = b.getAttribute('aria-checked') !== 'true'; b.setAttribute('aria-checked', si); fa(si); }); }
-  interruttore(id('ora'), function (si) { [fermo, document.querySelector('header'), annata, document.querySelector('.foto'), id('componi'), contatti, id('progetti')].forEach(function (z) { z.classList.toggle('notte', si); }); estate.tingi(); bozze.fatte = false; if (prova) ritratti(); document.documentElement.classList.toggle('buia', si); bestie.sera.scrivi(si); inseguimento.sera(si); arrivo.classList.toggle('di-sera', si); if (compagno) compagno.sera(si); sveglia(); muta(id('ora').querySelector('em'), si ? 'Sera' : 'Giorno'); muta(id('frase'), si ? 'Cenare sotto le stelle' : 'Svegliarsi tra le vigne'); });
+  interruttore(id('ora'), function (si) { [fermo, document.querySelector('header'), annata, document.querySelector('.foto'), id('stili'), id('componi'), contatti, id('progetti')].forEach(function (z) { z.classList.toggle('notte', si); }); estate.tingi(); bozze.fatte = false; if (prova) ritratti(); document.documentElement.classList.toggle('buia', si); bestie.sera.scrivi(si); inseguimento.sera(si); arrivo.classList.toggle('di-sera', si); if (compagno) compagno.sera(si); sveglia(); muta(id('ora').querySelector('em'), si ? 'Sera' : 'Giorno'); muta(id('frase'), si ? 'Cenare sotto le stelle' : 'Svegliarsi tra le vigne'); });
   interruttore(id('colori'), function (si) { pienoMeta = si ? 1 : 0; sveglia(); });
 
   // 3. Il sito da comporre: ogni interruttore accende un pezzo
@@ -1134,6 +1137,18 @@ var largo = aColori.tela.clientWidth, x = m.x + via;
     var q = posti.length ? posti.shift() : Math.random(), r = vuoto.tela.getBoundingClientRect(); tane[1].fuga(q * r.width); var fa = function () { vuoto.pianta(q); parla(id('pianta').querySelector('span'), 'Sta crescendo', 'Piantate una vite'); };
     if (latta) latta.manda(r.left + q * r.width, r.top + r.height * .8, fa); else fa();
   });
+
+  // 4. Gli stili: ogni parola cambia tutta la sezione. Arrivando passano una volta da soli, poi decide chi guarda
+  (function () {
+    var s = id('stili'), parole = [].slice.call(s.querySelectorAll('.parole button')), giro_ = 0, scelto = calmo;
+    function stile(n) { if (s.dataset.stile === n) return; s.dataset.stile = n; parole.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.stile === n); }); }
+    parole.forEach(function (b) {
+      function va() { scelto = true; clearTimeout(giro_); stile(b.dataset.stile); }
+      b.addEventListener('click', va); b.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') va(); });
+    });
+    function prossimo(k) { if (scelto || k >= parole.length) return; stile(parole[k].dataset.stile); giro_ = setTimeout(function () { prossimo(k + 1); }, 2600); }
+    var o = new IntersectionObserver(function (v) { if (v[v.length - 1].isIntersecting) { o.disconnect(); if (!scelto) giro_ = setTimeout(function () { prossimo(0); }, 900); } }, { threshold: .6 }); o.observe(s.querySelector('.parole'));
+  })();
 
   // 5. L'insegna: ferma è il logo (i pesi stanno nell'HTML); le lettere si gonfiano sotto il puntatore o il dito, poi tornano logo
   var insegna = document.querySelector('.insegna'), lettere = [].slice.call(insegna.querySelectorAll('span')), logo = lettere.map(function (l) { return +l.style.fontWeight; }), pesi = logo.slice(), punto = null, insegnaVista = false, lascia = 0;

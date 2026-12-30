@@ -31,3 +31,5 @@ ma non finisce in `dist/`. Non spostarla dentro `assets/`.
 ## Vederla
 
 `python3 -m http.server` in questa cartella, poi http://localhost:8000
+
+- Sezione "Ogni posto ha il suo stile": quattro parole (elegante, sobrio, radicale, giocoso) che cambiano caratteri, colori e disegno. Caratteri in `stile-*.woff2`, licenze in `stile-LICENZE.txt`.
