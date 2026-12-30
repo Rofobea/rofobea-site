@@ -52,23 +52,37 @@
   function faccina(f, x, y, g, t, umore) {
     [-1, 1].forEach(function (l) {
       f.linea(tondo(x + l * g * 1.75, y + g * .62, g * .5, g * .34), t, { mano: 0, morbida: true, chiusa: true, guancia: true });
-      if (umore === 'dorme' || (umore === 'occhiolino' && l > 0)) f.linea([[x + l * g - g * .42, y - g * .02], [x + l * g, y + g * .34], [x + l * g + g * .42, y - g * .02]], t, { mano: 0, spessore: 1.6, forza: 1, viso: true });
-      else f.linea(tondo(x + l * g, y, g * .3, g * .4), t, { mano: 0, morbida: true, chiusa: true, viso: true, punto: true });
+      if (umore === 'dorme' || umore === 'ride' || (umore === 'occhiolino' && l > 0)) f.linea([[x + l * g - g * .42, y + g * (umore === 'ride' ? .24 : -.02)], [x + l * g, y + g * (umore === 'ride' ? -.3 : .34)], [x + l * g + g * .42, y + g * (umore === 'ride' ? .24 : -.02)]], t, { mano: 0, spessore: 1.6, forza: 1, viso: true });
+      else f.linea(tondo(x + l * g + (umore === 'guarda' ? g * .16 : 0), y, g * .3, g * .4), t, { mano: 0, morbida: true, chiusa: true, viso: true, punto: true });
     });
     var b = umore === 'dorme' ? .2 : .42;
-    f.linea([[x - g * b, y + g * .55], [x, y + g * (.55 + b * .9)], [x + g * b, y + g * .55]], t, { mano: 0, spessore: 1.6, forza: 1, viso: true });
+    if (umore === 'ride' || umore === 'stupito') f.linea(umore === 'ride' ? [[x - g * .42, y + g * .5], [x, y + g * .46], [x + g * .42, y + g * .5], [x + g * .24, y + g * .98], [x - g * .24, y + g * .98]] : tondo(x, y + g * .8, g * .2, g * .26), t, { mano: 0, morbida: true, chiusa: true, viso: true, punto: true });
+    else f.linea([[x - g * b, y + g * .55], [x, y + g * (.55 + b * .9)], [x + g * b, y + g * .55]], t, { mano: 0, spessore: 1.6, forza: 1, viso: true });
   }
 
-  function grappolo(f, x, y, g, t) {
-    f.linea([[x, y - g * 2], [x + g * .2, y]], t, { spessore: 1.7 });
-    [3, 4, 3, 2, 1].forEach(function (n, riga) {
+  // ogni grappolo è diverso: forma, grandezza, colore, inclinazione, faccia. Mai due uguali di fila
+  var FORME = [[3, 4, 3, 2, 1], [2, 3, 2, 2, 2, 1, 1], [2, 3, 2], [3, 4, 4, 3, 2], [5, 4, 2, 1], [1, 2, 3, 4, 3, 1], [2, 2, 3, 3, 2]], UVE = ['rossa', 'nera', 'viva'], UMORI = ['contento', 'occhiolino', 'dorme', 'ride', 'stupito', 'guarda'];
+  function altro(f, cosa, lista) { var v; do v = Math.floor(f.r() * lista.length); while (v === f[cosa]); f[cosa] = v; return lista[v]; }
+  function grappolo(f, x, y, g, t, ramo) { // ramo: il punto del tralcio a cui è attaccato
+    var forma = altro(f, 'forma', FORME), uva = altro(f, 'colore', UVE), piega = f.tra(-.16, .16), g0 = g;
+    g *= forma.length < 4 ? f.tra(1.15, 1.3) : f.tra(.84, 1.06);
+    function pt(u, v) { return [x + u * Math.cos(piega) - v * Math.sin(piega), y + u * Math.sin(piega) + v * Math.cos(piega)]; }
+    var su = ramo || [x, y - g0 * 2.2];
+    f.linea([su, [su[0] + (x - su[0]) * .2 + g0 * .25, (su[1] + y) / 2], [x, y]], t, { spessore: ramo ? 3 : 1.9, forza: .95 });
+    if (f.r() < .4) { var l = f.r() < .5 ? -1 : 1, q = function (u, v) { return [x + l * u * g, y - g0 * 1.3 + v * g]; }; f.linea([q(0, 0), q(1.2, -.5), q(2.3, .1), q(2.6, 1), q(1.9, 1.3), q(1.6, .7), q(2.1, .5)], t + .002, { mano: .1, spessore: 1.4 }); }
+    else if (f.r() < .5) foglia(f, x + (f.r() < .5 ? -1 : 1) * g * 1.5, y - g * .9, g * 1.7, f.tra(-1.2, 1.2), t);
+    // certi grappoli hanno l'ala: un grappolino di lato
+    var ala = forma[0] < 4 && f.r() < .4 ? (f.r() < .5 ? -1 : 1) : 0;
+    if (ala) [[1.55, .1], [2.5, .5], [1.75, 1.35]].forEach(function (a) { var c = pt(ala * g * (forma[0] * .8 - .75 + a[0]), g * a[1]); f.linea(tondo(c[0], c[1], g * .9, g * .9), t + .001, { mano: g * .03, morbida: true, piena: true, chiusa: true, uva: true, spessore: 1.35, forza: .95, tinta: uva }); });
+    forma.forEach(function (n, riga) {
       for (var i = 0; i < n; i++) {
-        var cx = x + (i - (n - 1) / 2) * g * 1.6, cy = y + riga * g * 1.36;
-        f.linea(tondo(cx, cy, g * 1.04, g * 1.04), t + riga * .004, { mano: g * .03, morbida: true, piena: true, chiusa: true, uva: true, spessore: 1.35, forza: .95, tinta: f.r() < .5 ? 'acino' : 'acino2' });
-        if (g > 4) f.linea([[cx - g * .55, cy - g * .2], [cx - g * .35, cy - g * .52]], t + riga * .004 + .001, { mano: .1, spessore: 1.5, forza: .75, luce: true });
+        var c = pt((i - (n - 1) / 2) * g * 1.6 + f.tra(-.14, .14) * g, riga * g * 1.36 + f.tra(-.1, .1) * g), d = g * f.tra(.95, 1.14);
+        f.linea(tondo(c[0], c[1], d, d), t + riga * .004, { mano: g * .03, morbida: true, piena: true, chiusa: true, uva: true, spessore: 1.35, forza: .95, tinta: uva + (f.r() < .5 ? '' : '2') });
+        if (g > 4) f.linea([[c[0] - g * .55, c[1] - g * .2], [c[0] - g * .35, c[1] - g * .52]], t + riga * .004 + .001, { mano: .1, spessore: 1.5, forza: .75, luce: true });
       }
     });
-    if (g > 2.4) faccina(f, x, y + g * 1.75, g, t + .03, ['contento', 'contento', 'occhiolino', 'dorme'][Math.floor(f.r() * 4)]);
+    var viso = pt(0, g * 1.36 * (forma.length < 4 ? .75 : forma[0] < 2 ? 2.4 : forma[0] < 3 ? 1.5 : forma[0] > 4 ? .7 : 1.2));
+    if (g > 2.4) faccina(f, viso[0], viso[1], g * f.tra(.92, 1.08), t + .03, altro(f, 'umore', UMORI));
   }
 
   // palo con la testa tonda
@@ -82,13 +96,26 @@
 
   // una vite intera: ceppo cicciotto, tralcio, getti, foglie, uva
   function ceppo(f, x, u, terra, tipo, quando) {
-    var i, y0 = terra(x), y1 = y0 - u * .42, t = quando(x), sto = f.tra(-.025, .025) * u, lungo = u * .66;
-    f.linea([[x, y1 + u * .02], [x + u * .1, y1 - u * .045], [x + u * .22, y1 - u * .015], [x + lungo, y1]], t + .004, { spessore: 2.6, forza: .9 });
-    f.linea([[x - u * .075, y0 + u * .012], [x - u * .05, y0 - u * .06], [x - u * .046 + sto, y0 - u * .2], [x - u * .05, y0 - u * .36], [x - u * .035, y1 - u * .035], [x + u * .035, y1 - u * .035], [x + u * .055, y0 - u * .36], [x + u * .05 + sto, y0 - u * .2], [x + u * .055, y0 - u * .06], [x + u * .08, y0 + u * .012]], t + .006, { mano: .3, morbida: true, chiusa: true, piena: true, spessore: 1.6, forza: .9, tinta: 'tronco' });
+    var i, y0 = terra(x), y1 = y0 - u * .42, t = quando(x), lungo = u * .66, giro = f.r() < .5 ? -1 : 1, storto = f.tra(.028, .05) * u * giro;
+    // il ceppo sale a esse, si assottiglia e si piega nel tralcio lungo il filo: una forma sola
+    var asse = [[x, y0 + u * .015], [x + storto * .2, y0 - u * .05], [x + storto, y0 - u * .15], [x + storto * .1, y0 - u * .26], [x - storto * .7, y0 - u * .35], [x + u * .035, y1 - u * .012], [x + u * .15, y1 - u * .03], [x + u * .32, y1 + u * .004], [x + u * .5, y1 - u * .012], [x + lungo, y1]];
+    var spess = [.088, .058, .046, .05, .04, .034, .023, .019, .015, .009], centro = [], n0 = asse.length;
+    for (i = 0; i < (n0 - 1) * 4 + 1; i++) { // curva morbida che passa per i punti dell'asse
+      var k0 = Math.min(n0 - 2, Math.floor(i / 4)), h = i / 4 - k0, A = asse[Math.max(0, k0 - 1)], B = asse[k0], C = asse[k0 + 1], D = asse[Math.min(n0 - 1, k0 + 2)];
+      centro.push([0, 1].map(function (j) { return .5 * (2 * B[j] + (C[j] - A[j]) * h + (2 * A[j] - 5 * B[j] + 4 * C[j] - D[j]) * h * h + (3 * B[j] - A[j] - 3 * C[j] + D[j]) * h * h * h); }).concat((spess[k0] + (spess[k0 + 1] - spess[k0]) * h) * u));
+    }
+    function lato(i, d) { var p = centro[Math.max(0, i - 1)], q = centro[Math.min(centro.length - 1, i + 1)], l = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1; return [centro[i][0] - (q[1] - p[1]) / l * centro[i][2] * d, centro[i][1] + (q[0] - p[0]) / l * centro[i][2] * d]; }
+    var bordo = [], cor;
+    for (i = 0; i < centro.length; i++) bordo.push(lato(i, 1));
+    for (i = centro.length - 1; i >= 0; i--) bordo.push(lato(i, -1));
+    f.linea(bordo, t + .006, { mano: .25, morbida: true, chiusa: true, piena: true, spessore: 1.6, forza: .9, tinta: 'tronco' });
+    // la corteccia segue la curva, con un nodo
+    [[-.45, 2, 7], [.1, 1, 4], [.5, 3, 9], [-.2, 9, 14], [.4, 12, 18], [-.3, 17, 22]].forEach(function (c) { if (tipo === 'inverno' && c[1] < 11 && c[2] > 4) return; cor = []; for (i = c[1]; i <= c[2]; i++) cor.push(lato(i, c[0] + f.tra(-.06, .06))); f.linea(cor, t + .01, { mano: .2, spessore: 1.2, forza: .5 }); });
+    if (tipo !== 'inverno') { var nodo = lato(f.r() < .5 ? 8 : 11, giro * .2); f.linea(tondo(nodo[0], nodo[1], u * .013, u * .019), t + .012, { mano: .2, morbida: true, chiusa: true, spessore: 1.3, forza: .7 }); }
     var getti = tipo === 'inverno' ? 4 : 5, folta = tipo === 'estate' || tipo === 'autunno';
     f.fogliame = tipo === 'autunno' ? ['autunno', 'autunno2', 'autunno3'] : tipo === 'primavera' ? ['foglia2', 'nuova', 'nuova'] : null;
     // d'inverno la vite dorme
-    if (tipo === 'inverno') faccina(f, x + sto * .5, y0 - u * .25, u * .026, t + .02, 'dorme');
+    if (tipo === 'inverno') faccina(f, centro[9][0], centro[9][1], u * .021, t + .02, 'dorme');
     for (i = 0; i < getti; i++) {
       var gx = x + u * .07 + i * (lungo - u * .07) / (getti - 1), alto = u * (folta ? f.tra(.42, .56) : f.tra(.12, .26)), dx = f.tra(-.05, .05) * u, tg = quando(gx) + .02;
       f.linea([[gx, y1], [gx + dx * .3, y1 - alto * .4], [gx + dx, y1 - alto]], tg, { spessore: 1.5, forza: .8 });
@@ -98,8 +125,17 @@
         var q = (k + .6) / (n + .6), g = u * (folta ? f.tra(.082, .108) : f.tra(.042, .062)) * (k === n ? .75 : 1), lato = k % 2 ? 1 : -1;
         foglia(f, gx + dx * q + lato * g * .6, y1 - alto * q, g, -lato * f.tra(.3, 1.1), tg + .01 + k * .006);
       }
-      if (folta && (i === 1 || i === 3)) grappolo(f, gx + f.tra(-.02, .02) * u, y1 + u * f.tra(.075, .11), u * f.tra(.031, .035), tg + .05);
+      if (folta && (i === 1 || i === 3)) grappolo(f, gx + f.tra(-.02, .02) * u, y1 + u * f.tra(.085, .12), u * f.tra(.031, .035), tg + .05, [gx, y1 + u * .012]);
     }
+  }
+
+  // la barbatella appena piantata, accanto alla sua canna
+  function piantina(f, bx, by, u, tb) {
+    f.linea([[bx + u * .1, by], [bx + u * .105, by - u * .5]], tb, { spessore: 1.6, forza: .7 });
+    foglia(f, bx - u * .075, by - u * .3, u * .085, 1.35, tb + .05); foglia(f, bx + u * .085, by - u * .32, u * .078, -1.3, tb + .06);
+    f.linea([[bx, by - u * .2], [bx + u * .004, by - u * .3]], tb + .04, { spessore: 2, forza: .95 });
+    f.linea([[bx - u * .07, by + u * .012], [bx - u * .06, by - u * .08], [bx - u * .05, by - u * .19], [bx, by - u * .235], [bx + u * .05, by - u * .19], [bx + u * .06, by - u * .08], [bx + u * .07, by + u * .012]], tb + .07, { mano: .3, morbida: true, chiusa: true, piena: true, spessore: 1.6, forza: .95, tinta: 'tronco' });
+    faccina(f, bx, by - u * .125, u * .023, tb + .09, 'contento');
   }
 
   // un filare visto di fianco: u è l'altezza dei pali
@@ -126,11 +162,7 @@
       }
       if (tipo === 'vuoto') { // una sola barbatella, appena piantata accanto alla sua canna
         var bx = w * (w < 600 ? .66 : .6), by = terra(bx), tb = .9;
-        f.linea([[bx + u * .1, by], [bx + u * .105, by - u * .5]], tb, { spessore: 1.6, forza: .7 });
-        foglia(f, bx - u * .075, by - u * .3, u * .085, 1.35, tb + .05); foglia(f, bx + u * .085, by - u * .32, u * .078, -1.3, tb + .06);
-        f.linea([[bx, by - u * .2], [bx + u * .004, by - u * .3]], tb + .04, { spessore: 2, forza: .95 });
-        f.linea([[bx - u * .07, by + u * .012], [bx - u * .06, by - u * .08], [bx - u * .05, by - u * .19], [bx, by - u * .235], [bx + u * .05, by - u * .19], [bx + u * .06, by - u * .08], [bx + u * .07, by + u * .012]], tb + .07, { mano: .3, morbida: true, chiusa: true, piena: true, spessore: 1.6, forza: .95 });
-        faccina(f, bx, by - u * .125, u * .023, tb + .09, 'contento');
+        piantina(f, bx, by, u, tb);
         for (i = 0; i < 9; i++) f.linea([[bx + u * f.tra(-.14, .16), by + f.tra(-2, 4)], [bx + u * f.tra(-.1, .14), by - f.tra(1, 6)]], tb + .01, { spessore: .9, forza: .6 });
       }
     };
@@ -256,27 +288,30 @@
       });
       var lista = [], z;
       for (z = 1 / max; z < 1 / min; z += .0052) lista.push(1 / z);
-      lista.reverse().forEach(function (sc, k) {
-        var t = tempo(sc), a = pt(sc, 0), b = pt(sc, alto);
-        if (sc < min * 1.4) return;
-        if (riga[1] === 'foglie') {
-          f.linea([a, [a[0] + sc * .06, (a[1] * 2 + pt(sc, .7)[1]) / 3], pt(sc, .75)], t, { mano: sc * .03, spessore: Math.min(2, .7 + sc * .015), forza: .8 });
-          if (n === 1 && sc > 30) grappolo(f, pt(sc * 1.03, 0)[0], pt(sc * 1.03, .74)[1], sc * .05, t + .04);
-        }
-        if (k % (riga[1] === 'foglie' ? 4 : 2) === 0) {
-          if (sc > 16) palo(f, a[0], a[1] + 1, a[1] - b[1], Math.max(1.4, sc * .05), t + .012);
-          else f.linea([a, b], t + .012, { mano: .3, spessore: 1.2, forza: .85 });
-        }
-      });
-      // chioma: vicino foglie vere, lontano scarabocchi; il passo segue la grandezza della foglia
-      if (riga[1] === 'foglie') for (var sf = min * 1.4, g; sf < max; sf += Math.max(.12, g * .62 / X)) {
-        g = sf * .17;
-        for (var j = 0; j < 3; j++) {
-          var p = pt(sf, .72 + j * .36 + f.tra(-.1, .36)), gg = g * f.tra(.75, 1.15), tf = tempo(sf) + .01;
-          if (p[0] < -40 || p[1] > h + 40) continue;
-          if (sf > 26) foglia(f, p[0], p[1], gg, f.tra(-1.6, 1.6), tf);
-          else f.linea([[p[0] - gg, p[1]], [p[0] - gg * .2, p[1] - gg], [p[0] + gg, p[1] - gg * .2], [p[0] + gg * .1, p[1] + gg * .8], [p[0] - gg * .7, p[1] + gg * .3]], tf, { mano: gg * .25, piena: sf > 9, spessore: .8, forza: sf > 9 ? .7 : .4 });
-        }
+      // pali, dal più lontano
+      function pali(da, a) { lista.forEach(function (sc, k) {
+        if (sc < min * 1.4 || sc < da || sc >= a || k % (riga[1] === 'foglie' ? 4 : 2)) return;
+        var c = pt(sc, 0), d = pt(sc, alto), t = tempo(sc) + .008;
+        if (sc > 16) palo(f, c[0], c[1] + 1, (c[1] - d[1]) * (riga[1] === 'foglie' ? 1.08 : 1), Math.max(1.4, sc * .05), t); else f.linea([c, d], t, { mano: .3, spessore: 1.2, forza: .85 });
+      }); }
+      lista.reverse();
+      if (riga[1] === 'vuoto') {
+        pali(0, 1e4);
+        var sp = (h * .88 - fuga) / occhio, pp = pt(sp, 0); piantina(f, pp[0] + sp * .75, pp[1], sp * 2.7, .95);
+      }
+      // le viti: chiome tonde una davanti all'altra, ceppo sotto, foglie e grappoli dove si è abbastanza vicini
+      if (riga[1] === 'foglie') for (var sf = min * 1.4, k = 0, prima = 0; sf < max; k++, prima = sf, sf *= 1 + Math.max(.07, .5 / X)) {
+        var tf = tempo(sf), giu = pt(sf, 0), cen = pt(sf, 1.32), rx = sf * f.tra(.44, .52), ry = sf * f.tra(.5, .6), bordo = [], nb = sf > 12 ? 18 : 10, q, tono = ['foglia', 'foglia3', 'foglia2'][k % 3];
+        pali(prima, sf);
+        if (cen[0] < -rx * 2 || cen[1] - ry > h + 20) continue;
+        var tw = sf * .055, tx = giu[0], cima = pt(sf, .95);
+        f.linea([[tx - tw * 1.5, giu[1]], [tx - tw * .7, giu[1] - sf * .3], [tx - tw * 1.1, giu[1] - sf * .6], [cima[0] - tw * .6, cima[1]], [cima[0] + tw * .6, cima[1]], [tx + tw * .7, giu[1] - sf * .6], [tx + tw, giu[1] - sf * .3], [tx + tw * 1.6, giu[1]]], tf, { mano: sf * .004, morbida: sf > 14, chiusa: true, piena: true, spessore: Math.min(1.6, .7 + sf * .012), forza: .85, tinta: 'tronco' });
+        for (q = 0; q < nb; q++) { var an = q / nb * 6.283, dd = q % 2 ? f.tra(1.02, 1.12) : f.tra(.86, .93); bordo.push([cen[0] + Math.cos(an) * rx * dd, cen[1] + Math.sin(an) * ry * dd]); }
+        f.linea(bordo, tf + .006, { mano: .2, morbida: true, chiusa: true, piena: true, spessore: Math.min(1.5, .7 + sf * .012), forza: .8, tinta: tono });
+        if (sf > 20) { // foglie sparse sulla chioma
+          [[-.45, -.4], [.4, -.5], [0, -.05], [-.5, .3], [.5, .25], [.05, .55], [-.05, -.75]].forEach(function (c, j) { if (sf < 40 && j % 2) return; foglia(f, cen[0] + c[0] * rx + f.tra(-.08, .08) * sf, cen[1] + c[1] * ry + f.tra(-.06, .06) * sf, sf * f.tra(.13, .18), f.tra(-1, 1), tf + .01 + j * .002); });
+        } else for (q = 0; q < 4; q++) { var lx = cen[0] + f.tra(-.6, .5) * rx, ly = cen[1] + f.tra(-.6, .6) * ry, lg = sf * .1; f.linea([[lx - lg, ly], [lx, ly - lg * .7], [lx + lg, ly]], tf + .008, { mano: .2, spessore: .8, forza: .5 }); }
+        if (sf > 13 && k % 2 === 0) grappolo(f, cen[0] + sf * .2, cen[1] + ry * .82, sf * .052, tf + .025);
       }
       // erba tra i filari
       for (i = 0; i < 70; i++) { var se = min * Math.pow(max / min, f.tra(.35, 1)), pe = pt(se, 0), ex = pe[0] + f.tra(-.9, .5) * se, ey = pe[1] + f.tra(.1, .5) * se; f.linea([[ex, ey], [ex + f.tra(-.05, .08) * se, ey - f.tra(.05, .16) * se]], tempo(se) + .01, { mano: .4, spessore: .8, forza: .42 }); }
@@ -285,7 +320,7 @@
 
   var scene = { collina: [collina, 11], annata: [filare('annata'), 23], estate: [filare('estate'), 5], vuoto: [filare('vuoto'), 41] };
   // i colori veri: servono alla veduta e a quello che si vede dentro il mirino
-  var tinte = { foglia: '#5a9f56', foglia2: '#7ab863', foglia3: '#478a52', acino: '#a93f5c', acino2: '#bb5470', legno: '#c39a72', tronco: '#a47c60', muro: '#edf3ec', tetto: '#b04a3c', scuro: '#2c4a48', chioma: '#5c9f6c', cipresso: '#2f6f5b', nuova: '#a3d07c', autunno: '#a93b2e', autunno2: '#8f2536', autunno3: '#c9653f' };
+  var tinte = { foglia: '#5a9f56', foglia2: '#7ab863', foglia3: '#478a52', rossa: '#a93f5c', rossa2: '#bb5470', nera: '#8a2c44', nera2: '#9b3a52', viva: '#bf4a5c', viva2: '#cf6272', legno: '#c39a72', tronco: '#a47c60', muro: '#edf3ec', tetto: '#b04a3c', scuro: '#2c4a48', chioma: '#5c9f6c', cipresso: '#2f6f5b', nuova: '#a3d07c', autunno: '#a93b2e', autunno2: '#8f2536', autunno3: '#c9653f' };
   function id(n) { return document.getElementById(n); }
   function lim(v) { return Math.max(0, Math.min(1, v)); }
   function tratto(da, a, v) { v = lim((v - da) / (a - da)); return v * v * (3 - 2 * v); }
@@ -334,7 +369,7 @@
       if (s.morbida) { for (i = 0; i <= n; i++) { var q = p[i % n], z = p[(i + 1) % n], m = [(q[0] + z[0]) / 2, (q[1] + z[1]) / 2]; if (i) c.quadraticCurveTo(q[0], q[1], m[0], m[1]); else c.moveTo(m[0], m[1]); } }
       else if (s.chiusa || s.piena || n < 3) { c.moveTo(p[0][0], p[0][1]); for (i = 1; i < n; i++) c.lineTo(p[i][0], p[i][1]); if (s.chiusa) c.closePath(); }
       else { c.moveTo(p[0][0], p[0][1]); for (i = 1; i < n - 1; i++) { var e = i === n - 2; c.quadraticCurveTo(p[i][0], p[i][1], e ? p[n - 1][0] : (p[i][0] + p[i + 1][0]) / 2, e ? p[n - 1][1] : (p[i][1] + p[i + 1][1]) / 2); } }
-      if (s.piena) { c.globalAlpha = 1; c.fillStyle = (vero || annata || (apertura && !/^(foglia|acino)/.test(s.tinta))) && tinte[s.tinta] || colori.carte[s.l] || colori.carte[0]; c.fill(); }
+      if (s.piena) { c.globalAlpha = 1; c.fillStyle = (vero || annata || apertura) && tinte[s.tinta] || colori.carte[s.l] || colori.carte[0]; c.fill(); }
       if (s.guancia || s.luce) { // guance e riflessi: colore vero se c'è, altrimenti quello dell'uva
         var tinto = vero || annata || apertura; c.globalAlpha = s.guancia ? (tinto ? .9 : .45) : (tinto ? .5 : 0);
         if (s.guancia) { c.fillStyle = tinto ? '#f4998f' : colori.uva; c.fill(); } else { c.strokeStyle = '#fff'; c.lineWidth = s.s * peso; c.stroke(); }
