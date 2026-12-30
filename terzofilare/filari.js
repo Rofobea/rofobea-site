@@ -62,10 +62,10 @@
   }
 
   // ogni grappolo è diverso: forma, grandezza, colore, inclinazione, faccia. Mai due uguali di fila
-  var FORME = [[3, 4, 3, 2, 1], [2, 3, 2, 2, 2, 1, 1], [2, 3, 2], [3, 4, 4, 3, 2], [5, 4, 2, 1], [1, 2, 3, 4, 3, 1], [2, 2, 3, 3, 2]], UVE = ['rossa', 'nera', 'viva'], UMORI = ['contento', 'occhiolino', 'dorme', 'ride', 'stupito', 'guarda'];
+  var FORME = [[3, 4, 3, 2, 1], [2, 3, 2, 2, 2, 1, 1], [2, 3, 2], [3, 4, 4, 3, 2], [5, 4, 2, 1], [1, 2, 3, 4, 3, 1], [2, 2, 3, 3, 2]], UVE = ['rossa', 'nera', 'viva'], ACERBE = ['acerba', 'agra', 'verdina'], UMORI = ['contento', 'occhiolino', 'dorme', 'ride', 'stupito', 'guarda'];
   function altro(f, cosa, lista) { var v; do v = Math.floor(f.r() * lista.length); while (v === f[cosa]); f[cosa] = v; return lista[v]; }
   function grappolo(f, x, y, g, t, ramo) { // ramo: il punto del tralcio a cui è attaccato
-    var forma = altro(f, 'forma', FORME), uva = altro(f, 'colore', UVE), piega = f.tra(-.16, .16), g0 = g;
+    var forma = altro(f, 'forma', FORME), uva = altro(f, 'colore', f.acerba ? ACERBE : UVE), piega = f.tra(-.16, .16), g0 = g;
     g *= forma.length < 4 ? f.tra(1.15, 1.3) : f.tra(.84, 1.06);
     function pt(u, v) { return [x + u * Math.cos(piega) - v * Math.sin(piega), y + u * Math.sin(piega) + v * Math.cos(piega)]; }
     var su = ramo || [x, y - g0 * 2.2];
@@ -154,7 +154,7 @@
         f.lungo(-5, w + 5, function (x) { var k = (((x - primo) % passo) + passo) % passo / passo; return terra(x) - u * q + Math.sin(k * Math.PI) * u * .012; }, quando, { spessore: .9, forza: .7 });
       });
 
-      if (tipo !== 'vuoto') for (x = primo - passo + u * .5; x < w + u; x += passo / 3) ceppo(f, x, u, terra, tipo === 'annata' ? stagione(x + u * .3) : tipo, quando);
+      if (tipo !== 'vuoto') for (x = primo - passo + u * .5; x < w + u; x += passo / 3) { var st = tipo === 'annata' ? stagione(x + u * .3) : tipo; f.acerba = tipo === 'annata' && st === 'estate'; ceppo(f, x, u, terra, st, quando); }
       f.pali = [];
       for (x = primo; x < w + 20; x += passo) { f.pali.push([x, terra(x) + 2 - u - Math.max(3, u * .028) * .1]); palo(f, x, terra(x) + 2, u, Math.max(3, u * .028), quando(x) + .002); }
 
@@ -540,7 +540,7 @@
 
   var scene = { casa: [casa, 5], collina: [collina, 11], annata: [filare('annata'), 23], estate: [filare('estate'), 5], vuoto: [filare('vuoto'), 41] };
   // i colori veri: servono alla veduta e a quello che si vede dentro il mirino
-  var tinte = { foglia: '#5a9f56', foglia2: '#7ab863', foglia3: '#478a52', rossa: '#a93f5c', rossa2: '#bb5470', nera: '#8a2c44', nera2: '#9b3a52', viva: '#bf4a5c', viva2: '#cf6272', legno: '#c39a72', tronco: '#a47c60', muro: '#edf3ec', tetto: '#b04a3c', scuro: '#2c4a48', chioma: '#5c9f6c', nocciolo: '#8cc47c', nocciolo2: '#78b670', nocciola: '#c08a5e', sterrato: '#f6d3bb', acqua: '#8fd3df', muro2: '#f7d6cb', muro3: '#d9ecdf', muro4: '#fbe7de', tetto2: '#c9614c', persiana: '#4f9c92', persiana2: '#6f9fb8', corallo: '#ee8468', cipresso: '#2f6f5b', nuova: '#a3d07c', autunno: '#a93b2e', autunno2: '#8f2536', autunno3: '#c9653f',
+  var tinte = { acerba: '#b4d77f', acerba2: '#c3e192', agra: '#a3cd74', agra2: '#b1d683', verdina: '#c6e59b', verdina2: '#d3ecae', foglia: '#5a9f56', foglia2: '#7ab863', foglia3: '#478a52', rossa: '#a93f5c', rossa2: '#bb5470', nera: '#8a2c44', nera2: '#9b3a52', viva: '#bf4a5c', viva2: '#cf6272', legno: '#c39a72', tronco: '#a47c60', muro: '#edf3ec', tetto: '#b04a3c', scuro: '#2c4a48', chioma: '#5c9f6c', nocciolo: '#8cc47c', nocciolo2: '#78b670', nocciola: '#c08a5e', sterrato: '#f6d3bb', acqua: '#8fd3df', muro2: '#f7d6cb', muro3: '#d9ecdf', muro4: '#fbe7de', tetto2: '#c9614c', persiana: '#4f9c92', persiana2: '#6f9fb8', corallo: '#ee8468', cipresso: '#2f6f5b', nuova: '#a3d07c', autunno: '#a93b2e', autunno2: '#8f2536', autunno3: '#c9653f',
     cielo: '#bfe0e3', prato: '#93bf8c', monte: '#6fae97', sedia: '#2f6f5b', tela: '#f7fbf9', corsia: '#c4505a', piatto: '#e4f0ee', vetro: '#dcecee', vino: '#86202f', bottiglia: '#2f5a4b', brocca: '#8ecabd', cesto: '#b0744f', pane: '#d09a6c', fiore: '#ee8468', fiore2: '#f3b7ad', lume: '#ffe3d3',
     parete: '#d5eae4', assito: '#b98264', tenda: '#f0a593', legno2: '#b07b5c', risvolto: '#e4f0ee', coperta: '#a93f4c', mattone: '#d99a85', ombra: '#8d5450', pietra: '#b7a5a1', botte: '#a8714e', botte2: '#c08a63', cerchio: '#39484a' };
   function id(n) { return document.getElementById(n); }
@@ -600,7 +600,7 @@
         return;
       }
       if (s.punto) { c.globalAlpha = 1; c.fillStyle = colori.viso; c.fill(); return; }
-      c.globalAlpha = s.a; c.lineWidth = s.s * peso; c.strokeStyle = s.viso ? colori.viso : s.uva ? colori.uva : colori.matita; c.stroke();
+      c.globalAlpha = s.a; c.lineWidth = s.s * peso; c.strokeStyle = s.viso ? colori.viso : s.uva ? (/^(acerb|agra|verdin)/.test(s.tinta) ? '#3c6b3a' : colori.uva) : colori.matita; c.stroke();
     }
     this.traccia = function () { for (; fatto < segni.length && (segni[fatto].t <= io.ora || io.ora >= 1); fatto++) segna(segni[fatto]); };
     // una vite nuova, dove tocca chi legge
