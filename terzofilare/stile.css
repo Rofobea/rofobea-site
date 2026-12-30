@@ -20,7 +20,7 @@ header{position:absolute;z-index:4;inset:0 0 auto;display:flex;flex-wrap:wrap;ju
 header{pointer-events:none}header a{pointer-events:auto;display:inline-flex;align-items:center;min-height:2.75rem;text-decoration:none}
 header a:hover{text-decoration:underline}
 .nome{position:relative}.nome svg{display:block;transition:opacity .3s,transform .45s cubic-bezier(.34,1.5,.5,1)}.nome path{fill:currentColor}
-.lungo{height:1.75rem;width:auto;aspect-ratio:4935/777}.tondo{position:absolute;left:-.6rem;top:50%;width:3rem;height:3rem;margin-top:-1.5rem;opacity:0;transform:scale(.5) rotate(-25deg)}.tondo circle{fill:#f7fbf9;stroke:currentColor;stroke-width:44}
+.lungo{height:1.75rem;width:auto;aspect-ratio:4935/777}.tondo{position:absolute;left:-.6rem;top:50%;width:3rem;height:3rem;margin-top:-1.5rem;opacity:0;transform:scale(.5) rotate(-25deg)}.tondo circle{fill:var(--corallo);stroke:currentColor;stroke-width:44;transition:fill .5s}
 nav{display:flex;gap:1.5rem}
 .bottone,button{display:inline-flex;align-items:center;min-height:3rem;padding:.25rem 1.5rem;border:0;border-radius:0;background:var(--vino);color:#fff;font:inherit;font-weight:650;text-decoration:none;cursor:pointer;transition:background .3s,color .3s}
 /* "Parliamone": un'upupa posata sul pulsante. Apre la cresta, poi vola fino ai contatti */
@@ -275,7 +275,7 @@ header{position:fixed;z-index:32}
 .lingua{transition:opacity .3s}.giu .lingua{opacity:0;visibility:hidden}
 /* in cima il nome intero, scorrendo resta il tondo TF: tutti e due riportano all'inizio */
 .giu .nome{width:3rem;color:var(--ink)}.giu .lungo{opacity:0;transform:translateX(-1rem)}.giu .tondo{opacity:1;transform:none}.giu .nome:hover .tondo{transform:scale(1.08) rotate(-6deg)}
-.giu .notte .nome,.giu.notte .nome,.giu header.notte .nome{color:#eef7f4}.giu .notte .tondo circle,.giu.notte .tondo circle,.giu header.notte .tondo circle{fill:#173f40}.lingua{margin-right:auto}header .lingua{text-decoration:underline;text-underline-offset:.2em}
+/* il tondo: corallo di giorno, menta chiara come la luna di sera */.giu .notte .nome,.giu.notte .nome,.giu header.notte .nome{color:#17312f}.giu .notte .tondo circle,.giu.notte .tondo circle,.giu header.notte .tondo circle{fill:#abdacf}.lingua{margin-right:auto}header .lingua{text-decoration:underline;text-underline-offset:.2em}
 nav{margin-right:-1.1rem;padding:0 1.1rem;border:2px solid transparent;border-radius:3rem;transition:transform .45s cubic-bezier(.34,1.3,.5,1),background .3s,border-color .3s}
 .giu nav{background:#f7fbf9;border-color:var(--ink);color:var(--ink)}.giu .notte nav,.giu.notte nav,.giu header.notte nav{background:#173f40;border-color:#eef7f4;color:#eef7f4}
 nav [aria-current]{text-decoration:underline;text-decoration-thickness:2px}
