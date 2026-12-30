@@ -7,7 +7,7 @@ Bozza di Terzo Filare Studio, non commissionata. Non è il sito ufficiale e non 
 
 - `index.html`, `stile.css`, `camini.js` (casa, fumo, scorrimento), `matita.js` (disegni)
 - `python3 unisci.py` crea `anteprima.html`, un file solo da aprire sul telefono
-- Foto: in `foto/`, fuori da git. Un `<img>` dentro una `<figure class="foto">` copre il disegno.
+- Foto: in `foto/`, fuori da git, col nome di `data-foto` (`foto/tavola.jpg`). Con quelle nasce anche `anteprima-foto.html`, solo privata.
 - Font: Brygada 1918, licenza OFL
 
 ## Da confermare con la struttura

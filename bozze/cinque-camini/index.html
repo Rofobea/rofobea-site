@@ -23,9 +23,9 @@
   <p>Agriturismo a San Marzano Oliveto. Si cena con quello che si fa in cascina e ci si sveglia in mezzo alle vigne.</p>
 </section>
 
-<!-- Per provare una foto: mettere il file in foto/ (non va in git) e aggiungere <img src="foto/nome.jpg" alt=""> dentro la <figure>: copre il disegno. -->
+<!-- Le foto vere stanno in foto/ (fuori da git) col nome di data-foto, per esempio foto/tavola.jpg: unisci.py le mette al posto dei disegni. -->
 <section class="capitolo" id="tavola">
-  <figure class="foto ardesia"><svg data-disegno="tavola" viewBox="0 0 240 170" aria-hidden="true"></svg><figcaption>Foto: la sala con gli archi, apparecchiata</figcaption></figure>
+  <figure data-foto="tavola" class="foto ardesia"><svg data-disegno="tavola" viewBox="0 0 240 170" aria-hidden="true"></svg><figcaption>Foto: la sala con gli archi, apparecchiata</figcaption></figure>
   <div class="testo">
     <h2>Il primo camino è quello della cucina</h2>
     <div>
@@ -49,17 +49,17 @@
     <div><p>Hanno tutte il bagno privato e le finestre sulle colline. Fuori c'è un solarium di circa cento metri quadri, e ci si arriva direttamente dalla camera.</p><p class="dc">Prezzi da aggiungere insieme.</p></div>
   </div>
   <div class="stanze" tabindex="0" role="region" aria-label="Le tre camere, da scorrere di lato">
-    <article><figure class="foto vigna"><svg data-disegno="camino" viewBox="0 0 240 170" aria-hidden="true"></svg><figcaption>Foto: Serenella, il caminetto acceso</figcaption></figure>
+    <article><figure data-foto="serenella" class="foto vigna"><svg data-disegno="camino" viewBox="0 0 240 170" aria-hidden="true"></svg><figcaption>Foto: Serenella, il caminetto acceso</figcaption></figure>
       <h3>Serenella</h3><p>La suite, per tre. Ha <span class="dc">un caminetto a legna e la jacuzzi</span>.</p></article>
-    <article><figure class="foto ardesia"><svg data-disegno="finestra" viewBox="0 0 240 170" aria-hidden="true"></svg><figcaption>Foto: Tillia, la finestra sulle vigne</figcaption></figure>
+    <article><figure data-foto="tillia" class="foto ardesia"><svg data-disegno="finestra" viewBox="0 0 240 170" aria-hidden="true"></svg><figcaption>Foto: Tillia, la finestra sulle vigne</figcaption></figure>
       <h3>Tillia</h3><p>Ampia, matrimoniale. <span class="dc">I cani piccoli sono i benvenuti.</span></p></article>
-    <article><figure class="foto cenere"><svg data-disegno="letti" viewBox="0 0 240 170" aria-hidden="true"></svg><figcaption>Foto: Robinia, il letto a castello</figcaption></figure>
+    <article><figure data-foto="robinia" class="foto cenere"><svg data-disegno="letti" viewBox="0 0 240 170" aria-hidden="true"></svg><figcaption>Foto: Robinia, il letto a castello</figcaption></figure>
       <h3>Robinia</h3><p>Per quattro: <span class="dc">un matrimoniale e un letto a castello</span>, giusta per chi viene coi bambini.</p></article>
   </div>
 </section>
 
 <section class="capitolo" id="miele">
-  <figure class="foto vigna"><svg data-disegno="arnie" viewBox="0 0 240 170" aria-hidden="true"></svg><figcaption>Foto: le arnie, o il miele a colazione</figcaption></figure>
+  <figure data-foto="miele" class="foto vigna"><svg data-disegno="arnie" viewBox="0 0 240 170" aria-hidden="true"></svg><figcaption>Foto: le arnie, o il miele a colazione</figcaption></figure>
   <div class="testo">
     <h2>Cinque camini, cinque mieli</h2>
     <div>
@@ -77,7 +77,7 @@
 </section>
 
 <section class="capitolo" id="colline">
-  <figure class="foto ardesia alta"><svg data-disegno="colline" viewBox="0 0 240 170" aria-hidden="true"></svg><figcaption>Foto: le vigne viste dal solarium</figcaption></figure>
+  <figure data-foto="colline" class="foto ardesia alta"><svg data-disegno="colline" viewBox="0 0 240 170" aria-hidden="true"></svg><figcaption>Foto: le vigne viste dal solarium</figcaption></figure>
   <div class="testo">
     <h2>Da una parte le Langhe, dall'altra il Monferrato</h2>
     <div>
@@ -88,7 +88,7 @@
 </section>
 
 <section class="capitolo" id="feste">
-  <figure class="foto cenere"><svg data-disegno="festa" viewBox="0 0 240 170" aria-hidden="true"></svg><figcaption>Foto: la tavolata all'aperto</figcaption></figure>
+  <figure data-foto="feste" class="foto cenere"><svg data-disegno="festa" viewBox="0 0 240 170" aria-hidden="true"></svg><figcaption>Foto: la tavolata all'aperto</figcaption></figure>
   <div class="testo">
     <h2>Se siete in tanti, si apparecchia fuori</h2>
     <div><p>Comunioni, cresime, feste di famiglia. Il menù si decide insieme, e quando il tempo lo permette si mangia in giardino.</p></div>

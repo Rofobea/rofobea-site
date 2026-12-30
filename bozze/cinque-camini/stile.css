@@ -31,7 +31,7 @@ a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
 .ardesia{--t:#41505c}.vigna{--t:#4b5d49}.cenere{--t:#5e5c5b}
 .foto svg{width:min(52vw,17rem);height:auto;overflow:visible}
 .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.foto img~figcaption{display:none}
+.foto img~*{display:none}
 figcaption{position:absolute;left:var(--m);top:1rem;right:var(--m);font-size:1rem;line-height:1.35}
 svg path{fill:none;stroke:#fff;stroke-linecap:round;stroke-linejoin:round}
 
