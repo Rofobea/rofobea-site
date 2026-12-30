@@ -33,3 +33,5 @@ ma non finisce in `dist/`. Non spostarla dentro `assets/`.
 `python3 -m http.server` in questa cartella, poi http://localhost:8000
 
 - Sezione "Ogni posto ha il suo stile": quattro parole (elegante, sobrio, radicale, giocoso) che cambiano caratteri, colori e disegno. Caratteri in `stile-*.woff2`, licenze in `stile-LICENZE.txt`.
+
+Inglese: en.html, what-we-do.html e privacy-en.html le scrive `python3 traduci.py` a partire dalle pagine italiane. Non modificarle a mano.

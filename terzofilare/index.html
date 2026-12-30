@@ -13,11 +13,13 @@ try { if (sessionStorage.getItem('sera') === '1') { document.documentElement.cla
 <link rel="icon" href="icona.svg" type="image/svg+xml">
 <link rel="preload" href="winky-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="stile.css">
+<link rel="alternate" hreflang="it" href="https://terzofilare.it/"><link rel="alternate" hreflang="en" href="https://terzofilare.it/en.html"><link rel="alternate" hreflang="x-default" href="https://terzofilare.it/">
 </head>
 <body>
 <a class="salta" href="#cosa-facciamo">Vai a cosa facciamo</a>
 <header>
   <a class="nome" href="#inizio">Terzo Filare Studio</a>
+  <a class="lingua" href="en.html" lang="en" hreflang="en">English</a>
   <nav aria-label="Principale"><a href="cosa-facciamo.html">Cosa facciamo</a><a href="#progetti">Progetti</a><a href="#contatti">Contatti</a></nav>
 </header>
 <button type="button" class="ora" id="ora" role="switch" aria-checked="false" aria-label="Sera"><span class="leva"><span><svg viewBox="0 0 24 24" aria-hidden="true"><g class="sole"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.300 5.300l1.800 1.800M16.900 16.900l1.800 1.800M18.700 5.300l-1.800 1.800M7.100 16.900l-1.800 1.800"/></g><path class="luna" d="M19.5 14.200A8 8 0 0 1 9.800 4.500a8 8 0 1 0 9.700 9.700Z"/></svg></span></span><em>Giorno</em></button>
@@ -125,7 +127,7 @@ try { if (sessionStorage.getItem('sera') === '1') { document.documentElement.cla
     </div>
   </div>
   <form class="cartolina" id="cartolina" name="cartolina" method="post" action="/" data-netlify="true" netlify-honeypot="sito">
-    <input type="hidden" name="form-name" value="cartolina"><input type="hidden" name="subject" value="Una cartolina dal sito"><input type="hidden" name="email" value=""><p hidden><label>Lasciate vuoto: <input name="sito" tabindex="-1" autocomplete="off"></label></p>
+    <input type="hidden" name="form-name" value="cartolina"><input type="hidden" name="subject" value="Una cartolina dal sito"><input type="hidden" name="email" value=""><input type="hidden" name="Lingua" value="italiano"><p hidden><label>Lasciate vuoto: <input name="sito" tabindex="-1" autocomplete="off"></label></p>
     <div class="retro">
       <label for="c-testo">Raccontateci il vostro posto</label>
       <textarea id="c-testo" name="Messaggio" rows="6" required placeholder="Siamo un agriturismo con quattro camere…"></textarea>
@@ -141,7 +143,7 @@ try { if (sessionStorage.getItem('sera') === '1') { document.documentElement.cla
     <p class="esito" role="status"></p>
   </form>
   <div class="insegna" aria-hidden="true"><span style="font-weight:300">T</span><span style="font-weight:430">e</span><span style="font-weight:620">r</span><span style="font-weight:450">z</span><span style="font-weight:300">o</span><b></b><span style="font-weight:900">F</span><span style="font-weight:720">i</span><span style="font-weight:510">l</span><span style="font-weight:370">a</span><span style="font-weight:300">r</span><span style="font-weight:300">e</span></div>
-  <footer><p>Terzo Filare Studio, siti web e fotografie nel Monferrato e nelle Langhe</p><p class="biscotti">Qui niente cookie, solo uva. <a href="privacy.html">Privacy</a></p><p class="piva">P. IVA <span class="manca">da inserire</span></p></footer>
+  <footer><p>Terzo Filare Studio, siti web e fotografie nel Monferrato e nelle Langhe</p><p class="biscotti">Qui niente cookie, solo uva. <a href="privacy.html">Privacy</a> <a href="en.html" lang="en" hreflang="en">English</a></p><p class="piva">P. IVA <span class="manca">da inserire</span></p></footer>
 </section>
 </main>
 <script>

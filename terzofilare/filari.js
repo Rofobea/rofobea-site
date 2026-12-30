@@ -1020,6 +1020,7 @@ var largo = aColori.tela.clientWidth, x = m.x + via;
     var figure_ = d.querySelectorAll('svg'), giorno_ = d.querySelector('.upupa:not(.civetta)'), gufo = d.querySelector('.civetta'), ali = [Ali(giorno_, false), Ali(gufo, true)]; d.style.display = 'none'; document.body.appendChild(d);
     posata(giorno_, false, function () { return stato === 'posa' && !diSera(); }); posata(gufo, true, function () { return stato === 'posa' && diSera(); });
     function lettera(h, i) { // la cima di una lettera, come posatoio
+      var n_ = h.firstChild.data || ''; i = Math.min(i, n_.length - 1); if (n_.charAt(i) === ' ') i++;
       return { casa: h, dove: function () {
         var n = h.firstChild, r = document.createRange(), c = getComputedStyle(h); r.setStart(n, i); r.setEnd(n, i + 1); r = r.getBoundingClientRect(); ctx.font = c.fontWeight + ' ' + c.fontSize + ' "Winky Sans"'; var m = ctx.measureText(n.data.charAt(i));
         return [r.left + r.width * .5, r.top + (r.height - m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2 + m.fontBoundingBoxAscent - m.actualBoundingBoxAscent + 1];
@@ -1106,7 +1107,9 @@ var largo = aColori.tela.clientWidth, x = m.x + via;
   var compagno = calmo ? null : new Compagno();
 
   // Le scritte cambiano una lettera alla volta e il pulsante si allarga da solo
+  function T(s) { return window.testi && testi[s] || s; } // nelle pagine tradotte il testo si cerca nel dizionario in cima alla pagina
   function muta(el, testo) {
+    testo = T(testo);
     if (el.dataset.testo === testo) return; el.dataset.testo = testo;
     if (calmo || !el.offsetWidth) { el.textContent = testo; return; }
     var blocco = getComputedStyle(el).display === 'block', prima = el.getBoundingClientRect(), scala = prima.width / (el.offsetWidth || 1);
@@ -1132,7 +1135,7 @@ var largo = aColori.tela.clientWidth, x = m.x + via;
     });
   }
   // con le altre lingue accese il telefono passa da una all'altra: titolo, pulsante, pulsante con WhatsApp
-  var lingua = 0, turno, sigle = finto.querySelectorAll('.lingue u'), frasi = [['it', 'Svegliarsi tra le vigne', 'Chiamate', 'Prenotate su WhatsApp'], ['en', 'Wake up in the vineyard', 'Call us', 'Book on WhatsApp'], ['no', 'Våkn opp i vinmarken', 'Ring oss', 'Bestill på WhatsApp'], ['nl', 'Ontwaken in de wijngaard', 'Bel ons', 'Boek via WhatsApp']];
+  var lingua = 0, turno, sigle = finto.querySelectorAll('.lingue u'), frasi = window.testi && testi.frasi || [['it', 'Svegliarsi tra le vigne', 'Chiamate', 'Prenotate su WhatsApp'], ['en', 'Wake up in the vineyard', 'Call us', 'Book on WhatsApp'], ['no', 'Våkn opp i vinmarken', 'Ring oss', 'Bestill på WhatsApp'], ['nl', 'Ontwaken in de wijngaard', 'Bel ons', 'Boek via WhatsApp']];
   function parlano() {
     var f = frasi[lingua]; finto.lang = f[0]; [].forEach.call(sigle, function (u, i) { u.classList.toggle('qui', i === (lingua || 1)); });
     muta(finto.querySelector('strong'), f[1]); muta(finto.querySelector('.chiama'), f[finto.hasAttribute('data-whatsapp') ? 3 : 2]);

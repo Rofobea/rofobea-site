@@ -132,7 +132,7 @@
   }
   // giorno e sera, come nella landing
   var ora_ = document.getElementById('ora');
-  function notte(si) { buio = si; ['notte', 'buia'].forEach(function (c) { document.documentElement.classList.toggle(c, si); }); ora_.setAttribute('aria-checked', si); ora_.querySelector('em').textContent = si ? 'Sera' : 'Giorno'; B.sera.scrivi(si); B.tinge(dietro, si); B.tinge(davanti, si); }
+  function notte(si) { buio = si; ['notte', 'buia'].forEach(function (c) { document.documentElement.classList.toggle(c, si); }); ora_.setAttribute('aria-checked', si); ora_.querySelector('em').textContent = (window.testi || {})[si ? 'Sera' : 'Giorno'] || (si ? 'Sera' : 'Giorno'); B.sera.scrivi(si); B.tinge(dietro, si); B.tinge(davanti, si); }
   function comePrima() { if (B.sera.leggi() !== buio) B.sera.subito(function () { notte(!buio); }); }
   ora_.addEventListener('click', function () { notte(!buio); }); addEventListener('pageshow', function (e) { if (e.persisted) comePrima(); });
   misura(); comePrima(); document.documentElement.classList.remove('attesa'); var attesa; addEventListener('resize', function () { clearTimeout(attesa); attesa = setTimeout(misura, 150); });
