@@ -1,6 +1,6 @@
 # Terzo Filare Studio
 
-Due pagine statiche: la landing (`index.html`, `stile.css`, `filari.js` per i disegni a matita) e "Cosa facciamo" (`cosa-facciamo.html`, con `stile.css` più `cosa-facciamo.css` e `noccioleto.js` per titolo e noccioleto), `bestie.js` con gli animali, le piante e la notte che servono a tutte e due (la scelta Giorno/Sera passa da una pagina all'altra con `sessionStorage`) e il font Winky Sans, ospitato qui (licenza OFL).
+Tre pagine statiche: l'informativa (`privacy.html`, da completare prima della messa online), la landing (`index.html`, `stile.css`, `filari.js` per i disegni a matita) e "Cosa facciamo" (`cosa-facciamo.html`, con `stile.css` più `cosa-facciamo.css` e `noccioleto.js` per titolo e noccioleto), `bestie.js` con gli animali, le piante e la notte che servono a tutte e due (la scelta Giorno/Sera passa da una pagina all'altra con `sessionStorage`) e il font Winky Sans, ospitato qui (licenza OFL).
 Nessuna foto, nessun cookie, nessun servizio esterno, nessuna libreria.
 
 ## Che cosa si muove

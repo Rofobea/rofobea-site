@@ -82,7 +82,7 @@ nav{display:flex;gap:1.5rem}
 .scena{--c0:#b2dacd;--c1:#97cdb9;--c2:#80bfa8;--c3:#a6d29d;position:absolute;inset:0 0 auto;height:100svh;overflow:hidden;background:var(--cielo);transform-origin:0 0}
 .scena canvas{position:absolute;left:-2.5%;top:0;width:105%;height:100%}
 .inizio .testo{position:relative;z-index:1;height:100svh;padding:clamp(5rem,12svh,7.5rem) var(--m) 0}
-.inizio .testo p{margin-top:1.25rem;font-weight:600}
+.inizio .testo p{margin-top:1.25rem;max-width:44rem;font-weight:600}
 .inizio .bottone{margin-top:1.25rem}
 .sito{position:relative;padding:4rem var(--m)}
 .sito p{margin-top:1.75rem;font-size:clamp(1.25rem,1.7vw,1.625rem);max-width:29rem}
@@ -314,3 +314,8 @@ footer .piva{align-self:center;font-size:.75rem;font-weight:450}
 .finto{color:#17312f}.voci{--accesa:var(--corallo)}.componi.notte .finto{box-shadow:0 0 0 .4rem #0f2629}
 @media(prefers-reduced-motion:reduce){.foto,.componi{transition:none}}
 .inizio .notte .telefono{box-shadow:0 0 0 .28em #0f2629}body{transition:background 1.2s ease}
+.riservato{margin:0 0 1.25rem;font-size:1rem;line-height:1.4}
+/* l'informativa */
+.privacy main{padding:clamp(7rem,10vw,10rem) var(--m) clamp(3rem,6vw,6rem)}.privacy h1{font-size:clamp(2.8rem,9vw,9.5rem)}
+.privacy h2{margin-top:clamp(2.25rem,4vw,3.5rem);font-size:clamp(1.6rem,2.6vw,2.4rem);line-height:1.1;letter-spacing:-.015em}
+.privacy main p{margin-top:.75rem;max-width:38rem}.privacy h1+p{margin-top:1.75rem;font-size:clamp(1.25rem,1.7vw,1.625rem)}
