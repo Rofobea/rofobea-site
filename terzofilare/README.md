@@ -16,7 +16,9 @@ Con "riduci movimento" attivo i disegni sono già completi e la pagina scorre in
 
 ## Prima di metterla online
 
-- Email, telefono e P. IVA: cercare `class="manca"` in `index.html` e sostituire.
+- Telefono e P. IVA: cercare `class="manca"` in `index.html` e sostituire. Il numero non va nel repository, che è pubblico, prima della messa online.
+- Verificare che la casella ciao@terzofilare.it sia attiva.
+- Cookie: la pagina non ne usa. Ricontrollare la riga in fondo se si aggiungono statistiche, mappe o video, o se li mette chi ospita il sito.
 - Serve un sito separato sul dominio dello studio, con questa cartella come radice.
 
 ## Non esce su rofobea.com

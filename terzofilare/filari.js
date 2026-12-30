@@ -1064,7 +1064,7 @@ var largo = aColori.tela.clientWidth, x = m.x + via;
     }
     function bordo(el, q_, host, si) { return { casa: host, si: si, dove: function () { var r = el.getBoundingClientRect(); return [r.left + r.width * q_, r.top]; } }; }
     function palo_(k) { return { casa: nastro, dove: function () { var p_ = anno.pali[k], r = nastro.getBoundingClientRect(); return p_ ? [r.left + p_[0], r.bottom - anno.tela.clientHeight + p_[1]] : [-999, -999]; } }; }
-    var leve = document.querySelectorAll('.voci .leva'), recapito = document.querySelector('dl div:last-child dd'), hh = annata.querySelectorAll('h2'), arr = arrivo.querySelector('.upupa'), posti_ = [], ultimoPosto;
+    var leve = document.querySelectorAll('.voci .leva'), hh = annata.querySelectorAll('h2'), arr = arrivo.querySelector('.upupa'), posti_ = [], ultimoPosto;
     this.misura = function () {
       grande = innerWidth < 720 ? 88 : Math.max(104, Math.min(150, innerWidth * .092)); d.style.setProperty('--uc', grande + 'px');
       posti_ = [{ casa: null, si: function () { return p < .035 && scrollY < innerHeight * .5; }, dove: function () { var r = posatoio.getBoundingClientRect(); return [r.left + r.width / 2, r.top]; }, m: function () { return giorno_ && posatoio.querySelector('.upupa').clientWidth || grande; } },
@@ -1073,7 +1073,7 @@ var largo = aColori.tela.clientWidth, x = m.x + via;
       lista.forEach(function (z) { posti_.push(z.p); });
       posti_.push(lettera(id('titolo-foto'), 3), bordo(provini[1], .55, provini[1].parentNode), bordo(id('scatta').querySelector('span'), .85, id('scatta').parentNode), lettera(document.querySelector('.componi h2'), 11), bordo(leve[1], .4, leve[1].parentNode), bordo(finto, .62, finto.parentNode), lettera(document.querySelector('.contatti h2'), 9));
       posti_.push({ casa: prato, dove: function () { var r = arr.getBoundingClientRect(), a = arrivo.getBoundingClientRect(); return [a.left + a.width / 2, a.bottom - a.width * .165]; }, m: function () { return arrivo.getBoundingClientRect().width; } }); ultimoPosto = posti_.length - 1;
-      posti_.push(bordo(recapito.firstElementChild, .8, recapito));
+      posti_.push(lettera(document.querySelectorAll('.insegna span')[7], 0));
       if (stato === 'posa') attacca(Math.min(qui, ultimoPosto));
     };
     function misuraDi(k) { return (posti_[k].m ? posti_[k].m() : grande) / grande; }

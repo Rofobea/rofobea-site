@@ -243,7 +243,7 @@ h1 i{font-style:normal;display:inline-block}
 .stelle{position:absolute;inset:0;z-index:2;width:100%;height:100%;fill:#fff3dc;opacity:0;pointer-events:none;transition:opacity .9s}.notte .stelle{opacity:.85;transition-delay:.7s}
 .contatti{transition:background 1.4s ease,color 1.2s ease}.contatti.notte{background:#224b4e;color:#eef7f4}.contatti.notte .oggetto{color:#eef7f4}
 .prato{background:#c3e0b8}.arrivo{z-index:4}
-.contatti h2{position:relative;z-index:3}.passi h2,.foto h2,.componi h2,.provini button,.componi .sotto,.sotto .prova,.voce,dd{position:relative}
+.contatti h2{position:relative;z-index:3}.passi h2,.foto h2,.componi h2,.provini button,.componi .sotto,.sotto .prova,.voce,.insegna span{position:relative}
 /* le creature: la lepre corre dietro i ceppi, quelle della sera davanti */
 .creatura{position:absolute;left:0;top:0;z-index:0;pointer-events:none;will-change:transform;transition:opacity .7s}
 .creatura.di-notte{z-index:3;opacity:0}.notte .creatura.di-notte{opacity:1}.notte .creatura.di-giorno{opacity:0}
