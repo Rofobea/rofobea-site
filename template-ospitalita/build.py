@@ -411,7 +411,7 @@ def page_home_cantina(c):
     wines = c.d["wines"]
     picks = [w for w in wines if w.get("featured")][:4] or wines[:4]
     cards = "".join(
-        f'<li><a href="{c.href("wines", frag="#" + w["id"])}"><span class="bt">{c.img("ph:bottle:" + w.get("type", "red"), None, sizes="8rem")}</span>'
+        f'<li><a href="{c.href("wines", frag="#" + w["id"])}"><span class="bt">{c.img(w.get("image") or "ph:bottle:" + w.get("type", "red"), None, sizes="8rem")}</span>'
         f'<span class="nm">{c.Te(w["name"])}</span><span class="ap">{c.Te(w["appellation"])}</span></a></li>'
         for w in picks)
     out.append(sec(f'<h2>{c.Te(h["wines_title"])}</h2><ul class="shelf" data-stagger>{cards}</ul>'
