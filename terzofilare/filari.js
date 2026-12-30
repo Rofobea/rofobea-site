@@ -1078,7 +1078,8 @@ var largo = aColori.tela.clientWidth, x = m.x + via;
     function attacca(k) { // posata: sta dentro il suo posatoio, così scorre insieme alla pagina senza tremare
       qui = k; stato = 'posa'; s = misuraDi(k); piega = 0; gira = verso; d.classList.remove('in-volo'); var z = posti_[k], c = z.casa; if (d.parentNode !== c) c.appendChild(d); d.style.position = 'absolute'; d.style.display = ''; segna_();
     }
-    function segna_() { var z = posti_[qui], a = z.dove(), r = z.casa.getBoundingClientRect(); b = z.dentro ? z.dentro() : [a[0] - r.left, a[1] - r.top]; x = a[0]; y = a[1]; scrivi_(b[0], b[1], 0); }
+    function segna_() { // si misura dal blocco che la contiene davvero, che può essere più in su del posatoio
+      var z = posti_[qui], a = z.dove(), c = d.offsetParent || z.casa, r = c.getBoundingClientRect(), b = z.dentro ? z.dentro() : [a[0] - r.left - c.clientLeft, a[1] - r.top - c.clientTop]; x = a[0]; y = a[1]; scrivi_(b[0], b[1], 0); }
     function parte(k) { P0 = [x, y]; V0 = [vx, vy]; s0 = s; t = 0; meta = k; stato = 'volo'; var a = posti_[k].dove(); T = Math.max(.95, Math.min(2, .75 + Math.hypot(a[0] - x, a[1] - y) / (innerWidth < 720 ? 420 : 760))); }
     this.torna = function () { stato = 'casa'; qui = 0; d.style.display = 'none'; interni(true); };
     this.grande = function () { return grande; };
