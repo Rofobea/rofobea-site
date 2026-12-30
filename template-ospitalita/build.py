@@ -307,15 +307,19 @@ def facts_list(c, items):
     return '<ul class="facts" data-stagger>' + "".join(f"<li>{c.Te(x)}</li>" for x in items) + "</ul>"
 
 
+def bleed(c, ref, alt, eager=False):
+    """Foto a tutta larghezza, da bordo a bordo."""
+    return f'<div class="bleed{" hero-bleed" if eager else ""}">{c.img(ref, alt, eager=eager, sizes="100vw")}</div>'
+
+
 def hero(c, h, extra=""):
     second = ""
     if h.get("secondary_label"):
         second = c.btn(c.T(h["secondary_label"]), c.href(h.get("secondary_page", "rooms")), "ghost")
-    return (f'<header class="hero wrap"><div class="hero-copy"><h1>{c.Te(h["title"])}</h1>'
-            f'<p class="lead">{c.p(h["lead"])}</p>'
-            f'<div class="actions">{c.book_btn()}{second}</div></div>'
-            f'<div class="pic hero-pic">{c.img(h.get("image"), h.get("alt"), eager=True, sizes="(min-width: 60rem) 40vw, 90vw")}</div>'
-            f'</header>{extra}')
+    return (bleed(c, h.get("image"), h.get("alt"), eager=True) +
+            f'<header class="hero wrap"><h1>{c.Te(h["title"])}</h1>'
+            f'<div class="hero-copy"><p class="lead">{c.p(h["lead"])}</p>'
+            f'<div class="actions">{c.book_btn()}{second}</div></div></header>{extra}')
 
 
 def cta_band(c, title, text=""):
@@ -331,8 +335,8 @@ def page_home_bnb(c):
     h = c.d["home"]
     out = [hero(c, h["hero"], '<div class="wrap">' + facts_list(c, h["facts"]) + "</div>")]
     i = h["intro"]
-    out.append(sec(f'<div class="split"><div class="pic">{c.img(i.get("image"), i.get("alt"))}</div>'
-                   f'<div class="txt"><h2>{c.Te(i["title"])}</h2>{paragraphs(c, i["text"])}</div></div>'))
+    out.append(bleed(c, i.get("image"), i.get("alt")))
+    out.append(sec(f'<div class="intro2"><h2>{c.Te(i["title"])}</h2><div>{paragraphs(c, i["text"])}</div></div>'))
     rooms = c.d["rooms"]
     rows = []
     for n, r in enumerate(rooms):
@@ -417,9 +421,9 @@ def page_home_cantina(c):
                f'<div class="txt"><h2>{c.Te(i["title"])}</h2>{paragraphs(c, i["text"])}'
                f'<p>{c.btn(c.T(i["link_label"]), c.href("winery"))}</p></div></div></div></section>')
     v = h["visit"]
-    out.append(f'<section class="sec"><div class="wrap split"><div class="txt"><h2>{c.Te(v["title"])}</h2><p>{c.p(v["text"])}</p>'
-               f'<div class="actions">{c.book_btn()}{c.btn(c.T(v["link_label"]), c.href("visits"), "ghost")}</div></div>'
-               f'<div class="pic">{c.img(v.get("image"), v.get("alt"))}</div></div></section>')
+    out.append(bleed(c, v.get("image"), v.get("alt")))
+    out.append(sec(f'<div class="intro2"><h2>{c.Te(v["title"])}</h2><div><p>{c.p(v["text"])}</p>'
+                   f'<div class="actions">{c.book_btn()}{c.btn(c.T(v["link_label"]), c.href("visits"), "ghost")}</div></div></div>'))
     return "".join(out)
 
 

@@ -94,23 +94,23 @@ h3.sm{font-size:.9375rem;line-height:1.4;margin:var(--s3) 0 var(--s1)}
 .phead + .sec{padding-top:var(--s4)}
 .phead + .sec.room-sec{padding-top:var(--s6)}
 
-/* hero */
-.hero{display:grid;gap:var(--s4);padding-block:var(--s2) var(--s6);align-items:end}
-.hero h1{margin-bottom:var(--s3)}
-.hero .lead{max-width:34ch}
-.hero .actions{margin-top:var(--s4)}
+/* foto a tutta larghezza: l'impressione la fa la fotografia, il testo viene dopo */
+.bleed{width:100%;overflow:hidden}
+.bleed img,.bleed .ph{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:0;border-inline:0}
+@media (min-width:48rem){.bleed img,.bleed .ph{aspect-ratio:2/1;max-height:46rem}}
+.hero-bleed{animation:rise 1.3s var(--ease) both}
+.hero{display:grid;gap:var(--s3);padding-block:var(--s6) var(--s6);align-items:start}
+.hero .lead{max-width:36ch;margin-bottom:var(--s3)}
 @media (min-width:56rem){.hero{grid-template-columns:1.2fr .8fr;gap:var(--s8)}}
-.hero-pic{animation:rise 1.3s var(--ease) both}
-.hero-pic img{animation:settle 1.8s var(--ease) both}
-@keyframes rise{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
-@keyframes settle{from{transform:scale(1.12)}to{transform:scale(1)}}
-@media (prefers-reduced-motion:reduce){.hero-pic,.hero-pic img{animation:none}html{scroll-behavior:auto}}
-.facts{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s4);padding-block:var(--s2);border-top:1px solid var(--border);font-weight:700}
+.intro2{display:grid;gap:var(--s3)}
+@media (min-width:56rem){.intro2{grid-template-columns:1fr 1.2fr;gap:var(--s8)}}
+@keyframes rise{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+@media (prefers-reduced-motion:reduce){.hero-bleed{animation:none}html{scroll-behavior:auto}}
+.facts{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s4);padding-block:var(--s2);margin-bottom:var(--s6);border-top:1px solid var(--border);font-weight:700}
 
 /* foto e segnaposto: un riquadro vuoto e dichiarato, non un'immagine finta */
 .pic{overflow:hidden;border-radius:var(--radius)}
 .pic img,.pic .ph{width:100%;aspect-ratio:4/3;object-fit:cover}
-.hero-pic img,.hero-pic .ph{aspect-ratio:4/5}
 .ph{display:grid;place-items:center;color:var(--text-muted);border:1px dashed var(--border);border-radius:var(--radius);
   background:color-mix(in srgb,var(--text) 6%,var(--surface))}
 .panel .ph{background:color-mix(in srgb,var(--text) 6%,var(--surface-alt))}
