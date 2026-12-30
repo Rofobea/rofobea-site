@@ -144,3 +144,30 @@
 
   window.TerzoFilare = { cerchio: cerchio, tr: tr, occhio: occhio, Bestia: Bestia, nuvola: nuvola, viso: viso, fusto: fusto, felce: felce, tinge: tinge, notturno: notturno, lumini: lumini, Fila: Fila, sera: sera, scorre: scorre };
 })();
+
+// I pulsanti sono di gomma: si schiacciano sotto il dito e, lasciati, rimbalzano
+(function () {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !Element.prototype.animate || !window.CSS || !CSS.supports('scale', '1 1')) return;
+  var QUALI = 'button,.posatoio,nav a,header .nome', giu = null, moto = new WeakMap();
+  // la spinta è in pixel, così un pulsante lungo non esce dallo schermo
+  function forma(e, q) {
+    var x = Math.min(.09, 13 / e.offsetWidth), y = Math.min(.2, 13 / e.offsetHeight);
+    return (1 + x * q).toFixed(4) + ' ' + (1 - y * q).toFixed(4);
+  }
+  function muovi(e, passi, come) { var v = moto.get(e), a = e.animate(passi, come); if (v) v.cancel(); moto.set(e, a); return a; }
+  function ora(e) { var s = getComputedStyle(e).scale; return s === 'none' ? '1 1' : s; }
+  function schiaccia(e) { muovi(e, [{ scale: ora(e) }, { scale: forma(e, 1) }], { duration: 90, easing: 'ease-out', fill: 'forwards' }); }
+  function rimbalza(e) {
+    muovi(e, [{ scale: ora(e), easing: 'ease-out' }, { scale: forma(e, 1), offset: .1 }, { scale: forma(e, -.85), offset: .34 }, { scale: forma(e, .45), offset: .56 }, { scale: forma(e, -.2), offset: .77 }, { scale: '1 1' }].map(function (p) { if (!p.easing) p.easing = 'ease-in-out'; return p; }), { duration: 680 });
+  }
+  function lascia() { if (giu) { var e = giu; giu = null; rimbalza(e); } }
+  addEventListener('pointerdown', function (v) { if (v.button) return; lascia(); giu = v.target.closest && v.target.closest(QUALI); if (giu) schiaccia(giu); }, { passive: true });
+  addEventListener('pointerup', lascia); addEventListener('pointercancel', lascia); addEventListener('blur', lascia);
+  addEventListener('click', function (v) {
+    var e = v.target.closest && v.target.closest(QUALI), a, t; if (!e) return;
+    if (!v.detail) return rimbalza(e); // da tastiera
+    // chi parte da qui (l'upupa) prende le misure sul pulsante fermo
+    a = moto.get(e); if (!a || a.playState !== 'running') return;
+    t = a.currentTime || 0; a.cancel(); requestAnimationFrame(function () { if (moto.get(e) === a && a.playState === 'idle') { a.play(); a.currentTime = t; } });
+  }, true);
+})();
