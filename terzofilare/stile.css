@@ -302,7 +302,6 @@ nav [aria-current]{text-decoration:underline;text-decoration-thickness:2px}
 .stella{transform-box:fill-box;transform-origin:center;animation:brilla 4.6s ease-in-out infinite}.lumino{animation:lucciola 6.5s ease-in-out infinite}.bagliore{transform-origin:0 13px;animation:pulsa 1.7s ease-in-out infinite alternate}
 @keyframes brilla{50%{opacity:.35;transform:scale(.7)}}@keyframes lucciola{0%,100%{opacity:0;transform:none}30%{opacity:1}55%{opacity:.25}75%{opacity:1;transform:translate(16px,-22px)}}@keyframes pulsa{from{opacity:.45;transform:scale(.82)}to{opacity:1;transform:scale(1.08)}}
 .farfalla{transition:opacity .7s}.lucciola,.notte .farfalla:not(.lucciola){opacity:0}.notte .lucciola{opacity:1}
-.creatura.di-notte.sfondo{z-index:0}
 .progetti{transition:background 1.2s ease,color 1.2s ease}.progetti.notte{background:#1f4650;color:#eef7f4}
 .presto{transition:color 1.2s ease}.notte .presto{color:#f6bfb1;-webkit-text-stroke-color:#17383f}
 @media(prefers-reduced-motion:reduce){.stella,.lumino,.bagliore{animation:none}.lumino{opacity:.8}.terreno *,.notturno,.farfalla,.progetti,.presto{transition:none!important}}
