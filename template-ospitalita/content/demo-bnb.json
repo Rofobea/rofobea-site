@@ -40,8 +40,8 @@
     "hero": {
       "title": {"it": "Dormire tra le vigne, a cinque minuti da Nizza", "en": "Sleep among the vineyards, five minutes from Nizza"},
       "lead": {
-        "it": "Quattro camere in una casa di campagna sulle colline del Monferrato. Colazione con prodotti del territorio, silenzio la sera, e tutto il resto a pochi minuti d'auto.",
-        "en": "Four rooms in a country house in the Monferrato hills. Breakfast with local products, quiet evenings, and everything else a short drive away."
+        "it": "Quattro camere in una casa di campagna sulle colline del Monferrato. Colazione con prodotti del territorio, parcheggio in cortile, Nizza a cinque minuti d'auto.",
+        "en": "Four rooms in a country house in the Monferrato hills. Breakfast with local products, parking in the courtyard, Nizza five minutes by car."
       },
       "image": "ph:hills:3",
       "alt": {"it": "Le colline del Monferrato viste dalla casa", "en": "The Monferrato hills seen from the house"},
@@ -102,7 +102,7 @@
     {
       "id": "grignolino", "name": {"it": "Camera Grignolino", "en": "Grignolino room"},
       "guests": 2, "size": 20, "beds": {"it": "letto matrimoniale", "en": "double bed"}, "price_from": 90,
-      "summary": {"it": "Raccolta e tranquilla, sul lato del bosco.", "en": "Snug and quiet, on the woodland side."},
+      "summary": {"it": "Sul lato del bosco, con letto matrimoniale.", "en": "On the woodland side, with a double bed."},
       "text": [{"it": "Più piccola ma con un bel soffitto a volta. Si affaccia sul lato del bosco: la mattina si sentono solo gli uccelli.", "en": "Smaller but with a lovely vaulted ceiling. It faces the woods: in the morning all you hear are birds."}],
       "amenities": [{"it": "Aria condizionata", "en": "Air conditioning"}, {"it": "Wi-Fi", "en": "Wi-Fi"}, {"it": "Bagno privato", "en": "Private bathroom"}],
       "images": ["ph:window:31", "ph:hills:32"],

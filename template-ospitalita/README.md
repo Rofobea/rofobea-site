@@ -7,8 +7,8 @@ Due varianti con la stessa struttura: **bnb** e **cantina**.
 | | B&B | Cantina |
 |---|---|---|
 | Pagine | Home, Camere, Colazione e servizi, Dintorni, Contatti, Privacy | Home, Vini, La cantina, Visite e degustazioni, Contatti, Privacy |
-| Tema | chiaro, verde-petrolio e albicocca | viola scuro e oro |
-| Font | Young Serif + Figtree | Alegreya + Alegreya Sans |
+| Tema | chiaro, verde-petrolio | verde bosco e argilla |
+| Font | Alegreya Sans (400, 700) | Alegreya (400, 700) |
 
 ## Provarlo
 
@@ -18,7 +18,7 @@ python3 build.py content/demo-bnb.json --out dist/bnb --serve       # http://loc
 python3 build.py content/demo-cantina.json --out dist/cantina --serve
 ```
 
-Alla fine del build compare l'elenco di quello che è ancora segnaposto: foto disegnate
+Alla fine del build compare l'elenco di quello che è ancora segnaposto: riquadri "Foto"
 (`ph:...`) e testi tra `[[doppie parentesi]]`. Quando l'elenco è vuoto, il sito è pronto.
 Nei demo compare anche la parola "Esempio" nel nome: va sostituita.
 
@@ -36,9 +36,12 @@ Nei demo compare anche la parola "Esempio" nel nome: va sostituita.
 
 ## Cosa si può cambiare
 
-- **Colori**: `"theme": {"vars": {"bg": "#...", "accent": "#..."}}` nel JSON. Variabili in `build.py` → `THEMES`.
-- **Font**: altri `.woff2` in `assets/fonts/` e voci in `THEMES[...]["fonts"]`.
+- **Colori**: sette variabili in `build.py` → `THEMES`: `surface`, `surface-alt`, `text`, `text-muted`, `border`, `accent`, `on-accent`.
+  Regola 60-30-10: superfici neutre (60 e 30) e **un solo accento** (10), usato per il pulsante principale, la voce di menu attiva e i prezzi.
+  Si possono sovrascrivere dal JSON con `"theme": {"vars": {"accent": "#..."}}`. Dopo ogni cambio controlla che testo/sfondo e testo/accento restino sopra 4,5:1.
+- **Font**: un carattere solo per sito, in due pesi (400 e 700). Altri `.woff2` in `assets/fonts/` e voci in `THEMES[...]["fonts"]`.
   Sono ospitati sul sito stesso (niente Google Fonts, per la privacy). Licenza OFL, uso commerciale ammesso.
+- **Icone**: [Phosphor Icons](https://phosphoricons.com), peso regular, licenza MIT (uso commerciale ammesso). Sono incorporate in `build.py`.
 - **Struttura e impaginazione**: `assets/site.css` (comune) e le funzioni `page_*` in `build.py`.
 - **Prenotazioni**: `"booking": {"mode": "whatsapp" | "email" | "external", "url": "..."}`.
   Nessun modulo di contatto: WhatsApp, telefono, email. Se il cliente ha già Booking, Scidoo o simili, `external`.
@@ -55,6 +58,13 @@ Questo template non è consulenza legale.
   (Codice Identificativo Nazionale): verifica con il commercialista o il Comune cosa serve nel caso specifico.
 - **Foto**: tienile tue e dai al cliente una licenza d'uso scritta; per persone riconoscibili serve la liberatoria.
 - **Distanze e luoghi** nei demo sono indicativi: ricontrolla tutto.
+
+## Regole di stile (per non sembrare fatto da un'AI)
+
+- Quattro stili di testo (titolo, intestazione, corpo, didascalia), spaziature a multipli di 8, un solo margine di pagina.
+- Niente gradienti, vetro smerigliato, emoji come icone, numeri di sezione, schede con icona in fila di tre, trattini lunghi nei titoli, recensioni senza cognome, statistiche inventate.
+- Icone: una sola famiglia a tratto, griglia 24 px, spessore 1,5. Aree toccabili di almeno 44 px.
+- Le foto vere sono ciò che toglie l'aspetto generico: finché mancano, il sito mostra riquadri "Foto" onesti, non illustrazioni finte.
 
 ## Struttura
 

@@ -12,7 +12,7 @@ Ogni testo visibile è un dizionario {"it": "...", "en": "..."}.
 Dove nel JSON trovi [[tra doppie parentesi]] o la parola "Esempio" c'è
 qualcosa da sostituire: il build li elenca alla fine.
 """
-import argparse, hashlib, html, json, math, random, re, shutil, struct, sys
+import argparse, hashlib, html, json, re, shutil, struct, sys
 from datetime import date
 from pathlib import Path
 
@@ -44,41 +44,21 @@ PAGESETS = {
 # ---------------------------------------------------------------- temi
 # Ogni cliente parte da uno di questi e li ritocca con "theme.vars" nel JSON.
 THEMES = {
+    # Colori: superficie, testo primario e secondario, bordo, un solo accento (riservato a pulsante
+    # principale, stato attivo e dati chiave). Un carattere, due pesi (400 e 700).
     "bnb": {
-        "font_display": "'Young Serif', Georgia, serif",
-        "font_body": "'Figtree', system-ui, sans-serif",
-        "fonts": [("Young Serif", "young-serif-latin-400-normal.woff2", 400, "normal"),
-                  ("Figtree", "figtree-latin-400-normal.woff2", 400, "normal"),
-                  ("Figtree", "figtree-latin-600-normal.woff2", 600, "normal")],
-        "display_weight": 400,
-        "vars": {
-            "bg": "#EDEFEA", "ink": "#16262B", "muted": "#475A60", "line": "rgba(22,38,43,.2)",
-            "panel": "#264E5A", "panel-ink": "#EEF3EF", "panel-muted": "#C3D6D8",
-            "accent": "#264E5A", "accent-ink": "#EDEFEA",
-            "on-panel": "#F2B27C", "on-panel-ink": "#16262B",
-            "band": "#F2B27C", "band-ink": "#2A1A0E",
-        },
-        # colori dei segnaposto disegnati
-        "ph": {"sky": ["#D2E0DE", "#BBD0D0"], "hills": ["#B9CFCF", "#8FB0B4", "#5F8E96", "#3B6A75", "#264E5A"],
-               "sun": "#F2B27C", "rows": "#EDEFEA", "wall": "#DDE3DE", "sill": "#C3CCC6"},
+        "family": "'Alegreya Sans', system-ui, sans-serif",
+        "fonts": [("Alegreya Sans", "alegreya-sans-latin-400-normal.woff2", 400, "normal"),
+                  ("Alegreya Sans", "alegreya-sans-latin-700-normal.woff2", 700, "normal")],
+        "vars": {"surface": "#F2F3EF", "surface-alt": "#E4E8E2", "text": "#1B2528", "text-muted": "#4A575B",
+                 "border": "#C5CCC6", "accent": "#1F5A66", "on-accent": "#F2F3EF"},
     },
     "cantina": {
-        "font_display": "'Alegreya', Georgia, serif",
-        "font_body": "'Alegreya Sans', system-ui, sans-serif",
-        "fonts": [("Alegreya", "alegreya-latin-600-normal.woff2", 600, "normal"),
-                  ("Alegreya", "alegreya-latin-400-italic.woff2", 400, "italic"),
-                  ("Alegreya Sans", "alegreya-sans-latin-400-normal.woff2", 400, "normal"),
-                  ("Alegreya Sans", "alegreya-sans-latin-700-normal.woff2", 700, "normal")],
-        "display_weight": 600,
-        "vars": {
-            "bg": "#231019", "ink": "#F2E8E1", "muted": "#CDB8BE", "line": "rgba(242,232,225,.22)",
-            "panel": "#3B1A2D", "panel-ink": "#F2E8E1", "panel-muted": "#D6C0C6",
-            "accent": "#E4B04A", "accent-ink": "#231019",
-            "on-panel": "#E4B04A", "on-panel-ink": "#231019",
-            "band": "#E4B04A", "band-ink": "#231019",
-        },
-        "ph": {"sky": ["#3B1A2D", "#8A3A4B"], "hills": ["#6B2A3E", "#531F33", "#3E1727", "#2E1020", "#1F0C16"],
-               "sun": "#E4B04A", "rows": "#E4B04A", "wall": "#3B1A2D", "sill": "#5A2A44"},
+        "family": "'Alegreya', Georgia, serif",
+        "fonts": [("Alegreya", "alegreya-latin-400-normal.woff2", 400, "normal"),
+                  ("Alegreya", "alegreya-latin-700-normal.woff2", 700, "normal")],
+        "vars": {"surface": "#131D18", "surface-alt": "#1B2822", "text": "#EDEFE8", "text-muted": "#B3BDB4",
+                 "border": "#34443B", "accent": "#E0805A", "on-accent": "#131D18"},
     },
 }
 
@@ -97,7 +77,7 @@ UI = {
         "language": "Lingua", "privacy": "Privacy", "updated": "Aggiornato il",
         "notfound": "Pagina non trovata", "back_home": "Torna alla home",
         "vat": "P.IVA", "cin": "CIN", "rea": "REA", "follow": "Seguici",
-        "on_request": "su richiesta", "included": "incluso", "sheet_year_prefix": "Annata",
+        "on_request": "su richiesta", "included": "incluso", "sheet_year_prefix": "Annata", "photo_here": "Foto",
     },
     "en": {
         "skip": "Skip to content", "menu": "Menu", "call": "Call", "whatsapp": "WhatsApp", "map": "Map",
@@ -112,23 +92,24 @@ UI = {
         "language": "Language", "privacy": "Privacy", "updated": "Updated",
         "notfound": "Page not found", "back_home": "Back to home",
         "vat": "VAT no.", "cin": "CIN", "rea": "REA", "follow": "Follow us",
-        "on_request": "on request", "included": "included", "sheet_year_prefix": "Vintage",
+        "on_request": "on request", "included": "included", "sheet_year_prefix": "Vintage", "photo_here": "Photo",
     },
 }
 
 # icone disegnate a mano: stessa griglia 24, stesso tratto
+# Icone: Phosphor Icons, peso "regular" (licenza MIT, https://phosphoricons.com). Una sola famiglia,
+# griglia 24 px, tratto equivalente a 1,5 px, colore ereditato dal testo.
 def _ic(d):
-    return ('<svg class="ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" '
-            f'stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{d}</svg>')
+    return f'<svg class="ic" viewBox="0 0 256 256" width="24" height="24" fill="currentColor" aria-hidden="true">{d}</svg>'
 
 ICON = {
-    "phone": _ic('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>'),
-    "chat": _ic('<path d="M4 5h16v11H9l-5 4z"/>'),
-    "pin": _ic('<path d="M12 21s-6-5.6-6-11a6 6 0 0 1 12 0c0 5.4-6 11-6 11z"/><circle cx="12" cy="10" r="2"/>'),
-    "arrow": _ic('<path d="M4 12h15M13 6l6 6-6 6"/>'),
-    "menu": _ic('<path d="M4 8h16M4 16h16"/>').replace('class="ic"', 'class="ic i-menu"'),
-    "close": _ic('<path d="M6 6l12 12M18 6L6 18"/>').replace('class="ic"', 'class="ic i-close"'),
-    "mail": _ic('<path d="M3 6h18v12H3z"/><path d="M3 7l9 6 9-6"/>'),
+    "phone": _ic('<path d="M222.37,158.46l-47.11-21.11-.13-.06a16,16,0,0,0-15.17,1.4,8.12,8.12,0,0,0-.75.56L134.87,160c-15.42-7.49-31.34-23.29-38.83-38.51l20.78-24.71c.2-.25.39-.5.57-.77a16,16,0,0,0,1.32-15.06l0-.12L97.54,33.64a16,16,0,0,0-16.62-9.52A56.26,56.26,0,0,0,32,80c0,79.4,64.6,144,144,144a56.26,56.26,0,0,0,55.88-48.92A16,16,0,0,0,222.37,158.46ZM176,208A128.14,128.14,0,0,1,48,80,40.2,40.2,0,0,1,82.87,40a.61.61,0,0,0,0,.12l21,47L83.2,111.86a6.13,6.13,0,0,0-.57.77,16,16,0,0,0-1,15.7c9.06,18.53,27.73,37.06,46.46,46.11a16,16,0,0,0,15.75-1.14,8.44,8.44,0,0,0,.74-.56L168.89,152l47,21.05h0s.08,0,.11,0A40.21,40.21,0,0,1,176,208Z"/>'),
+    "chat": _ic('<path d="M128,24A104,104,0,0,0,36.18,176.88L24.83,210.93a16,16,0,0,0,20.24,20.24l34.05-11.35A104,104,0,1,0,128,24Zm0,192a87.87,87.87,0,0,1-44.06-11.81,8,8,0,0,0-6.54-.67L40,216,52.47,178.6a8,8,0,0,0-.66-6.54A88,88,0,1,1,128,216Z"/>'),
+    "pin": _ic('<path d="M128,64a40,40,0,1,0,40,40A40,40,0,0,0,128,64Zm0,64a24,24,0,1,1,24-24A24,24,0,0,1,128,128Zm0-112a88.1,88.1,0,0,0-88,88c0,31.4,14.51,64.68,42,96.25a254.19,254.19,0,0,0,41.45,38.3,8,8,0,0,0,9.18,0A254.19,254.19,0,0,0,174,200.25c27.45-31.57,42-64.85,42-96.25A88.1,88.1,0,0,0,128,16Zm0,206c-16.53-13-72-60.75-72-118a72,72,0,0,1,144,0C200,161.23,144.53,209,128,222Z"/>'),
+    "arrow": _ic('<path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/>'),
+    "menu": _ic('<path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/>').replace('class="ic"', 'class="ic i-menu"'),
+    "close": _ic('<path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/>').replace('class="ic"', 'class="ic i-close"'),
+    "mail": _ic('<path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z"/>'),
 }
 
 
@@ -137,72 +118,6 @@ def t(v, lang, default_lang="it"):
     if isinstance(v, dict):
         return v.get(lang) or v.get(default_lang) or next(iter(v.values()), "")
     return "" if v is None else v
-
-
-# ---------------------------------------------------------------- segnaposto disegnati
-def _hill_path(rnd, base, amp, w=1200, step=20):
-    ph1, ph2 = rnd.uniform(0, 6.28), rnd.uniform(0, 6.28)
-    f1, f2 = rnd.uniform(.004, .007), rnd.uniform(.011, .017)
-    pts = []
-    for x in range(-step, w + 2 * step, step):
-        y = base + amp * math.sin(x * f1 + ph1) + amp * .45 * math.sin(x * f2 + ph2)
-        pts.append((x, y))
-    return pts
-
-
-def svg_hills(seed, ph, w=1200, h=900):
-    rnd = random.Random(seed)
-    out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" preserveAspectRatio="xMidYMid slice">',
-           f'<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{ph["sky"][0]}"/>'
-           f'<stop offset="1" stop-color="{ph["sky"][1]}"/></linearGradient></defs>',
-           f'<rect width="{w}" height="{h}" fill="url(#s)"/>']
-    sx, sy = rnd.randint(250, 950), rnd.randint(150, 300)
-    out.append(f'<circle cx="{sx}" cy="{sy}" r="{rnd.randint(55, 85)}" fill="{ph["sun"]}" opacity=".9"/>')
-    n = len(ph["hills"])
-    for i, col in enumerate(ph["hills"]):
-        base = 390 + i * (h - 470) / n
-        pts = _hill_path(rnd, base, 34 + i * 6)
-        d = "M" + " L".join(f"{x},{y:.1f}" for x, y in pts) + f" L{w + 40},{h} L-40,{h} Z"
-        out.append(f'<clipPath id="c{i}"><path d="{d}"/></clipPath>')
-        out.append(f'<path d="{d}" fill="{col}"/>')
-        if i in (2, 3):  # filari: righe di vigna che seguono il profilo
-            rows = []
-            for k in range(1, 9):
-                dd = "M" + " L".join(f"{x},{y + k * (10 + i * 2.2):.1f}" for x, y in pts)
-                rows.append(f'<path d="{dd}"/>')
-            out.append(f'<g clip-path="url(#c{i})" fill="none" stroke="{ph["rows"]}" stroke-width="2" opacity=".28">'
-                       + "".join(rows) + '</g>')
-    out.append('</svg>')
-    return "".join(out)
-
-
-def svg_window(seed, ph, w=1200, h=900):
-    """Una finestra ad arco sui colli: segnaposto per le camere."""
-    inner = svg_hills(seed, ph, 520, 600).replace('<svg xmlns="http://www.w3.org/2000/svg"', '<svg x="340" y="150" width="520" height="600"')
-    inner = inner.replace('id="s"', 'id="sw"').replace('url(#s)', 'url(#sw)')
-    inner = re.sub(r'id="c(\d)"', r'id="wc\1"', inner)
-    inner = re.sub(r'url\(#c(\d)\)', r'url(#wc\1)', inner)
-    arch = "M340,750 L340,410 A260,260 0 0 1 860,410 L860,750 Z"
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" preserveAspectRatio="xMidYMid slice">'
-            f'<rect width="{w}" height="{h}" fill="{ph["wall"]}"/>'
-            f'<clipPath id="arch"><path d="{arch}"/></clipPath><g clip-path="url(#arch)">{inner}</g>'
-            f'<path d="{arch}" fill="none" stroke="{ph["sill"]}" stroke-width="14"/>'
-            f'<rect x="318" y="750" width="564" height="22" fill="{ph["sill"]}"/>'
-            f'<rect x="0" y="800" width="{w}" height="100" fill="{ph["sill"]}" opacity=".5"/></svg>')
-
-
-BOTTLE_COL = {"red": "#5A1230", "white": "#CDB86A", "sweet": "#B8963F", "sparkling": "#A98F4E", "rose": "#C9707A"}
-
-
-def svg_bottle(kind, ph):
-    col = BOTTLE_COL.get(kind, BOTTLE_COL["red"])
-    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 520">'
-            f'<path d="M86 10h28v26c0 18 6 30 22 50 14 18 20 34 20 62v344a22 22 0 0 1-22 22H66a22 22 0 0 1-22-22V148c0-28 6-44 20-62 16-20 22-32 22-50z" fill="{col}"/>'
-            f'<path d="M86 10h28v34H86z" fill="{ph["sun"]}" opacity=".85"/>'
-            '<rect x="56" y="250" width="88" height="130" rx="3" fill="#EFE6DA"/>'
-            '<rect x="68" y="272" width="64" height="5" fill="#8A7A6A"/><rect x="74" y="288" width="52" height="3" fill="#B9AA9A"/>'
-            '<rect x="78" y="340" width="44" height="3" fill="#B9AA9A"/>'
-            '<path d="M72 120c-4 20-4 60-4 100" stroke="#fff" stroke-opacity=".18" stroke-width="6" fill="none" stroke-linecap="round"/></svg>')
 
 
 # ---------------------------------------------------------------- immagini
@@ -247,7 +162,6 @@ class Site:
         self.theme = THEMES[self.variant]
         self.vars = {**self.theme["vars"], **data.get("theme", {}).get("vars", {})}
         self.base = site["url"].rstrip("/") + "/"
-        self.used_ph = {}      # nome file -> svg
         self.used_photos = set()
         self.todo = []         # segnaposto non sostituiti
 
@@ -312,26 +226,14 @@ class Ctx:
     def img(self, ref, alt=None, cls="", sizes="(min-width: 60rem) 50vw, 100vw", eager=False, ratio=None):
         s = self.s
         alt_t = E(self.T(alt)) if alt else ""
-        ref = ref or "ph:hills:1"
+        ref = ref or "ph:foto"
         if ref.startswith("ph:"):
-            _, kind, seed = (ref.split(":") + ["1"])[:3]
-            name = f"ph-{kind}-{seed}.svg"
-            ph = s.theme["ph"]
-            if name not in s.used_ph:
-                if kind == "window":
-                    s.used_ph[name] = svg_window(int(seed), ph)
-                elif kind == "bottle":
-                    s.used_ph[name] = svg_bottle(seed, ph)
-                else:
-                    s.used_ph[name] = svg_hills(int(seed) if seed.isdigit() else 1, ph)
             s.todo.append("foto: " + ref)
-            w, h = (200, 520) if kind == "bottle" else (1200, 900)
-            return (f'<img class="{cls}" src="{self.asset("assets/img/" + name)}" alt="" width="{w}" height="{h}"'
-                    f'{" fetchpriority=high" if eager else " loading=lazy"} decoding=async>')
+            return f'<span class="ph" aria-hidden="true"><span>{self.ui["photo_here"]}</span></span>'
         src = s.photos / ref
         if not src.exists():
             s.todo.append(f"foto mancante: {ref}")
-            return self.img("ph:hills:1", alt, cls, sizes, eager)
+            return self.img("ph:foto", alt, cls, sizes, eager)
         s.used_photos.add(ref)
         size = image_size(src)
         wh = f' width="{size[0]}" height="{size[1]}"' if size else ""
@@ -412,13 +314,13 @@ def hero(c, h, extra=""):
     return (f'<header class="hero wrap"><div class="hero-copy"><h1>{c.Te(h["title"])}</h1>'
             f'<p class="lead">{c.p(h["lead"])}</p>'
             f'<div class="actions">{c.book_btn()}{second}</div></div>'
-            f'<div class="arch">{c.img(h.get("image"), h.get("alt"), eager=True, sizes="(min-width: 60rem) 40vw, 90vw")}</div>'
+            f'<div class="pic hero-pic">{c.img(h.get("image"), h.get("alt"), eager=True, sizes="(min-width: 60rem) 40vw, 90vw")}</div>'
             f'</header>{extra}')
 
 
 def cta_band(c, title, text=""):
     t_ = f'<p>{c.p(text)}</p>' if text else ""
-    return ('<section class="sec band"><div class="wrap cta">'
+    return ('<section class="sec panel"><div class="wrap cta">'
             f'<h2>{c.Te(title)}</h2><div>{t_}<div class="actions">{c.book_btn()}'
             f'{c.btn(c.ui["call"] + " " + c.contact["phone"], "tel:" + re.sub(r"[^+0-9]", "", c.contact["phone"]), "ghost", arrow=False)}'
             '</div></div></div></section>')
@@ -435,8 +337,8 @@ def page_home_bnb(c):
     rows = []
     for n, r in enumerate(rooms):
         rows.append(
-            f'<article class="row{" rev" if n % 2 else ""}"><a class="pic" href="{c.href("rooms", frag="#" + r["id"])}" tabindex="-1" aria-hidden="true">{c.img(r["images"][0], r.get("alt"))}</a>'
-            f'<div class="txt"><h3><a href="{c.href("rooms", frag="#" + r["id"])}">{c.Te(r["name"])}</a></h3>'
+            f'<article class="row{" rev" if n % 2 else ""}"><div class="pic">{c.img(r["images"][0], r.get("alt"))}</div>'
+            f'<div class="txt"><h3><a class="stretch" href="{c.href("rooms", frag="#" + r["id"])}">{c.Te(r["name"])}</a></h3>'
             f'<p class="meta">{room_meta(c, r)}</p><p>{c.p(r["summary"])}</p>'
             f'<p class="price">{c.ui["from"]} <strong>€ {r["price_from"]}</strong> {c.ui["per_night"]}</p></div></article>')
     out.append(sec(f'<h2>{c.Te(h["rooms_title"])}</h2><div class="rows" data-stagger>{"".join(rows)}</div>'
@@ -515,7 +417,7 @@ def page_home_cantina(c):
                f'<div class="txt"><h2>{c.Te(i["title"])}</h2>{paragraphs(c, i["text"])}'
                f'<p>{c.btn(c.T(i["link_label"]), c.href("winery"))}</p></div></div></div></section>')
     v = h["visit"]
-    out.append(f'<section class="sec band"><div class="wrap split"><div class="txt"><h2>{c.Te(v["title"])}</h2><p>{c.p(v["text"])}</p>'
+    out.append(f'<section class="sec"><div class="wrap split"><div class="txt"><h2>{c.Te(v["title"])}</h2><p>{c.p(v["text"])}</p>'
                f'<div class="actions">{c.book_btn()}{c.btn(c.T(v["link_label"]), c.href("visits"), "ghost")}</div></div>'
                f'<div class="pic">{c.img(v.get("image"), v.get("alt"))}</div></div></section>')
     return "".join(out)
@@ -697,7 +599,7 @@ def shell(c, title, desc, body, v):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(title)}</title>
 <meta name="description" content="{E(desc)}">
-<meta name="theme-color" content="{s.vars["bg"]}">
+<meta name="theme-color" content="{s.vars["surface"]}">
 {canonical}{alts}{og}
 <link rel="preload" href="{c.asset("assets/fonts/" + main_font)}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{c.asset("assets/theme.css")}?v={ver}">
@@ -736,8 +638,7 @@ def theme_css(s):
         f"@font-face{{font-family:'{fam}';src:url('fonts/{f}') format('woff2');font-weight:{w};font-style:{st};font-display:swap}}\n"
         for fam, f, w, st in s.theme["fonts"])
     vars_ = "".join(f"--{k}:{val};" for k, val in v.items())
-    return (fonts + f":root{{{vars_}--font-display:{s.theme['font_display']};--font-body:{s.theme['font_body']};"
-            f"--display-weight:{s.theme['display_weight']}}}\n")
+    return fonts + f":root{{{vars_}--font:{s.theme['family']}}}\n"
 
 
 def build(content_path, out, serve=False):
@@ -748,7 +649,9 @@ def build(content_path, out, serve=False):
     if out.exists():
         shutil.rmtree(out)
     (out / "assets" / "img").mkdir(parents=True)
-    shutil.copytree(ROOT / "assets" / "fonts", out / "assets" / "fonts")
+    (out / "assets" / "fonts").mkdir(parents=True)
+    for _fam, _f, _w, _st in s.theme["fonts"]:      # solo i caratteri usati dal sito
+        shutil.copy(ROOT / "assets" / "fonts" / _f, out / "assets" / "fonts" / _f)
     shutil.copy(ROOT / "assets" / "site.css", out / "assets" / "site.css")
     shutil.copy(ROOT / "assets" / "site.js", out / "assets" / "site.js")
     (out / "assets" / "theme.css").write_text(theme_css(s), encoding="utf-8")
@@ -761,11 +664,11 @@ def build(content_path, out, serve=False):
             body = RENDER[s.variant][key](c)
             site = data["site"]
             if key == "home":
-                title = f'{site["name"]} — {c.T(site["tagline"])}'
+                title = f'{site["name"]} | {c.T(site["tagline"])}'
                 desc = c.T(site["description"])
             else:
                 pg = data["pages"][key]
-                title = f'{c.T(pg["title"])} — {site["name"]}'
+                title = f'{c.T(pg["title"])} | {site["name"]}'
                 desc = c.T(pg.get("description") or pg["lead"]) if pg.get("lead") or pg.get("description") else c.T(site["description"])
             doc = shell(c, title, re.sub(r"\*", "", desc), body, ver)
             dest = out / s.route(key, lang) / "index.html"
@@ -773,8 +676,6 @@ def build(content_path, out, serve=False):
             dest.write_text(doc, encoding="utf-8")
             urls.append(key)
     # file dei segnaposto e delle foto
-    for name, svg in s.used_ph.items():
-        (out / "assets" / "img" / name).write_text(svg, encoding="utf-8")
     if s.used_photos:
         (out / "img").mkdir()
         for f in sorted(s.used_photos):
@@ -791,7 +692,7 @@ def build(content_path, out, serve=False):
     c404 = Ctx(s, "home", s.default)
     c404.depth = 0
     nf = (f'<header class="phead wrap"><h1>{E(UI["it"]["notfound"])}</h1><p class="lead"><a href="/">{E(UI["it"]["back_home"])}</a></p></header>')
-    html404 = shell(c404, UI["it"]["notfound"] + " — " + data["site"]["name"], "", nf, ver)
+    html404 = shell(c404, UI["it"]["notfound"] + " | " + data["site"]["name"], "", nf, ver)
     # in 404 i percorsi devono essere assoluti (la pagina può essere servita da qualsiasi URL)
     html404 = html404.replace('href="assets/', 'href="/assets/').replace('href="./', 'href="/').replace('src="assets/', 'src="/assets/')
     (out / "404.html").write_text(html404, encoding="utf-8")
