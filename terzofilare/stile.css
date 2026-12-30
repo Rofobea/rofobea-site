@@ -145,7 +145,7 @@ dd a{display:inline-flex;align-items:center;min-height:2.75rem}
 /* segnaposto: si deve vedere che manca qualcosa */
 .manca{display:inline-block;padding:0 .5em;border:1.5px dashed currentColor}
 /* il nome, largo quanto la pagina: le lettere si ingrossano dove passa il puntatore */
-.insegna{display:flex;justify-content:space-between;margin:clamp(4rem,9vw,8rem) var(--m) 0;font-size:16.4vw;line-height:.95;font-weight:300;user-select:none}
+.insegna{display:flex;justify-content:space-between;margin:clamp(4rem,9vw,8rem) var(--m) 0;font-size:16.4vw;line-height:.95;font-weight:300;user-select:none;-webkit-user-select:none;touch-action:pan-y}
 .insegna b{width:.12em}
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.5rem 2rem;padding:1.5rem var(--m) 1.75rem;font-size:1.0625rem}
 

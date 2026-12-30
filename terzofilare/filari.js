@@ -1135,19 +1135,22 @@ var largo = aColori.tela.clientWidth, x = m.x + via;
     if (latta) latta.manda(r.left + q * r.width, r.top + r.height * .8, fa); else fa();
   });
 
-  // 5. L'insegna: il peso di ogni lettera segue il puntatore, altrimenti la attraversa un'onda lenta
-  var insegna = document.querySelector('.insegna'), lettere = [].slice.call(insegna.querySelectorAll('span')), pesi = lettere.map(function () { return 300; }), punto = null, insegnaVista = false;
+  // 5. L'insegna: ferma è il logo (i pesi stanno nell'HTML); le lettere si gonfiano sotto il puntatore o il dito, poi tornano logo
+  var insegna = document.querySelector('.insegna'), lettere = [].slice.call(insegna.querySelectorAll('span')), logo = lettere.map(function (l) { return +l.style.fontWeight; }), pesi = logo.slice(), punto = null, insegnaVista = false, lascia = 0;
   new IntersectionObserver(function (v) { insegnaVista = v[0].isIntersecting; sveglia(); }).observe(insegna);
-  insegna.addEventListener('pointermove', function (e) { punto = e.clientX; });
-  insegna.addEventListener('pointerleave', function () { punto = null; });
-  function scrivi(ora) {
+  function segue(e) { clearTimeout(lascia); punto = e.clientX; sveglia(); }
+  function smette(e) { clearTimeout(lascia); lascia = setTimeout(function () { punto = null; sveglia(); }, e.pointerType === 'mouse' ? 0 : 700); }
+  insegna.addEventListener('pointerdown', segue); insegna.addEventListener('pointermove', segue);
+  insegna.addEventListener('pointerleave', smette); insegna.addEventListener('pointercancel', smette);
+  function scrivi() {
     if (!insegnaVista || calmo) return false;
-    var r = insegna.getBoundingClientRect(), x = punto === null ? r.left + r.width * (.5 + .62 * Math.sin(ora / 2600)) : punto;
+    var r = insegna.getBoundingClientRect(), muove = punto !== null;
     lettere.forEach(function (l, i) {
-      var c = r.left + r.width * (i + .5) / lettere.length, d = (c - x) / (r.width * .17);
-      pesi[i] += (180 + 720 * Math.exp(-d * d) - pesi[i]) * .09; l.style.fontWeight = Math.round(pesi[i]);
+      var c = r.left + r.width * (i + .5) / lettere.length, d = (c - punto) / (r.width * .17), meta = punto === null ? logo[i] : 180 + 720 * Math.exp(-d * d);
+      if (Math.abs(meta - pesi[i]) > .5) { pesi[i] += (meta - pesi[i]) * .09; muove = true; } else pesi[i] = meta;
+      l.style.fontWeight = Math.round(pesi[i]);
     });
-    return true;
+    return muove;
   }
 
   // 5. I progetti, per ora: di giorno la lepre insegue una farfalla, di notte il tasso una lucciola. Non la prendono mai
