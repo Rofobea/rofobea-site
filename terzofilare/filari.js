@@ -1035,12 +1035,18 @@ var largo = aColori.tela.clientWidth, x = m.x + via;
         bordo(tel, .3, fermo, function () { return p > .5; })];
       var lista = anno.pali.map(function (z, k) { return { o: z[0], p: palo_(k) }; }).concat([].map.call(hh, function (h, i) { return { o: h.parentNode.offsetLeft + h.offsetLeft + 60, p: lettera(h, [8, 7, 6, 1][i]) }; })).sort(function (a, b) { return a.o - b.o; });
       lista.forEach(function (z) { posti_.push(z.p); });
-      posti_.push(lettera(id('titolo-foto'), 3), bordo(provini[1], .55, provini[1].parentNode), bordo(id('scatta').querySelector('span'), .85, id('scatta').parentNode), lettera(document.querySelector('.stili h2'), 5), bordo(document.querySelector('.parole [data-stile=giocoso] span'), .7, document.querySelector('.parole'), function () { return innerWidth > 720; }), { casa: id('stili'), si: function () { return id('stili').dataset.stile === 'elegante'; }, dove: function () { var r = id('stili').querySelector('.elegante .di-' + (id('stili').classList.contains('notte') ? 'notte' : 'giorno')).getBoundingClientRect(); return [r.left + r.width * .5, r.top + r.height * .636]; } }, suStile('sobrio', 1212, 456), suStile('radicale', 1310, 84), suStile('giocoso', 987, 252), lettera(document.querySelector('.componi h2'), 11), bordo(leve[1], .4, leve[1].parentNode), bordo(finto, .62, finto.parentNode), lettera(document.querySelector('.progetti h2'), 6), lettera(document.querySelector('.contatti h2'), 9));
+      posti_.push(lettera(id('titolo-foto'), 3), bordo(provini[1], .55, provini[1].parentNode), bordo(id('scatta').querySelector('span'), .85, id('scatta').parentNode), lettera(document.querySelector('.stili h2'), 5), bordo(document.querySelector('.parole [data-stile=giocoso] span'), .7, document.querySelector('.parole'), function () { return innerWidth > 720; }), sulPino(), suStile('sobrio', 1212, 456), suStile('radicale', 1310, 84), suStile('giocoso', 987, 252), lettera(document.querySelector('.componi h2'), 11), bordo(leve[1], .4, leve[1].parentNode), bordo(finto, .62, finto.parentNode), lettera(document.querySelector('.progetti h2'), 6), lettera(document.querySelector('.contatti h2'), 9));
       posti_.push({ casa: prato, dove: function () { var r = arr.getBoundingClientRect(), a = arrivo.getBoundingClientRect(); return [a.left + a.width / 2, a.bottom - a.width * .165]; }, m: function () { return arrivo.getBoundingClientRect().width; } }); ultimoPosto = posti_.length - 1;
       var carta = id('cartolina'); posti_.push(bordo(carta, .3, carta), bordo(carta.querySelector('.spedite'), .8, carta));
       posti_.push(lettera(document.querySelectorAll('.insegna span')[7], 0));
       if (stato === 'posa') attacca(Math.min(qui, ultimoPosto));
     };
+    function sulPino() { // in cima al pino dell'acquaforte
+      var s_ = id('stili'); return { casa: s_, si: function () { return s_.dataset.stile === 'elegante'; }, dove: function () {
+        var r = s_.querySelector('.elegante .di-' + (s_.classList.contains('notte') ? 'notte' : 'giorno')).getBoundingClientRect(), k = Math.max(r.width / 1900, r.height / 1017);
+        return [r.left + 619 * k - (1900 * k - r.width) * (innerWidth > 720 ? .5 : .22), r.top + 188 * k];
+      } };
+    }
     function suStile(n, px, py) { // un posatoio nel disegno, buono solo quando quello stile è acceso
       var s_ = id('stili'), g = s_.querySelector('.vetrina .' + n + ' svg'); return { casa: s_, si: function () { return s_.dataset.stile === n && (n !== 'radicale' || innerWidth > 720); }, dove: function () { var q = g.getScreenCTM(); return [q.a * px + q.e, q.d * py + q.f]; } };
     }
