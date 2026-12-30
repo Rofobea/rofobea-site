@@ -9,7 +9,7 @@ Nessuna foto, nessun cookie, nessun servizio esterno, nessuna libreria.
 - Annata: scorrendo si cammina lungo un filare, dall'inverno alla vendemmia, e ogni stagione è un passo del lavoro.
 - Fotografie: un mirino che colora il disegno, scatta e lascia le stampe.
 - Componete il vostro: interruttori che cambiano un sito in prova.
-- Pulsanti: sono oggetti. La mongolfiera "Parliamone" vola via e atterra nei contatti, la macchina fotografica scatta, l'annaffiatoio versa.
+- Pulsanti: "Parliamone" è una leva con il pomo che scorre, "Scattate" una macchina fotografica, "Piantate una vite" un annaffiatoio.
 - Contatti: si pianta una vite dove si tocca; in fondo il nome, con le lettere che si ingrossano sotto il puntatore.
 
 Con "riduci movimento" attivo i disegni sono già completi e la pagina scorre in modo normale.

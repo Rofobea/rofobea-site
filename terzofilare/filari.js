@@ -504,19 +504,6 @@
   campo.addEventListener('click', function (e) { punta(e); setTimeout(scatta, calmo ? 0 : 380); });
   id('scatta').addEventListener('click', function () { libero = performance.now() + 1200; verso = dove.slice(); scatta(); });
 
-  // La mongolfiera: prende quota, e atterra tra i contatti
-  var pallone = document.querySelector('.pallone'), arrivo = document.querySelector('.arrivo'), contatti = id('contatti');
-  if (!calmo) pallone.addEventListener('click', function (e) {
-    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
-    e.preventDefault(); if (pallone.classList.contains('vola')) return;
-    pallone.classList.add('vola'); arrivo.classList.remove('qui');
-    setTimeout(function () {
-      contatti.scrollIntoView({ behavior: 'instant' }); contatti.focus({ preventScroll: true }); arrivo.classList.add('qui'); mete();
-      setTimeout(function () { pallone.classList.remove('vola'); }, 300);
-    }, 1050);
-  });
-  else pallone.addEventListener('click', function () { arrivo.classList.add('qui'); });
-
   // Le scritte cambiano una lettera alla volta e il pulsante si allarga da solo
   function muta(el, testo) {
     if (el.dataset.testo === testo) return; el.dataset.testo = testo;
