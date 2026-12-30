@@ -477,13 +477,6 @@
     });
   });
 
-  var scelte = [].slice.call(document.querySelectorAll('.scelte button'));
-  function tingi(b) { scelte.forEach(function (s) { s.setAttribute('aria-checked', s === b); s.tabIndex = s === b ? 0 : -1; }); finto.dataset.tinta = b.dataset.tinta; }
-  scelte.forEach(function (b, i) {
-    b.addEventListener('click', function () { tingi(b); });
-    b.addEventListener('keydown', function (e) { var v = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (v) { e.preventDefault(); var n = scelte[(i + v + scelte.length) % scelte.length]; tingi(n); n.focus(); } });
-  });
-
   // 4. Il terzo filare lo pianta chi legge
   var posti = [.3, .82, .16, .46, .94, .05, .7];
   vuoto.tela.addEventListener('click', function (e) { var r = vuoto.tela.getBoundingClientRect(); vuoto.pianta((e.clientX - r.left) / r.width); });

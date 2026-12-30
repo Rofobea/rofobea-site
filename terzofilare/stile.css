@@ -73,7 +73,7 @@ nav{display:flex;gap:1.5rem}
 .prova{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.25rem;margin-top:1.5rem}
 .sotto button{background:var(--matita);color:var(--carta)}
 .sotto button:hover{background:#fff}
-.sotto .voce:hover,.sotto .scelte button:hover{background:none}
+.sotto .voce:hover{background:none}
 .provini{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(.5rem,1vw,1rem)}
 .provini canvas{height:auto;aspect-ratio:3/2;outline:1px dashed #f9e3df88;outline-offset:-1px}
 .provini .fatta{outline:clamp(3px,.45vw,6px) solid #fff;outline-offset:0}
@@ -153,14 +153,7 @@ h1 i{font-style:normal;display:inline-block}
 .finto strong{display:block;margin-top:1.1rem;min-height:2em;font-size:2.35rem;font-weight:640;line-height:1;letter-spacing:-.02em}
 .chiama{display:inline-flex;align-self:flex-start;align-items:center;min-height:2.9rem;margin:1rem 0 1.4rem;padding:0 1.2rem;overflow:hidden;white-space:nowrap;background:var(--tinta);color:#fff;font-weight:650;transition:background .5s}
 .finto{--tinta:#86202f;--velo:#f3dcd8}
-.finto[data-tinta=bosco]{--tinta:#1d5a45;--velo:#d6ebdf}.finto[data-tinta=notte]{--tinta:#213a6b;--velo:#d7e1f3}
-.finto strong{color:var(--tinta);transition:color .6s}
-.tinte{display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:clamp(4.25rem,10svh,6.5rem);font-size:clamp(1.5rem,3.1vw,3.25rem);line-height:1.02;letter-spacing:-.015em;font-weight:330}
-.scelte{display:flex;gap:.25rem}
-.sotto .scelte button{width:2.75rem;min-height:2.75rem;padding:.35rem;border-radius:50%;background:none}
-.scelte button::before{content:"";width:100%;aspect-ratio:1;border-radius:50%;background:var(--c);box-shadow:0 0 0 0 var(--carta),0 0 0 0 var(--ink);transition:transform .55s cubic-bezier(.34,1.7,.5,1),box-shadow .3s}
-.scelte [aria-checked=true]::before{transform:scale(.82);box-shadow:0 0 0 4px var(--verderame),0 0 0 7px var(--ink)}
-[data-tinta=vino]{--c:#86202f}[data-tinta=bosco]{--c:#1d5a45}[data-tinta=notte]{--c:#213a6b}
+.finto strong{color:var(--tinta)}
 .ramo{display:grid;grid-template-rows:0fr;margin:0 -1.25rem;background:var(--velo);transition:grid-template-rows .8s cubic-bezier(.16,1,.3,1),background .6s}
 .ramo>div{overflow:hidden}.ramo canvas{height:7.5rem}
 [data-disegni] .ramo{grid-template-rows:1fr}
