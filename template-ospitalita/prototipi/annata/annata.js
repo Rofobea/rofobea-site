@@ -5,7 +5,9 @@
   var pianta = window.Vite(document.querySelector('.vite'));
   // inverno, aprile, giugno, settembre, novembre
   var colori = ['#dce1e2', '#dbe5d3', '#c3d3b4', '#e3c4bc', '#c9cccd'];
-  var attesa = false;
+  var attesa = false, scena = document.querySelector('.scena'), sfondo, barra;
+  // foto già decodificate prima che servano, così non inceppano lo scorrimento
+  document.querySelectorAll('.tempo img').forEach(function (i) { if (i.decode) i.decode().catch(function () {}); });
   function tra(v) { return Math.max(0, Math.min(1, v)); }
 
   function aggiorna() {
@@ -13,13 +15,16 @@
     var r = anno.getBoundingClientRect(), corsa = r.height - innerHeight;
     var t = tra(-r.top / corsa) * 5;               // 0-5: ogni stagione dura 1
     var c = Math.max(0, Math.min(3.999, t - .5)), n = Math.floor(c), q = tra((c - n - .2) / .6);
-    radice.style.setProperty('--bg', 'color-mix(in oklab,' + colori[n] + ',' + colori[n + 1] + ' ' + (q * 100).toFixed(1) + '%)');
+    var bg = 'color-mix(in oklab,' + colori[n] + ',' + colori[n + 1] + ' ' + (q * 100).toFixed(0) + '%)';
+    if (bg !== sfondo) scena.style.background = sfondo = bg;
     tempi.forEach(function (s, i) {
       var o = Math.min(i ? tra((t - i - .02) / .16) : 1, i < 4 ? tra((i + .98 - t) / .16) : 1);
-      s.style.setProperty('--o', o); s.classList.toggle('via', o === 0);
+      if (s.o === o) return;
+      s.o = o; s.style.opacity = o; s.classList.toggle('via', o === 0);
     });
     pianta.stagione(t);
-    tema.content = cantina.getBoundingClientRect().top < 10 ? getComputedStyle(radice).getPropertyValue('--vino') : colori[Math.round(c)];
+    var tinta = cantina.getBoundingClientRect().top < 10 ? getComputedStyle(radice).getPropertyValue('--vino') : colori[Math.round(c)];
+    if (tinta !== barra) tema.content = barra = tinta;
   }
   addEventListener('scroll', function () { if (!attesa) { attesa = true; requestAnimationFrame(aggiorna); } }, { passive: true });
   addEventListener('resize', function () { pianta.disegna(); aggiorna(); });

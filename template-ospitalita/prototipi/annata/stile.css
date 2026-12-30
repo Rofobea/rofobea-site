@@ -25,10 +25,11 @@ img{display:block}
 .anno{position:relative}
 .js .anno{height:620svh}
 /* proporzioni spinte: foto enorme da bordo a bordo, vite piccola che le cresce sopra */
-.scena{--v:43svh;--f:61svh;--t:3.75rem}
+.scena{--v:43svh;--f:66svh;--t:3.75rem;background:var(--bg)}
 .js .scena{position:sticky;top:0;height:100svh;overflow:hidden}
 .tempo{padding-top:var(--t)}
-.js .tempo{position:absolute;inset:0;opacity:var(--o,0)}
+.js .tempo{position:absolute;inset:0;opacity:0;will-change:opacity}
+.js .t0{opacity:1}
 .js .tempo.via{visibility:hidden}
 .tempo figure{height:calc(var(--f) - var(--t));overflow:hidden}
 .tempo img{width:100%;height:100%;object-fit:cover}
@@ -36,10 +37,8 @@ img{display:block}
 .t1 img,.t3 img{object-position:50% 40%}
 .tempo h1,.tempo h2{font-size:clamp(2rem,min(3.7vw,6.8svh),4.25rem);line-height:1.05;font-weight:450;letter-spacing:-.015em;text-wrap:balance}
 .tempo p{margin-top:.9rem;max-width:27rem;font-size:1.3125rem;line-height:1.38;text-wrap:pretty}
-.vite{position:absolute;right:0;bottom:1svh;width:min(40vw,50svh);height:calc(100svh - var(--f) - 2svh);display:block}
+.vite{position:absolute;right:0;top:calc(var(--f) + 4svh);width:min(20vw,36svh);aspect-ratio:400/262;display:block}
 .no-js .vite{display:none}
-.vite .tratto{fill:none;stroke:var(--ink);stroke-linecap:round;stroke-linejoin:round}
-.vite .carta{fill:var(--bg)}
 
 .cantina{position:relative;z-index:3;background:var(--vino);color:var(--su-vino)}
 .cantina h2:not(.parola){font-size:clamp(2.25rem,4.4vw,4.25rem);line-height:1.02;font-weight:450;letter-spacing:-.015em;text-wrap:balance}
@@ -74,13 +73,13 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 3rem;
   .noi>div,.visite{grid-template-columns:minmax(0,1fr)}
   .noi p{grid-column:1;font-size:1.25rem}.noi h2{grid-row:auto}
   .noi figure img{height:62svh}
-  .scena{--v:31svh}
+  .scena{--v:20svh}
   .js .tempo{bottom:var(--v)}
   .tempo{display:flex;flex-direction:column}
   .tempo figure{flex:1;height:auto;min-height:0}
   .tempo div{width:auto;padding:1rem var(--m) .5rem}
   .tempo p{margin-top:.5rem;font-size:1.1875rem}
-  .vite{width:80vw;height:calc(var(--v) - 1svh)}
+  .vite{top:auto;bottom:3svh;width:min(46vw,26svh)}
 }
 @media (max-height:620px){.tempo p{font-size:1.0625rem}.tempo h1,.tempo h2{font-size:1.75rem}.scena{--v:38svh;--f:58svh}}
 @media (max-width:48rem) and (max-height:620px){.scena{--v:29svh}}
