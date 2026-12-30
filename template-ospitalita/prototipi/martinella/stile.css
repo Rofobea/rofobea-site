@@ -38,6 +38,7 @@ nav{display:flex;gap:clamp(.9rem,2.4vw,2.25rem)}
 .foto{position:relative;height:min(78svh,60vw);min-height:21rem;background:var(--pietra);overflow:hidden}
 .foto canvas{position:absolute;inset:0;width:100%;height:100%}
 .foto figcaption{position:absolute;left:0;bottom:0;background:var(--carta);padding:.7rem 1.25rem .2rem var(--m);max-width:min(26rem,86vw);font-size:1rem;line-height:1.35}
+.foto img{display:block;width:100%;height:100%;object-fit:cover;object-position:35% 50%}
 .forno{background:#c3cdbd;display:grid;place-items:center}
 .forno svg{width:min(17rem,58vw);fill:none;stroke:var(--grafite);stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}
 
