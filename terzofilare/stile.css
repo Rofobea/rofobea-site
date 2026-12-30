@@ -249,7 +249,8 @@ h1 i{font-style:normal;display:inline-block}
 .creatura.di-notte{z-index:3;opacity:0}.notte .creatura.di-notte{opacity:1}.notte .creatura.di-giorno{opacity:0}
 .bestia{display:block;overflow:visible;stroke:#2b1015;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .lepre .ferma .orecchie{transform-origin:108px 44px}.lepre .ferma .capo-b{transform-origin:112px 72px}.lepre .ferma{transform-origin:70px 131px}
-.cinghiale .orecchie,.cinghialino .orecchie{transform-origin:144px 48px}.tasso .orecchie{transform-origin:138px 54px}
+.cinghiale .orecchie,.cinghialino .orecchie{transform-origin:144px 48px}.capriolo .ferma .orecchie{transform-origin:16px -60px}.capriolo .ferma .capo-b{transform-origin:0 6px}.capriolo .ferma{transform-origin:80px 171px}
+.tasso .orecchie{transform-origin:138px 54px}
 .compagno{z-index:5}.compagno .civetta,.compagno.di-sera .upupa:not(.civetta){display:none}.compagno.di-sera .civetta{display:block}
 .compagno .upupa{--u:var(--uc)}
 @media(max-width:45rem){.foto .prova{margin-top:4rem}}
