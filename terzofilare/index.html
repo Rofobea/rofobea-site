@@ -101,15 +101,26 @@
       <p class="prova"><button type="button" id="pianta" class="oggetto" aria-label="Piantate una vite"><svg viewBox="0 0 170 124" aria-hidden="true"><g class="gocce" fill="#4d9fa6" stroke="none"><path d="M150 52q5 8 0 12q-5-4 0-12"/><path d="M159 47q5 8 0 12q-5-4 0-12"/><path d="M141 57q5 8 0 12q-5-4 0-12"/></g><g class="innaffia"><path fill="none" d="M34 58C2 48 6 104 36 98" stroke="#d4684e" stroke-width="7"/><path fill="none" d="M40 42C44 8 84 8 90 42" stroke="#d4684e" stroke-width="7"/><path fill="#ee8468" d="M92 92L98 74L134 38L143 46L104 96Z"/><path fill="#ee8468" d="M127 34L150 52Q155 45 150 36T127 34Z"/><path fill="#ee8468" d="M32 40Q64 47 98 40L102 108Q66 118 28 108Z"/><path fill="none" d="M31 56Q64 63 99 56M29 94Q66 103 101 94" stroke-width="1.500"/><path fill="#d4684e" d="M32 40Q64 33 98 40Q64 47 32 40Z"/></g></svg><span>Piantate una vite</span></button></p>
     </div>
     <div>
-      <p>Poi scriveteci dove siete, che cosa fate e se avete già un sito. Bastano due righe.</p>
-      <!-- TELEFONO: il repository è pubblico, il numero si inserisce solo alla messa online:
-           <a href="tel:+39...">...</a> al posto di <span class="manca"> -->
+      <p>Poi mandateci una cartolina: dove siete, che cosa fate e se avete già un sito. Bastano due righe. Oppure scriveteci qui:</p>
       <dl>
         <div><dt>Email</dt><dd><a href="mailto:ciao@terzofilare.it">ciao@terzofilare.it</a></dd></div>
-        <div><dt>Telefono e WhatsApp</dt><dd><span class="manca">numero da inserire</span></dd></div>
       </dl>
     </div>
   </div>
+  <form class="cartolina" id="cartolina" action="mailto:ciao@terzofilare.it" method="post" enctype="text/plain">
+    <div class="retro">
+      <label for="c-testo">Raccontateci il vostro posto</label>
+      <textarea id="c-testo" name="Messaggio" rows="6" required placeholder="Siamo un agriturismo con quattro camere…"></textarea>
+    </div>
+    <div class="indirizzo">
+      <div class="francobollo" aria-hidden="true"><svg class="timbro" viewBox="0 0 80 64"><path d="M4 20q12 -7 24 0t24 0t24 0"/><path d="M4 32q12 -7 24 0t24 0t24 0"/><path d="M4 44q12 -7 24 0t24 0t24 0"/></svg><svg class="bollo" viewBox="0 0 90 108"><rect x="3" y="3" width="84" height="102" rx="3" fill="#c4e4dc" stroke-dasharray="1 7" stroke-width="5"/><path d="M45 32C44 24 47 19 53 15" fill="none"/><path d="M45 28C34 28 27 23 25 15C35 12 43 18 45 28Z" fill="#6fa55d"/><circle cx="27" cy="40" r="9" fill="#c4566a"/><circle cx="45" cy="38" r="9" fill="#a5384a"/><circle cx="63" cy="40" r="9" fill="#c4566a"/><circle cx="36" cy="54" r="9" fill="#a5384a"/><circle cx="54" cy="54" r="9" fill="#c4566a"/><circle cx="45" cy="68" r="9" fill="#c4566a"/><circle cx="27" cy="55" r="9" fill="#c4566a"/><circle cx="63" cy="55" r="9" fill="#a5384a"/><circle cx="37" cy="69" r="9" fill="#a5384a"/><circle cx="53" cy="69" r="9" fill="#a5384a"/><circle cx="45" cy="82" r="9" fill="#c4566a"/><g stroke="none"><circle cx="39" cy="56" r="2.600" fill="#2a1a1c"/><circle cx="52" cy="56" r="2.600" fill="#2a1a1c"/><circle cx="33" cy="61" r="3" fill="#f7b8a8"/><circle cx="58" cy="61" r="3" fill="#f7b8a8"/></g><path d="M42 61q3.500 4 7 0" fill="none"/></svg></div>
+      <label for="c-nome">Chi siete</label><input id="c-nome" name="Nome" autocomplete="name" required>
+      <label for="c-posto">Dove siete</label><input id="c-posto" name="Posto" autocomplete="address-level2">
+      <label for="c-dove">Email o telefono per rispondervi</label><input id="c-dove" name="Contatto" required>
+      <button type="submit" class="spedite">Spedite</button>
+    </div>
+    <p class="esito" role="status"></p>
+  </form>
   <div class="insegna" aria-hidden="true"><span>T</span><span>e</span><span>r</span><span>z</span><span>o</span><b></b><span>F</span><span>i</span><span>l</span><span>a</span><span>r</span><span>e</span></div>
   <footer><p>Terzo Filare Studio, siti web e fotografie nel Monferrato</p><p class="biscotti">Qui niente cookie, solo uva.</p><p>P. IVA <span class="manca">da inserire</span></p></footer>
 </section>
@@ -124,6 +135,18 @@
     voci.forEach(function (v) { if (v[0] === qui) v[0].setAttribute('aria-current', 'true'); else v[0].removeAttribute('aria-current'); });
   }
   addEventListener('scroll', segui, { passive: true }); segui();
+})();
+</script>
+<script>
+// La cartolina: per ora prepara un'email già scritta. Alla messa online si collega a un servizio che la recapita da sola
+(function () {
+  var c = document.getElementById('cartolina'), esito = c.querySelector('.esito');
+  c.addEventListener('submit', function (e) {
+    e.preventDefault(); var v = function (n) { return document.getElementById('c-' + n).value.trim(); };
+    var testo = v('testo') + '\n\n' + v('nome') + (v('posto') ? ', ' + v('posto') : '') + '\n' + v('dove');
+    esito.textContent = 'Si apre la vostra email con la cartolina già scritta: manca solo Invia. Se non si apre niente, scriveteci a ciao@terzofilare.it.';
+    c.classList.add('spedita'); location.href = 'mailto:ciao@terzofilare.it?subject=' + encodeURIComponent('Una cartolina da ' + (v('posto') || v('nome'))) + '&body=' + encodeURIComponent(testo);
+  });
 })();
 </script>
 <script src="filari.js"></script>

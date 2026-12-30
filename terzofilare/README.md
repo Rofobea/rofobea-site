@@ -17,7 +17,8 @@ Con "riduci movimento" attivo i disegni sono già completi e la pagina scorre in
 
 ## Prima di metterla online
 
-- Telefono e P. IVA: cercare `class="manca"` in `index.html` e sostituire. Il numero non va nel repository, che è pubblico, prima della messa online.
+- P. IVA: cercare `class="manca"` e sostituire. Il telefono non si mette: si scrive con la cartolina o per email.
+- Cartolina dei contatti: ora apre un'email già scritta. Collegarla a un servizio che la recapita, e citarlo nell'informativa privacy.
 - Verificare che la casella ciao@terzofilare.it sia attiva.
 - Cookie: la pagina non ne usa. Ricontrollare la riga in fondo se si aggiungono statistiche, mappe o video, o se li mette chi ospita il sito.
 - Serve un sito separato sul dominio dello studio, con questa cartella come radice.

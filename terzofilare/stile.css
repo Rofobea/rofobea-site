@@ -280,3 +280,17 @@ nav [aria-current]{text-decoration:underline;text-decoration-thickness:2px}
 /* sul telefono i titoli partono sotto il menu, con lo spazio per l'upupa */
 @media(max-width:45rem){.foto,.componi,.progetti,.contatti{padding-top:7.5rem}.mosso .passi>div{padding-top:clamp(5.5rem,14.5svh,7.75rem)}}
 @media(max-width:23rem){.ora{top:calc(100svh - 4rem)}}
+/* i contatti: una cartolina da compilare */
+.cartolina{position:relative;z-index:3;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);margin:clamp(3rem,6vw,6rem) var(--m) 0;padding:clamp(1.25rem,3vw,3rem);background:#f7fbf9;color:#17312f;border:2px solid #2b1015;border-radius:1rem;rotate:-.7deg}
+.retro{display:flex;flex-direction:column;padding-right:clamp(1.25rem,3vw,3rem);border-right:2px solid #2b1015}
+.indirizzo{padding-left:clamp(1.25rem,3vw,3rem)}
+.cartolina label{display:block;font-size:1.125rem;font-weight:650}
+.cartolina input,.cartolina textarea{display:block;width:100%;margin:0 0 1.25rem;padding:.35rem 0;border:0;border-bottom:1.5px solid #17312f;border-radius:0;background:none;color:inherit;font:inherit;outline-offset:4px}
+.cartolina textarea{flex:1;margin:0;min-height:12rem;border:0;line-height:2.4rem;resize:vertical;background:repeating-linear-gradient(#0000 0 calc(2.4rem - 1.5px),#9db8b2 calc(2.4rem - 1.5px) 2.4rem) local;padding:0}
+.cartolina ::placeholder{color:#5b7470;opacity:1}
+.francobollo{display:flex;justify-content:flex-end;align-items:center;height:7rem;margin-bottom:.5rem}
+.francobollo svg{stroke:#2b1015;stroke-width:1.8;stroke-linecap:round;fill:none;overflow:visible}.bollo{height:7rem;rotate:4deg}.timbro{width:6rem;margin-right:-1.4rem;z-index:1;opacity:.55}
+.spedite{border-radius:3rem;padding:.35em 1.5em .45em;font-size:1.6rem;font-weight:700}.spedite:hover{background:#8d2c3c}
+.esito{grid-column:1/-1;max-width:none;font-weight:650}.esito:not(:empty){margin-top:1.25rem}
+.mosso .spedita .bollo{animation:timbra .5s cubic-bezier(.34,1.7,.5,1)}@keyframes timbra{40%{transform:scale(.8) rotate(-8deg)}}
+@media(max-width:45rem){.cartolina{grid-template-columns:minmax(0,1fr);rotate:none}.retro{padding:0 0 1.5rem;border:0;border-bottom:2px solid #2b1015}.indirizzo{padding:1.25rem 0 0}.cartolina textarea{min-height:9.6rem}.francobollo,.bollo{height:5.5rem}.francobollo{margin-bottom:0}}
