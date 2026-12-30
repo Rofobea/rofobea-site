@@ -690,8 +690,33 @@
   // L'annata: scorrendo si cammina lungo il filare, e il cielo cambia stagione
   var annata = document.querySelector('.annata'), fila = annata.querySelector('.fila'), nastro = annata.querySelector('.nastro'), anno = trova('annata'), q = 0, qVisto = -1;
   var cieli = [[196, 228, 220], [171, 218, 207], [178, 216, 170], [245, 192, 176]];
+  // Sul telefono si va a passi: poco da trascinare, il testo si ferma sempre intero, e si può anche sfogliare col dito di lato
+  var tira = 0, scelta = -1, fermo_ = 0, mossoA = 0, tocco = null;
+  function corsa() { return annata.offsetHeight - fila.clientHeight; }
+  function aPassi(m) {
+    if (scelta >= 0) return scelta / 3;
+    var k = Math.min(2.999, m * 3), i = Math.floor(k), f = k - i;
+    return lim((m >= 1 ? 3 : i + (tocco || performance.now() - mossoA < 140 ? tratto(.18, .82, f) : Math.round(f))) / 3 - tira);
+  }
+  addEventListener('scroll', function () { mossoA = performance.now(); clearTimeout(fermo_); fermo_ = setTimeout(function () { scelta = -1; sveglia(); }, 160); }, { passive: true });
+  if (!calmo) {
+    fila.addEventListener('touchstart', function (e) { scelta = -1; tocco = e.touches.length === 1 && fila.clientWidth < 720 ? { x: e.touches[0].clientX, y: e.touches[0].clientY, da: Math.round(q * 3), lato: null } : null; }, { passive: true });
+    fila.addEventListener('touchmove', function (e) {
+      if (!tocco) return; var dx = e.touches[0].clientX - tocco.x, dy = e.touches[0].clientY - tocco.y;
+      if (tocco.lato === null && Math.abs(dx) + Math.abs(dy) > 8) tocco.lato = Math.abs(dx) > Math.abs(dy);
+      if (tocco.lato) { tocco.dx = dx; tira = dx / fila.clientWidth / 3; sveglia(); }
+    }, { passive: true });
+    ['touchend', 'touchcancel'].forEach(function (n) { fila.addEventListener(n, function () {
+      var t = tocco; tocco = null; tira = 0; if (!t) return;
+      if (t.lato && n === 'touchend' && Math.abs(t.dx) > 36) {
+        var p = Math.max(0, Math.min(3, t.da - Math.sign(t.dx)));
+        scelta = p; mossoA = performance.now(); scrollTo({ top: annata.offsetTop + corsa() * (p === 3 ? .985 : p / 3), behavior: 'instant' });
+      }
+      sveglia(); setTimeout(sveglia, 180);
+    }, { passive: true }); });
+  }
   function cammina(dt) {
-    var W = fila.clientWidth, meta = lim((scrollY - annata.offsetTop) / (annata.offsetHeight - fila.clientHeight));
+    var W = fila.clientWidth, meta = lim((scrollY - annata.offsetTop) / corsa()); if (W < 720) meta = aPassi(meta);
     q = Math.abs(meta - q) < .0004 ? meta : q + (meta - q) * Math.min(1, dt * 8);
     var arrivo = lim((innerHeight * .85 - annata.offsetTop + scrollY) / (innerHeight * .8)), firma = q + W + arrivo * 9;
     if (firma === qVisto) return false; qVisto = firma;
@@ -1181,7 +1206,7 @@ var largo = aColori.tela.clientWidth, x = m.x + via;
   }
 
   var attesa;
-  function tutto() { if (!calmo) annata.style.height = fila.clientHeight + 3 * fila.clientWidth * (fila.clientWidth < 720 ? 1.7 : 1) + 'px';
+  function tutto() { if (!calmo) annata.style.height = fila.clientHeight + 3 * fila.clientWidth * (fila.clientWidth < 720 ? .85 : 1) + 'px';
     disegni.forEach(function (d) { d.misura(); }); pronto = true; stelle(); tane.forEach(function (z) { z.misura(); }); if (compagno) compagno.misura(); bozze.fatte = false; visto = qVisto = -1; if (calmo) splende(0, 0); fermata = ''; mete(); if (prova) ritratti(); }
   addEventListener('scroll', mete, { passive: true });
   addEventListener('resize', function () { clearTimeout(attesa); attesa = setTimeout(tutto, 150); });
