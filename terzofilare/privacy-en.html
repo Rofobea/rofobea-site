@@ -42,8 +42,4 @@ try { if (sessionStorage.getItem('sera') === '1') document.documentElement.class
 <script>
 addEventListener('scroll', function () { document.documentElement.classList.toggle('giu', scrollY > 40); }, { passive: true });
 </script>
-<script>
-// scorrendo il menu si raccoglie, come nelle altre pagine
-(function () { function segui() { document.documentElement.classList.toggle('giu', scrollY > 40); } addEventListener('scroll', segui, { passive: true }); segui(); })();
-</script>
 </body></html>
