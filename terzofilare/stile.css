@@ -378,3 +378,4 @@ footer .piva{align-self:center;font-size:.75rem;font-weight:450}
 @media(min-width:45.01rem){.inizio h1:lang(en){font-size:clamp(2.4rem,7.2vw,9.3rem)}}
 /* al tocco i pulsanti rimbalzano: niente velo azzurro del telefono */
 a,button{-webkit-tap-highlight-color:transparent}
+@media(max-width:45rem){.cartolina{margin-top:6.5rem}}

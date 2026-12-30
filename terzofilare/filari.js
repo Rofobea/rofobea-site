@@ -868,9 +868,17 @@ var largo = aColori.tela.clientWidth, x = m.x + via;
   posata(posatoio.querySelector('.upupa'), false, function () { return !diSera() && !inViaggio; }); posata(posatoio.querySelector('.civetta'), true, function () { return diSera() && !inViaggio; });
   posata(arrivo.querySelector('.upupa'), false, function () { return arrivo.classList.contains('qui') && !arrivo.classList.contains('di-sera'); }); posata(arrivo.querySelector('.civetta'), true, function () { return arrivo.classList.contains('qui') && arrivo.classList.contains('di-sera'); });
   function curva(a, b, c, d, t) { var n = 1 - t; return n * n * n * a + 3 * n * n * t * b + 3 * n * t * t * c + t * t * t * d; }
+  // Si atterra sul bordo della cartolina, un po' inclinata: il punto è preso dal bordo vero, e lo schermo si ferma dove si può già scrivere
+  var carta = id('cartolina'), SUL_BORDO = .3;
+  function sulBordo() { var r = carta.getBoundingClientRect(), g = Math.max(0, r.height - carta.offsetHeight); return [r.left + r.width * SUL_BORDO, r.top + g * (1 - SUL_BORDO) + 1]; }
+  function allaCartolina(alto) { var r = carta.getBoundingClientRect(), H = innerHeight; scrollTo({ top: scrollY + r.top - Math.max(alto * .72 + 84, Math.min(H * .4, (H - r.height) / 2)), behavior: 'instant' }); }
   posatoio.addEventListener('click', function (e) {
-    var sera = diSera(); if (calmo) { arrivo.classList.toggle('di-sera', sera); arrivo.classList.add('qui'); return; }
-    e.preventDefault(); if (inViaggio) return; compagno.torna(); inViaggio = true;
+    var sera = diSera(); e.preventDefault();
+    if (calmo) {
+      if (arrivo.parentNode !== carta) carta.appendChild(arrivo); var l = arrivo.offsetWidth; arrivo.style.cssText = 'right:auto;left:' + (carta.offsetWidth * SUL_BORDO - l / 2) + 'px;bottom:calc(100% - ' + l * .165 + 'px)';
+      arrivo.classList.toggle('di-sera', sera); arrivo.classList.add('qui'); allaCartolina(l); contatti.focus({ preventScroll: true }); return;
+    }
+    if (inViaggio) return; compagno.torna(); inViaggio = true;
     var ferma = posatoio.querySelector(sera ? '.civetta' : '.upupa'), chi = document.createElement('div'), velo = document.createElement('div'), saltato = false, DURA = sera ? 3700 : 3300, meta = .5;
     // si abbassa sulle zampe, poi si stacca
     ferma.querySelector('.ferma').animate([{ transform: 'none' }, { transform: 'scale(1.05,.86)' }], { duration: 230, easing: 'cubic-bezier(.3,0,.3,1)', fill: 'forwards' });
@@ -881,9 +889,9 @@ var largo = aColori.tela.clientWidth, x = m.x + via;
       var batti = Ali(chi.querySelector('svg'), sera), base = chi.getBoundingClientRect().width, W = innerWidth, H = innerHeight, mx = Math.min(W * .6, W - da.width * .9), my = H * .2;
       function vola(ora) {
         if (!t0) { t0 = prima = ora; } var dt = Math.min(.04, (ora - prima) / 1000), t = lim((ora - t0) / DURA); prima = ora;
-        if (t > meta && !saltato) { saltato = true; contatti.scrollIntoView({ behavior: 'instant' }); mete(); }
+        if (t > meta && !saltato) { saltato = true; allaCartolina(compagno.grande()); mete(); }
         velo.style.opacity = tratto(.2, .46, t) - tratto(.54, .8, t);
-        var a = saltato ? arrivo.getBoundingClientRect() : null, x, y, z, arriva = lim((t - .8) / .2), stacca = 1 - lim(t / .14);
+        var a = saltato ? compagno.atterra() : null, x, y, z, arriva = lim((t - .8) / .2), stacca = 1 - lim(t / .14);
         if (!saltato) { z = t / meta; z = (z < .4 ? z * z / .8 : z - .2) / .8; x = curva(da.left, da.left + W * .05, mix(da.left, mx, .55), mx, z); y = curva(da.top, da.top - H * .16, my - H * .06, my, z); }
         else { z = (t - meta) / (1 - meta); z = 1 - Math.pow(1 - z, 1.9); x = curva(mx, mix(mx, a.left, .5) + W * .06, a.left - W * .05, a.left, z); y = curva(my, my + H * .08, a.top - H * (sera ? .02 : .1), a.top, z); }
         // l'upupa va a ondate, qualche colpo d'ala e poi si lascia cadere; la civetta plana a lungo
@@ -1036,10 +1044,10 @@ var largo = aColori.tela.clientWidth, x = m.x + via;
       var lista = anno.pali.map(function (z, k) { return { o: z[0], p: palo_(k) }; }).concat([].map.call(hh, function (h, i) { return { o: h.parentNode.offsetLeft + h.offsetLeft + 60, p: lettera(h, [8, 7, 6, 1][i]) }; })).sort(function (a, b) { return a.o - b.o; });
       lista.forEach(function (z) { posti_.push(z.p); });
       posti_.push(lettera(id('titolo-foto'), 3), bordo(provini[1], .55, provini[1].parentNode), bordo(id('scatta').querySelector('span'), .85, id('scatta').parentNode), lettera(document.querySelector('.stili h2'), 5), suParola('elegante', .6), suParola('sobrio', .6), suParola('radicale', .6), suParola('giocoso', .7), sulPino(), suStile('sobrio', 1212, 456), suStile('radicale', innerWidth > 720 ? 1310 : 1440, innerWidth > 720 ? 84 : 371), suStile('giocoso', 987, 252), lettera(document.querySelector('.componi h2'), 11), bordo(leve[1], .4, leve[1].parentNode), bordo(finto, .62, finto.parentNode), lettera(document.querySelector('.progetti h2'), 6), lettera(document.querySelector('.contatti h2'), 9));
-      posti_.push({ casa: prato, dove: function () { var r = arr.getBoundingClientRect(), a = arrivo.getBoundingClientRect(); return [a.left + a.width / 2, a.bottom - a.width * .165]; }, m: function () { return arrivo.getBoundingClientRect().width; } }); ultimoPosto = posti_.length - 1;
-      var carta = id('cartolina'); posti_.push(bordo(carta, .3, carta), bordo(carta.querySelector('.spedite'), .8, carta));
+      posti_.push({ casa: prato, dove: function () { var r = arr.getBoundingClientRect(), a = arrivo.getBoundingClientRect(); return [a.left + a.width / 2, a.bottom - a.width * .165]; }, m: function () { return arrivo.getBoundingClientRect().width; } });
+      ultimoPosto = posti_.length; posti_.push({ casa: carta, dove: sulBordo, dentro: function () { return [carta.offsetWidth * SUL_BORDO - 2, -1]; } }, bordo(carta.querySelector('.spedite'), .8, carta));
       posti_.push(lettera(document.querySelectorAll('.insegna span')[7], 0));
-      if (stato === 'posa') attacca(Math.min(qui, ultimoPosto));
+      if (stato === 'posa') attacca(qui);
     };
     function sulPino() { // in cima al pino dell'acquaforte
       var s_ = id('stili'); return { stile: 'elegante', casa: s_, si: function () { return s_.dataset.stile === 'elegante'; }, dove: function () {
@@ -1070,9 +1078,11 @@ var largo = aColori.tela.clientWidth, x = m.x + via;
     function attacca(k) { // posata: sta dentro il suo posatoio, così scorre insieme alla pagina senza tremare
       qui = k; stato = 'posa'; s = misuraDi(k); piega = 0; gira = verso; d.classList.remove('in-volo'); var z = posti_[k], c = z.casa; if (d.parentNode !== c) c.appendChild(d); d.style.position = 'absolute'; d.style.display = ''; segna_();
     }
-    function segna_() { var z = posti_[qui], a = z.dove(), r = z.casa.getBoundingClientRect(); x = a[0]; y = a[1]; scrivi_(a[0] - r.left, a[1] - r.top, 0); }
+    function segna_() { var z = posti_[qui], a = z.dove(), r = z.casa.getBoundingClientRect(); b = z.dentro ? z.dentro() : [a[0] - r.left, a[1] - r.top]; x = a[0]; y = a[1]; scrivi_(b[0], b[1], 0); }
     function parte(k) { P0 = [x, y]; V0 = [vx, vy]; s0 = s; t = 0; meta = k; stato = 'volo'; var a = posti_[k].dove(); T = Math.max(.95, Math.min(2, .75 + Math.hypot(a[0] - x, a[1] - y) / (innerWidth < 720 ? 420 : 760))); }
     this.torna = function () { stato = 'casa'; qui = 0; d.style.display = 'none'; interni(true); };
+    this.grande = function () { return grande; };
+    this.atterra = function () { var a = sulBordo(); return { left: a[0] - grande * .5, top: a[1] - grande * .705, width: grande }; };
     this.arriva = function () { interni(true); verso = gira = 1; attacca(ultimoPosto); return figure_[diSera() ? 1 : 0]; };
     this.sparisce = function () { stato = 'via'; d.style.display = 'none'; };
     this.sera = function (si) { d.classList.toggle('di-sera', si); if (stato === 'posa') molleggia(); };
