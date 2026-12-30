@@ -5,10 +5,11 @@ Nessuna foto, nessun cookie, nessun servizio esterno, nessuna libreria.
 
 ## Che cosa si muove
 
-- Apertura: colline a matita che scorrendo entrano in un telefono; interruttore Giorno/Sera.
+- Apertura: colline a matita che scorrendo entrano in un telefono; interruttore Giorno/Sera, con il sole che tramonta e la luna che arriva.
 - Annata: scorrendo si cammina lungo un filare, dall'inverno alla vendemmia, e ogni stagione è un passo del lavoro.
 - Fotografie: un mirino che colora il disegno, scatta e lascia le stampe.
 - Componete il vostro: interruttori che cambiano un sito in prova.
+- Pulsanti: bordo ripassato a matita, colore che si allarga da dove entra il puntatore, un segno diverso per ognuno.
 - Contatti: si pianta una vite dove si tocca; in fondo il nome, con le lettere che si ingrossano sotto il puntatore.
 
 Con "riduci movimento" attivo i disegni sono già completi e la pagina scorre in modo normale.
