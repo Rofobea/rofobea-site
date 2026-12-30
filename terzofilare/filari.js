@@ -506,6 +506,32 @@
   campo.addEventListener('click', function (e) { punta(e); setTimeout(scatta, calmo ? 0 : 380); });
   id('scatta').addEventListener('click', function () { libero = performance.now() + 1200; verso = dove.slice(); scatta(); });
 
+  // L'upupa: dal pulsante ai contatti in un volo solo, mentre un velo copre il salto di pagina
+  var posatoio = document.querySelector('.posatoio'), arrivo = document.querySelector('.arrivo'), contatti = id('contatti'), inViaggio = false;
+  posatoio.addEventListener('click', function (e) {
+    if (calmo) { arrivo.classList.add('qui'); return; }
+    e.preventDefault(); if (inViaggio) return; inViaggio = true;
+    var ferma = posatoio.querySelector('svg'), da = ferma.getBoundingClientRect(), chi = document.createElement('div'), velo = document.createElement('div'), t0 = 0, saltato = false;
+    chi.innerHTML = ferma.outerHTML.replace(/(id="|url\(#)([alv]+)1/g, '$1$29'); chi.className = 'viaggio in-volo'; velo.className = 'velo';
+    document.body.appendChild(velo); document.body.appendChild(chi); ferma.style.visibility = 'hidden'; arrivo.classList.remove('qui');
+    var base = chi.getBoundingClientRect().width;
+    function vola(ora) {
+      if (!t0) t0 = ora; var t = lim((ora - t0) / 2500), W = innerWidth, H = innerHeight;
+      if (t > .46 && !saltato) { saltato = true; contatti.scrollIntoView({ behavior: 'instant' }); chi.classList.add('buia'); mete(); }
+      velo.style.opacity = tratto(.16, .42, t) - tratto(.52, .8, t);
+      var a = saltato ? arrivo.getBoundingClientRect() : { left: W * .7, top: H * .5, width: da.width }, m = t * t * (3 - 2 * t);
+      var cx = W * .5, x, y;
+      if (!saltato) { x = mix(da.left, cx, m * 1.05) ; y = mix(da.top, H * .24, Math.sin(m * Math.PI / 2 * 1.9)); fermo_ = [x, y]; }
+      else { var z = tratto(.46, 1, t); x = mix(fermo_[0], a.left, z); y = mix(fermo_[1], a.top, z * z) + Math.sin(z * Math.PI) * -H * .04; }
+      var s = mix(da.width, a.width, m) / base * (1 + .35 * Math.sin(m * Math.PI));
+      chi.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + s + ')';
+      if (t < 1) return requestAnimationFrame(vola);
+      arrivo.classList.add('qui'); chi.remove(); velo.remove(); ferma.style.visibility = ''; inViaggio = false; contatti.focus({ preventScroll: true });
+    }
+    var fermo_ = [da.left, da.top];
+    requestAnimationFrame(vola);
+  });
+
   // Le scritte cambiano una lettera alla volta e il pulsante si allarga da solo
   function muta(el, testo) {
     if (el.dataset.testo === testo) return; el.dataset.testo = testo;
