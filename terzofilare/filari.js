@@ -397,7 +397,8 @@
   function trova(n, vero) { return disegni.filter(function (d) { return d.tela.dataset.disegno === n && d.vero === !!vero; })[0]; }
   var veduta = trova('collina'), estate = trova('estate'), aColori = trova('estate', true), vuoto = trova('vuoto');
 
-  function sveglia() { if (!giro) { prima = 0; giro = requestAnimationFrame(passo); } }
+  var pronto = false; // finché i disegni non sono misurati, nessun fotogramma
+  function sveglia() { if (pronto && !giro) { prima = 0; giro = requestAnimationFrame(passo); } }
   function mete() {
     var vh = innerHeight, fine = scrollY + vh >= document.documentElement.scrollHeight - 4;
     disegni.forEach(function (d) {
@@ -409,7 +410,8 @@
     sveglia();
   }
   function passo(ora) {
-    var dt = prima ? Math.min(.05, (ora - prima) / 1000) : .016, ancora = false; prima = ora;
+    var dt = prima ? Math.min(.05, (ora - prima) / 1000) : .016, ancora = false; prima = ora; giro = 0;
+    function prova_(f) { try { if (f()) ancora = true; } catch (e) { console.error(e); } } // un effetto che si rompe non ferma gli altri
     disegni.forEach(function (d) {
       if (d.cresci(dt)) ancora = true;
       if (d.ora >= d.meta) return;
@@ -419,11 +421,11 @@
       d.traccia(); if (d.ora < d.meta) ancora = true;
     });
     id('titolo-foto').style.setProperty('--g', Math.round(mix(300, 880, estate.ora)));
-    if (!calmo && telefono(dt)) ancora = true;
-    if (!calmo && cammina(dt)) ancora = true;
-    if (scrivi(ora)) ancora = true;
-    if (mirino(ora, dt)) ancora = true;
-    giro = ancora ? requestAnimationFrame(passo) : 0;
+    prova_(function () { return !calmo && telefono(dt); });
+    prova_(function () { return !calmo && cammina(dt); });
+    prova_(function () { return scrivi(ora); });
+    prova_(function () { return mirino(ora, dt); });
+    if (ancora && !giro) giro = requestAnimationFrame(passo);
   }
 
   // 1. Il paesaggio entra in un telefono: scorrendo, la veduta si rimpicciolisce e diventa un sito
@@ -560,7 +562,7 @@
 
   var attesa;
   function tutto() { if (!calmo) annata.style.height = fila.clientHeight + 3 * fila.clientWidth * (fila.clientWidth < 720 ? 1.7 : 1) + 'px';
-    disegni.forEach(function (d) { d.misura(); }); visto = qVisto = -1; if (calmo) splende(0, 0); fermata = ''; mete(); if (prova) ritratti(); }
+    disegni.forEach(function (d) { d.misura(); }); pronto = true; visto = qVisto = -1; if (calmo) splende(0, 0); fermata = ''; mete(); if (prova) ritratti(); }
   addEventListener('scroll', mete, { passive: true });
   addEventListener('resize', function () { clearTimeout(attesa); attesa = setTimeout(tutto, 150); });
   // il titolo decide dove cominciano le colline: si aspetta il carattere giusto, ma non troppo
