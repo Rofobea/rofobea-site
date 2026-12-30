@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="it" class="no-js">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casa Esempio, camere tra le vigne a Nizza Monferrato</title>
+<meta name="description" content="Quattro camere tra le vigne, a cinque minuti da Nizza Monferrato.">
+<meta name="claude:search" content="Prototipo di sito per un B&amp;B del Monferrato raccontato come una giornata: un orologio avanza scorrendo la pagina e il colore segue la luce, dalla colazione alle camere di notte. Contenuti di esempio e foto di prova, uso interno.">
+<meta name="theme-color" content="#C9D4CC">
+<link rel="preload" href="bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="stile.css">
+<script>document.documentElement.className='js'</script>
+</head>
+<body data-ora="0">
+<a class="salta" href="#camere">Vai alle camere</a>
+<header class="testata">
+  <a class="nome" href="#mattina">Casa Esempio</a>
+  <nav aria-label="Principale"><a href="#camere">Camere</a><a href="#prenota">Prenota</a></nav>
+</header>
+<div class="orologio" aria-hidden="true"><span>0</span><span>8</span><i>:</i><span>3</span><span>0</span></div>
+
+<main>
+<section class="ora" id="mattina" data-min="510">
+  <figure><img src="foto/mattina.jpg" alt="Torte e tazze sul tavolo della colazione, con la luce del mattino" width="2000" height="1125" style="object-position:62% 50%" fetchpriority="high"></figure>
+  <div class="testo">
+    <h1>Quattro camere tra le vigne, a cinque minuti da Nizza Monferrato</h1>
+    <p>La colazione si prepara in casa: pane, torte, marmellate della nostra frutta. È servita fino alle dieci e mezza.</p>
+    <p class="azioni"><a class="bottone" href="#prenota">Chiedi se c'è posto</a><a href="#camere">Guarda le camere</a></p>
+  </div>
+</section>
+
+<section class="ora" id="giro" data-min="660">
+  <figure><img src="foto/strada.jpg" alt="Un vicolo in salita nel centro di Acqui Terme" width="768" height="1024" loading="lazy"></figure>
+  <div class="testo">
+    <h2>In mezz'ora siete ad Acqui, ad Asti o nelle Langhe</h2>
+    <p>Canelli, con le sue cantine scavate sotto il paese, è ancora più vicina. Diteci cosa vi piace e vi segniamo le strade sulla cartina.</p>
+  </div>
+</section>
+
+<section class="ora" id="giardino" data-min="990">
+  <figure><img src="foto/giardino.jpg" alt="Le sdraio accanto alla piscina, viste tra le foglie" width="1300" height="1733" loading="lazy"></figure>
+  <div class="testo">
+    <h2>Il pomeriggio la piscina è vostra</h2>
+    <p>È aperta da giugno a settembre, solo per chi dorme qui. Le sdraio all'ombra finiscono per prime.</p>
+  </div>
+</section>
+
+<section class="ora" id="sera" data-min="1260">
+  <figure><img src="foto/tramonto.jpg" alt="Tramonto rosa sulle colline, dal bordo della piscina" width="1024" height="768" loading="lazy" style="object-position:78% 50%"></figure>
+  <div class="testo">
+    <h2>A giugno il sole tramonta dopo le nove</h2>
+    <p>Da questo lato si vedono le colline fino a Canelli. I bicchieri li portiamo noi, il vino lo fanno i vicini.</p>
+  </div>
+</section>
+
+<section class="ora notte" id="camere" data-min="1380">
+  <figure class="stanze">
+    <img src="foto/camera-1.jpg" alt="Camera Barbera: letto matrimoniale sotto il soffitto dipinto" width="1200" height="1340" loading="lazy" class="su">
+    <img src="foto/camera-2.jpg" alt="Camera Moscato: testiera a fiori e stampe antiche" width="1200" height="1340" loading="lazy">
+    <img src="foto/camera-3.jpg" alt="Camera Grignolino: letto accanto alla finestra" width="1200" height="800" loading="lazy">
+    <img src="foto/camera-4.jpg" alt="Camera Freisa: la stanza più grande, con salottino" width="1200" height="800" loading="lazy" style="object-position:75% 50%">
+  </figure>
+  <div class="testo">
+    <h2>Le camere</h2>
+    <ul class="elenco">
+      <li><button type="button" aria-pressed="true"><b>Barbera</b><span>due persone, finestra sulla vigna</span><em>95 €</em></button></li>
+      <li><button type="button" aria-pressed="false"><b>Moscato</b><span>tre persone, porta sul giardino</span><em>120 €</em></button></li>
+      <li><button type="button" aria-pressed="false"><b>Grignolino</b><span>due persone, dal lato del bosco</span><em>90 €</em></button></li>
+      <li><button type="button" aria-pressed="false"><b>Freisa</b><span>quattro persone, due stanze</span><em>160 €</em></button></li>
+    </ul>
+    <p class="nota">Prezzo per notte, colazione compresa.</p>
+  </div>
+</section>
+
+<section class="ora" id="prenota" data-min="1950">
+  <figure><img src="foto/domani.jpg" alt="Il tavolo della colazione apparecchiato, prima luce" width="1300" height="1733" loading="lazy" style="object-position:50% 80%"></figure>
+  <div class="testo">
+    <h2>Quando arrivate?</h2>
+    <form>
+      <label>Arrivo<input type="date" name="arrivo" required></label>
+      <label>Partenza<input type="date" name="partenza" required></label>
+      <label>Camera<select name="camera"><option>Barbera</option><option>Moscato</option><option>Grignolino</option><option>Freisa</option></select></label>
+      <button class="bottone">Prepara il messaggio WhatsApp</button>
+    </form>
+    <p class="nota esito" role="status">Il messaggio si compila da solo, voi lo inviate.</p>
+    <p class="nota">Oppure chiamate: <a href="tel:+390000000000">+39 000 000 0000</a></p>
+  </div>
+</section>
+</main>
+<footer><p>Casa Esempio, Strada Esempio 1, 14049 Nizza Monferrato</p><p>Arrivi dalle 15 alle 19. Parcheggio in cortile.</p><p>P.IVA e CIN di esempio</p></footer>
+<script src="giornata.js"></script>
+</body></html>
