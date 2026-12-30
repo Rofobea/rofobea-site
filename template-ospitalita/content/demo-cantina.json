@@ -40,6 +40,56 @@
   "theme": {"vars": {}},
 
   "home": {
+
+    "host": {
+
+      "title": {
+
+        "it": "Siamo [[Nome]], [[Nome]] e i nostri figli",
+
+        "en": "We are [[Name]], [[Name]] and our children"
+
+      },
+
+      "text": [
+
+        {
+
+          "it": "In cantina ci siamo quasi sempre. Se passate, troverete uno di noi a versare il vino e a raccontare da quale vigna viene.",
+
+          "en": "We are in the cellar almost every day. If you drop by, one of us will be pouring the wine and telling you which vineyard it came from."
+
+        },
+
+        {
+
+          "it": "Le visite le facciamo noi, su prenotazione: scriveteci un messaggio e ci mettiamo d'accordo sul giorno.",
+
+          "en": "We do the visits ourselves, by appointment: send us a message and we'll agree on a day."
+
+        }
+
+      ],
+
+      "signature": {
+
+        "it": "La famiglia [[Cognome]]",
+
+        "en": "The [[Surname]] family"
+
+      },
+
+      "image": "ph:host",
+
+      "alt": {
+
+        "it": "La famiglia in terrazza",
+
+        "en": "The family on the terrace"
+
+      }
+
+    },
     "hero": {
       "title": {"it": "Barbera, Nizza e Grignolino dalle nostre vigne", "en": "Barbera, Nizza and Grignolino from our own vines"},
       "lead": {

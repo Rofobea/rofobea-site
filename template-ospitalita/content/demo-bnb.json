@@ -37,6 +37,56 @@
   "theme": {"vars": {}},
 
   "home": {
+
+    "host": {
+
+      "title": {
+
+        "it": "Siamo [[Nome]] e [[Nome]]",
+
+        "en": "We are [[Name]] and [[Name]]"
+
+      },
+
+      "text": [
+
+        {
+
+          "it": "Questa casa era dei nostri nonni. L'abbiamo sistemata in due anni e ora la apriamo a chi vuole fermarsi qualche giorno tra le vigne.",
+
+          "en": "This house belonged to our grandparents. We spent two years fixing it up and now we open it to anyone who wants to stay a few days among the vines."
+
+        },
+
+        {
+
+          "it": "La colazione la prepariamo noi, la mattina presto, con il pane del forno di [[paese]]. Per tutto il resto, chiedete: conosciamo ogni strada.",
+
+          "en": "We make breakfast ourselves, early in the morning, with bread from the [[village]] bakery. For anything else, just ask: we know every road around here."
+
+        }
+
+      ],
+
+      "signature": {
+
+        "it": "[[Nome]] e [[Nome]]",
+
+        "en": "[[Name]] and [[Name]]"
+
+      },
+
+      "image": "ph:host",
+
+      "alt": {
+
+        "it": "I titolari in cortile",
+
+        "en": "The owners in the courtyard"
+
+      }
+
+    },
     "hero": {
       "title": {"it": "Dormire tra le vigne, a cinque minuti da Nizza", "en": "Sleep among the vineyards, five minutes from Nizza"},
       "lead": {

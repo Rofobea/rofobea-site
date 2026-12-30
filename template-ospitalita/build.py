@@ -322,6 +322,16 @@ def hero(c, h, extra=""):
             f'<div class="actions">{c.book_btn()}{second}</div></div></header>{extra}')
 
 
+def host_block(c, hb):
+    """Chi accoglie: foto delle persone, testo in prima persona, firma."""
+    if not hb:
+        return ""
+    sign = f'<p class="sign">{c.Te(hb["signature"])}</p>' if hb.get("signature") else ""
+    return ('<section class="sec"><div class="wrap host">'
+            f'<div class="pic">{c.img(hb.get("image"), hb.get("alt"), sizes="(min-width: 56rem) 40vw, 100vw")}</div>'
+            f'<div class="txt"><h2>{c.Te(hb["title"])}</h2>{paragraphs(c, hb["text"])}{sign}</div></div></section>')
+
+
 def cta_band(c, title, text=""):
     t_ = f'<p>{c.p(text)}</p>' if text else ""
     return ('<section class="sec panel"><div class="wrap cta">'
@@ -337,6 +347,7 @@ def page_home_bnb(c):
     i = h["intro"]
     out.append(bleed(c, i.get("image"), i.get("alt")))
     out.append(sec(f'<div class="intro2"><h2>{c.Te(i["title"])}</h2><div>{paragraphs(c, i["text"])}</div></div>'))
+    out.append(host_block(c, h.get("host")))
     rooms = c.d["rooms"]
     rows = []
     for n, r in enumerate(rooms):
@@ -420,6 +431,7 @@ def page_home_cantina(c):
     out.append(f'<section class="sec panel"><div class="wrap"><div class="split"><div class="pic">{c.img(i.get("image"), i.get("alt"))}</div>'
                f'<div class="txt"><h2>{c.Te(i["title"])}</h2>{paragraphs(c, i["text"])}'
                f'<p>{c.btn(c.T(i["link_label"]), c.href("winery"))}</p></div></div></div></section>')
+    out.append(host_block(c, h.get("host")))
     v = h["visit"]
     out.append(bleed(c, v.get("image"), v.get("alt")))
     out.append(sec(f'<div class="intro2"><h2>{c.Te(v["title"])}</h2><div><p>{c.p(v["text"])}</p>'
