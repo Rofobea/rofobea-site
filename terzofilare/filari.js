@@ -912,7 +912,21 @@ var largo = aColori.tela.clientWidth, x = m.x + via;
   function Tana(sezione, casa_, dis, finestra, diurna, notturne) {
     var lepre = new Bestia(diurna, casa_), notte_ = notturne.map(function (n) { return new Bestia(n, casa_); }), capo = notte_[0], vista = false, u = 0, su = 0, W = 0, pronta = false, io = this;
     var L = { meta: 0, attesa: 2, gesto: 1.2, ferma: true }, N = { meta: 0, attesa: 1, gesto: 1 };
-    new IntersectionObserver(function (v) { vista = v[0].isIntersecting; sveglia(); }).observe(sezione);
+    var ingresso = false, attende = false;
+    new IntersectionObserver(function (v) { var ora = v[v.length - 1].isIntersecting; if (ora && !vista && !calmo) ingresso = true; vista = ora; sveglia(); }).observe(sezione);
+    // a chi scende arrivano da sinistra, a chi risale da destra
+    function entrano(f) {
+      var s = bestie.scorre(), L_ = casa_.clientWidth; ingresso = false;
+      if (diurna === 'capriolo') {
+        attende = true; lepre.x = s > 0 ? -lepre.largo * .7 : L_ + lepre.largo * .7; L.meta = varco(L_ * (s > 0 ? .3 : .4)); L.fugge = 'torna';
+        capo.x = s > 0 ? -capo.largo * .6 : L_ + capo.largo * .6; N.meta = f.x + W * (s > 0 ? .55 : .4);
+      } else if (s < 0) {
+        lepre.x = f.x + W + lepre.largo * .6; L.meta = varco(f.x + W * .55); N.senso = -1; N.camera = f.x;
+        capo.x = f.x + W + capo.largo * .6; N.meta = inFila(f, -1);
+      } else return;
+      L.ferma = false; lepre.v = capo.v = 0; lepre.verso = lepre.gira = s; N.attesa = 1.5; N.sera = true;
+      notte_.forEach(function (b, i) { b.verso = b.gira = s; if (i) { b.x = notte_[i - 1].x - s * (notte_[i - 1].largo * .5 + b.largo * .52); b.v = 0; } });
+    }
     function terra(x) { return su + dis.terra(Math.max(0, Math.min(casa_.clientWidth, x))); }
     this.misura = function () {
       if (!dis.u) return; u = dis.u; W = finestra().l; su = dis.tela.offsetTop; if (!calmo) su = casa_.clientHeight - dis.tela.clientHeight;
@@ -925,7 +939,7 @@ var largo = aColori.tela.clientWidth, x = m.x + via;
     this.spavento = function (x) { if (diurna === 'lepre' && L.ferma && Math.abs(lepre.x - x) < lepre.largo * .75) { L.meta = varco(lepre.x + (lepre.x > x ? 1 : -1) * u * 1.4); L.ferma = false; } };
     // il capriolo ascolta finché qualcuno pianta: alza la testa, scappa lontano da lì e torna quando c'è di nuovo quiete
     this.fuga = function (x) {
-      if (calmo || !pronta) return; L.quiete = 6; if (L.fugge || diSera()) return; L.fugge = L.ferma ? 'allerta' : 'via'; L.conto = .16; L.lato = lepre.x >= x ? 1 : -1;
+      if (calmo || !pronta) return; L.quiete = 6; if (L.fugge && L.fugge !== 'torna' || diSera()) return; L.fugge = L.ferma ? 'allerta' : 'via'; L.conto = .16; L.lato = lepre.x >= x ? 1 : -1;
       if (L.ferma) lepre.molla();
     };
     function ascolta(dt) {
@@ -942,21 +956,25 @@ var largo = aColori.tela.clientWidth, x = m.x + via;
     // la fila intera dentro lo schermo: chi guida sta avanti, i piccoli dietro
     function inFila(f, verso) { var coda = 0; notte_.forEach(function (b, i) { if (i) coda += b.largo * (i > 1 ? 1.02 : .52) + (i > 1 ? 0 : notte_[0].largo * .5); }); coda += notte_[notte_.length - 1].largo * .5; var testa_ = capo.largo * .5, libero_ = Math.max(0, W - coda - testa_); return f.x + (verso > 0 ? coda + libero_ * .55 : W - coda - libero_ * .55); }
     this.vai = function (dt, sera) {
-      if (!vista || !pronta) return false; var f = finestra(), sx = (lepre.x - f.x) / W, p = u * 2.5 / 3;
+      if (!vista || !pronta) return false; var f = finestra(); if (ingresso) entrano(f);
+      if (attende) { if (casa_.getBoundingClientRect().top + terra(W * .5) > innerHeight) dt = 0; else attende = false; } // partono quando il prato è sullo schermo
+      var sx = (lepre.x - f.x) / W, p = u * 2.5 / 3;
       if (sera && !N.sera) { // appena scende la sera sono già lì
         capo.verso = capo.gira = 1; capo.x = inFila(f, 1) - Math.min(W * .1, u * .3); N.meta = inFila(f, 1); N.attesa = 1.5; notte_.forEach(function (b, i) { if (i) { b.x = notte_[i - 1].x - (notte_[i - 1].largo * .5 + b.largo * .52); b.verso = b.gira = 1; } });
       }
+      if (N.camera === undefined || !sera) N.camera = f.x;
       N.sera = sera;
       if (!sera && diurna === 'capriolo') ascolta(dt);
       else if (!sera) {
+        var scorso_ = f.x - (L.camera === undefined ? f.x : L.camera); L.camera = f.x; if (Math.abs(scorso_) > W * .5) scorso_ = 0;
         if (sx < -1 || sx > 2) { lepre.x = f.x + (sx < 0 ? -.2 : 1.2) * W; L.meta = varco(f.x + W * .6); L.ferma = false; }
         if (L.ferma) {
           L.attesa -= dt; L.gesto -= dt; if (L.gesto < 0) { lepre.gesto(); L.gesto = 1.3 + Math.random() * 2.2; }
-          var va = sx < .14 ? f.x + W * .78 : sx > 1.02 ? f.x + W * .5 : L.attesa < 0 ? f.x + W * (.2 + .65 * Math.random()) : null;
+          var va = sx < .14 ? f.x + W * .78 : sx > .9 ? f.x + W * .22 : L.attesa < 0 ? f.x + W * (.2 + .65 * Math.random()) : null;
           if (va !== null) { va = varco(va); L.attesa = 3.5 + Math.random() * 3; if (Math.abs(va - lepre.x) > p * .4) { L.meta = va; L.ferma = false; } }
           lepre.v = 0;
         } else {
-          if ((L.meta - f.x) / W < .1 && f.muove) L.meta = varco(f.x + W * .8);
+          if (f.muove) { var giu_ = bestie.scorre() > 0, m_ = (L.meta - f.x) / W; if (giu_ ? m_ < .3 : m_ > .7) L.meta = varco(f.x + W * (giu_ ? .7 : .3)); if (giu_ ? sx < .2 : sx > .8) lepre.x += scorso_; } // resta al passo, un po' indietro
           var d = L.meta - lepre.x, vel = Math.max(u * 1.5, Math.min(u * 3.4, Math.abs(d) * 2.6)); lepre.v += (Math.sign(d) * vel - lepre.v) * Math.min(1, dt * 7);
           if (Math.abs(d) < Math.abs(lepre.v) * dt + 2) { lepre.x = L.meta; lepre.v = 0; L.ferma = true; L.gesto = .7; L.attesa = 3.5 + Math.random() * 3; lepre.molla(); } else lepre.x += lepre.v * dt;
         }
@@ -1153,6 +1171,7 @@ var largo = aColori.tela.clientWidth, x = m.x + via;
     }
     function giro_(ora) {
       raf = 0; var L = buio ? T : lepre_, piano = buio ? .62 : 1, dt = prima ? Math.min(.04, (ora - prima) / 1000) : .016; prima = ora; t += dt;
+      if (attende) { if (prato_.getBoundingClientRect().top + H * .8 > innerHeight) { L.muovi(0, suolo(L.x), true); mostra(false); if (vista) raf = requestAnimationFrame(giro_); return; } attende = false; }
       // la farfalla: va verso la meta ondeggiando, poi aspetta lì
       var dx = meta[0] - x, dy = meta[1] - y, d = Math.hypot(dx, dy) || 1, vmax = W * (W < 720 ? .62 : .42) * piano, k = Math.min(1, d / (W * .16));
       vx += (dx / d * vmax * k + Math.sin(t * 2.3) * W * .05 - vx) * Math.min(1, dt * 2.6); vy += (dy / d * vmax * k + Math.cos(t * 3.1) * H * .12 - vy) * Math.min(1, dt * 2.6); x += vx * dt; y += vy * dt;
@@ -1163,12 +1182,15 @@ var largo = aColori.tela.clientWidth, x = m.x + via;
       else if (corri) { L.v += (Math.sign(lx) * Math.min(W * (W < 720 ? .85 : .5) * piano, Math.abs(lx) * 2.6 + m * .5) - L.v) * Math.min(1, dt * 5); riposo = .55; }
       else { if (L.v) { L.v = 0; L.molla(); } riposo -= dt; if (riposo < 0 && Math.abs(vx) < W * .12) { salto = 0; L.v = (Math.sign(lx) || L.verso) * m * .35; setTimeout(altrove, 230); } }
       if (buio) { T.musoMeta = corri ? 0 : -13; if (!corri && salto < 0 && Math.random() < dt * .5) T.gesto(); }
-      L.x = Math.max(m * .45, Math.min(W - m * .45, L.x + L.v * dt)); L.muovi(dt, suolo(L.x) - su, salto < 0 && !corri);
+      L.x = Math.max(Math.min(m * .45, L.x), Math.min(Math.max(W - m * .45, L.x), L.x + L.v * dt)); L.muovi(dt, suolo(L.x) - su, salto < 0 && !corri);
       if (su < 4 && Math.abs(L.v) > 20) lettere.forEach(function (s, i) { var c = s.offsetLeft + s.offsetWidth / 2 + s.offsetParent.offsetLeft; if (Math.abs(c - L.x) < m * .2 && t - (balzo[i] || -9) > 1.1) { balzo[i] = t; s.animate([{ transform: 'none' }, { transform: 'translateY(-.17em) rotate(' + (L.v > 0 ? 7 : -7) + 'deg)', offset: .35 }, { transform: 'scale(1.05,.93)', offset: .75 }, { transform: 'none' }], { duration: 560, easing: 'ease-out' }); } });
       mostra(true); if (vista) raf = requestAnimationFrame(giro_);
     }
     prato_.addEventListener('pointerdown', function (e) { if (calmo) return; var r = prato_.getBoundingClientRect(); meta = [Math.max(f, Math.min(W - f, e.clientX - r.left)), Math.max(f * .6, Math.min(H * .62, e.clientY - r.top))]; lato = meta[0] < W / 2 ? -1 : 1; sosta = 0; });
-    if (!calmo) new IntersectionObserver(function (v) { vista = v[0].isIntersecting; prima = 0; if (vista && !raf && W) raf = requestAnimationFrame(giro_); }).observe(prato_);
+    // la farfalla entra per prima e chi la insegue subito dietro: da sinistra a chi scende, da destra a chi risale
+    var attende = false;
+    function entrano() { var s = bestie.scorre(); attende = true; [lepre_, T].forEach(function (b) { b.x = s > 0 ? -b.largo * 1.2 : W + b.largo * 1.2; b.v = 0; b.verso = b.gira = s; }); x = s > 0 ? -f : W + f; y = H * .4; vx = vy = 0; salto = -1; riposo = .5; lato = -s; altrove(); }
+    if (!calmo) new IntersectionObserver(function (v) { var c_ = v[v.length - 1].isIntersecting; if (c_ && !vista && W) entrano(); vista = c_; prima = 0; if (vista && !raf && W) raf = requestAnimationFrame(giro_); }).observe(prato_);
     return { sera: function (si) {
       if (si === buio) return; buio = si; salto = -1; riposo = .8; var ora_ = si ? T : lepre_, era = si ? lepre_ : T; ora_.x = era.x; ora_.v = 0; ora_.verso = ora_.gira = era.verso;
       muta(id('invito'), si ? 'I primi stanno crescendo. Intanto toccate il boschetto: la lucciola viene da voi, e il tasso pure.' : 'I primi stanno crescendo. Intanto toccate il boschetto: la farfalla viene da voi, e la lepre pure.');

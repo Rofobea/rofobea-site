@@ -113,6 +113,7 @@
     function inFila(b, k) { var p = tutti[k - 1]; return p.x - capo.verso * (p.largo * .5 + b.largo * .52); }
     this.misura = function (larghezza, l, lp) { var prima = W; W = larghezza; tutti.forEach(function (b, k) { b.misura(k ? lp : l); }); if (prima) { tutti.forEach(function (b) { b.x *= W / prima; }); meta *= W / prima; } };
     this.metti = function (x, verso) { var z = limiti(verso); capo.verso = capo.gira = verso; capo.v = 0; capo.x = meta = Math.max(z[0], Math.min(z[1], x)); tutti.forEach(function (b, k) { if (k) { b.x = inFila(b, k); b.verso = b.gira = verso; } }); attesa = 1.2; };
+    this.entra = function (verso, dove) { var z = limiti(verso); capo.verso = capo.gira = verso; capo.v = 0; capo.x = verso > 0 ? -capo.largo * .6 : W + capo.largo * .6; meta = Math.max(z[0], Math.min(z[1], W * dove)); attesa = 1.8; tutti.forEach(function (b, k) { if (k) { b.x = inFila(b, k); b.v = 0; b.verso = b.gira = verso; } }); };
     this.chiama = function (x) { var z = limiti(x > capo.x ? 1 : -1); meta = Math.max(z[0], Math.min(z[1], x)); attesa = 2.5; };
     this.vai = function (dt, terra) {
       var d = meta - capo.x, vn = 0;
@@ -128,6 +129,11 @@
     };
   }
 
+  // Da che parte va chi legge: 1 scende, -1 risale. Le bestie arrivano da sinistra a chi scende, da destra a chi risale
+  var ultimaY = window.pageYOffset, senso = 1;
+  addEventListener('scroll', function () { var y = window.pageYOffset; if (Math.abs(y - ultimaY) > 1) { senso = y > ultimaY ? 1 : -1; ultimaY = y; } }, { passive: true, capture: true });
+  function scorre() { var y = window.pageYOffset; if (Math.abs(y - ultimaY) > 1) { senso = y > ultimaY ? 1 : -1; ultimaY = y; } return senso; }
+
   // Giorno o sera: la scelta segue chi passa da una pagina all'altra, e si dimentica chiudendo la scheda
   var sera = {
     leggi: function () { try { return sessionStorage.getItem('sera') === '1'; } catch (e) { return false; } },
@@ -136,5 +142,5 @@
     subito: function (fa) { var h = document.documentElement; h.classList.add('subito'); fa(); requestAnimationFrame(function () { requestAnimationFrame(function () { h.classList.remove('subito'); }); }); }
   };
 
-  window.TerzoFilare = { cerchio: cerchio, tr: tr, occhio: occhio, Bestia: Bestia, nuvola: nuvola, viso: viso, fusto: fusto, felce: felce, tinge: tinge, notturno: notturno, lumini: lumini, Fila: Fila, sera: sera };
+  window.TerzoFilare = { cerchio: cerchio, tr: tr, occhio: occhio, Bestia: Bestia, nuvola: nuvola, viso: viso, fusto: fusto, felce: felce, tinge: tinge, notturno: notturno, lumini: lumini, Fila: Fila, sera: sera, scorre: scorre };
 })();
