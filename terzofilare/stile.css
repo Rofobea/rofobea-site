@@ -36,7 +36,9 @@ nav{display:flex;gap:1.5rem}
 .ferma{transform-box:view-box;transform-origin:50% 83%}.coda{transform-origin:72px 128px}.volto{transform-origin:109px 60px}
 .occhio{transform-box:fill-box;transform-origin:center}
 .viaggio{position:fixed;left:0;top:0;z-index:31;transform-origin:0 0;will-change:transform}
-.velo{position:fixed;inset:0;z-index:30;background:#c3e0b8;opacity:0;pointer-events:none}
+.velo{position:fixed;inset:0;z-index:30;background:#c3e0b8;opacity:0;pointer-events:none}.buia .velo{background:#224b4e}
+/* di sera è scuro anche lo sfondo sotto le sezioni, che si intravede nei salti di pagina */
+.buia,.buia body{background:#1f4650}.attesa body{visibility:hidden}
 .prato{position:relative}
 .arrivo{position:absolute;right:9%;bottom:9%;visibility:hidden;pointer-events:none}.arrivo.qui{visibility:visible}
 /* di sera l'upupa lascia il posto alla civetta */
@@ -257,13 +259,13 @@ h1 i{font-style:normal;display:inline-block}
 .voci>p{margin-bottom:1.5rem}
 .voci .tutto{margin:1.75rem 0 0;font-size:1.25rem;font-weight:650}.tutto a{display:inline-block;padding:.5rem 0}
 /* i progetti, per ora: una lepre che insegue una farfalla */
-.progetti{padding:clamp(4rem,9vw,8rem) 0 0;background:#f7d9d0;overflow:hidden}
+.progetti{padding:clamp(4rem,9vw,8rem) 0 0;background:#d3ebf0;overflow:hidden}
 .progetti h2{position:relative;padding:0 var(--m);font-size:clamp(3rem,9.4vw,10rem);font-weight:640}
 .progetti>p{margin:1.5rem var(--m) 0;font-size:clamp(1.25rem,1.7vw,1.625rem)}
 .pascolo{position:relative;isolation:isolate;height:clamp(28rem,48vw,48rem);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .pascolo .terreno.primo{z-index:4;pointer-events:none}.farfalla{z-index:5}
 .pascolo .terreno{position:absolute;inset:0;width:100%;height:100%;stroke:#2b1015;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.presto{position:absolute;left:0;right:0;bottom:21%;max-width:none;text-align:center;font-size:14.2vw;font-weight:760;line-height:1;letter-spacing:-.005em;color:var(--vino);-webkit-text-stroke:.075em #f7d9d0;paint-order:stroke fill;user-select:none;-webkit-user-select:none}
+.presto{position:absolute;left:0;right:0;bottom:21%;max-width:none;text-align:center;font-size:14.2vw;font-weight:760;line-height:1;letter-spacing:-.005em;color:var(--corallo);-webkit-text-stroke:.05em #2b1015;paint-order:stroke fill;user-select:none;-webkit-user-select:none}
 .lettere span{display:inline-block}.lettere b{display:inline-block;width:.24em}
 .sololetto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .farfalla{position:absolute;left:0;top:0;width:var(--f);overflow:visible;stroke:#2b1015;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;will-change:transform}
@@ -303,7 +305,7 @@ nav [aria-current]{text-decoration:underline;text-decoration-thickness:2px}
 @keyframes brilla{50%{opacity:.35;transform:scale(.7)}}@keyframes lucciola{0%,100%{opacity:0;transform:none}30%{opacity:1}55%{opacity:.25}75%{opacity:1;transform:translate(16px,-22px)}}@keyframes pulsa{from{opacity:.45;transform:scale(.82)}to{opacity:1;transform:scale(1.08)}}
 .farfalla{transition:opacity .7s}.lucciola,.notte .farfalla:not(.lucciola){opacity:0}.notte .lucciola{opacity:1}
 .progetti{transition:background 1.2s ease,color 1.2s ease}.progetti.notte{background:#1f4650;color:#eef7f4}
-.presto{transition:color 1.2s ease}.notte .presto{color:#f6bfb1;-webkit-text-stroke-color:#17383f}
+.presto{transition:color 1.2s ease}.notte .presto{-webkit-text-stroke-color:#0c2226}
 @media(prefers-reduced-motion:reduce){.stella,.lumino,.bagliore{animation:none}.lumino{opacity:.8}.terreno *,.notturno,.farfalla,.progetti,.presto{transition:none!important}}
 footer .piva{align-self:center;font-size:.75rem;font-weight:450}
 /* di sera anche le fotografie e il sito da personalizzare: carta scura, matita chiara */

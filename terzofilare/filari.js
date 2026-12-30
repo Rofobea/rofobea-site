@@ -1100,7 +1100,7 @@ var largo = aColori.tela.clientWidth, x = m.x + via;
   }
   function parla(b, detto, poi) { muta(b, detto); clearTimeout(b.attesa); b.attesa = setTimeout(function () { muta(b, poi); }, 1500); }
   function interruttore(b, fa) { b.addEventListener('click', function () { var si = b.getAttribute('aria-checked') !== 'true'; b.setAttribute('aria-checked', si); fa(si); }); }
-  interruttore(id('ora'), function (si) { [fermo, document.querySelector('header'), annata, document.querySelector('.foto'), id('componi'), contatti, id('progetti')].forEach(function (z) { z.classList.toggle('notte', si); }); estate.tingi(); bozze.fatte = false; if (prova) ritratti(); bestie.sera.scrivi(si); inseguimento.sera(si); arrivo.classList.toggle('di-sera', si); if (compagno) compagno.sera(si); sveglia(); muta(id('ora').querySelector('em'), si ? 'Sera' : 'Giorno'); muta(id('frase'), si ? 'Cenare sotto le stelle' : 'Svegliarsi tra le vigne'); });
+  interruttore(id('ora'), function (si) { [fermo, document.querySelector('header'), annata, document.querySelector('.foto'), id('componi'), contatti, id('progetti')].forEach(function (z) { z.classList.toggle('notte', si); }); estate.tingi(); bozze.fatte = false; if (prova) ritratti(); document.documentElement.classList.toggle('buia', si); bestie.sera.scrivi(si); inseguimento.sera(si); arrivo.classList.toggle('di-sera', si); if (compagno) compagno.sera(si); sveglia(); muta(id('ora').querySelector('em'), si ? 'Sera' : 'Giorno'); muta(id('frase'), si ? 'Cenare sotto le stelle' : 'Svegliarsi tra le vigne'); });
   interruttore(id('colori'), function (si) { pienoMeta = si ? 1 : 0; sveglia(); });
 
   // 3. Il sito da comporre: ogni interruttore accende un pezzo
@@ -1216,7 +1216,7 @@ var largo = aColori.tela.clientWidth, x = m.x + via;
 
   // chi arriva da "Cosa facciamo" di sera la ritrova anche qui
   function comePrima() { if (bestie.sera.leggi() !== diSera()) bestie.sera.subito(function () { id('ora').click(); }); }
-  comePrima(); addEventListener('pageshow', function (e) { if (e.persisted) comePrima(); });
+  comePrima(); document.documentElement.classList.remove('attesa'); addEventListener('pageshow', function (e) { if (e.persisted) comePrima(); });
 
   var attesa;
   function tutto() { if (!calmo) annata.style.height = fila.clientHeight + 3 * fila.clientWidth * (fila.clientWidth < 720 ? .85 : 1) + 'px';

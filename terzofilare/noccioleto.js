@@ -132,10 +132,10 @@
   }
   // giorno e sera, come nella landing
   var ora_ = document.getElementById('ora');
-  function notte(si) { buio = si; document.documentElement.classList.toggle('notte', si); ora_.setAttribute('aria-checked', si); ora_.querySelector('em').textContent = si ? 'Sera' : 'Giorno'; B.sera.scrivi(si); B.tinge(dietro, si); B.tinge(davanti, si); }
+  function notte(si) { buio = si; ['notte', 'buia'].forEach(function (c) { document.documentElement.classList.toggle(c, si); }); ora_.setAttribute('aria-checked', si); ora_.querySelector('em').textContent = si ? 'Sera' : 'Giorno'; B.sera.scrivi(si); B.tinge(dietro, si); B.tinge(davanti, si); }
   function comePrima() { if (B.sera.leggi() !== buio) B.sera.subito(function () { notte(!buio); }); }
   ora_.addEventListener('click', function () { notte(!buio); }); addEventListener('pageshow', function (e) { if (e.persisted) comePrima(); });
-  misura(); comePrima(); var attesa; addEventListener('resize', function () { clearTimeout(attesa); attesa = setTimeout(misura, 150); });
+  misura(); comePrima(); document.documentElement.classList.remove('attesa'); var attesa; addEventListener('resize', function () { clearTimeout(attesa); attesa = setTimeout(misura, 150); });
   // chi risale la pagina se li vede arrivare da destra
   function rientra() {
     [[C, .6, .34], [L, 1.9, .6]].forEach(function (z) { var b = z[0]; b.x = W + b.largo * z[1]; b.v = 0; b.verso = b.gira = -1; b.via = b.dopo = 0; b.meta = limite(b, W * z[2]); b.corre = true; });

@@ -6,6 +6,10 @@
 <meta name="description" content="Siti web su misura, fotografie, scheda Google e social per agriturismi, cantine, B&amp;B, trattorie e piccoli produttori del Monferrato, tra Asti e Alessandria.">
 <meta property="og:title" content="Cosa facciamo, Terzo Filare Studio"><meta property="og:description" content="Siti web, fotografie e scheda Google per chi ospita, cucina e produce nel Monferrato."><meta property="og:locale" content="it_IT"><meta property="og:type" content="website">
 <meta name="theme-color" content="#c4e4dc">
+<script>
+// chi arriva di sera non deve vedere il giorno nemmeno per un attimo: la pagina si mostra quando è già scura
+try { if (sessionStorage.getItem('sera') === '1') { document.documentElement.classList.add('buia', 'attesa', 'subito'); setTimeout(function () { document.documentElement.classList.remove('attesa'); }, 3000); } } catch (e) { /* si parte dal giorno */ }
+</script>
 <link rel="icon" href="icona.svg" type="image/svg+xml">
 <link rel="preload" href="winky-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="stile.css">
