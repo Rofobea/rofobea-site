@@ -17,7 +17,7 @@ figure{margin:0}
 .azioni{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.5rem;margin-top:1.5rem}
 .azioni a:not(.bottone),.nome,nav a{display:inline-flex;align-items:center;min-height:2.75rem}
 .nome,nav a{text-decoration:none}.nome{font-weight:700}
-nav{display:flex;gap:1.5rem}nav a:hover{text-decoration:underline}
+nav{display:flex;gap:clamp(.9rem,1.6vw,1.5rem)}nav a:hover{text-decoration:underline}
 .nota{font-size:1rem;margin-top:1rem}
 
 /* la luce della finestra sulla parete */
@@ -91,3 +91,6 @@ footer p{margin:0}
   .elenco b{font-size:2.5rem}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition-duration:.01s!important;animation:none!important}}
+.testata{white-space:nowrap}
+@media (max-width:30rem),(min-width:60rem) and (max-width:76rem){.testata{font-size:1rem}}
+@media (max-width:22rem){.testata{font-size:.9375rem}nav{gap:.6rem}}

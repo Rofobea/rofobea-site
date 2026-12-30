@@ -6,18 +6,19 @@
   var tema = document.querySelector('meta[name=theme-color]');
   var largo = matchMedia('(min-width:60rem)'), inizio = [], attesa = false;
 
-  // Il giorno. t è la sezione: 0 mattina, 1 giro, 2 giardino, 3 tramonto, 4 camere, 5 prenota.
+  // Il giorno. t è la sezione: 0 mattina, 1 chi siamo, 2 giro, 3 giardino, 4 tramonto, 5 camere, 6 prenota.
   // parete e luce sono colori; a = intensità; x,y = centro (in % della parete); k = inclinazione; l,h = quanto si allunga
   var giorno = [
     { t: 0,   parete: '#c9d5d2', luce: '#f6faf8', a: .85, x: 30, y: 56, k: -24, l: 1,    h: .95 },
-    { t: 1,   parete: '#e3e9e8', luce: '#ffffff', a: 1,   x: 50, y: 58, k: -6,  l: .92,  h: .7 },
-    { t: 2,   parete: '#cbd6b4', luce: '#edf3d9', a: .9,  x: 62, y: 57, k: 16,  l: 1.05, h: .85 },
-    { t: 2.5, parete: '#dcb6a9', luce: '#fbdfd3', a: .92, x: 68, y: 55, k: 28,  l: 1.2,  h: .95 },
-    { t: 3,   parete: '#dd9384', luce: '#ffc3ad', a: .95, x: 74, y: 52, k: 38,  l: 1.35, h: 1.1 },
-    { t: 3.4, parete: '#5f6672', luce: '#e0998f', a: .35, x: 88, y: 46, k: 48,  l: 1.6,  h: 1.2 },
-    { t: 3.7, parete: '#33435a', luce: '#33435a', a: 0,   x: 98, y: 42, k: 52,  l: 1.7,  h: 1.2 },
-    { t: 4,   parete: '#141d2e', luce: '#8fa9d0', a: 0,   x: 30, y: 50, k: -30, l: 1.1,  h: 1 },
-    { t: 5,   parete: '#0e1524', luce: '#8fa9d0', a: .16, x: 46, y: 48, k: -18, l: 1.1,  h: 1 }
+    { t: 1,   parete: '#d6dfdd', luce: '#fafcfb', a: .95, x: 40, y: 57, k: -15, l: .96,  h: .82 },
+    { t: 2,   parete: '#e3e9e8', luce: '#ffffff', a: 1,   x: 50, y: 58, k: -6,  l: .92,  h: .7 },
+    { t: 3,   parete: '#cbd6b4', luce: '#edf3d9', a: .9,  x: 62, y: 57, k: 16,  l: 1.05, h: .85 },
+    { t: 3.5, parete: '#dcb6a9', luce: '#fbdfd3', a: .92, x: 68, y: 55, k: 28,  l: 1.2,  h: .95 },
+    { t: 4,   parete: '#dd9384', luce: '#ffc3ad', a: .95, x: 74, y: 52, k: 38,  l: 1.35, h: 1.1 },
+    { t: 4.4, parete: '#5f6672', luce: '#e0998f', a: .35, x: 88, y: 46, k: 48,  l: 1.6,  h: 1.2 },
+    { t: 4.7, parete: '#33435a', luce: '#33435a', a: 0,   x: 98, y: 42, k: 52,  l: 1.7,  h: 1.2 },
+    { t: 5,   parete: '#141d2e', luce: '#8fa9d0', a: 0,   x: 30, y: 50, k: -30, l: 1.1,  h: 1 },
+    { t: 6,   parete: '#0e1524', luce: '#8fa9d0', a: .16, x: 46, y: 48, k: -18, l: 1.1,  h: 1 }
   ];
 
   function tra(v) { return Math.max(0, Math.min(1, v)); }
@@ -40,8 +41,8 @@
     function v(c) { return A[c] + (B[c] - A[c]) * q; }
     function col(c) { return 'color-mix(in oklab,' + A[c] + ',' + B[c] + ' ' + (q * 100).toFixed(1) + '%)'; }
     radice.style.setProperty('--bg', col('parete'));
-    radice.style.setProperty('--ink', t > 3.22 ? '#eef0f6' : '#16211d');
-    radice.style.colorScheme = t > 3.22 ? 'dark' : 'light';
+    radice.style.setProperty('--ink', t > 4.22 ? '#eef0f6' : '#16211d');
+    radice.style.colorScheme = t > 4.22 ? 'dark' : 'light';
     tema.content = giorno[q < .5 ? n - 1 : n].parete;
     var L = finestra.parentNode;
     finestra.style.setProperty('--sole', col('luce'));
@@ -49,8 +50,8 @@
     finestra.style.transform = 'translate(' + (L.clientWidth * v('x') / 100 - finestra.offsetWidth / 2) + 'px,' + (L.clientHeight * v('y') / 100 - finestra.offsetHeight / 2) + 'px) skewX(' + v('k') + 'deg) scale(' + v('l') + ',' + v('h') + ')';
 
     // si entra nelle camere al buio; la luce si accende quando si arriva
-    var arrivo = inizio[4] - h * (pc ? .12 : .1);
-    if (y < inizio[4] - h * .95) stanze.classList.add('spenta'); else if (y > arrivo) stanze.classList.remove('spenta');
+    var arrivo = inizio[5] - h * (pc ? .12 : .1);
+    if (y < inizio[5] - h * .95) stanze.classList.add('spenta'); else if (y > arrivo) stanze.classList.remove('spenta');
 
     testi.forEach(function (x, i) {
       var o = 1;
