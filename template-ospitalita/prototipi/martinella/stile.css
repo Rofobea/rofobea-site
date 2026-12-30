@@ -1,0 +1,81 @@
+/* La Martinella. Un carattere, Vollkorn; tre matite: grafite, verde vite, cotto. */
+@font-face{font-family:Vollkorn;src:url(vollkorn.woff2) format("woff2");font-weight:400 900;font-display:swap}
+*,*::before,*::after{box-sizing:border-box}
+:root{--carta:#f5f7f4;--grafite:#2b302d;--vite:#2f4a2c;--cotto:#9c4426;--pietra:#d3d6d2;--m:clamp(1.25rem,4vw,4rem);color-scheme:light;-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:4.5rem}
+body{margin:0;background:var(--carta);color:var(--grafite);font:400 1.1875rem/1.5 Vollkorn,Georgia,serif;overflow-x:clip}
+h1,h2,p,ul,dl,dd,figure{margin:0}
+h1,h2{font-weight:500;font-size:clamp(1.9rem,3.4vw,3.1rem);line-height:1.1;letter-spacing:-.012em;text-wrap:balance}
+p{text-wrap:pretty;max-width:36rem}
+p+p{margin-top:.8rem}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
+i{font-style:normal;font-size:1rem;color:var(--cotto)}
+::selection{background:var(--vite);color:#fff}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.salta{position:absolute;left:-99rem}.salta:focus{left:1rem;top:1rem;z-index:9;background:var(--vite);color:#fff;padding:.75rem}
+
+.testata{position:fixed;z-index:5;inset:0 0 auto;display:flex;justify-content:space-between;gap:1rem;padding:.35rem var(--m);background:var(--carta);white-space:nowrap}
+.testata a{display:inline-flex;align-items:center;min-height:2.75rem;text-decoration:none}
+.testata a:hover{text-decoration:underline}
+.nome{font-weight:600;font-size:1.3125rem}
+nav{display:flex;gap:clamp(.9rem,2.4vw,2.25rem)}
+
+.bottone{display:inline-flex;align-items:center;justify-content:center;min-height:3rem;padding:.3rem 1.4rem;border:0;border-radius:3px;background:var(--vite);color:#fff;font:inherit;font-weight:500;text-decoration:none;cursor:pointer;transition:background .4s}
+.bottone:hover{background:#1f341d}
+.azioni{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.5rem;margin-top:1.4rem}
+.azioni a:not(.bottone){min-height:2.75rem;display:inline-flex;align-items:center}
+
+/* la mappa */
+.giro{position:relative}
+.scena{position:sticky;top:0;height:100svh;overflow:hidden}
+.mappa{display:block;width:100%;height:100%}
+.tappa{position:relative;z-index:1;height:100svh;display:flex;align-items:flex-end;padding:0 0 clamp(2rem,9svh,6rem) var(--m);pointer-events:none}
+.tappa:first-of-type{margin-top:-100svh}
+.tappa+.tappa{height:120svh}
+.tappa>div{pointer-events:auto;background:var(--carta);width:min(31rem,42vw);padding:1.75rem 2rem 1.9rem 0;margin-left:calc(var(--m)*-1);padding-left:var(--m)}
+.tappa p:not(.azioni){margin-top:.8rem}
+
+/* foto a tutta larghezza, per ora segnaposto */
+.foto{position:relative;height:min(78svh,60vw);min-height:21rem;background:var(--pietra);overflow:hidden}
+.foto canvas{position:absolute;inset:0;width:100%;height:100%}
+.foto figcaption{position:absolute;left:0;bottom:0;background:var(--carta);padding:.7rem 1.25rem .2rem var(--m);max-width:min(26rem,86vw);font-size:1rem;line-height:1.35}
+.forno{background:#c3cdbd;display:grid;place-items:center}
+.forno svg{width:min(17rem,58vw);fill:none;stroke:var(--grafite);stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}
+
+.colonne{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:1.25rem clamp(2rem,6vw,6rem);padding:clamp(3rem,7vw,6rem) var(--m)}
+dl{margin-top:1.75rem;max-width:36rem}
+dl div{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.6rem 0;border-top:1px solid #b9beb9}
+dl div:last-child{border-bottom:1px solid #b9beb9}
+dd{text-align:right}dd i{margin-left:.4rem}
+.luoghi{list-style:none;padding:0}
+.luoghi li{display:grid;grid-template-columns:13rem minmax(0,1fr);gap:.1rem 1.5rem;padding:.7rem 0;border-top:1px solid #b9beb9}
+.luoghi li:last-child{border-bottom:1px solid #b9beb9}
+.luoghi b{font-weight:600}
+#corsi{padding-top:clamp(1rem,2vw,2rem)}
+
+#prenota h2+p{margin-top:.9rem}
+#prenota{background:var(--vite);color:#f2f6ef}
+.recapiti{display:flex;flex-direction:column;align-items:flex-start;margin-top:1.25rem}
+.recapiti a{min-height:2.75rem;display:inline-flex;align-items:center;font-size:1.375rem}
+form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem 1rem;align-content:start}
+label{display:grid;gap:.35rem;font-size:1rem}
+input,select{width:100%;min-width:0;min-height:3rem;padding:.4rem .7rem;border:1px solid #f2f6ef;border-radius:3px;background:var(--vite);color:inherit;font:inherit;font-size:1.0625rem;color-scheme:dark;accent-color:var(--cotto)}
+form .bottone{grid-column:1/-1;justify-self:start;background:#f2f6ef;color:var(--vite)}
+form .bottone:hover{background:#fff}
+.esito{grid-column:1/-1;margin:0!important;font-size:1.0625rem}
+.esito.pronto{border:1px solid #f2f6ef;border-radius:3px;padding:1rem 1.1rem;max-width:none}
+footer{padding:2rem var(--m) 3rem;font-size:1rem}
+footer p{max-width:46rem}footer p+p{margin-top:.35rem}
+
+@media(max-width:760px){
+  body{font-size:1.125rem}
+  .testata{padding-inline:1.25rem}
+  .nome{font-size:1.1875rem}nav{gap:.85rem;font-size:1.0625rem}
+  .tappa{padding:0}
+  .tappa>div{width:100%;margin:0;padding:1.3rem 1.25rem 1.6rem}
+  .colonne{grid-template-columns:minmax(0,1fr)}
+  .luoghi li{grid-template-columns:minmax(0,1fr)}
+  form{grid-template-columns:repeat(2,minmax(0,1fr))}
+  form label:nth-of-type(3){grid-column:1/-1}
+  form .bottone{justify-self:stretch}
+}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}

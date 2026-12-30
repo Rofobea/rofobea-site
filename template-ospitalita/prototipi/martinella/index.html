@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Martinella, bozza di sito</title>
+<meta name="claude:search" content="Bozza di sito per l'agriturismo La Martinella di Canelli. Si apre su una mappa a matita dei filari vista dall'alto: scorrendo ci si avvicina alla vigna, all'orto, al bosco e alle due cascine, poi si leggono camere, dintorni e contatti. Non è il sito ufficiale.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#f5f7f4">
+<link rel="preload" href="vollkorn.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="stile.css">
+<script>document.documentElement.className='js'</script>
+</head>
+<body>
+<a class="salta" href="#camere">Vai alle camere</a>
+<header class="testata">
+  <a class="nome" href="#inizio">La Martinella</a>
+  <nav aria-label="Principale"><a href="#camere">Camere</a><a href="#intorno">Intorno</a><a href="#prenota">Prenota</a></nav>
+</header>
+
+<main>
+<!-- La mappa: il disegno resta fermo, l'inquadratura si sposta con lo scorrimento -->
+<div class="giro" id="inizio">
+  <div class="scena">
+    <canvas class="mappa" role="img" aria-label="Disegno a matita visto dall'alto: due cascine circondate dai filari, con l'orto accanto e il bosco poco più in là"></canvas>
+  </div>
+  <section class="tappa">
+    <div><h1>Due cascine in mezzo ai filari di moscato</h1>
+    <p>La Martinella è un agriturismo a Canelli, sulle colline tra Langhe e Monferrato.</p>
+    <p class="azioni"><a class="bottone" href="#prenota">Chiedi se c'è posto</a><a href="#camere">Guarda le camere</a></p></div>
+  </section>
+  <section class="tappa">
+    <div><h2>La vigna comincia dove finisce il cortile</h2>
+    <p>I filari di moscato girano tutto intorno alla casa. Da qualunque parte usciate, ci siete dentro.</p></div>
+  </section>
+  <section class="tappa">
+    <div><h2>Poi ci sono l'orto e il bosco</h2>
+    <p>Fanno parte dell'azienda anche loro. Se volete vedere come si lavora in campagna, chiedete: si può venire a mettere le mani nella terra.</p></div>
+  </section>
+  <section class="tappa">
+    <div><h2>Le cascine sono due</h2>
+    <p>Sono state ristrutturate tutte e due. In alcune camere i muri in pietra sono rimasti a vista.</p></div>
+  </section>
+</div>
+
+<section id="camere">
+  <figure class="foto pietra"><canvas aria-hidden="true"></canvas>
+    <figcaption>Qui, a tutta larghezza, la foto di una camera con la pietra a vista</figcaption></figure>
+  <div class="colonne">
+    <h2>Le camere</h2>
+    <div>
+      <p>Sono molto spaziose, con il letto matrimoniale e il bagno privato con doccia e phon. In alcune ci sono la pietra ai muri e il cotto per terra.</p>
+      <dl>
+        <div><dt>Quante sono</dt><dd>Otto <i>da confermare</i></dd></div>
+        <div><dt>Colazione</dt><dd>Compresa <i>da confermare</i></dd></div>
+        <div><dt>Animali</dt><dd>Benvenuti <i>da confermare</i></dd></div>
+        <div><dt>Prezzo per notte</dt><dd><i>da scrivere insieme</i></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="fuori">
+  <figure class="foto forno">
+    <svg viewBox="0 0 260 170" aria-hidden="true"><g>
+      <path d="M52 150C51 118 52 92 53 70C90 67 150 67 206 70C208 98 207 124 208 150"/><path d="M54 149C53 120 54 95 55 73" opacity=".4"/>
+      <path d="M44 70C46 65 45 60 47 57C100 53 165 54 214 57C214 62 216 66 215 70C160 67 98 67 44 70"/>
+      <path d="M72 128C71 104 84 91 101 91C119 91 131 104 130 128C110 130 90 130 72 128"/><path d="M80 127C80 109 88 99 101 99C114 99 122 109 122 127"/>
+      <path d="M75 108L83 112M81 98L88 104M91 92L95 100M101 91V99M111 92L107 100M121 98L114 104M127 108L119 112"/>
+      <path d="M146 92C160 91 178 91 192 92C193 104 192 116 193 128C177 130 161 129 146 128C145 116 147 104 146 92"/><path d="M147 110C162 108 178 109 192 110M153 110V104M162 109V103M171 109V103M180 109V103M187 110V104"/>
+      <path d="M95 125C99 119 97 115 101 110C105 116 107 119 106 125M88 126L114 123M89 122L113 127"/>
+      <path d="M116 56C116 44 117 33 116 22C126 20 138 20 147 22C146 34 148 45 147 56M112 22C125 18 139 18 151 22"/>
+      <path d="M126 14C122 9 131 7 128 1M138 13C143 8 135 6 139 0" opacity=".55"/>
+      <path d="M58 82H68M60 140H76M64 146H88M138 140H156M150 146H172M182 138H202M56 98H64M196 84H204M197 106H205M140 82H156M92 82H106M170 82H184M118 76H132" opacity=".6"/>
+      <path d="M20 151C80 148 170 153 244 150M30 156C60 154 88 157 120 156" opacity=".7"/>
+      <path d="M216 150C214 141 220 137 226 139C233 135 241 141 239 150M221 146L236 144" opacity=".8"/>
+    </g></svg>
+    <figcaption>Qui la foto del forno a legna acceso, verso sera</figcaption></figure>
+  <div class="colonne">
+    <h2>Il forno a legna potete usarlo</h2>
+    <div>
+      <p>Il forno e il barbecue sono in mattoni, e sono a disposizione degli ospiti. Ci sono anche tavoli, sedie e un dehor.</p>
+      <p>Si può partire da casa a piedi, in bicicletta o in moto, e tornare in tempo per il tramonto.</p>
+    </div>
+  </div>
+</section>
+
+<section id="intorno" class="colonne">
+  <h2>Intorno alla Martinella</h2>
+  <ul class="luoghi">
+    <li><b>Canelli</b><span>Le Cattedrali Sotterranee, le cantine scavate sotto il paese, patrimonio Unesco.</span></li>
+    <li><b>Santo Stefano Belbo</b><span>La casa dove è nato Cesare Pavese e i posti dei suoi libri.</span></li>
+    <li><b>Alba</b><span>La città delle torri e del tartufo.</span></li>
+    <li><b>Acqui Terme</b><span>Le terme, già dei romani.</span></li>
+    <li><b>Asti</b><span>Si va e si torna in giornata.</span></li>
+  </ul>
+</section>
+
+<section id="corsi" class="colonne">
+  <h2>In certi giorni si impara a fare un muro in pietra</h2>
+  <div>
+    <p>Su prenotazione organizziamo corsi di muratura in pietra e di yoga, terapia musicale e massaggi.</p>
+    <p><i>Da confermare: quali si fanno ancora, e quando</i></p>
+  </div>
+</section>
+
+<section id="prenota">
+  <div class="colonne">
+    <div>
+      <h2>Quando pensate di venire?</h2>
+      <p>Per prenotare si parla direttamente con noi.</p>
+      <p class="recapiti"><a href="tel:+393346418098">334 641 8098</a><a href="mailto:info@martinellabio.it">info@martinellabio.it</a></p>
+    </div>
+    <form id="modulo">
+      <label for="arrivo">Arrivo<input type="date" id="arrivo" required></label>
+      <label for="partenza">Partenza<input type="date" id="partenza" required></label>
+      <label for="ospiti">Quanti siete<select id="ospiti"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+      <button class="bottone">Prepara il messaggio</button>
+      <p class="esito" role="status">Nel sito finito il messaggio si apre già scritto in WhatsApp. In questa bozza non parte niente.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>La Martinella Bio, Regione Castagnole 80, 14053 Canelli (AT)</p>
+  <p>P.IVA 00892920059. CIN IT005017B52Y9DYHPY <i>da confermare</i></p>
+  <p>Bozza preparata da Terzo Filare Studio. Non è il sito ufficiale. Testi ripresi da martinellabio.it, disegni provvisori: la posizione di case, orto e bosco va corretta insieme.</p>
+</footer>
+<script src="mappa.js"></script>
+<script src="pagina.js"></script>
+<script type="module">/* se la bozza viene aggiornata mentre è aperta, rimette ciò che era scritto nel modulo */
+const h=self.claude?.hot,$=i=>document.getElementById(i),I=['arrivo','partenza','ospiti'];
+document.addEventListener('input',()=>h?.snapshot(()=>I.map(i=>$(i).value)));
+h?.ready?.(d=>{if(Array.isArray(d))I.forEach((i,n)=>{if(typeof d[n]==='string')$(i).value=d[n]})})</script>
+</body></html>
