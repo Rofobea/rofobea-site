@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cantina Esempio, Barbera e Nizza dalle nostre vigne</title>
-<meta name="claude:search" content="Prototipo di sito per una cantina del Monferrato raccontato come un anno in vigna: le parole delle stagioni maturano da sottili a piene scorrendo, alla vendemmia il vino riempie lo schermo e la pagina prende il colore del vino scelto. Contenuti di esempio e foto di prova, uso interno.">
+<meta name="claude:search" content="Prototipo di sito per una cantina del Monferrato: mentre si scorre, una piantina di vite disegnata al tratto vive il suo anno, dalle gemme ai grappoli alle foglie che cadono, e poi la pagina prende il colore del vino scelto. Contenuti di esempio e foto di prova, uso interno.">
 <meta name="description" content="Barbera, Nizza, Grignolino e Moscato da otto ettari di vigna in Monferrato. Visite e assaggi su prenotazione.">
-<meta name="theme-color" content="#d3d7d7">
+<meta name="theme-color" content="#c3d2db">
 <link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="stile.css">
 <script>document.documentElement.className='js'</script>
@@ -16,41 +16,32 @@
   <a class="nome" href="#inizio">Cantina Esempio</a>
   <nav aria-label="Principale"><a href="#vini">Vini</a><a href="#chi-siamo">Chi siamo</a><a href="#visite">Visite</a></nav>
 </header>
-<div class="vino" aria-hidden="true"></div>
-
 <main>
-<section class="stagione" id="inizio" data-da="62,180" data-a="62,300"><div class="quadro">
-  <div class="testo"><h1>Otto ettari di vigna a Nizza Monferrato, e un anno intero per fare una bottiglia</h1>
-  <p>Da novembre a marzo c'è nebbia, e si pota a mano, una vite alla volta.</p></div>
-  <h2 class="parola"><span>Dorme</span></h2>
-  <figure><img src="foto/dorme.jpg" alt="Colline con le vigne nella nebbia d'autunno" width="1200" height="674" fetchpriority="high" class="nebbia"></figure>
-</div></section>
-
-<section class="stagione" data-da="62,240" data-a="78,480"><div class="quadro">
-  <div class="testo"><p>Ad aprile spuntano le prime foglie. Sono i giorni in cui si dorme poco: basta una gelata per perdere l'annata.</p></div>
-  <h2 class="parola"><span>Germoglia</span></h2>
-  <figure><img src="foto/germoglia.jpg" alt="Le colline coltivate a vigna intorno al paese" width="1536" height="901" loading="lazy"></figure>
-</div></section>
-
-<section class="stagione" data-da="70,400" data-a="100,660"><div class="quadro">
-  <div class="testo"><p>A giugno la vite fiorisce, e i tralci si allungano ogni giorno. Li leghiamo ai fili e togliamo le foglie di troppo.</p></div>
-  <h2 class="parola"><span>Cresce</span></h2>
-  <figure><img src="foto/cresce.jpg" alt="Filari verdi in fila sul pendio" width="1536" height="1024" loading="lazy"></figure>
-</div></section>
-
-<section class="stagione vendemmia" data-da="84,560" data-a="125,900"><div class="quadro">
-  <div class="testo"><p>A settembre si assaggiano gli acini. Prima il Moscato, poi il Grignolino, la Barbera per ultima. Si vendemmia a mano.</p></div>
-  <h2 class="parola"><span>Matura</span></h2>
-  <figure><img src="foto/matura.jpg" alt="Un grappolo maturo tra le foglie" width="1200" height="750" loading="lazy"></figure>
-</div></section>
+<div class="anno" id="inizio"><div class="scena">
+  <section class="tempo t0">
+    <figure><img src="foto/dorme.jpg" alt="Colline con le vigne nella nebbia" width="1200" height="674" fetchpriority="high"></figure>
+    <div><h1>Una vigna a Nizza Monferrato, e un anno intero per ogni bottiglia</h1><p>D'inverno la vite dorme. Noi la potiamo a mano, una pianta alla volta.</p></div>
+  </section>
+  <section class="tempo t1">
+    <figure><img src="foto/germoglia.jpg" alt="Le colline coltivate a vigna intorno al paese" width="1536" height="901"></figure>
+    <div><h2>Ad aprile piange, poi si sveglia</h2><p>Dai tagli della potatura esce una goccia chiara. Vuol dire che la linfa è ripartita.</p></div>
+  </section>
+  <section class="tempo t2">
+    <figure><img src="foto/cresce.jpg" alt="Filari verdi in fila sul pendio" width="1536" height="1024"></figure>
+    <div><h2>A giugno non si ferma più</h2><p>I tralci crescono anche di cinque centimetri al giorno. Li leghiamo ai fili e togliamo le foglie di troppo.</p></div>
+  </section>
+  <section class="tempo t3">
+    <figure><img src="foto/matura.jpg" alt="Un grappolo maturo tra le foglie" width="1200" height="750"></figure>
+    <div><h2>A settembre si assaggia, e si decide</h2><p>Prima il Moscato, poi il Grignolino, la Barbera per ultima. Si raccoglie a mano.</p></div>
+  </section>
+  <section class="tempo t4">
+    <figure><img src="foto/riposa.jpg" alt="Le grandi botti sotto le volte di mattoni" width="1536" height="1024"></figure>
+    <div><h2>A novembre cadono le foglie, e il vino riposa</h2><p>Il Nizza resta in cantina almeno diciotto mesi, sei dei quali nel legno.</p></div>
+  </section>
+  <svg class="vite" role="img" aria-label="Una piantina di vite che cambia con le stagioni"></svg>
+</div></div>
 
 <div class="cantina">
-<section class="stagione" data-da="125,900" data-a="125,900"><div class="quadro">
-  <div class="testo"><p>Poi tocca al tempo. Il Nizza resta in cantina almeno diciotto mesi, sei dei quali nel legno.</p></div>
-  <h2 class="parola"><span>Riposa</span></h2>
-  <figure><img src="foto/riposa.jpg" alt="Le grandi botti sotto le volte di mattoni" width="1536" height="1024" loading="lazy"></figure>
-</div></section>
-
 <section class="vini" id="vini">
   <h2>I vini</h2>
   <ul>
@@ -85,5 +76,6 @@
 <footer><p>Cantina Esempio, Strada Esempio 1, 14049 Nizza Monferrato</p><p>Vendita diretta dal lunedì al sabato, 9–12 e 14–18</p><p>P.IVA di esempio</p></footer>
 </div>
 </main>
+<script src="vite.js"></script>
 <script src="annata.js"></script>
 </body></html>

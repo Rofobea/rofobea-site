@@ -15,36 +15,42 @@ img{display:block}
 :focus-visible{outline:2px solid currentColor;outline-offset:4px}
 .salta{position:absolute;left:-99rem}.salta:focus{left:1rem;top:1rem;z-index:20;background:#1d2324;color:#fff;padding:.75rem}
 
-.testata{position:absolute;z-index:5;inset:0 0 auto;display:flex;justify-content:space-between;padding:.5rem var(--m);white-space:nowrap}
+.js .testata{position:fixed}
+.testata{position:absolute;z-index:2;inset:0 0 auto;display:flex;justify-content:space-between;padding:.5rem var(--m);white-space:nowrap}
 .testata a{display:inline-flex;align-items:center;min-height:2.75rem;text-decoration:none}
 .testata a:hover{text-decoration:underline}
 .nome{font-weight:750}nav{display:flex;gap:clamp(.8rem,2vw,2rem)}
 
-/* stagioni: testo in alto, la parola piantata sul bordo della foto */
-.stagione{position:relative;height:150svh}
-.quadro{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;overflow:hidden}
-.testo{flex:1;padding:4.5rem var(--m) 0;display:grid;grid-template-columns:1fr 1fr;gap:1rem 3rem;align-content:start}
-.testo p{max-width:27rem;font-size:1.25rem;line-height:1.4;grid-column:2}
-h1{font-size:clamp(1.375rem,1.9vw,1.875rem);line-height:1.2;font-weight:600;max-width:28rem;text-wrap:balance}
-.parola{position:relative;z-index:1;margin:0 var(--m);font-size:var(--fs,30svh);line-height:.72;height:.7em;white-space:nowrap;letter-spacing:-.015em;
-  font-stretch:var(--w,100%);font-weight:var(--g,600)}
-.parola span{display:inline-block;margin-left:-.04em}
-.stagione figure{height:44svh;flex:none}
-.stagione img{width:100%;height:100%;object-fit:cover}
-.nebbia{filter:grayscale(.75) brightness(1.12) contrast(.9)}
-.js .vendemmia{height:260svh}
+/* l'anno: la scena resta ferma, cambiano una foto e una frase; in basso vive la vite */
+.anno{position:relative}
+.js .anno{height:620svh}
+/* proporzioni spinte: foto enorme da bordo a bordo, vite piccola che le cresce sopra */
+.scena{--v:43svh;--f:61svh;--t:3.75rem}
+.js .scena{position:sticky;top:0;height:100svh;overflow:hidden}
+.tempo{padding-top:var(--t)}
+.js .tempo{position:absolute;inset:0;opacity:var(--o,0)}
+.js .tempo.via{visibility:hidden}
+.tempo figure{height:calc(var(--f) - var(--t));overflow:hidden}
+.tempo img{width:100%;height:100%;object-fit:cover}
+.tempo div{padding:clamp(1.25rem,3.6svh,2.5rem) var(--m);width:min(50%,46rem)}
+.t1 img,.t3 img{object-position:50% 40%}
+.tempo h1,.tempo h2{font-size:clamp(1.75rem,min(3.5vw,6.4svh),4rem);line-height:1.04;font-weight:750;font-stretch:88%;letter-spacing:-.012em;text-wrap:balance}
+.tempo p{margin-top:.9rem;max-width:27rem;font-size:1.1875rem;line-height:1.4;text-wrap:pretty}
+.vite{position:absolute;left:0;bottom:0;width:100%;height:var(--v);display:block;overflow:visible}
+.no-js .vite{display:none}
+.vite *{vector-effect:non-scaling-stroke}
+/* i tratti che crescono usano il trattino: qui lo spessore deve scalare, o il trattino si sfasa */
+.vite [pathLength]{vector-effect:none}
+.vite .tratto{fill:none;stroke:var(--ink);stroke-linecap:round;stroke-linejoin:round}
 
-/* il vino che sale: si moltiplica sulla foto come un liquido vero */
-.vino{position:fixed;z-index:2;left:-10vw;right:-10vw;top:0;height:125vh;background:var(--vino);mix-blend-mode:multiply;visibility:hidden;transform-origin:50% 0;pointer-events:none}
 .cantina{position:relative;z-index:3;background:var(--vino);color:var(--su-vino)}
-.js .cantina{margin-top:-1px}
 .cantina h2:not(.parola){font-size:clamp(2.25rem,5vw,4.5rem);line-height:1;font-weight:700;font-stretch:88%;text-wrap:balance}
 
 .vini{padding:clamp(5rem,14svh,9rem) var(--m)}
 .vini h2{margin-bottom:1.5rem}
-.vini ul{list-style:none;padding:0}
+.vini ul{max-width:64rem;list-style:none;padding:0}
 .vini button{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;width:100%;padding:.12em 0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
-.vini b{font-size:min(15.5vw,16svh);line-height:.92;font-stretch:calc(var(--w)*1%);font-weight:var(--g);letter-spacing:-.02em;opacity:.5;transition:opacity .6s}
+.vini b{font-size:clamp(2.5rem,min(6.2vw,10svh),5.5rem);line-height:1;font-stretch:calc(var(--w)*1%);font-weight:var(--g);letter-spacing:-.02em;opacity:.5;transition:opacity .6s}
 .vini em{font-style:normal;font-size:clamp(1.125rem,1.8vw,1.75rem);font-weight:600;white-space:nowrap}
 .vini button:hover b,.vini button[aria-expanded=true] b{opacity:1}
 .scheda{display:grid;grid-template-rows:1fr;transition:grid-template-rows .8s var(--ease),opacity .6s}
@@ -67,13 +73,17 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 3rem;
 
 @media (max-width:48rem){
   .testata{font-size:1rem}
-  .testo,.noi>div,.visite{grid-template-columns:minmax(0,1fr)}
-  .testo p,.noi p{grid-column:1;font-size:1.125rem}.noi h2{grid-row:auto}
-  .testo{gap:.75rem}
-  .stagione figure{height:61svh}
-  #inizio figure{height:44svh}
+  .noi>div,.visite{grid-template-columns:minmax(0,1fr)}
+  .noi p{grid-column:1;font-size:1.125rem}.noi h2{grid-row:auto}
   .noi figure img{height:62svh}
-  .vini b{font-size:15.5vw}
+  .scena{--v:33svh}
+  .js .tempo{bottom:var(--v)}
+  .tempo{display:flex;flex-direction:column}
+  .tempo figure{flex:1;height:auto;min-height:0}
+  .tempo div{width:auto;padding:1rem var(--m) .5rem}
+  .tempo p{margin-top:.5rem;font-size:1.0625rem}
 }
-@media (max-height:640px){.testo p{font-size:1rem}.stagione figure,#inizio figure{height:36svh}}
+@media (max-height:620px){.tempo p{font-size:1rem}.tempo h1,.tempo h2{font-size:1.5rem}.scena{--v:38svh;--f:58svh}}
+@media (max-width:48rem) and (max-height:620px){.scena{--v:29svh}}
 @media (prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,:root{transition-duration:.01s!important}}
+@media (max-width:22rem){.testata{font-size:.875rem}nav{gap:.6rem}}
