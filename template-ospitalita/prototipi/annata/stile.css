@@ -28,11 +28,12 @@ img{display:block}
 .scena{--v:43svh;--f:66svh;--t:3.75rem;background:var(--bg)}
 .js .scena{position:sticky;top:0;height:100svh;overflow:hidden}
 .tempo{padding-top:var(--t)}
-.js .tempo{position:absolute;inset:0;opacity:0;will-change:opacity}
-.js .t0{opacity:1}
+.js .tempo{position:absolute;inset:0}
+.js .tempo div{will-change:transform,opacity}
 .js .tempo.via{visibility:hidden}
 .tempo figure{height:calc(var(--f) - var(--t));overflow:hidden}
 .tempo img{width:100%;height:100%;object-fit:cover}
+.js .tempo img{height:112%;will-change:transform}
 .tempo div{padding:clamp(1.25rem,3.6svh,2.5rem) var(--m);width:min(50%,46rem)}
 .t1 img,.t3 img{object-position:50% 40%}
 .tempo h1,.tempo h2{font-size:clamp(2rem,min(3.7vw,6.8svh),4.25rem);line-height:1.05;font-weight:450;letter-spacing:-.015em;text-wrap:balance}
@@ -77,7 +78,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 3rem;
   .js .tempo{bottom:var(--v)}
   .tempo{display:flex;flex-direction:column}
   .tempo figure{flex:1;height:auto;min-height:0}
-  .tempo div{width:auto;padding:1rem var(--m) .5rem}
+  .tempo div{width:auto;padding:1rem var(--m) .5rem;min-height:var(--testo,0)}
   .tempo p{margin-top:.5rem;font-size:1.1875rem}
   .vite{top:auto;bottom:3svh;width:min(46vw,26svh)}
 }
