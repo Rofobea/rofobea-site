@@ -5,7 +5,7 @@
 <title>Terzo Filare Studio, siti e fotografie per chi ospita e chi fa vino</title>
 <meta name="description" content="Siti e fotografie su misura per B&amp;B, agriturismi e cantine tra Asti e Alessandria.">
 <meta property="og:title" content="Terzo Filare Studio"><meta property="og:description" content="Siti e fotografie per chi ospita e chi fa vino, tra Asti e Alessandria."><meta property="og:locale" content="it_IT"><meta property="og:type" content="website">
-<meta name="theme-color" content="#b7d8d1">
+<meta name="theme-color" content="#b7dcd4">
 <link rel="icon" href="icona.svg" type="image/svg+xml">
 <link rel="preload" href="ysabeau.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="stile.css">
@@ -18,42 +18,82 @@
 </header>
 <main>
 <section class="inizio" id="inizio">
-  <div class="testo">
-    <h1>Siti e fotografie per chi ospita e chi fa vino</h1>
-    <p>Per B&amp;B, agriturismi e cantine tra Asti e Alessandria.</p>
-    <a class="bottone" href="#contatti">Scriveteci</a>
+  <div class="fermo">
+    <div class="scena" aria-hidden="true"><canvas data-disegno="collina"></canvas><canvas></canvas><canvas></canvas><canvas></canvas><div class="buio"></div><svg></svg><svg></svg><svg></svg><svg></svg></div>
+    <div class="testo">
+      <h1><i style="--i:0">Siti</i> <i style="--i:1">e</i> <br class="t"> <i style="--i:2">fotografie</i> <br class="t"> <i style="--i:3">per</i> <br class="c"> <i style="--i:4">chi</i> <i style="--i:5">ospita</i> <br class="t"> <i style="--i:6">e</i> <i style="--i:7">chi</i> <i style="--i:8">fa</i> <i style="--i:9">vino</i></h1>
+      <p>Per B&amp;B, agriturismi e cantine tra Asti e Alessandria.</p>
+      <a class="bottone" href="#contatti">Scriveteci</a>
+    </div>
+    <div class="telefono" aria-hidden="true"><b>La vostra cascina</b><strong id="frase">Svegliarsi tra le vigne</strong><i>Chiamate</i></div>
+    <button type="button" class="ora" id="ora" role="switch" aria-checked="false" aria-label="Sera"><span class="leva"><span><svg viewBox="0 0 24 24" aria-hidden="true"><g class="sole"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.300 5.300l1.800 1.800M16.900 16.900l1.800 1.800M18.700 5.300l-1.800 1.800M7.100 16.900l-1.800 1.800"/></g><path class="luna" d="M19.5 14.200A8 8 0 0 1 9.800 4.500a8 8 0 1 0 9.700 9.700Z"/></svg></span></span><em>Giorno</em></button>
+    <div class="sito">
+      <h2 id="titolo-sito">Il sito</h2>
+      <p>Il vostro posto, intero, dentro un telefono: dove siete, che cosa offrite, come chiamarvi. Disegnato solo per voi.</p>
+    </div>
   </div>
-  <canvas data-disegno="collina" aria-hidden="true"></canvas>
+  <span class="ancora" id="cosa-facciamo"></span>
 </section>
 
-<section class="filare" id="cosa-facciamo">
-  <canvas data-disegno="primavera" aria-hidden="true"></canvas>
-  <div class="testo">
-    <h2>Il sito</h2>
-    <div>
-      <p>Prima veniamo a vedere il posto. L’idea parte da lì: da com’è fatta la casa, da cosa si vede dalla finestra, da come lavorate.</p>
-      <p>Poi disegniamo un sito solo per voi. Chi lo apre dal telefono capisce subito dove siete, che cosa offrite e come chiamarvi.</p>
+<section class="annata" aria-label="Come lavoriamo">
+  <div class="fila">
+    <div class="nastro">
+      <div class="passi">
+        <div><h2>Veniamo da voi</h2><p>Prima di tutto guardiamo com’è fatto il posto, e chi ci lavora.</p></div>
+        <div><h2>Fotografiamo</h2><p>Le camere, i filari, la tavola, nell’ora in cui stanno meglio.</p></div>
+        <div><h2>Disegniamo</h2><p>Pagina per pagina, da un’idea che può essere solo la vostra.</p></div>
+        <div><h2>Si raccoglie</h2><p>Il sito va online, pronto per la stagione nuova.</p></div>
+      </div>
+      <canvas data-disegno="annata" aria-hidden="true"></canvas>
     </div>
   </div>
 </section>
 
-<section class="filare">
-  <canvas data-disegno="estate" aria-hidden="true"></canvas>
-  <div class="testo">
-    <h2>Le fotografie</h2>
+<section class="foto">
+  <h2 id="titolo-foto">Le fotografie</h2>
+  <div class="campo" aria-hidden="true">
+    <canvas data-disegno="estate"></canvas><canvas class="colore" data-disegno="estate" data-colori></canvas>
+    <div class="mirino"><span></span></div>
+  </div>
+  <div class="sotto">
     <div>
-      <p>Le facciamo noi, da voi: le camere, la vigna, la cantina, la tavola apparecchiata. E le persone, se ne hanno voglia.</p>
-      <p>Chi arriva deve ritrovare il posto che ha visto nelle foto.</p>
+      <p>Le facciamo noi, da voi: le camere, la vigna, la tavola apparecchiata. Chi arriva deve ritrovare il posto che ha visto nelle foto.</p>
+      <p class="prova"><button type="button" id="scatta" aria-label="Scattate">Scattate</button> <button type="button" class="voce" id="colori" role="switch" aria-checked="false"><span class="leva"><span></span></span>Tutto a colori</button></p>
+    </div>
+    <div class="provini" aria-hidden="true"><canvas width="480" height="320"></canvas><canvas width="480" height="320"></canvas><canvas width="480" height="320"></canvas></div>
+  </div>
+</section>
+
+<section class="componi" id="componi">
+  <h2>Componete il vostro</h2>
+  <div class="sotto">
+    <div class="voci">
+      <button type="button" class="voce" role="switch" aria-checked="true" data-pezzo="foto">Fotografie fatte da voi<span class="leva"><span></span></span></button>
+      <button type="button" class="voce" role="switch" aria-checked="false" data-pezzo="lingua">Una seconda lingua<span class="leva"><span></span></span></button>
+      <button type="button" class="voce" role="switch" aria-checked="false" data-pezzo="whatsapp">Prenotazioni su WhatsApp<span class="leva"><span></span></span></button>
+      <button type="button" class="voce" role="switch" aria-checked="false" data-pezzo="disegni">Disegni a matita<span class="leva"><span></span></span></button>
+      <div class="tinte" role="radiogroup" aria-labelledby="t-tinte"><span id="t-tinte">Il vostro colore</span><span class="scelte"><button type="button" role="radio" aria-checked="true" aria-label="Rosso vino" data-tinta="vino"></button><button type="button" role="radio" aria-checked="false" aria-label="Verde bosco" data-tinta="bosco" tabindex="-1"></button><button type="button" role="radio" aria-checked="false" aria-label="Blu notte" data-tinta="notte" tabindex="-1"></button></span></div>
+    </div>
+    <div class="finto" data-foto aria-hidden="true">
+      <div class="capo"><b>La vostra cascina</b><span class="lingue"><u>IT</u><u>EN</u></span></div>
+      <div class="figura"><canvas></canvas><canvas></canvas></div>
+      <strong>Svegliarsi tra le vigne</strong>
+      <span class="chiama">Chiamate</span>
+      <div class="ramo"><div><canvas></canvas></div></div>
     </div>
   </div>
 </section>
 
-<section class="filare contatti" id="contatti">
+<section class="contatti" id="contatti">
+  <h2>Il terzo filare è per voi</h2>
   <canvas data-disegno="vuoto" aria-hidden="true"></canvas>
-  <div class="testo">
-    <h2>Il terzo filare è per voi</h2>
+  <div class="sotto">
     <div>
-      <p>Raccontateci dove siete, che cosa fate e se avete già un sito. Bastano due righe.</p>
+      <p>È ancora vuoto. Toccatelo dove volete e ci cresce una vite.</p>
+      <p class="prova"><button type="button" id="pianta" aria-label="Piantate una vite">Piantate una vite</button></p>
+    </div>
+    <div>
+      <p>Poi raccontateci dove siete, che cosa fate e se avete già un sito. Bastano due righe.</p>
       <!-- CONTATTI: sostituire ogni <span class="manca"> con il link vero, per esempio
            <a href="mailto:nome@dominio">nome@dominio</a>  e  <a href="tel:+39...">+39 ...</a> -->
       <dl>
@@ -62,6 +102,7 @@
       </dl>
     </div>
   </div>
+  <div class="insegna" aria-hidden="true"><span>T</span><span>e</span><span>r</span><span>z</span><span>o</span><b></b><span>F</span><span>i</span><span>l</span><span>a</span><span>r</span><span>e</span></div>
   <footer><p>Terzo Filare Studio</p><p>P. IVA <span class="manca">da inserire</span></p></footer>
 </section>
 </main>

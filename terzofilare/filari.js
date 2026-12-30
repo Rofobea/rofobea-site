@@ -1,5 +1,7 @@
 /* I filari a matita. Ogni disegno è un elenco di segni ordinati per momento (da 0 a 1):
-   scorrendo si aggiungono quelli nuovi, e ciò che è già disegnato resta sul foglio. */
+   scorrendo si aggiungono quelli nuovi, e ciò che è già disegnato resta sul foglio.
+   In fondo al file ci sono gli effetti: il paesaggio che entra nel telefono, giorno e sera, il mirino,
+   il sito da comporre con gli interruttori, la vite da piantare. */
 (function () {
   var calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -21,7 +23,7 @@
     f.linea = function (punti, quando, o) {
       o = o || {}; var mano = o.mano === undefined ? .7 : o.mano;
       segni.push({ t: quando, p: punti.map(function (q) { return [q[0] + (r() - .5) * 2 * mano, q[1] + (r() - .5) * 2 * mano]; }),
-        s: o.spessore || 1.1, a: o.forza || .8, piena: o.piena, uva: o.uva, chiusa: o.chiusa });
+        s: o.spessore || 1.1, a: o.forza || .8, piena: o.piena, uva: o.uva, chiusa: o.chiusa, tinta: o.tinta, morbida: o.morbida, l: f.liv || 0 });
     };
     // tratto lungo spezzato in pezzi, così cresce da sinistra a destra
     f.lungo = function (x0, x1, y, quando, o) {
@@ -42,7 +44,7 @@
     function pt(a, d) { var u = Math.sin(a) * d * g * stretta, v = -Math.cos(a) * d * g; return [x + u * c - v * s, y + u * s + v * c]; }
     LOBI.forEach(function (l, k) { bordo.push(pt(l[0], l[1])); var n = LOBI[k + 1]; if (n && g > 7) bordo.push(pt((l[0] + n[0]) / 2, (l[1] + n[1]) / 2 * f.tra(.9, 1.06))); });
     for (i = LOBI.length - 2; i > 0; i--) { bordo.push(pt(-LOBI[i][0], LOBI[i][1])); if (g > 7) bordo.push(pt(-(LOBI[i][0] + LOBI[i - 1][0]) / 2, (LOBI[i][1] + LOBI[i - 1][1]) / 2 * f.tra(.9, 1.06))); }
-    f.linea(bordo, t, { mano: g * .035, piena: true, chiusa: true, spessore: 1.05, forza: .85 });
+    f.linea(bordo, t, { mano: g * .035, piena: true, chiusa: true, spessore: 1.05, forza: .85, tinta: (f.fogliame || ['foglia', 'foglia2', 'foglia3'])[Math.floor(f.r() * 3)] });
     [-2.45, -1.45, 0, 1.45, 2.45].forEach(function (a) { f.linea([pt(0, .1), a ? pt(a, .7) : pt(3.14, .85)], t + .004, { mano: .3, spessore: .7, forza: .5 }); });
     if (f.r() < .4) for (i = 0; i < 5; i++) f.linea([pt(.6 + i * .42, .28), pt(.7 + i * .42, .62)], t + .006, { mano: .4, spessore: .7, forza: .38 });
   }
@@ -53,7 +55,7 @@
       for (var i = 0; i < n; i++) {
         var cx = x + (i - (n - 1) / 2) * g * 1.55 + f.tra(-.2, .2) * g, cy = y + riga * g * 1.4 + f.tra(-.2, .2) * g, giro = [], k;
         for (k = 0; k < 9; k++) giro.push([cx + Math.cos(k * .698) * g, cy + Math.sin(k * .698) * g]);
-        f.linea(giro, t + riga * .004, { mano: g * .06, piena: true, chiusa: true, uva: true, spessore: 1.1, forza: .95 });
+        f.linea(giro, t + riga * .004, { mano: g * .06, piena: true, chiusa: true, uva: true, spessore: 1.1, forza: .95, tinta: f.r() < .5 ? 'acino' : 'acino2' });
         for (k = 0; k < 4; k++) f.linea([[cx - g * .5 + k * g * .3, cy + g * .7], [cx + g * .05 + k * g * .22, cy - g * .15]], t + riga * .004 + .002, { mano: .3, uva: true, spessore: 1, forza: .6 });
       }
     });
@@ -61,9 +63,35 @@
 
   function palo(f, x, base, alto, largo, t) {
     var p = f.tra(-.02, .02) * alto, cima = base - alto;
-    f.linea([[x - largo, base], [x - largo + p, cima], [x + p, cima - largo * .5], [x + largo + p, cima], [x + largo, base]], t, { piena: true, spessore: 1.3, forza: .9 });
+    f.linea([[x - largo, base], [x - largo + p, cima], [x + p, cima - largo * .5], [x + largo + p, cima], [x + largo, base]], t, { piena: true, spessore: 1.3, forza: .9, tinta: 'legno' });
     for (var i = 0; i < 5; i++) { var q = x - largo * .6 + i * largo * .32, y = base - f.tra(.05, .5) * alto; f.linea([[q, y], [q + p * .5, y - f.tra(.15, .4) * alto]], t + .004, { mano: .3, spessore: .7, forza: .45 }); }
     for (i = 0; i < 7; i++) { var yy = cima + alto * (.04 + i * .035); f.linea([[x + p, yy + 3], [x + largo + p - 1, yy]], t + .005, { mano: .3, spessore: .7, forza: .45 }); }
+  }
+
+  // una vite intera: ceppo, tralcio, getti, foglie, uva
+  function ceppo(f, x, u, terra, tipo, quando) {
+    var i;
+    var y0 = terra(x), y1 = y0 - u * .42, t = quando(x), sto = f.tra(-.05, .05) * u;
+    f.linea([[x - u * .03, y0], [x - u * .012 + sto, y0 - u * .15], [x - u * .035, y0 - u * .28], [x - u * .02, y1], [x + u * .026, y1 + u * .02], [x + u * .012, y0 - u * .29], [x + u * .04 + sto, y0 - u * .16], [x + u * .032, y0]], t, { mano: .3, piena: true, spessore: .5, forza: .05, tinta: 'tronco' });
+    // ceppo contorto, poi il tralcio piegato sul primo filo
+    f.linea([[x - u * .03, y0], [x - u * .012 + sto, y0 - u * .15], [x - u * .035, y0 - u * .28], [x - u * .02, y1]], t, { spessore: 1.4, forza: .9 });
+    f.linea([[x + u * .032, y0], [x + u * .04 + sto, y0 - u * .16], [x + u * .012, y0 - u * .29], [x + u * .026, y1 + u * .02]], t, { spessore: 1.5, forza: .9 });
+    for (i = 0; i < 6; i++) f.linea([[x + sto * .5 + f.tra(-.01, .02) * u, y0 - u * (.04 + i * .06)], [x + f.tra(-.01, .02) * u, y0 - u * (.1 + i * .06)]], t + .003, { spessore: .8, forza: .5 });
+    var lungo = u * .66;
+    f.linea([[x, y1 + u * .02], [x + u * .1, y1 - u * .05], [x + u * .22, y1 - u * .015], [x + lungo, y1]], t + .006, { spessore: 1.8, forza: .85 });
+    var getti = 5, folta = tipo === 'estate' || tipo === 'autunno';
+    f.fogliame = tipo === 'autunno' ? ['autunno', 'autunno2', 'autunno3'] : tipo === 'primavera' ? ['foglia2', 'nuova', 'nuova'] : null;
+    for (i = 0; i < getti; i++) {
+      var gx = x + u * .07 + i * (lungo - u * .07) / (getti - 1), alto = u * (folta ? f.tra(.44, .6) : f.tra(.12, .3)), dx = f.tra(-.07, .07) * u, tg = quando(gx) + .02;
+      f.linea([[gx, y1], [gx + dx * .3, y1 - alto * .4], [gx + dx, y1 - alto]], tg, { spessore: 1.1, forza: .8 });
+      if (tipo === 'inverno') continue;
+      var n = tipo === 'estate' ? 4 : tipo === 'autunno' ? 3 : 2;
+      for (var k = 0; k <= n; k++) {
+        var q = (k + .6) / (n + .6), g = u * (folta ? f.tra(.06, .092) : f.tra(.03, .05)) * (k === n ? .7 : 1), lato = k % 2 ? 1 : -1;
+        foglia(f, gx + dx * q + lato * g * .7, y1 - alto * q, g, -lato * f.tra(.5, 1.5) , tg + .01 + k * .006);
+      }
+      if (folta && i % 2) grappolo(f, gx + f.tra(-.02, .02) * u, y1 + u * f.tra(.05, .1), u * f.tra(.018, .022), tg + .05);
+    }
   }
 
   // un filare visto di fianco: u è l'altezza dei pali
@@ -72,6 +100,8 @@
       var w = f.w, base = f.h * .9, u = f.h * .74, quando = function (x) { return Math.max(0, x / w) * .86; };
       var terra = function (x) { return base + Math.sin(x / w * 5 + 1) * u * .025; };
       var fili = [.42, .64, .86], passo = u * 2.5, primo = u * .55, x, i;
+      function stagione(x) { return ['inverno', 'primavera', 'estate', 'autunno'][Math.max(0, Math.min(3, Math.floor(x / w * 4)))]; }
+      f.u = u; f.terra = terra;
       f.lungo(-5, w + 5, terra, quando, { spessore: 1.2, forza: .75 });
       for (x = 4; x < w; x += f.tra(5, 26)) f.linea([[x, terra(x)], [x + f.tra(-3, 4), terra(x) - f.tra(3, 9)]], quando(x), { mano: .5, spessore: .8, forza: .5 });
       for (x = 0; x < w; x += f.tra(18, 60)) f.linea([[x, terra(x) + f.tra(5, 14)], [x + f.tra(8, 26), terra(x) + f.tra(5, 14)]], quando(x), { spessore: .8, forza: .35 });
@@ -79,30 +109,15 @@
         f.lungo(-5, w + 5, function (x) { var k = (((x - primo) % passo) + passo) % passo / passo; return terra(x) - u * q + Math.sin(k * Math.PI) * u * .012; }, quando, { spessore: .9, forza: .7 });
       });
 
-      if (tipo !== 'vuoto') for (x = primo - passo + u * .5; x < w + u; x += passo / 3) {
-        var y0 = terra(x), y1 = y0 - u * .42, t = quando(x), sto = f.tra(-.05, .05) * u;
-        // ceppo contorto, poi il tralcio piegato sul primo filo
-        f.linea([[x - u * .03, y0], [x - u * .012 + sto, y0 - u * .15], [x - u * .035, y0 - u * .28], [x - u * .02, y1]], t, { spessore: 1.4, forza: .9 });
-        f.linea([[x + u * .032, y0], [x + u * .04 + sto, y0 - u * .16], [x + u * .012, y0 - u * .29], [x + u * .026, y1 + u * .02]], t, { spessore: 1.5, forza: .9 });
-        for (i = 0; i < 6; i++) f.linea([[x + sto * .5 + f.tra(-.01, .02) * u, y0 - u * (.04 + i * .06)], [x + f.tra(-.01, .02) * u, y0 - u * (.1 + i * .06)]], t + .003, { spessore: .8, forza: .5 });
-        var lungo = u * .66;
-        f.linea([[x, y1 + u * .02], [x + u * .1, y1 - u * .05], [x + u * .22, y1 - u * .015], [x + lungo, y1]], t + .006, { spessore: 1.8, forza: .85 });
-        var getti = 5;
-        for (i = 0; i < getti; i++) {
-          var gx = x + u * .07 + i * (lungo - u * .07) / (getti - 1), alto = u * (tipo === 'estate' ? f.tra(.44, .6) : f.tra(.12, .3)), dx = f.tra(-.07, .07) * u, tg = quando(gx) + .02;
-          f.linea([[gx, y1], [gx + dx * .3, y1 - alto * .4], [gx + dx, y1 - alto]], tg, { spessore: 1.1, forza: .8 });
-          var n = tipo === 'estate' ? 4 : 2;
-          for (var k = 0; k <= n; k++) {
-            var q = (k + .6) / (n + .6), g = u * (tipo === 'estate' ? f.tra(.06, .092) : f.tra(.03, .05)) * (k === n ? .7 : 1), lato = k % 2 ? 1 : -1;
-            foglia(f, gx + dx * q + lato * g * .7, y1 - alto * q, g, -lato * f.tra(.5, 1.5) , tg + .01 + k * .006);
-          }
-          if (tipo === 'estate' && i % 2) grappolo(f, gx + f.tra(-.02, .02) * u, y1 + u * f.tra(.05, .1), u * f.tra(.018, .022), tg + .05);
-        }
-      }
+      if (tipo !== 'vuoto') for (x = primo - passo + u * .5; x < w + u; x += passo / 3) ceppo(f, x, u, terra, tipo === 'annata' ? stagione(x + u * .3) : tipo, quando);
       for (x = primo; x < w + 20; x += passo) palo(f, x, terra(x) + 2, u, Math.max(3, u * .028), quando(x) + .002);
 
+      if (tipo === 'annata') { // d'autunno cadono le foglie
+        f.fogliame = ['autunno', 'autunno2', 'autunno3'];
+        for (i = 0; i < w / u * 2.2; i++) { x = w * f.tra(.75, 1); foglia(f, x, terra(x) + f.tra(2, u * .1), u * f.tra(.03, .055), f.tra(-2, 2), quando(x) + .06); }
+      }
       if (tipo === 'vuoto') { // una sola barbatella, appena piantata accanto alla sua canna
-        var bx = w < 600 ? primo + passo * .5 : Math.min(w * .62, primo + passo * 2.5), by = terra(bx), tb = .9;
+        var bx = w * (w < 600 ? .66 : .6), by = terra(bx), tb = .9;
         f.linea([[bx + u * .05, by], [bx + u * .055, by - u * .5]], tb, { spessore: 1.2, forza: .7 });
         f.linea([[bx, by], [bx + u * .015, by - u * .1], [bx + u * .035, by - u * .2], [bx + u * .03, by - u * .32]], tb + .02, { spessore: 1.9, forza: .95 });
         foglia(f, bx - u * .02, by - u * .23, u * .062, 1.2, tb + .05); foglia(f, bx + u * .09, by - u * .3, u * .055, -1.1, tb + .07); foglia(f, bx + u * .02, by - u * .38, u * .045, 2.9, tb + .09);
@@ -111,34 +126,119 @@
     };
   }
 
-  // la veduta d'apertura: tre filari che salgono verso la cascina; il più vicino è ancora vuoto
+  // la veduta d'apertura: colline una dietro l'altra, coltivate a pezze, e davanti i tre filari
   function collina(f) {
-    var w = f.w, h = f.h, vx = w * (w < 600 ? .84 : .8), hy = h * .24, i, x;
-    var cresta = function (x) { return hy - Math.exp(-Math.pow((x - vx) / (w * .22 + 60), 2)) * h * .06 + Math.sin(x / w * 6) * h * .012; };
-    var lontana = function (x) { return hy - h * .07 - Math.sin(x / w * 3.4 + .5) * h * .06; };
-    var quando = function (x) { return Math.max(0, x / w) * .22; };
-    f.lungo(-5, w + 5, lontana, quando, { spessore: .8, forza: .4 });
-    f.lungo(-5, w + 5, cresta, function (x) { return .06 + quando(x); }, { spessore: 1.1, forza: .75 });
-    for (i = 0; i < 34; i++) { x = f.tra(0, w * .7); var yl = lontana(x) + 4; f.linea([[x, yl], [x + 5, yl + f.tra(3, h * .035)]], .1 + quando(x), { spessore: .7, forza: .3 }); }
-
-    // cascina e alberi
-    var s = Math.max(15, Math.min(30, h * .062)), cx = vx + s * .8, cy = cresta(cx) + 2;
-    f.linea([[cx, cy], [cx, cy - s], [cx + s * 2.5, cy - s], [cx + s * 2.5, cy], [cx, cy]], .3, { piena: true, spessore: 1.2, forza: .9 });
-    f.linea([[cx - s * .15, cy - s], [cx + s * .3, cy - s * 1.55], [cx + s * 2.2, cy - s * 1.55], [cx + s * 2.65, cy - s], [cx - s * .15, cy - s]], .32, { piena: true, spessore: 1.2, forza: .9 });
-    for (i = 0; i < 9; i++) f.linea([[cx + s * (.35 + i * .21), cy - s * 1.5], [cx + s * (.2 + i * .25), cy - s * 1.04]], .34, { mano: .3, spessore: .7, forza: .45 });
-    [.45, 1.15, 1.85].forEach(function (q) { f.linea([[cx + s * q, cy - s * .7], [cx + s * (q + .2), cy - s * .7], [cx + s * (q + .2), cy - s * .38], [cx + s * q, cy - s * .38], [cx + s * q, cy - s * .7]], .35, { mano: .3, spessore: .9, chiusa: true }); });
-    [[-.75, 2.1], [3.3, 1.7], [4.1, 1.35]].forEach(function (a) {
-      var ax = cx + s * a[0], ay = cresta(ax) + 1, q = s * a[1];
-      f.linea([[ax, ay], [ax, ay - q * .5]], .36, { spessore: 1.2 });
-      for (var k = 0; k < 26; k++) { var an = f.tra(0, 6.28), d = Math.sqrt(f.r()) * q * .3; f.linea([[ax + Math.cos(an) * d, ay - q * .68 + Math.sin(an) * d * 1.15], [ax + Math.cos(an) * d + s * .13, ay - q * .68 + Math.sin(an) * d * 1.15 - s * .16]], .37, { mano: .8, spessore: .9, forza: .65 }); }
+    var w = f.w, h = f.h, stretto = w < 600, tra = f.tra, i, j, x;
+    // profilo di ogni collina, dalla più lontana: altezza di partenza e gobbe [centro, altezza, larghezza]
+    var profili = [
+      [.37, [[.1, .06, .1], [.5, .09, .14], [.98, .27, .17]]],
+      [.45, [[.77, .27, .115], [.24, .11, .13]]],
+      [.54, [[.45, .15, .14], [1.03, .19, .14], [.04, .06, .09]]],
+      [.68, [[.64, .16, .24], [.02, .05, .12]]]
+    ].map(function (c) { return function (x) { return h * c[1].reduce(function (y, g) { return y - g[1] * Math.exp(-Math.pow((x / w - g[0]) / g[2], 2)); }, c[0]) + Math.sin(x * .021 + c[0] * 40) * h * .003; }; });
+    var inizio = [0, .08, .2, .34], vista = profili[3], vx = w * .66;
+    function ora(liv, x) { return inizio[liv] + .16 * Math.max(0, Math.min(1, x / w)); }
+    // un segno resta solo se nessuna collina più vicina lo copre
+    function segno(liv, p, o, t) {
+      f.liv = liv;
+      for (var a = 0; a < p.length; a++) for (var b = liv + 1; b < 4; b++) if (p[a][1] > profili[b](p[a][0]) + h * .1) return;
+      if (p[0][0] > -30 && p[0][0] < w + 30) f.linea(p, t === undefined ? ora(liv, p[0][0]) + .03 : t, o);
+    }
+    profili.forEach(function (y, liv) {
+      for (x = -5; x < w + 5; x += 16) segno(liv, [[x, y(x)], [x + 8, y(x + 8) + tra(-.4, .4)], [x + 16, y(x + 16)]], { mano: .2, spessore: [.8, .95, 1.1, 1.25][liv], forza: [.38, .6, .75, .85][liv] }, ora(liv, x));
     });
 
-    var fuga = cresta(vx) - h * .036; // i filari spuntano proprio dalla cresta
-    // prospettiva: s è la scala alla distanza data; ogni filare corre verso (vx, fuga)
-    [[9, 'foglie', .36], [4.2, 'foglie', .5], [1.8, 'vuoto', .72]].forEach(function (riga, n) {
-      var X = riga[0], occhio = 4, alto = 1.85, max = Math.min((vx + 90) / X, (h + 120) / (occhio - alto)), min = h * .009;
+    function chioma(liv, x, y, r, t, o) { // cespuglio o albero tondo
+      var bordo = [], k, n = Math.max(8, Math.min(26, Math.round(r * 1.3)));
+      for (k = 0; k < n; k++) { var a = k / n * 6.283, d = r * tra(.84, 1.12); bordo.push([x + Math.cos(a) * d, y - r * .95 + Math.sin(a) * d * .92]); }
+      segno(liv, bordo, { tinta: liv > 2 ? 'chioma' : null, morbida: true, mano: .2, piena: true, chiusa: true, spessore: o && o.s || .85, forza: .75 }, t);
+      for (k = 0; k < Math.min(60, 3 + r * .9); k++) { var u = tra(-.1, .8) * r, v = tra(-.7, .75) * r; if (u * u + v * v < r * r * .8) segno(liv, [[x + u, y - r * .95 + v], [x + u - r * .06 - 1.5, y - r * .95 + v + r * .08 + 2]], { mano: .3, spessore: .7, forza: .55 }, t + .004); }
+    }
+    function cipresso(liv, x, y, a, t) {
+      var l = a * .13; segno(liv, [[x - l * .5, y], [x - l, y - a * .3], [x - l * .7, y - a * .7], [x, y - a], [x + l * .7, y - a * .7], [x + l, y - a * .3], [x + l * .5, y]], { tinta: 'cipresso', mano: .3, piena: true, chiusa: true, spessore: .85, forza: .8 }, t);
+      for (var k = 0; k < a / 2.5; k++) { var q = tra(.05, .85); segno(liv, [[x + tra(-.4, .9) * l * (1 - q * .6), y - a * q], [x + tra(-.2, .6) * l * (1 - q * .6), y - a * q - a * .1]], { mano: .2, spessore: .75, forza: .6 }, t + .003); }
+    }
+    function casa(liv, x, y, l, a, t) { // facciata, tetto a due falde, finestre
+      f.liv = liv;
+      var g = a * .42, k, o = { tinta: 'muro', mano: .25, piena: true, chiusa: true, spessore: .95, forza: .9 };
+      f.linea([[x, y], [x, y - a], [x + l, y - a], [x + l, y]], t, o);
+      f.linea([[x - a * .1, y - a], [x + a * .28, y - a - g], [x + l - a * .28, y - a - g], [x + l + a * .1, y - a]], t + .002, { mano: .25, piena: true, chiusa: true, spessore: .95, forza: .9, tinta: 'tetto' });
+      for (k = 1; k < l / 4; k++) f.linea([[x + k * 4, y - a - g * .9], [x + k * 4 - 1.5, y - a - 1]], t + .004, { mano: .25, spessore: .6, forza: .5 });
+      var n = Math.max(1, Math.round(l / a / .62)), q = a * .17;
+      for (k = 0; k < n; k++) { var fx = x + l * (k + .5) / n; f.linea([[fx - q * .6, y - a * .72], [fx + q * .6, y - a * .72], [fx + q * .6, y - a * .38], [fx - q * .6, y - a * .38]], t + .005, { mano: .15, chiusa: true, spessore: .75, forza: .85, piena: true, tinta: 'scuro' }); }
+      for (k = 0; k < a / 3; k++) f.linea([[x + l - 1, y - k * 3], [x + l - a * .16, y - k * 3 - 2]], t + .006, { mano: .2, spessore: .6, forza: .45 });
+    }
+    // pezza di vigna: filari che scendono (giu) o che seguono la collina
+    function pezza(liv, da, a, alto, basso, fitto, giu, storta) {
+      var y = profili[liv], x0 = da * w, x1 = a * w, k, d, n;
+      if (giu) for (n = Math.round((x1 - x0) / fitto), k = 0; k <= n; k++) for (d = alto * h; d < basso * h; d += 4.2) {
+        var ap = 1 + d / h * 1.1, xx = (x0 + x1) / 2 + (x0 + (x1 - x0) * k / n - (x0 + x1) / 2) * ap + storta * d, yy = y(xx) + d;
+        segno(liv, [[xx - 1.3, yy], [xx, yy - 2.6], [xx + 1.5, yy - .2]], { mano: .5, spessore: .8, forza: .62 });
+      } else for (d = alto * h; d < basso * h; d += fitto * (.7 + d / h * 2.2)) for (x = x0 + tra(0, 5); x < x1; x += 5) {
+        var yc = y(x) + d + (x - x0) * storta; segno(liv, [[x, yc], [x + 1.6, yc - 2.8], [x + 4.4, yc - .4]], { mano: .5, spessore: .8, forza: .62 });
+      }
+    }
+    function siepe(liv, da, a, d, r) { for (x = da * w; x < a * w; x += r * tra(1, 1.7)) chioma(liv, x, profili[liv](x) + d * h, r * tra(.7, 1.25), ora(liv, x) + .05); }
+    var m = Math.max(3.2, h * .009), u = h * (stretto ? .046 : .05);
+
+    // lontano: solo ombre e qualche bosco
+    for (i = 0; i < w / 9; i++) { x = tra(0, w); var yl = profili[0](x) + tra(3, h * .05); segno(0, [[x, yl], [x - 5, yl + tra(5, 10)]], { spessore: .65, forza: .3 }); }
+    siepe(0, .9, 1.02, .008, m * .8);
+    // collina del paese
+    pezza(1, .6, .7, .02, .3, 9, true, -.25); pezza(1, .715, .83, .06, .3, 7, false, .05); pezza(1, .85, .97, .02, .3, 9, true, .3);
+    pezza(1, .1, .25, .02, .16, 7.5, false, -.03); pezza(1, .27, .4, .015, .2, 9, true, .3);
+    siepe(1, .705, .712, .1, m); siepe(1, .835, .845, .1, m); siepe(1, .02, .09, .02, m);
+    siepe(1, .655, .7, .004, m * .9); siepe(1, .85, .885, .004, m * .9);
+    var px = w * .77, py = function (x) { return profili[1](x) + 2; }, tp = .27;
+    // il paese: tetti ammucchiati e il campanile
+    f.liv = 1;
+    var cw = u * .42, by = py(px) - u * .3;
+    f.linea([[px - cw / 2, by], [px - cw / 2, by - u * 2.1], [px + cw / 2, by - u * 2.1], [px + cw / 2, by]], tp, { tinta: 'muro', mano: .2, piena: true, chiusa: true, spessore: 1, forza: .9 });
+    f.linea([[px - cw * .65, by - u * 2.1], [px, by - u * 2.8], [px + cw * .65, by - u * 2.1]], tp + .002, { tinta: 'tetto', mano: .2, piena: true, chiusa: true, spessore: 1, forza: .9 });
+    f.linea([[px - cw * .18, by - u * 1.5], [px - cw * .18, by - u * 1.85], [px + cw * .18, by - u * 1.85], [px + cw * .18, by - u * 1.5]], tp + .003, { mano: .1, spessore: .9 });
+    for (i = 0; i < 6; i++) f.linea([[px + cw * .45, by - u * (.4 + i * .27)], [px + cw * .1, by - u * (.3 + i * .27)]], tp + .003, { mano: .2, spessore: .65, forza: .5 });
+    [[-1.5, .9, .62], [.35, 1.1, .7], [-2.6, 1, .5], [1.5, 1, .52], [-.75, 1.25, .55], [.75, .8, .4]].forEach(function (c, k) { var hx = px + c[0] * u; casa(1, hx, Math.max(py(hx), py(hx + c[1] * u)), c[1] * u, c[2] * u, tp + .01 + k * .006); });
+    // colline di mezzo: pezze in versi diversi, noccioleti, una cascina coi cipressi
+    pezza(2, .28, .4, .02, .3, 11, true, -.3); pezza(2, .415, .55, .055, .3, 8.5, false, .04); pezza(2, .56, .68, .02, .3, 11, true, .25);
+    pezza(2, .86, 1.02, .025, .34, 9, false, -.05); pezza(2, .0, .13, .02, .2, 11, true, .1);
+    for (i = 0; i < 5; i++) for (j = 0; j < 7; j++) { x = w * (.15 + j * .02) + i * 5; chioma(2, x, profili[2](x) + h * (.018 + i * .026), m * .85, ora(2, x) + .05); }
+    siepe(2, .405, .412, .09, m * 1.2); siepe(2, .555, .562, .08, m * 1.2); siepe(2, .74, .85, .01, m * 1.25);
+    var cx2 = w * .455, cy2 = profili[2](cx2) + 4;
+    casa(2, cx2, cy2, u * 1.9, u * .8, .4); casa(2, cx2 + u * 1.9, cy2 + 2, u * 1.1, u * .55, .41);
+    [-.35, -.75, -1.2, 3.4].forEach(function (q, k) { cipresso(2, cx2 + q * u, profili[2](cx2 + q * u) + 3, u * [1.7, 1.45, 1.6, 1.3][k], .42 + k * .004); });
+
+    f.liv = 3;
+    // la collina davanti: strada bianca, cascina in cima, un noce
+    function strada(q) { return [vx + w * (.055 + .17 * q + .06 * Math.sin(q * 5.2)), vista(vx + w * .06) + 2 + (h * 1.02 - vista(vx + w * .06)) * Math.pow(q, 1.25), 1.5 + Math.pow(q, 1.4) * Math.min(w, 1100) * .045]; }
+    for (i = 0; i < 40; i++) { var sa = strada(i / 40), sb = strada((i + 1.3) / 40); f.linea([[sa[0] - sa[2], sa[1]], [sa[0] + sa[2], sa[1]], [sb[0] + sb[2], sb[1]], [sb[0] - sb[2], sb[1]]], .455 + i * .003, { mano: 0, piena: true, chiusa: true, spessore: .1, forza: .01, tinta: 'muro' }); }
+    [-1, 1].forEach(function (l) { for (i = 0; i < 40; i++) { var a = strada(i / 40), b = strada((i + 1) / 40); f.linea([[a[0] + a[2] * l, a[1]], [b[0] + b[2] * l, b[1]]], .46 + i * .003, { mano: .5, spessore: 1.1, forza: .75 }); if (i > 8) for (j = 0; j < 2; j++) f.linea([[a[0] + a[2] * l * 1.1, a[1]], [a[0] + a[2] * l * 1.1 + tra(-2, 4) * l, a[1] - tra(3, 4 + i * .22)]], .47 + i * .003, { mano: .5, spessore: .8, forza: .55 }); } });
+    for (i = 0; i < 26; i++) { var qs = strada(tra(.2, 1)); f.linea([[qs[0] + tra(-.6, .6) * qs[2], qs[1]], [qs[0] + tra(-.6, .6) * qs[2] + 4, qs[1] + 1.5]], .57, { mano: .4, spessore: .7, forza: .35 }); }
+    f.liv = 3;
+    var s = u * (stretto ? .95 : 1.15), hx = vx + w * .06 + s * .7, hy = Math.max(vista(hx), vista(hx + s * 3)) + 2;
+    casa(3, hx, hy, s * 2.1, s, .5); casa(3, hx + s * 2.1, hy + 1, s * 1.1, s * .66, .51);
+    cipresso(3, hx - s * .3, hy, s * 1.9, .52); chioma(3, hx + s * 3.7, hy + 3, s * .5, .525);
+    // il noce
+    var nx = w * (stretto ? .95 : .935), ny = h * .9, nr = Math.min(h * .15, w * .13);
+    f.linea([[nx - nr * .13, ny], [nx - nr * .07, ny - nr * .5], [nx - nr * .1, ny - nr * 1.1], [nx + nr * .1, ny - nr * 1.1], [nx + nr * .06, ny - nr * .5], [nx + nr * .15, ny]], .55, { tinta: 'legno', mano: .6, piena: true, spessore: 1.3, forza: .9 });
+    for (i = 0; i < 8; i++) f.linea([[nx + tra(-.05, .07) * nr, ny - nr * i * .11], [nx + tra(-.05, .07) * nr, ny - nr * (i * .11 + .16)]], .555, { mano: .4, spessore: .75, forza: .5 });
+    [[-.5, .95, .55], [.5, 1, .55], [-.2, 1.5, .6], [.35, 1.6, .5], [0, 1.05, .6]].forEach(function (c, k) {
+      var ccx = nx + c[0] * nr, ccy = ny - c[1] * nr, r = c[2] * nr, bordo = [];
+      for (var q = 0; q < 22; q++) { var a = q / 22 * 6.283, d = r * (q % 2 ? tra(1.02, 1.1) : tra(.9, .97)); bordo.push([ccx + Math.cos(a) * d, ccy + Math.sin(a) * d * .9]); }
+      f.linea(bordo, .56 + k * .008, { tinta: 'chioma', morbida: true, mano: .5, piena: true, chiusa: true, spessore: 1, forza: .8 });
+      for (q = 0; q < 46; q++) { var an = tra(0, 6.283), dd = Math.sqrt(f.r()) * r * .85, lx = ccx + Math.cos(an) * dd, ly = ccy + Math.sin(an) * dd * .9, g = nr * .045; f.linea([[lx - g, ly], [lx, ly - g], [lx + g, ly - g * .2], [lx, ly + g * .7]], .562 + k * .008, { mano: .6, spessore: .75, forza: lx > ccx ? .7 : .4 }); }
+    });
+    for (i = 0; i < 24; i++) { x = nx + tra(-1.1, 1) * nr; f.linea([[x, ny + tra(-1, 5)], [x + tra(-2, 3), ny - tra(4, 10)]], .6, { mano: .4, spessore: .8, forza: .55 }); }
+
+    // i tre filari: prospettiva, s è la scala alla distanza data; il più vicino è ancora vuoto
+    var fuga = vista(vx) - h * .03, alto = 1.85, occhio = 4, min = h * .0075;
+    // sopra il primo filare: un noccioleto in ordine e l'erba
+    function sopra(x) { return fuga + (vx - x) * (occhio - alto) / 9 - 14; }
+    for (i = 0; i < 6; i++) for (j = 0; j < 30; j++) { x = vx - w * .12 - j * w * .027 - i * 9; var yn = vista(x) + h * (.022 + i * .034), rn = m * (1 + i * .2); if (x > -9 && yn < sopra(x)) chioma(3, x, yn, rn, ora(3, x) + .1); }
+    f.liv = 3; f.profili = profili;
+    [[9, 'foglie', .5], [4.2, 'foglie', .6], [1.8, 'vuoto', .76]].forEach(function (riga, n) {
+      var X = riga[0], max = Math.min((vx + 90) / X, (h + 120) / (occhio - alto));
       function pt(sc, q) { return [vx - X * sc, fuga + (occhio - q) * sc]; }
-      function tempo(sc) { return riga[2] + .24 * Math.log(sc / min) / Math.log(max / min); }
+      function tempo(sc) { return riga[2] + .22 * Math.log(sc / min) / Math.log(max / min); }
       // terra e fili
       [0, .75, 1.2, 1.65].forEach(function (q, k) {
         if (k && riga[1] === 'foglie' && k < 3) return;
@@ -169,61 +269,247 @@
         }
       }
       // erba tra i filari
-      for (i = 0; i < 70; i++) { var se = min * Math.pow(max / min, f.tra(.35, 1)), pe = pt(se, 0), ex = pe[0] + f.tra(-.9, 1.1) * se, ey = pe[1] + f.tra(.1, .5) * se; f.linea([[ex, ey], [ex + f.tra(-.05, .08) * se, ey - f.tra(.05, .16) * se]], tempo(se) + .01, { mano: .4, spessore: .8, forza: .42 }); }
+      for (i = 0; i < 70; i++) { var se = min * Math.pow(max / min, f.tra(.35, 1)), pe = pt(se, 0), ex = pe[0] + f.tra(-.9, .5) * se, ey = pe[1] + f.tra(.1, .5) * se; f.linea([[ex, ey], [ex + f.tra(-.05, .08) * se, ey - f.tra(.05, .16) * se]], tempo(se) + .01, { mano: .4, spessore: .8, forza: .42 }); }
     });
   }
 
-  var scene = { collina: [collina, 11], primavera: [filare('primavera'), 23], estate: [filare('estate'), 5], vuoto: [filare('vuoto'), 41] };
+  var scene = { collina: [collina, 11], annata: [filare('annata'), 23], estate: [filare('estate'), 5], vuoto: [filare('vuoto'), 41] };
+  // i colori veri: servono alla veduta e a quello che si vede dentro il mirino
+  var tinte = { foglia: '#4c8c4a', foglia2: '#69a555', foglia3: '#3a7746', acino: '#741a30', acino2: '#932a3f', legno: '#b28c66', tronco: '#85644c', muro: '#edf3ec', tetto: '#b04a3c', scuro: '#2c4a48', chioma: '#5c9f6c', cipresso: '#2f6f5b', nuova: '#a3d07c', autunno: '#a93b2e', autunno2: '#8f2536', autunno3: '#c9653f' };
+  function id(n) { return document.getElementById(n); }
+  function lim(v) { return Math.max(0, Math.min(1, v)); }
+  function tratto(da, a, v) { v = lim((v - da) / (a - da)); return v * v * (3 - 2 * v); }
+  function mix(a, b, v) { return a + (b - a) * v; }
 
   function Disegno(tela) {
-    var ctx = tela.getContext('2d'), scena = scene[tela.dataset.disegno], io = this, larga = 0, alta = 0, fatto = 0, segni = [], colori;
-    this.tela = tela; this.ora = 0; this.meta = 0; this.apertura = tela.dataset.disegno === 'collina';
+    var nome = tela.dataset.disegno, io = this, larga = 0, alta = 0, fatto = 0, segni = [], colori, peso = 1, foglio;
+    var tele = nome === 'collina' ? [].slice.call(tela.parentNode.querySelectorAll('canvas')) : [tela], penne = tele.map(function (t) { return t.getContext('2d'); });
+    var vero = tela.dataset.colori !== undefined, apertura = nome === 'collina', annata = nome === 'annata', piantate = [];
+    this.tela = tela; this.tele = tele; this.ora = 0; this.meta = 0; this.apertura = apertura; this.vero = vero; this.annata = annata; this.nuove = [];
     this.misura = function () {
-      var w = tela.clientWidth, h = tela.clientHeight; if (!w || (w === larga && h === alta)) return;
-      larga = w; alta = h; var d = Math.min(2, devicePixelRatio || 1), stile = getComputedStyle(tela);
-      tela.width = w * d; tela.height = h * d; ctx.setTransform(d, 0, 0, d, 0, 0); ctx.lineCap = ctx.lineJoin = 'round';
-      colori = { carta: stile.getPropertyValue('--carta').trim(), matita: grafite(ctx, stile.getPropertyValue('--matita').trim()), uva: grafite(ctx, stile.getPropertyValue('--uva').trim()) };
-      var f = Foglio(w, h, scena[1]); scena[0](f);
-      segni = f.segni.map(function (s, i) { s.i = i; return s; }).sort(function (a, b) { return a.t - b.t || a.i - b.i; });
-      fatto = 0; io.traccia();
-    };
-    this.traccia = function () {
-      for (; fatto < segni.length && (segni[fatto].t <= io.ora || io.ora >= 1); fatto++) {
-        var s = segni[fatto], p = s.p, i, n = p.length; ctx.beginPath();
-        if (s.chiusa || n < 3) { ctx.moveTo(p[0][0], p[0][1]); for (i = 1; i < n; i++) ctx.lineTo(p[i][0], p[i][1]); if (s.chiusa) ctx.closePath(); }
-        else if (s.piena) { ctx.moveTo(p[0][0], p[0][1]); for (i = 1; i < n; i++) ctx.lineTo(p[i][0], p[i][1]); }
-        else { ctx.moveTo(p[0][0], p[0][1]); for (i = 1; i < n - 1; i++) { var e = i === n - 2; ctx.quadraticCurveTo(p[i][0], p[i][1], e ? p[n - 1][0] : (p[i][0] + p[i + 1][0]) / 2, e ? p[n - 1][1] : (p[i][1] + p[i + 1][1]) / 2); } }
-        if (s.piena) { ctx.globalAlpha = 1; ctx.fillStyle = colori.carta; ctx.fill(); }
-        ctx.globalAlpha = s.a; ctx.lineWidth = s.s; ctx.strokeStyle = s.uva ? colori.uva : colori.matita; ctx.stroke();
+      var w = tela.clientWidth, h = tela.clientHeight, cielo = 0; if (!w || (w === larga && h === alta)) return;
+      larga = w; alta = h; peso = apertura ? 1 : Math.max(1, Math.min(1.45, h / 270));
+      var d = Math.min(apertura && w > 1000 ? 1.5 : 2, devicePixelRatio || 1, 12000 / w), stile = getComputedStyle(tela), v = function (n) { return stile.getPropertyValue(n).trim(); };
+      if (apertura) { // le colline cominciano sotto il titolo
+        var sotto = document.querySelector(w < 720 ? '.inizio .testo p' : 'h1'); cielo = Math.min(h * .6, sotto.offsetTop + sotto.offsetHeight + (w < 720 ? 6 : 0));
       }
+      penne.forEach(function (c, l) { tele[l].width = w * d; tele[l].height = h * d; c.setTransform(d, 0, 0, d, 0, cielo * d); c.lineCap = c.lineJoin = 'round'; });
+      var matita = grafite(penne[0], vero ? '#2b2420' : v('--matita'));
+      colori = { carte: apertura ? [v('--c0'), v('--c1'), v('--c2'), v('--c3')] : [v('--carta')], matita: matita, uva: vero ? matita : grafite(penne[0], v('--uva')) };
+      foglio = Foglio(w, h - cielo, scena()[1]); scena()[0](foglio);
+      segni = ordina(foglio.segni); fatto = 0;
+      if (apertura) foglio.profili.forEach(function (y, l) { // ogni collina è un campo di colore pieno
+        var c = penne[l]; c.fillStyle = colori.carte[l]; c.beginPath(); c.moveTo(0, h);
+        for (var x = 0; x <= w + 8; x += 8) c.lineTo(x, y(x)); c.lineTo(w + 8, h); c.fill();
+      });
+      if (vero) { var c = penne[0], base = foglio.terra(0); c.fillStyle = '#bfe0e3'; c.fillRect(0, 0, w, h); c.fillStyle = '#93bf8c'; c.beginPath(); c.moveTo(0, base); for (var x = 0; x <= w + 8; x += 8) c.lineTo(x, base - foglio.u * (.42 + .13 * Math.sin(x / w * 7))); c.lineTo(w, base); c.fill(); c.fillStyle = '#b9835c'; c.fillRect(0, base - 2, w, h); }
+      if (apertura) luci(w, h, cielo);
+      io.nuove = []; piantate.forEach(function (q, i) { vite(q, i).segni.forEach(segna); }); // chi ha già piantato ritrova le sue viti
+      io.traccia();
+    };
+    // di sera si accendono le finestre: un disegno per collina, così seguono il loro movimento
+    function luci(w, h, cielo) {
+      var righe = [[0, 0, w, 90]].concat([].map.call(apre.querySelectorAll('h1 i,p,a'), function (e) { return [e.offsetLeft - 10, e.offsetTop - 6, e.offsetLeft + e.offsetWidth + 10, e.offsetTop + e.offsetHeight + 6]; }));
+      function sullaScritta(x, y) { return righe.some(function (q) { return x > q[0] && x < q[2] && y > q[1] && y < q[3]; }); }
+      var rnd = dado(9), svg = tela.parentNode.querySelectorAll('svg'), d = ['', '', '', ''], k;
+      segni.forEach(function (s) { if (s.tinta === 'scuro') d[s.l] += 'M' + s.p.map(function (q) { return q[0].toFixed(1) + ' ' + (q[1] + cielo).toFixed(1); }).join('L') + 'Z'; });
+      for (k = 0; k < w / 16; k++) { var x = rnd() * w, y = rnd() * h * .62, g = .6 + rnd() * 1.1; if (!sullaScritta(x, y) && y < cielo + foglio.profili[0](x) - 12) d[0] += 'M' + (x - g).toFixed(1) + ' ' + y.toFixed(1) + 'a' + g + ' ' + g + ' 0 1 0 ' + 2 * g + ' 0a' + g + ' ' + g + ' 0 1 0 ' + -2 * g + ' 0'; }
+      for (k = 0; k < 4; k++) { svg[k].setAttribute('viewBox', '0 0 ' + w + ' ' + h); svg[k].innerHTML = '<path d="' + d[k] + '"/>'; }
+      io.luci = svg;
+    }
+    function scena() { return scene[nome]; }
+    function ordina(l) { return l.map(function (s, i) { s.i = i; return s; }).sort(function (a, b) { return a.t - b.t || a.i - b.i; }); }
+    function segna(s) {
+      var c = penne[s.l] || penne[0], p = s.p, i, n = p.length; c.beginPath();
+      if (s.morbida) { for (i = 0; i <= n; i++) { var q = p[i % n], z = p[(i + 1) % n], m = [(q[0] + z[0]) / 2, (q[1] + z[1]) / 2]; if (i) c.quadraticCurveTo(q[0], q[1], m[0], m[1]); else c.moveTo(m[0], m[1]); } }
+      else if (s.chiusa || s.piena || n < 3) { c.moveTo(p[0][0], p[0][1]); for (i = 1; i < n; i++) c.lineTo(p[i][0], p[i][1]); if (s.chiusa) c.closePath(); }
+      else { c.moveTo(p[0][0], p[0][1]); for (i = 1; i < n - 1; i++) { var e = i === n - 2; c.quadraticCurveTo(p[i][0], p[i][1], e ? p[n - 1][0] : (p[i][0] + p[i + 1][0]) / 2, e ? p[n - 1][1] : (p[i][1] + p[i + 1][1]) / 2); } }
+      if (s.piena) { c.globalAlpha = 1; c.fillStyle = (vero || annata || (apertura && !/^(foglia|acino)/.test(s.tinta))) && tinte[s.tinta] || colori.carte[s.l] || colori.carte[0]; c.fill(); }
+      c.globalAlpha = s.a; c.lineWidth = s.s * peso; c.strokeStyle = s.uva ? colori.uva : colori.matita; c.stroke();
+    }
+    this.traccia = function () { for (; fatto < segni.length && (segni[fatto].t <= io.ora || io.ora >= 1); fatto++) segna(segni[fatto]); };
+    // una vite nuova, dove tocca chi legge
+    function vite(q, i) {
+      var f = Foglio(larga, alta, 100 + i * 7), x = q * larga, u = foglio.u;
+      ceppo(f, x - u * .33, u, foglio.terra, 'estate', function (z) { return .25 * Math.abs(z - x + u * .33) / u; });
+      var l = ordina(f.segni), fine = l[l.length - 1].t; l.forEach(function (s) { s.t /= fine; }); return { segni: l, i: 0, ora: 0 };
+    }
+    this.pianta = function (q) { if (piantate.length > 30) return; piantate.push(q); io.nuove.push(vite(q, piantate.length - 1)); sveglia(); };
+    this.cresci = function (dt) {
+      io.nuove = io.nuove.filter(function (n) { n.ora = calmo ? 1 : n.ora + dt / 2.6; for (; n.i < n.segni.length && (n.segni[n.i].t <= n.ora || n.ora >= 1); n.i++) segna(n.segni[n.i]); return n.ora < 1; });
+      return io.nuove.length;
     };
   }
 
+  if (!calmo) document.documentElement.classList.add('mosso');
   var disegni = [].map.call(document.querySelectorAll('canvas[data-disegno]'), function (c) { return new Disegno(c); }), giro = 0, prima = 0;
+  function trova(n, vero) { return disegni.filter(function (d) { return d.tela.dataset.disegno === n && d.vero === !!vero; })[0]; }
+  var veduta = trova('collina'), estate = trova('estate'), aColori = trova('estate', true), vuoto = trova('vuoto');
 
+  function sveglia() { if (!giro) { prima = 0; giro = requestAnimationFrame(passo); } }
   function mete() {
     var vh = innerHeight, fine = scrollY + vh >= document.documentElement.scrollHeight - 4;
     disegni.forEach(function (d) {
+      if (d.annata && !calmo && !fine) return; // la disegna chi cammina
       var r = d.tela.getBoundingClientRect();
-      var m = calmo || d.apertura || fine ? 1 : (vh * .92 - r.top) / (vh * .62);
-      d.meta = Math.max(d.meta, Math.min(1, Math.max(0, m)));
+      var m = calmo || d.apertura || fine ? 1 : d.vero ? (r.top < vh * 1.3 ? 1 : 0) : (vh * .92 - r.top) / (vh * .62);
+      d.meta = Math.max(d.meta, lim(m));
     });
-    if (!giro) { prima = 0; giro = requestAnimationFrame(passo); }
+    sveglia();
   }
   function passo(ora) {
     var dt = prima ? Math.min(.05, (ora - prima) / 1000) : .016, ancora = false; prima = ora;
     disegni.forEach(function (d) {
+      if (d.cresci(dt)) ancora = true;
       if (d.ora >= d.meta) return;
-      if (calmo) d.ora = d.meta;
-      else if (d.apertura) d.ora = Math.min(1, d.ora + dt / 3.2);
+      if (calmo || d.vero) d.ora = d.meta;
+      else if (d.apertura) d.ora = Math.min(1, d.ora + dt / 4);
       else d.ora = d.meta - d.ora < .004 ? d.meta : d.ora + (d.meta - d.ora) * Math.min(1, dt * 5);
       d.traccia(); if (d.ora < d.meta) ancora = true;
     });
+    id('titolo-foto').style.setProperty('--g', Math.round(mix(300, 880, estate.ora)));
+    if (!calmo && telefono(dt)) ancora = true;
+    if (!calmo && cammina(dt)) ancora = true;
+    if (scrivi(ora)) ancora = true;
+    if (mirino(ora, dt)) ancora = true;
     giro = ancora ? requestAnimationFrame(passo) : 0;
   }
 
+  // 1. Il paesaggio entra in un telefono: scorrendo, la veduta si rimpicciolisce e diventa un sito
+  var inizio = document.querySelector('.inizio'), fermo = inizio.querySelector('.fermo'), quadro = fermo.querySelector('.scena'), apre = fermo.querySelector('.testo'), tel = fermo.querySelector('.telefono'), dice = fermo.querySelector('.sito'), titolo = id('titolo-sito');
+  var p = 0, su = 0, vento = 0, ventoMeta = 0, visto = -1;
+  function telefono(dt) {
+    var W = fermo.clientWidth, H = fermo.clientHeight, corsa = inizio.offsetHeight - H, meta = lim((scrollY - inizio.offsetTop) / corsa);
+    p = Math.abs(meta - p) < .0008 ? meta : p + (meta - p) * Math.min(1, dt * 9);
+    su = Math.min(1, su + dt / 2.6); vento += (ventoMeta - vento) * Math.min(1, dt * 3);
+    var firma = p + su * 7 + vento * 100 + W * 1e3 + H; if (firma === visto) return false; visto = firma;
+    var stretto = W < 720, ph = stretto ? H * .52 : Math.min(H * .8, 760), pw = ph * .49, cx = stretto ? W / 2 : W * .76, cy = stretto ? H * .085 + ph / 2 : H * .51;
+    var e = tratto(.05, .5, p), sf = Math.max(ph / H, pw / W), s = mix(1, sf, e), mw = mix(W, pw / sf, e) / 2, mh = mix(H, ph / sf, e) / 2;
+    var fx = Math.max(mw, Math.min(W - mw, mix(W / 2, W * .74, e))), fy = H - mh, tx = mix(W / 2, cx, e), ty = mix(H / 2, cy, e);
+    quadro.style.transform = 'translate(' + (tx - fx * s) + 'px,' + (ty - fy * s) + 'px) scale(' + s + ')';
+    quadro.style.clipPath = 'inset(' + (fy - mh) + 'px ' + (W - fx - mw) + 'px ' + (H - fy - mh) + 'px ' + (fx - mw) + 'px round ' + pw * .12 * e / s + 'px)';
+    var sale = Math.pow(1 - su, 3);
+    veduta.tele.forEach(function (t, l) { veduta.luci[l].style.transform = t.style.transform = 'translate3d(' + vento * (l + 1) * -5 + 'px,' + (sale * (40 + l * 55) + (3 - l) * 26 * tratto(0, .5, p)) + 'px,0)'; });
+    var via = tratto(.03, .18, p); apre.style.opacity = 1 - via; apre.style.transform = 'translateY(' + -70 * via + 'px)'; apre.style.visibility = via === 1 ? 'hidden' : '';
+    tel.style.cssText = 'width:' + pw + 'px;height:' + ph + 'px;left:' + (cx - pw / 2) + 'px;top:' + (cy - ph / 2) + 'px;border-radius:' + pw * .12 + 'px;font-size:' + pw / 17 + 'px;opacity:' + tratto(.44, .53, p);
+    [].forEach.call(tel.children, function (c, i) { var a = tratto(.49 + i * .035, .59 + i * .035, p); c.style.opacity = a; c.style.transform = 'translateY(' + 14 * (1 - a) + 'px)'; });
+    var d = tratto(.26, .46, p); dice.style.opacity = d; dice.style.transform = 'translateY(' + 60 * (1 - d) + 'px)'; titolo.style.setProperty('--g', Math.round(mix(120, 640, tratto(.28, .8, p))));
+    return p !== meta || su < 1 || Math.abs(ventoMeta - vento) > .002;
+  }
+  if (matchMedia('(hover:hover)').matches) fermo.addEventListener('pointermove', function (e) { ventoMeta = e.clientX / innerWidth * 2 - 1; sveglia(); });
+
+  // L'annata: scorrendo si cammina lungo il filare, e il cielo cambia stagione
+  var annata = document.querySelector('.annata'), fila = annata.querySelector('.fila'), nastro = annata.querySelector('.nastro'), anno = trova('annata'), q = 0, qVisto = -1;
+  var cieli = [[183, 220, 212], [142, 202, 189], [103, 181, 154], [232, 164, 148]];
+  function cammina(dt) {
+    var W = fila.clientWidth, meta = lim((scrollY - annata.offsetTop) / (annata.offsetHeight - fila.clientHeight));
+    q = Math.abs(meta - q) < .0004 ? meta : q + (meta - q) * Math.min(1, dt * 8);
+    var arrivo = lim((innerHeight * .85 - annata.offsetTop + scrollY) / (innerHeight * .8)), firma = q + W + arrivo * 9;
+    if (firma === qVisto) return false; qVisto = firma;
+    nastro.style.transform = 'translate3d(' + -3 * W * q + 'px,0,0)';
+    anno.meta = Math.max(anno.meta, q > .995 ? 1 : (3 * q + .96 * arrivo) / 4 * .86 + .04 * arrivo);
+    var k = Math.min(2.999, q * 3), i = Math.floor(k), v = tratto(.25, .85, k - i);
+    fila.style.background = 'rgb(' + cieli[i].map(function (c, n) { return Math.round(mix(c, cieli[i + 1][n], v)); }).join() + ')';
+    return true;
+  }
+
+  // 2. Il mirino: dentro, il disegno prende colore. Un tocco e resta la foto
+  var pieno = 0, pienoMeta = 0;
+  var campo = document.querySelector('.campo'), vetro = campo.querySelector('.mirino'), provini = document.querySelectorAll('.provini canvas'), inVista = false, dove = [.5, .45], verso = [.5, .45], libero = 0, scatti = 0, fermata = '';
+  new IntersectionObserver(function (v) { inVista = v[0].isIntersecting; sveglia(); }).observe(campo);
+  function misure() { var W = campo.clientWidth, H = campo.clientHeight, a = Math.min(H * .74, W * .46), l = a * 1.5; if (l > W * .8) { l = W * .8; a = l / 1.5; } l = mix(l, W - 28, pieno); a = mix(a, H - 28, pieno); return { W: W, H: H, l: l, a: a, x: 14 + lim((dove[0] * W - l / 2 - 14) / Math.max(1, W - l - 28)) * (W - l - 28), y: 14 + lim((dove[1] * H - a / 2 - 14) / Math.max(1, H - a - 28)) * (H - a - 28) }; }
+  function mirino(ora, dt) {
+    if (!inVista) return false;
+    if (!calmo && ora > libero) verso = [.5 + .33 * Math.sin(ora / 3100), .5 + .2 * Math.sin(ora / 1900)];
+    var k = calmo ? 1 : Math.min(1, dt * 6); dove = [mix(dove[0], verso[0], k), mix(dove[1], verso[1], k)];
+    pieno = Math.abs(pienoMeta - pieno) < .002 || calmo ? pienoMeta : pieno + (pienoMeta - pieno) * Math.min(1, dt * 5);
+    var m = misure(), nuova = [m.x, m.y, m.l].map(Math.round).join();
+    if (nuova !== fermata) {
+      fermata = nuova; vetro.style.cssText = 'width:' + m.l + 'px;height:' + m.a + 'px;transform:translate(' + m.x + 'px,' + m.y + 'px)';
+      aColori.tela.style.clipPath = 'inset(' + m.y + 'px ' + (m.W - m.x - m.l) + 'px ' + (m.H - m.y - m.a) + 'px ' + m.x + 'px)';
+    }
+    return !calmo;
+  }
+  function punta(e) { var r = campo.getBoundingClientRect(); verso = [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; libero = performance.now() + 3500; sveglia(); }
+  function scatta() {
+    var m = misure(), t = aColori.tela, d = t.width / t.clientWidth, c = provini[scatti++ % provini.length]; c.width = 480; c.height = 320;
+    c.getContext('2d').drawImage(t, m.x * d, m.y * d, m.l * d, m.a * d, 0, 0, 480, 320); c.classList.add('fatta'); parla(id('scatta'), 'Fatta', 'Scattate');
+    if (calmo) return;
+    vetro.firstElementChild.animate([{ opacity: .95 }, { opacity: 0 }], { duration: 520, easing: 'ease-out' });
+    c.animate([{ opacity: 0, transform: 'translateY(-40px) scale(1.12)' }, { opacity: 1, transform: 'none' }], { duration: 700, easing: 'cubic-bezier(.16,1,.3,1)' });
+  }
+  campo.addEventListener('pointermove', punta);
+  campo.addEventListener('click', function (e) { punta(e); setTimeout(scatta, calmo ? 0 : 380); });
+  id('scatta').addEventListener('click', function () { libero = performance.now() + 1200; verso = dove.slice(); scatta(); });
+
+  // Le scritte cambiano una lettera alla volta e il pulsante si allarga da solo
+  function muta(el, testo) {
+    if (el.dataset.testo === testo) return; el.dataset.testo = testo;
+    if (calmo || !el.offsetWidth) { el.textContent = testo; return; }
+    var blocco = getComputedStyle(el).display === 'block', prima = el.getBoundingClientRect(), scala = prima.width / (el.offsetWidth || 1);
+    el.innerHTML = ''; testo.split(' ').forEach(function (parola, i) {
+      if (i) el.appendChild(document.createTextNode(blocco ? ' ' : '\u00a0')); var w = document.createElement('span'); w.style.cssText = 'display:inline-block;white-space:nowrap'; el.appendChild(w);
+      parola.split('').forEach(function (l) { var s = document.createElement('span'); s.textContent = l; s.style.display = 'inline-block'; w.appendChild(s); });
+    });
+    [].forEach.call(el.querySelectorAll('span span'), function (s, i) { s.animate([{ opacity: 0, transform: 'translateY(.55em)', filter: 'blur(5px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }], { duration: 460, delay: i * 16, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' }); });
+    if (!blocco) el.animate([{ width: prima.width / scala + 'px' }, { width: el.offsetWidth + 'px' }], { duration: 520, easing: 'cubic-bezier(.16,1,.3,1)' });
+  }
+  function parla(b, detto, poi) { muta(b, detto); clearTimeout(b.attesa); b.attesa = setTimeout(function () { muta(b, poi); }, 1500); }
+  function interruttore(b, fa) { b.addEventListener('click', function () { var si = b.getAttribute('aria-checked') !== 'true'; b.setAttribute('aria-checked', si); fa(si); }); }
+  interruttore(id('ora'), function (si) { fermo.classList.toggle('notte', si); document.querySelector('header').classList.toggle('notte', si); muta(id('ora').querySelector('em'), si ? 'Sera' : 'Giorno'); muta(id('frase'), si ? 'Cenare sotto le stelle' : 'Svegliarsi tra le vigne'); });
+  interruttore(id('colori'), function (si) { pienoMeta = si ? 1 : 0; sveglia(); });
+
+  // 3. Il sito da comporre: ogni interruttore accende un pezzo
+  var finto = document.querySelector('.finto'), figure = finto.querySelectorAll('canvas'), prova = false;
+  new IntersectionObserver(function (v) { prova = v[0].isIntersecting; if (prova) { [estate, aColori, anno].forEach(function (d) { d.meta = 1; }); sveglia(); setTimeout(ritratti, 60); setTimeout(ritratti, 1600); } }, { rootMargin: '30%' }).observe(finto);
+  function ritratti() {
+    [estate, aColori, anno].forEach(function (d, i) {
+      if (i === 2 && !calmo) d.meta = Math.max(d.meta, .72);
+      var t = d.tela, c = figure[i], r = c.clientWidth / c.clientHeight, k = t.width / t.clientWidth, a = t.height * (i === 2 ? .8 : .86), l = Math.min(t.width, a * r); a = l / r;
+      c.width = c.clientWidth * 2; c.height = c.clientHeight * 2; if (c.width && t.width) c.getContext('2d').drawImage(t, i === 2 ? Math.min(t.width - l, t.width * .52) : Math.min(t.width - l, 40 * k), t.height * .97 - a, l, a, 0, 0, c.width, c.height);
+    });
+  }
+  [].forEach.call(document.querySelectorAll('[data-pezzo]'), function (b) {
+    interruttore(b, function (si) {
+      finto.toggleAttribute('data-' + b.dataset.pezzo, si); var en = finto.hasAttribute('data-lingua'), wa = finto.hasAttribute('data-whatsapp');
+      muta(finto.querySelector('strong'), en ? 'Wake up in the vineyard' : 'Svegliarsi tra le vigne');
+      muta(finto.querySelector('.chiama'), en ? (wa ? 'Book on WhatsApp' : 'Call us') : wa ? 'Prenotate su WhatsApp' : 'Chiamate');
+    });
+  });
+
+  var scelte = [].slice.call(document.querySelectorAll('.scelte button'));
+  function tingi(b) { scelte.forEach(function (s) { s.setAttribute('aria-checked', s === b); s.tabIndex = s === b ? 0 : -1; }); finto.dataset.tinta = b.dataset.tinta; }
+  scelte.forEach(function (b, i) {
+    b.addEventListener('click', function () { tingi(b); });
+    b.addEventListener('keydown', function (e) { var v = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (v) { e.preventDefault(); var n = scelte[(i + v + scelte.length) % scelte.length]; tingi(n); n.focus(); } });
+  });
+
+  // 4. Il terzo filare lo pianta chi legge
+  var posti = [.3, .82, .16, .46, .94, .05, .7];
+  vuoto.tela.addEventListener('click', function (e) { var r = vuoto.tela.getBoundingClientRect(); vuoto.pianta((e.clientX - r.left) / r.width); });
+  id('pianta').addEventListener('click', function () { vuoto.pianta(posti.length ? posti.shift() : Math.random()); parla(this, 'Sta crescendo', 'Piantate una vite'); });
+
+  // 5. L'insegna: il peso di ogni lettera segue il puntatore, altrimenti la attraversa un'onda lenta
+  var insegna = document.querySelector('.insegna'), lettere = [].slice.call(insegna.querySelectorAll('span')), pesi = lettere.map(function () { return 300; }), punto = null, insegnaVista = false;
+  new IntersectionObserver(function (v) { insegnaVista = v[0].isIntersecting; sveglia(); }).observe(insegna);
+  insegna.addEventListener('pointermove', function (e) { punto = e.clientX; });
+  insegna.addEventListener('pointerleave', function () { punto = null; });
+  function scrivi(ora) {
+    if (!insegnaVista || calmo) return false;
+    var r = insegna.getBoundingClientRect(), x = punto === null ? r.left + r.width * (.5 + .62 * Math.sin(ora / 2600)) : punto;
+    lettere.forEach(function (l, i) {
+      var c = r.left + r.width * (i + .5) / lettere.length, d = (c - x) / (r.width * .17);
+      pesi[i] += (180 + 720 * Math.exp(-d * d) - pesi[i]) * .09; l.style.fontWeight = Math.round(pesi[i]);
+    });
+    return true;
+  }
+
   var attesa;
+  function tutto() { if (!calmo) annata.style.height = fila.clientHeight + 3 * fila.clientWidth * (fila.clientWidth < 720 ? 1.7 : 1) + 'px';
+    disegni.forEach(function (d) { d.misura(); }); visto = qVisto = -1; fermata = ''; mete(); if (prova) ritratti(); }
   addEventListener('scroll', mete, { passive: true });
-  addEventListener('resize', function () { clearTimeout(attesa); attesa = setTimeout(function () { disegni.forEach(function (d) { d.misura(); }); mete(); }, 150); });
-  disegni.forEach(function (d) { d.misura(); }); mete();
+  addEventListener('resize', function () { clearTimeout(attesa); attesa = setTimeout(tutto, 150); });
+  // il titolo decide dove cominciano le colline: si aspetta il carattere giusto, ma non troppo
+  var via = false; function parti() { if (!via) { via = true; tutto(); } }
+  document.fonts.load('600 40px Ysabeau').then(parti, parti); setTimeout(parti, 1200);
 })();
