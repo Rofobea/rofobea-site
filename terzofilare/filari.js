@@ -946,9 +946,9 @@ var largo = aColori.tela.clientWidth, x = m.x + via;
     // lo spazio libero tra un ceppo e l'altro
     function varco(x) { var p = u * 2.5 / 3, primo = u * .55 - u * 2.5 + u * .5 + p * .62; if (dis === vuoto) { var L_ = casa_.clientWidth, giovane = L_ * (L_ < 600 ? .66 : .6), v = Math.max(lepre.largo * .55, Math.min(L_ * .8, x)); return Math.abs(v - giovane) < lepre.largo * .75 ? giovane - lepre.largo * .8 : v; } return Math.max(u * .25, Math.min(casa_.clientWidth - u * .25, primo + Math.round((x - primo) / p) * p)); }
     this.spavento = function (x) { if (diurna === 'lepre' && L.ferma && Math.abs(lepre.x - x) < lepre.largo * .75) { L.meta = varco(lepre.x + (lepre.x > x ? 1 : -1) * u * 1.4); L.ferma = false; } };
-    // il capriolo ascolta finché qualcuno pianta: alza la testa, scappa lontano da lì e torna quando c'è di nuovo quiete
+    // il capriolo ascolta finché qualcuno pianta: alza la testa, scappa lontano da lì e torna subito indietro
     this.fuga = function (x) {
-      if (calmo || !pronta) return; L.quiete = 6; if (L.fugge && L.fugge !== 'torna' || diSera()) return; L.fugge = L.ferma ? 'allerta' : 'via'; L.conto = .16; L.lato = lepre.x >= x ? 1 : -1;
+      if (calmo || !pronta) return; L.quiete = .5; if (L.fugge && L.fugge !== 'torna' || diSera()) return; L.fugge = L.ferma ? 'allerta' : 'via'; L.conto = .16; L.lato = lepre.x >= x ? 1 : -1;
       if (L.ferma) lepre.molla();
     };
     function ascolta(dt) {
@@ -957,7 +957,7 @@ var largo = aColori.tela.clientWidth, x = m.x + via;
       if (L.fugge === 'via') { L.ferma = false; lepre.v += (L.lato * Math.max(u * 2.5, L_ * .5) - lepre.v) * Math.min(1, dt * 9); lepre.x += lepre.v * dt; if (lepre.x < -fuori || lepre.x > L_ + fuori) { L.fugge = 'lontano'; lepre.v = 0; } }
       else if (L.fugge === 'lontano') { L.quiete -= dt; if (L.quiete < 0) { L.fugge = 'torna'; L.meta = varco(L_ * (lepre.x < 0 ? .3 : .4)); } }
       else if (L.fugge === 'torna') {
-        var d = L.meta - lepre.x; lepre.v += (Math.sign(d) * Math.max(u * .7, Math.min(u * 1.7, Math.abs(d) * 2.2)) - lepre.v) * Math.min(1, dt * 7);
+        var d = L.meta - lepre.x; lepre.v += (Math.sign(d) * Math.max(u * .7, Math.min(u * 2.3, Math.abs(d) * 2.2)) - lepre.v) * Math.min(1, dt * 7);
         if (Math.abs(d) < Math.abs(lepre.v) * dt + 2) { lepre.x = L.meta; lepre.v = 0; L.ferma = true; L.fugge = ''; lepre.molla(); } else lepre.x += lepre.v * dt;
       } else { L.gesto -= dt; if (L.gesto < 0) { lepre.gesto(); L.gesto = 1.1 + Math.random() * 1.8; } }
       lepre.muovi(dt, terra(lepre.x), L.ferma);
