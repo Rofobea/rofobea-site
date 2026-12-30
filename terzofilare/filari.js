@@ -629,7 +629,7 @@
       var m = calmo || d.apertura || fine ? 1 : d.vero ? (r.top < vh * 1.3 ? 1 : 0) : (vh * .92 - r.top) / (vh * .62);
       d.meta = Math.max(d.meta, lim(m));
     });
-    id('ora').classList.toggle('via', scrollY > annata.offsetTop + annata.offsetHeight - vh * .7);
+    var bosco = id('progetti').getBoundingClientRect(); id('ora').classList.toggle('via', scrollY > annata.offsetTop + annata.offsetHeight - vh * .7 && !(bosco.top < vh * .55 && bosco.bottom > vh * .55)); // torna nel boschetto, che cambia anche lui
     sveglia();
   }
   function passo(ora) {
@@ -1080,7 +1080,7 @@ var largo = aColori.tela.clientWidth, x = m.x + via;
   }
   function parla(b, detto, poi) { muta(b, detto); clearTimeout(b.attesa); b.attesa = setTimeout(function () { muta(b, poi); }, 1500); }
   function interruttore(b, fa) { b.addEventListener('click', function () { var si = b.getAttribute('aria-checked') !== 'true'; b.setAttribute('aria-checked', si); fa(si); }); }
-  interruttore(id('ora'), function (si) { [fermo, document.querySelector('header'), annata, contatti].forEach(function (z) { z.classList.toggle('notte', si); }); arrivo.classList.toggle('di-sera', si); if (compagno) compagno.sera(si); sveglia(); muta(id('ora').querySelector('em'), si ? 'Sera' : 'Giorno'); muta(id('frase'), si ? 'Cenare sotto le stelle' : 'Svegliarsi tra le vigne'); });
+  interruttore(id('ora'), function (si) { [fermo, document.querySelector('header'), annata, contatti, id('progetti')].forEach(function (z) { z.classList.toggle('notte', si); }); bestie.sera.scrivi(si); inseguimento.sera(si); arrivo.classList.toggle('di-sera', si); if (compagno) compagno.sera(si); sveglia(); muta(id('ora').querySelector('em'), si ? 'Sera' : 'Giorno'); muta(id('frase'), si ? 'Cenare sotto le stelle' : 'Svegliarsi tra le vigne'); });
   interruttore(id('colori'), function (si) { pienoMeta = si ? 1 : 0; sveglia(); });
 
   // 3. Il sito da comporre: ogni interruttore accende un pezzo
@@ -1125,7 +1125,7 @@ var largo = aColori.tela.clientWidth, x = m.x + via;
     return true;
   }
 
-  // 5. I progetti, per ora: la lepre insegue una farfalla. Non la prende mai
+  // 5. I progetti, per ora: di giorno la lepre insegue una farfalla, di notte il tasso una lucciola. Non la prendono mai
   var inseguimento = (function () {
     var prato_ = document.querySelector('.pascolo'), lettere = [].slice.call(prato_.querySelectorAll('.lettere span')), NS = 'http://www.w3.org/2000/svg';
     var terreno = document.createElementNS(NS, 'svg'); terreno.setAttribute('class', 'terreno'); terreno.setAttribute('aria-hidden', 'true'); prato_.insertBefore(terreno, prato_.firstChild); var primo = terreno.cloneNode(); primo.setAttribute('class', 'terreno primo'); prato_.appendChild(primo);
@@ -1133,6 +1133,12 @@ var largo = aColori.tela.clientWidth, x = m.x + via;
     var ala = tr('M2 -2C6 -26 24 -36 34 -26C42 -16 32 0 4 2Z', '#f08a7e') + tr('M3 2C22 0 32 10 27 20C21 30 7 22 2 6Z', '#fbeae4') + cerchio(25, -18, 5, '#fbeae4', 'stroke="none"') + cerchio(19, 13, 3.4, '#f08a7e', 'stroke="none"');
     F.innerHTML = '<g class="ala">' + ala + '</g><g class="ala">' + ala + '</g>' + tr('M-3 -13Q-6 -25 -13 -26M3 -13Q6 -25 13 -26') + '<ellipse cx="0" cy="5" rx="5" ry="13" fill="#7b4a38"/>' + cerchio(0, -9, 8, '#cfa07c') + occhio(-3, -9.5, 1.7) + occhio(3, -9.5, 1.7) + tr('M-2 -5.500Q0 -3.500 2 -5.500', '', 'stroke-width="1.4"');
     prato_.appendChild(F);
+    // la notte: il tasso, la lucciola, e la cinghialina che passa dietro la scritta coi piccoli
+    var T = new Bestia('tasso', prato_), lepre_ = L, G = F.cloneNode(), fila_ = new bestie.Fila('cinghiale', 2, prato_), buio = false, presto = prato_.querySelector('.presto');
+    fila_.tutti.forEach(function (b) { b.el.classList.add('sfondo'); prato_.insertBefore(b.el, presto); });
+    G.setAttribute('class', 'farfalla lucciola'); G.innerHTML = '<g class="bagliore">' + cerchio(0, 13, 34, '#e2f3a8', 'stroke="none" opacity=".13"') + cerchio(0, 13, 24, '#e2f3a8', 'stroke="none" opacity=".2"') + cerchio(0, 13, 16, '#eef8c0', 'stroke="none" opacity=".45"') + '</g>' +
+      '<g class="ala"><path d="M1 -4C8 -24 24 -26 28 -16C28 -6 14 0 2 0Z" fill="#cfe6e4" opacity=".9"/></g><g class="ala"><path d="M1 -4C8 -24 24 -26 28 -16C28 -6 14 0 2 0Z" fill="#cfe6e4" opacity=".9"/></g>' + tr('M-3 -17Q-5 -26 -11 -27M3 -17Q5 -26 11 -27') + '<ellipse cx="0" cy="11" rx="8" ry="12" fill="#f0f9b8"/><path d="M-7.500 6Q0 10 7.500 6C7 -4 -7 -4 -7.500 6Z" fill="#7b4a38"/>' + tr('M-7 14Q0 18 7 14', '', 'stroke-width="1.6"') + cerchio(0, -10, 9.5, '#cfa07c', '') + occhio(-3.5, -10.5, 2) + occhio(3.5, -10.5, 2) + tr('M-2 -6Q0 -4 2 -6', '', 'stroke-width="1.4"');
+    prato_.appendChild(G); var aliG = G.querySelectorAll('.ala');
     var ali = F.querySelectorAll('.ala'), W = 0, H = 0, terra = 0, f = 0, vista = false, raf = 0, prima = 0, t = 0;
     var x = 0, y = 0, vx = 0, vy = 0, meta = [0, 0], lato = 1, sosta = 0, salto = -1, riposo = 0, balzo = [];
     // il boschetto: betulle dietro la scritta, querce e abeti ai lati, felci e funghi davanti
@@ -1142,29 +1148,35 @@ var largo = aColori.tela.clientWidth, x = m.x + via;
     function fungo(cx, base, g) { return tr('M' + (cx - 5 * g) + ' ' + base + 'Q' + (cx - 3 * g) + ' ' + (base - 12 * g) + ' ' + (cx - 5 * g) + ' ' + (base - 16 * g) + 'H' + (cx + 5 * g) + 'Q' + (cx + 3 * g) + ' ' + (base - 12 * g) + ' ' + (cx + 5 * g) + ' ' + base + 'Z', '#f7fbf9') + tr('M' + (cx - 15 * g) + ' ' + (base - 15 * g) + 'C' + [cx - 14 * g, base - 38 * g, cx + 14 * g, base - 38 * g, cx + 15 * g, base - 15 * g].join(' ') + 'Q' + cx + ' ' + (base - 10 * g) + ' ' + (cx - 15 * g) + ' ' + (base - 15 * g) + 'Z', '#d9694f') + [[-6, -22, 2.6], [5, -26, 3], [8, -18, 2]].map(function (z) { return cerchio(cx + z[0] * g, base + z[1] * g, z[2] * g, '#f7fbf9', 'stroke="none"'); }).join(''); }
     function altrove() { lato = -lato; meta = [W * (.5 + lato * (.2 + Math.random() * .22)), H * (.16 + Math.random() * .3)]; sosta = 0; }
     function suolo(px) { return terra - Math.sin(Math.max(0, Math.min(1, px / W)) * 3.1416) * H * .035; }
+    function dietro_(px) { return suolo(px) - H * .075; }
     function mostra(batte) {
-      var a = calmo ? .85 : .28 + .72 * Math.abs(Math.sin(t * 13)); ali[0].setAttribute('transform', 'scale(' + a + ' 1)'); ali[1].setAttribute('transform', 'scale(' + -a + ' 1)');
-      F.style.transform = 'translate(' + (x - f / 2) + 'px,' + (y - f * .45 + (batte ? Math.sin(t * 6) * f * .1 : 0)) + 'px) rotate(' + Math.max(-28, Math.min(28, vx / W * 45)) + 'deg)';
+      var a = calmo ? .85 : .28 + .72 * Math.abs(Math.sin(t * 13)); ali[0].setAttribute('transform', 'scale(' + a + ' 1)'); ali[1].setAttribute('transform', 'scale(' + -a + ' 1)'); aliG[0].setAttribute('transform', 'scale(' + a + ' 1)'); aliG[1].setAttribute('transform', 'scale(' + -a + ' 1)');
+      G.style.transform = F.style.transform = 'translate(' + (x - f / 2) + 'px,' + (y - f * .45 + (batte ? Math.sin(t * 6) * f * .1 : 0)) + 'px) rotate(' + Math.max(-28, Math.min(28, vx / W * 45)) + 'deg)';
     }
     function giro_(ora) {
-      raf = 0; var dt = prima ? Math.min(.04, (ora - prima) / 1000) : .016; prima = ora; t += dt;
+      raf = 0; var L = buio ? T : lepre_, piano = buio ? .62 : 1, dt = prima ? Math.min(.04, (ora - prima) / 1000) : .016; prima = ora; t += dt;
       // la farfalla: va verso la meta ondeggiando, poi aspetta lì
-      var dx = meta[0] - x, dy = meta[1] - y, d = Math.hypot(dx, dy) || 1, vmax = W * (W < 720 ? .62 : .42), k = Math.min(1, d / (W * .16));
+      var dx = meta[0] - x, dy = meta[1] - y, d = Math.hypot(dx, dy) || 1, vmax = W * (W < 720 ? .62 : .42) * piano, k = Math.min(1, d / (W * .16));
       vx += (dx / d * vmax * k + Math.sin(t * 2.3) * W * .05 - vx) * Math.min(1, dt * 2.6); vy += (dy / d * vmax * k + Math.cos(t * 3.1) * H * .12 - vy) * Math.min(1, dt * 2.6); x += vx * dt; y += vy * dt;
       if (d < W * .07) sosta += dt; if (sosta > 5) altrove();
       // la lepre: corre finché le è sotto, poi si siede, poi salta
       var m = L.largo, lx = x - L.x, corri = salto < 0 && Math.abs(lx) > (L.v ? m * .16 : m * .5), su = 0;
-      if (salto >= 0) { salto += dt / .62; su = Math.max(0, 4 * salto * (1 - salto)) * H * .3; if (salto >= 1) { salto = -1; riposo = .5; L.v = 0; L.molla(); } }
-      else if (corri) { L.v += (Math.sign(lx) * Math.min(W * (W < 720 ? .85 : .5), Math.abs(lx) * 2.6 + m * .5) - L.v) * Math.min(1, dt * 5); riposo = .55; }
+      if (salto >= 0) { salto += dt / .62; su = Math.max(0, 4 * salto * (1 - salto)) * H * (buio ? .2 : .3); if (salto >= 1) { salto = -1; riposo = .5; L.v = 0; L.molla(); } }
+      else if (corri) { L.v += (Math.sign(lx) * Math.min(W * (W < 720 ? .85 : .5) * piano, Math.abs(lx) * 2.6 + m * .5) - L.v) * Math.min(1, dt * 5); riposo = .55; }
       else { if (L.v) { L.v = 0; L.molla(); } riposo -= dt; if (riposo < 0 && Math.abs(vx) < W * .12) { salto = 0; L.v = (Math.sign(lx) || L.verso) * m * .35; setTimeout(altrove, 230); } }
+      if (buio) { T.musoMeta = corri ? 0 : -13; fila_.vai(dt, dietro_); if (!corri && salto < 0 && Math.random() < dt * .5) T.gesto(); }
       L.x = Math.max(m * .45, Math.min(W - m * .45, L.x + L.v * dt)); L.muovi(dt, suolo(L.x) - su, salto < 0 && !corri);
       if (su < 4 && Math.abs(L.v) > 20) lettere.forEach(function (s, i) { var c = s.offsetLeft + s.offsetWidth / 2 + s.offsetParent.offsetLeft; if (Math.abs(c - L.x) < m * .2 && t - (balzo[i] || -9) > 1.1) { balzo[i] = t; s.animate([{ transform: 'none' }, { transform: 'translateY(-.17em) rotate(' + (L.v > 0 ? 7 : -7) + 'deg)', offset: .35 }, { transform: 'scale(1.05,.93)', offset: .75 }, { transform: 'none' }], { duration: 560, easing: 'ease-out' }); } });
       mostra(true); if (vista) raf = requestAnimationFrame(giro_);
     }
     prato_.addEventListener('pointerdown', function (e) { if (calmo) return; var r = prato_.getBoundingClientRect(); meta = [Math.max(f, Math.min(W - f, e.clientX - r.left)), Math.max(f * .6, Math.min(H * .62, e.clientY - r.top))]; lato = meta[0] < W / 2 ? -1 : 1; sosta = 0; });
     if (!calmo) new IntersectionObserver(function (v) { vista = v[0].isIntersecting; prima = 0; if (vista && !raf && W) raf = requestAnimationFrame(giro_); }).observe(prato_);
-    return { misura: function () {
-      var nuova = !W; W = prato_.clientWidth; H = prato_.clientHeight; terra = H * .9; f = Math.max(54, Math.min(104, W * .075)); F.style.setProperty('--f', f + 'px'); L.misura(Math.max(118, Math.min(250, W * .17)));
+    return { sera: function (si) {
+      if (si === buio) return; buio = si; salto = -1; riposo = .8; var ora_ = si ? T : lepre_, era = si ? lepre_ : T; ora_.x = era.x; ora_.v = 0; ora_.verso = ora_.gira = era.verso;
+      muta(id('invito'), si ? 'I primi stanno crescendo. Intanto toccate il boschetto: la lucciola viene da voi, e il tasso pure.' : 'I primi stanno crescendo. Intanto toccate il boschetto: la farfalla viene da voi, e la lepre pure.');
+      if (W) { bestie.tinge(terreno, si); bestie.tinge(primo, si); ora_.muovi(0, suolo(ora_.x), true); }
+    }, misura: function () {
+      var nuova = !W; W = prato_.clientWidth; H = prato_.clientHeight; terra = H * .9; f = Math.max(54, Math.min(104, W * .075)); [F, G].forEach(function (z) { z.style.setProperty('--f', f * (z === G ? 1.12 : 1) + 'px'); }); L.misura(Math.max(118, Math.min(250, W * .17))); T.misura(L.largo * 1.22); fila_.misura(W, L.largo * 1.12, L.largo * .52);
       var r = dado(29), g = '', q, px, py, orlo = 'M-9 ' + H * .8 + 'C' + [W * .28, H * .68, W * .7, H * .66, W + 9, H * .8].join(' '), n = Math.round(W / 26);
       for (q = 0; q < n; q++) { px = W * (q + r()) / n; py = H * (.84 + r() * .14); g += 'M' + px + ' ' + py + 'l-3 -9M' + (px + 5) + ' ' + py + 'l1 -11M' + (px + 10) + ' ' + py + 'l4 -8'; }
       g = tr(orlo + 'V' + (H + 9) + 'H-9Z', '#c3e0b8') + tr(g, '', 'opacity=".5"');
@@ -1173,11 +1185,16 @@ var largo = aColori.tela.clientWidth, x = m.x + via;
       for (q = 0; q < lontani; q++) { px = W * (q + .5 + (r() - .5) * .4) / lontani; dietro += '<g opacity=".38">' + (q % 3 === 1 ? abete : quercia)(px, dorso(px), u * (.74 + r() * .2), '#9cc79b') + '</g>'; }
       (stretto ? [.3, .52, .73] : [.2, .33, .46, .585, .7, .81]).forEach(function (z, i) { px = W * z; dietro += betulla(px, dorso(px) + 4, u * [1.02, .9, 1.06, .94][i % 4], v[i % 3], i % 3 === 1); });
       dietro += abete(W * (stretto ? .1 : .115), H * .82, u * .92, '#5f9c6d') + quercia(W * (stretto ? .93 : .91), H * .82, u * .98, '#7fb36a', true) + (stretto ? '' : quercia(W * .025, H * .84, u * .96, '#8fc07a', true) + abete(W * .985, H * .84, u * .8, '#5f9c6d'));
-      terreno.setAttribute('viewBox', '0 0 ' + W + ' ' + H); terreno.innerHTML = dietro + g; primo.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-      var gg_ = L.largo / 150; primo.innerHTML = felce(W * .04, H + 4, 74 * gg_, 12) + fungo(W * .15, H * .975, 1.15 * gg_) + fungo(W * .15 + 26 * gg_, H * .985, .75 * gg_) + felce(W * .97, H + 4, 82 * gg_, -14) + (stretto ? '' : felce(W * .62, H + 6, 60 * gg_, 0) + fungo(W * .8, H * .98, .95 * gg_));
-      if (nuova) { L.x = W * .22; x = W * .55; y = H * .3; altrove(); } L.x = Math.min(L.x, W - L.largo * .5); L.muovi(0, suolo(L.x), true); if (calmo) { x = W * .42; y = H * .3; } mostra(false); if (vista && !raf && !calmo) raf = requestAnimationFrame(giro_);
+      terreno.setAttribute('viewBox', '0 0 ' + W + ' ' + H); terreno.innerHTML = bestie.notturno(W, H, [W * (stretto ? .5 : .62), H * .12, Math.min(H * .11, 58)], r) + dietro + g; primo.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+      var gg_ = L.largo / 150; primo.innerHTML = bestie.lumini(W, H, stretto ? 5 : 11, r) + felce(W * .04, H + 4, 74 * gg_, 12) + fungo(W * .15, H * .975, 1.15 * gg_) + fungo(W * .15 + 26 * gg_, H * .985, .75 * gg_) + felce(W * .97, H + 4, 82 * gg_, -14) + (stretto ? '' : felce(W * .62, H + 6, 60 * gg_, 0) + fungo(W * .8, H * .98, .95 * gg_));
+      bestie.tinge(terreno, buio); bestie.tinge(primo, buio);
+      if (nuova) { T.x = W * .22; fila_.metti(W * .8, 1); L.x = W * .22; x = W * .55; y = H * .3; altrove(); } L.x = Math.min(L.x, W - L.largo * .5); L.muovi(0, suolo(L.x), true); T.x = Math.min(T.x, W - T.largo * .5); T.muovi(0, suolo(T.x), true); fila_.vai(0, dietro_); if (calmo) { x = W * .42; y = H * .3; } mostra(false); if (vista && !raf && !calmo) raf = requestAnimationFrame(giro_);
     } };
   })();
+
+  // chi arriva da "Cosa facciamo" di sera la ritrova anche qui
+  function comePrima() { if (bestie.sera.leggi() !== diSera()) bestie.sera.subito(function () { id('ora').click(); }); }
+  comePrima(); addEventListener('pageshow', function (e) { if (e.persisted) comePrima(); });
 
   var attesa;
   function tutto() { if (!calmo) annata.style.height = fila.clientHeight + 3 * fila.clientWidth * (fila.clientWidth < 720 ? .85 : 1) + 'px';

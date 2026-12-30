@@ -7,7 +7,7 @@
 .apertura p{margin-top:1.5rem;font-size:clamp(1.25rem,2vw,1.9rem);line-height:1.35;max-width:27em}
 .apertura h1 .onda{display:flex;justify-content:space-between;font-size:14.6vw;line-height:.95;user-select:none}.onda b{width:.1em}
 /* il noccioleto (noccioleto.js) */
-.terra{position:relative;height:clamp(20rem,37vw,40rem);margin:clamp(1rem,2vw,2rem) calc(var(--m)*-1) 0;overflow:hidden;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.terra{position:relative;isolation:isolate;height:clamp(20rem,37vw,40rem);margin:clamp(1rem,2vw,2rem) calc(var(--m)*-1) 0;overflow:hidden;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .terreno{position:absolute;inset:0;width:100%;height:100%;stroke:#2b1015;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.terreno.davanti{z-index:3}
 .chioma{transform-box:fill-box;transform-origin:50% 100%}.nube{animation:nube 26s ease-in-out infinite alternate}.nube:nth-of-type(2){animation-duration:34s;animation-direction:alternate-reverse}@keyframes nube{from{transform:translateX(-2vw)}to{transform:translateX(3vw)}}
 .servizi{background:#a9d59c;padding:clamp(3rem,6vw,6rem) var(--m) clamp(4rem,8vw,8rem)}
@@ -34,3 +34,8 @@
 .chiusa .posatoio{margin:clamp(6.5rem,11vw,11rem) 0 0}
 @media(max-width:45rem){.servizi>div,.fascia,.altro{grid-template-columns:minmax(0,1fr)}.fascia .figura-grande,.fascia:nth-of-type(even) .figura-grande{order:0}.apertura{padding-top:7.25rem}}
 @media(prefers-reduced-motion:reduce){.pagina .occhio,.fumo,.nube{animation:none}}
+/* di notte tutta la pagina passa ai toni scuri */
+.apertura,.servizi,.per-chi,.fascia,.chiusa,.servizi>div{transition:background 1.2s ease,color 1.2s ease,border-color 1.2s ease}
+.notte .pagina{background:#1f4650;color:#eef7f4}.notte .apertura{background:#1f4650}.notte .servizi,.notte .chiusa{background:#3c6a67}.notte .servizi>div{border-color:#a9cfc6}
+.notte .per-chi,.notte #agriturismi{background:#2c5963}.notte #cantine{background:#38655a}.notte #bb{background:#28525f}.notte #trattorie{background:#416c5d}.notte #produttori{background:#30605f}
+.pagina .ora{z-index:6}

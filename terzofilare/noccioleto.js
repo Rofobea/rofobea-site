@@ -1,5 +1,6 @@
 /* Apertura di "Cosa facciamo": il titolo cambia peso come il nome in fondo alla landing,
-   e una lepre e un capriolo si rincorrono in un noccioleto. */
+   e una lepre e un capriolo si rincorrono in un noccioleto.
+   Di notte ci vanno a spasso la cinghialina coi piccoli e il tasso. */
 (function () {
   'use strict';
   var calmo = matchMedia('(prefers-reduced-motion: reduce)').matches, B = window.TerzoFilare, tr = B.tr, cerchio = B.cerchio;
@@ -20,7 +21,7 @@
   // Il noccioleto
   var prato = document.querySelector('.terra'), NS = 'http://www.w3.org/2000/svg', W = 0, H = 0, vista = false, raf = 0, prima = 0, t = 0;
   function foglio(classe) { var s = document.createElementNS(NS, 'svg'); s.setAttribute('class', 'terreno ' + classe); s.setAttribute('aria-hidden', 'true'); prato.appendChild(s); return s; }
-  var dietro = foglio('dietro'), C = new B.Bestia('capriolo', prato), L = new B.Bestia('lepre', prato), davanti = foglio('davanti'), noccioli = [];
+  var dietro = foglio('dietro'), C = new B.Bestia('capriolo', prato), L = new B.Bestia('lepre', prato), tasso = new B.Fila('tasso', 0, prato), fila = new B.Fila('cinghiale', 2, prato), buio = false, davanti = foglio('davanti'), noccioli = [];
   function dado(seme) { return function () { seme = seme * 16807 % 2147483647; return seme / 2147483647; }; }
   function nocciola(x, y, g) { // il guscio e la sua cuffia di foglie
     return tr('M' + (x - 6 * g) + ' ' + y + 'C' + [x - 11 * g, y + 9 * g, x - 4 * g, y + 12 * g, x, y + 13 * g].join(' ') + 'C' + [x + 4 * g, y + 12 * g, x + 11 * g, y + 9 * g, x + 6 * g, y].join(' ') + 'Z', '#c08a5e') +
@@ -60,20 +61,20 @@
       for (i = -1; i < conto; i++) { x = da + i * passo; y = suolo(Math.max(0, Math.min(W, x))) + a * .05; s += '<g opacity="' + f[4] + '">' + nocciolo(x, y, a * (.95 + r() * .1), f[2], { ricco: k === 2, viso: k === 2 && i % 2 === 0 }) + '</g>'; }
     });
     var erba = ''; n = Math.round(W / 24); for (i = 0; i < n; i++) { x = W * (i + r()) / n; y = H * (.83 + r() * .15); erba += 'M' + x + ' ' + y + 'l-3 -8M' + (x + 5) + ' ' + y + 'l1 -10M' + (x + 10) + ' ' + y + 'l4 -7'; }
-    dietro.setAttribute('viewBox', '0 0 ' + W + ' ' + H); dietro.innerHTML = s + tr(erba, '', 'opacity=".45"');
+    dietro.setAttribute('viewBox', '0 0 ' + W + ' ' + H); dietro.innerHTML = B.notturno(W, H, [W * (stretto ? .46 : .37), H * .13, Math.min(H * .13, 62)], r) + s + tr(erba, '', 'opacity=".45"') + '<g class="cadute"></g>';
     // davanti: due noccioli grandi, dietro cui si passa, il cesto e i fiori
     var g = L.largo / 130, d = '', grande = H * (stretto ? .8 : .93); 
     d += nocciolo(W * (stretto ? .01 : .06), H * .985, grande, '#5f9f63', { ricco: true, viso: !stretto }) + nocciolo(W * (stretto ? 1.02 : .955), H * .985, grande * .95, '#6bab6a', { ricco: true, viso: !stretto });
     d += cesto(W * (stretto ? .77 : .8), H * .975, .95 * g) + B.felce(W * (stretto ? .17 : .165), H + 3, 50 * g, 10);
     n = Math.max(3, Math.round(W / 260)); for (i = 0; i < n; i++) { x = W * (.24 + .5 * (i + r() * .6) / n); y = H * (.965 + r() * .02); d += tr('M' + x + ' ' + y + 'q3 -9 0 -19') + [0, 72, 144, 216, 288].map(function (v) { return cerchio(x + 5 * Math.cos(v / 57.3), y - 20 + 5 * Math.sin(v / 57.3), 4, '#f7fbf9', 'stroke-width="1.2"'); }).join('') + cerchio(x, y - 20, 3.2, '#f08a7e', 'stroke-width="1.2"'); }
-    davanti.setAttribute('viewBox', '0 0 ' + W + ' ' + H); davanti.innerHTML = d + '<g class="cadute"></g>';
+    davanti.setAttribute('viewBox', '0 0 ' + W + ' ' + H); davanti.innerHTML = B.lumini(W, H, stretto ? 4 : 9, r) + d; B.tinge(dietro, buio); B.tinge(davanti, buio);
     noccioli = [].filter.call(prato.querySelectorAll('.nocciolo'), function (e) { return +e.dataset.a > H * .5; }).map(function (e) { return { x: +e.dataset.x, y: +e.dataset.y, a: +e.dataset.a, terra: +e.dataset.terra, chioma: e.querySelector('.chioma'), quando: -9 }; });
   }
 
   // passando, le bestie scuotono i rami: cade qualche nocciola
   function cade(x, y, terra, g) {
-    var casa = davanti.querySelector('.cadute'), n = document.createElementNS(NS, 'g'), giu = terra - y, lato = Math.random() < .5 ? -1 : 1; if (casa.childNodes.length > 12) casa.removeChild(casa.firstChild);
-    n.innerHTML = nocciola(0, -7 * g, g); casa.appendChild(n); function p(dx, dy, a) { return 'translate(' + (x + dx * lato) + 'px,' + (y + dy) + 'px) rotate(' + a * lato + 'deg)'; }
+    var casa = dietro.querySelector('.cadute'), n = document.createElementNS(NS, 'g'), giu = terra - y, lato = Math.random() < .5 ? -1 : 1; if (casa.childNodes.length > 12) casa.removeChild(casa.firstChild);
+    n.innerHTML = nocciola(0, -7 * g, g); B.tinge(n, buio); casa.appendChild(n); function p(dx, dy, a) { return 'translate(' + (x + dx * lato) + 'px,' + (y + dy) + 'px) rotate(' + a * lato + 'deg)'; }
     var v = n.animate([{ transform: p(0, 0, 0), easing: 'cubic-bezier(.5,0,1,.6)' }, { transform: p(6, giu, 60), offset: .11, easing: 'ease-out' }, { transform: p(16, giu - 20 * g, 130), offset: .15, easing: 'ease-in' }, { transform: p(25, giu, 210), offset: .19, easing: 'ease-out' }, { transform: p(34, giu, 280), offset: .24 }, { transform: p(34, giu, 280), opacity: 1, offset: .93 }, { transform: p(34, giu, 280), opacity: 0 }], { duration: 5200, fill: 'both' });
     v.onfinish = function () { n.remove(); };
   }
@@ -106,24 +107,35 @@
     if (b.dopo > 0) { b.dopo -= dt; if (b.dopo <= 0 && !b.corre) { b.via = 0; b.meta = limite(b, C.meta - Math.sign(C.meta - b.x) * C.largo * .75); if (Math.abs(b.meta - b.x) > b.largo * .8) b.corre = true; } }
     b.x += b.v * dt; b.muovi(dt, H * b.terra - su, !b.corre);
   }
+  function terraT() { return H * .872; }
+  function terraF() { return H * .965; }
   function giro(ora) {
     raf = 0; var dt = prima ? Math.min(.04, (ora - prima) / 1000) : .016; prima = ora; t += dt;
-    if (titoloVisto) scrivi(ora); if (vista && W) { vai(C, dt); vai(L, dt); } sveglia();
+    if (titoloVisto) scrivi(ora); if (vista && W && !buio) { vai(C, dt); vai(L, dt); }
+    if (vista && W && buio) { tasso.vai(dt, terraT); fila.vai(dt, terraF); [tasso.capo, fila.capo].forEach(function (b) { if (Math.abs(b.v) > b.largo * .3) noccioli.forEach(function (n) { if (Math.abs(n.x - b.x) < b.largo * .15) scuoti(n); }); }); }
+    sveglia();
   }
   function sveglia() { if (!calmo && !raf && (vista || titoloVisto)) raf = requestAnimationFrame(giro); }
   // toccando il noccioleto i rami si scuotono e la lepre corre a vedere
   prato.addEventListener('pointerup', function (e) {
     if (calmo || !W) return; var x = e.clientX - prato.getBoundingClientRect().left, n = noccioli.slice().sort(function (a, b) { return Math.abs(a.x - x) - Math.abs(b.x - x); })[0];
-    if (n) scuoti(n, true); L.via = 0; L.meta = limite(L, x); if (Math.abs(L.meta - L.x) > L.largo * .3) L.corre = true;
+    if (n) scuoti(n, true); if (buio) { tasso.chiama(x); return; } L.via = 0; L.meta = limite(L, x); if (Math.abs(L.meta - L.x) > L.largo * .3) L.corre = true;
     if (!C.corre && Math.abs(C.x - x) < C.largo) altrove(C);
   });
   function misura() {
     var prima_ = W, w = prato.clientWidth; if (w === W && prato.clientHeight === H) return; W = w; H = prato.clientHeight;
-    C.misura(Math.min(H * .5, Math.max(128, W * .15))); L.misura(Math.min(H * .33, Math.max(88, W * .1))); disegna();
+    tasso.misura(w, Math.min(H * .5, Math.max(112, W * .135)), 0); fila.misura(w, Math.min(H * .52, Math.max(126, W * .155)), Math.min(H * .25, Math.max(60, W * .072))); C.misura(Math.min(H * .5, Math.max(128, W * .15))); L.misura(Math.min(H * .33, Math.max(88, W * .1))); disegna();
+    if (!prima_) { tasso.metti(W * .3, 1); fila.metti(W * .74, 1); }
+    tasso.vai(0, terraT); fila.vai(0, terraF);
     if (!prima_) { C.x = W * (W < 720 ? .36 : .42); L.x = W * (W < 720 ? .62 : .64); C.verso = C.gira = 1; L.verso = L.gira = -1; } else { C.x *= W / prima_; L.x *= W / prima_; C.meta *= W / prima_; L.meta *= W / prima_; }
     [C, L].forEach(function (b) { b.x = limite(b, b.x); b.meta = limite(b, b.meta); b.via = 0; b.muovi(0, H * b.terra, true); });
   }
-  misura(); var attesa; addEventListener('resize', function () { clearTimeout(attesa); attesa = setTimeout(misura, 150); });
+  // giorno e sera, come nella landing
+  var ora_ = document.getElementById('ora');
+  function notte(si) { buio = si; document.documentElement.classList.toggle('notte', si); ora_.setAttribute('aria-checked', si); ora_.querySelector('em').textContent = si ? 'Sera' : 'Giorno'; B.sera.scrivi(si); B.tinge(dietro, si); B.tinge(davanti, si); }
+  function comePrima() { if (B.sera.leggi() !== buio) B.sera.subito(function () { notte(!buio); }); }
+  ora_.addEventListener('click', function () { notte(!buio); }); addEventListener('pageshow', function (e) { if (e.persisted) comePrima(); });
+  misura(); comePrima(); var attesa; addEventListener('resize', function () { clearTimeout(attesa); attesa = setTimeout(misura, 150); });
   new IntersectionObserver(function (v) { vista = v[0].isIntersecting; prima = 0; sveglia(); }).observe(prato);
   new IntersectionObserver(function (v) { titoloVisto = v[0].isIntersecting; prima = 0; sveglia(); }).observe(titolo);
 })();

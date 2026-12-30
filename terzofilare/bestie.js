@@ -76,7 +76,7 @@
       var m = io.largo, alto = m * vb.height / vb.width, g = Math.abs(io.gira) < .12 ? .12 : io.gira;
       d.style.transform = 'translate(' + (io.x - m / 2) + 'px,' + (y - alto * .955) + 'px) scaleX(' + g + ')'; d.style.transformOrigin = '50% 100%';
     };
-    this.molla = function () { ferma.animate([{ transform: 'scale(1.1,.8)' }, { transform: 'scale(.96,1.06)', offset: .5 }, { transform: 'none' }], { duration: 380, easing: 'ease-out' }); };
+    this.molla = function () { if (!ferma) svg.style.transformOrigin = '50% 100%'; (ferma || svg).animate([{ transform: 'scale(1.1,.8)' }, { transform: 'scale(.96,1.06)', offset: .5 }, { transform: 'none' }], { duration: 380, easing: 'ease-out' }); };
     this.gesto = function () {
       [].forEach.call(svg.querySelectorAll('.occhio'), function (o) { o.animate([{ transform: 'scaleY(1)' }, { transform: 'scaleY(.08)' }, { transform: 'scaleY(1)' }], { duration: 170 }); });
       var or = (ferma || svg).querySelector('.orecchie'), k = Math.random();
@@ -89,5 +89,52 @@
   function viso(cx, cy, g) { return occhio(cx - 9 * g, cy, 2.7 * g) + occhio(cx + 9 * g, cy, 2.7 * g) + tr('M' + (cx - 3.5 * g) + ' ' + (cy + 4 * g) + 'q' + 3.5 * g + ' ' + 4 * g + ' ' + 7 * g + ' 0') + [-1, 1].map(function (s) { return '<ellipse cx="' + (cx + s * 16 * g) + '" cy="' + (cy + 5 * g) + '" rx="' + 4 * g + '" ry="' + 2.6 * g + '" fill="#f08a7e" stroke="none" opacity=".8"/>'; }).join(''); }
   function fusto(cx, base, l, a, col) { return tr('M' + (cx - l * .5) + ' ' + (base - a) + 'C' + [cx - l * .4, base - a * .4, cx - l * .5, base - a * .15, cx - l, base].join(' ') + 'H' + (cx + l) + 'C' + [cx + l * .5, base - a * .15, cx + l * .4, base - a * .4, cx + l * .5, base - a].join(' ') + 'Z', col); }
   function felce(cx, base, a, giro) { var s = '', k; for (k = -2; k <= 2; k++) { var an = (k * 27 + giro) / 57.3, ex = cx + Math.sin(an) * a, ey = base - Math.cos(an) * a * .9; s += tr('M' + cx + ' ' + base + 'Q' + (cx + Math.sin(an) * a * .25) + ' ' + (base - a * .7) + ' ' + ex + ' ' + ey + 'Q' + (cx + Math.sin(an) * a * .75) + ' ' + (base - a * .35) + ' ' + cx + ' ' + base + 'Z', k % 2 ? '#6fa55d' : '#86bb70'); } return s; }
-  window.TerzoFilare = { cerchio: cerchio, tr: tr, occhio: occhio, Bestia: Bestia, nuvola: nuvola, viso: viso, fusto: fusto, felce: felce };
+  // Di notte ogni colore scende verso il blu verde; il cambio sfuma, perché il CSS anima "fill"
+  function scuro(c) { return 'rgb(' + [[1, .32, 6], [3, .44, 12], [5, .52, 22]].map(function (k) { return Math.round(parseInt(c.substr(k[0], 2), 16) * k[1] + k[2]); }).join() + ')'; }
+  function tinge(svg, sera) {
+    [].forEach.call(svg.querySelectorAll('[fill^="#"],[data-c]'), function (e) {
+      if (e.closest('.notturno,.occhio')) return; var c = e.getAttribute('data-c') || e.getAttribute('fill'); e.setAttribute('data-c', c); e.setAttribute('fill', sera ? scuro(c) : c);
+    });
+  }
+  // luna, stelle e lucciole lontane: si vedono solo di notte
+  function notturno(W, H, luna, r) {
+    var s = '', i, x, y, g, n = Math.round(W / 34);
+    for (i = 0; i < n; i++) { x = W * (i + r()) / n; y = H * r() * .4; g = 1 + r() * 1.6; s += '<path class="stella" style="animation-delay:-' + (r() * 5).toFixed(1) + 's" stroke="none" fill="#eef5ee" d="M' + x + ' ' + (y - 3 * g) + 'Q' + [x, y, x + 3 * g, y].join(' ') + 'Q' + [x, y, x, y + 3 * g].join(' ') + 'Q' + [x, y, x - 3 * g, y].join(' ') + 'Q' + [x, y, x, y - 3 * g].join(' ') + 'Z"/>'; }
+    return '<g class="notturno">' + s + '<g class="luna-qui" transform="translate(' + (luna[0] - luna[2]) + ' ' + (luna[1] - luna[2]) + ') scale(' + luna[2] / 50 + ')">' + tr('M56 21C38 18 22 32 22 51C22 69 37 81 54 80C67 79.500 77 71 80 60C70 66 57 63 52 53C47 43 49 29 56 21Z', '#eef5ee') + '<path d="M25.500 60a3.600 2.600 0 1 0 7.200 0a3.600 2.600 0 1 0-7.200 0M46 67a3.600 2.600 0 1 0 7.200 0a3.600 2.600 0 1 0-7.200 0" fill="#f4998f" stroke="none"/>' + tr('M28 54Q31 58 34.500 55.500M42 58.500Q44.500 62.500 48.500 61M36 64Q38 66.500 40.500 65') + '</g></g>';
+  }
+  function lumini(W, H, n, r) { var s = '', i, x, y; for (i = 0; i < n; i++) { x = W * (i + .2 + r() * .6) / n; y = H * (.42 + r() * .42); s += '<g class="lumino" style="animation-delay:-' + (r() * 7).toFixed(1) + 's">' + cerchio(x, y, 11, '#e2f3a8', 'stroke="none" opacity=".2"') + cerchio(x, y, 6, '#e2f3a8', 'stroke="none" opacity=".35"') + cerchio(x, y, 2.6, '#f4fbd2') + '</g>'; } return '<g class="notturno">' + s + '</g>'; }
+
+  // Chi di notte va a spasso col naso a terra: la cinghialina coi piccoli in fila, o il tasso da solo
+  function Fila(specie, piccoli, casa) {
+    var capo = new Bestia(specie, casa), tutti = [capo], io = this, W = 0, meta = 0, attesa = 1.5, gesto = 1, i; for (i = 0; i < piccoli; i++) tutti.push(new Bestia('piccolo', casa));
+    this.capo = capo; this.tutti = tutti;
+    function coda() { var c = capo.largo * .5; tutti.forEach(function (b, k) { if (k) c += b.largo * 1.04; }); return c; }
+    function limiti(verso) { return verso > 0 ? [Math.min(coda(), W - capo.largo * .5), W - capo.largo * .5] : [capo.largo * .5, Math.max(capo.largo * .5, W - coda())]; }
+    function inFila(b, k) { var p = tutti[k - 1]; return p.x - capo.verso * (p.largo * .5 + b.largo * .52); }
+    this.misura = function (larghezza, l, lp) { var prima = W; W = larghezza; tutti.forEach(function (b, k) { b.misura(k ? lp : l); }); if (prima) { tutti.forEach(function (b) { b.x *= W / prima; }); meta *= W / prima; } };
+    this.metti = function (x, verso) { var z = limiti(verso); capo.verso = capo.gira = verso; capo.v = 0; capo.x = meta = Math.max(z[0], Math.min(z[1], x)); tutti.forEach(function (b, k) { if (k) { b.x = inFila(b, k); b.verso = b.gira = verso; } }); attesa = 1.2; };
+    this.chiama = function (x) { var z = limiti(x > capo.x ? 1 : -1); meta = Math.max(z[0], Math.min(z[1], x)); attesa = 2.5; };
+    this.vai = function (dt, terra) {
+      var d = meta - capo.x, vn = 0;
+      if (Math.abs(d) < 5) {
+        attesa -= dt; gesto -= dt; capo.musoMeta = 13; if (gesto < 0) { tutti[Math.floor(Math.random() * tutti.length)].gesto(); gesto = 1 + Math.random() * 1.6; }
+        if (attesa < 0) { var verso = capo.x < W / 2 ? 1 : -1, z = limiti(verso); meta = z[0] + (z[1] - z[0]) * (verso > 0 ? .55 + Math.random() * .45 : Math.random() * .45); attesa = 1.8 + Math.random() * 2.4; }
+      } else { capo.musoMeta = 0; vn = Math.sign(d) * Math.min(capo.largo * (piccoli ? .95 : 1.25), Math.abs(d) * 2 + 12); }
+      capo.v += (vn - capo.v) * Math.min(1, dt * (vn ? 4 : 14)); capo.x += capo.v * dt;
+      tutti.forEach(function (b, k) { // i piccoli trottano dietro, ognuno al suo posto
+        if (k) { var e = inFila(b, k) - b.x; b.guida = Math.abs(e) < b.largo * 1.1 ? capo.verso : 0; b.v += ((Math.abs(e) < b.largo * .1 ? 0 : Math.sign(e) * Math.min(capo.largo * 2.1, Math.abs(e) * 4.5)) - b.v) * Math.min(1, dt * 9); b.x += b.v * dt; b.musoMeta = Math.abs(b.v) < 6 && Math.abs(capo.v) < 6 ? (k % 2 ? 15 : -7) : 0; if (Math.abs(b.v) < 6) b.verso = capo.verso; }
+        b.muovi(dt, terra(b.x), false);
+      });
+    };
+  }
+
+  // Giorno o sera: la scelta segue chi passa da una pagina all'altra, e si dimentica chiudendo la scheda
+  var sera = {
+    leggi: function () { try { return sessionStorage.getItem('sera') === '1'; } catch (e) { return false; } },
+    scrivi: function (si) { try { sessionStorage.setItem('sera', si ? '1' : '0'); } catch (e) { /* senza memoria si riparte dal giorno */ } },
+    // senza dissolvenze, per quando la pagina si apre già di sera
+    subito: function (fa) { var h = document.documentElement; h.classList.add('subito'); fa(); requestAnimationFrame(function () { requestAnimationFrame(function () { h.classList.remove('subito'); }); }); }
+  };
+
+  window.TerzoFilare = { cerchio: cerchio, tr: tr, occhio: occhio, Bestia: Bestia, nuvola: nuvola, viso: viso, fusto: fusto, felce: felce, tinge: tinge, notturno: notturno, lumini: lumini, Fila: Fila, sera: sera };
 })();
