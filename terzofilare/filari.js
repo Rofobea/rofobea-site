@@ -948,7 +948,7 @@ var largo = aColori.tela.clientWidth, x = m.x + via;
     this.muso = 0; this.musoMeta = 0;
     // y: terra sotto le zampe; corsa: quanta strada fa in un ciclo di passo
     this.muovi = function (dt, y, ferma_) {
-      var va = Math.abs(io.v); if (va > 4) io.verso = io.v > 0 ? 1 : -1; io.gira += (io.verso - io.gira) * Math.min(1, dt * 13);
+      var va = Math.abs(io.v); if (io.guida) io.verso = io.guida; else if (va > (lepre ? 4 : io.largo * .12)) io.verso = io.v > 0 ? 1 : -1; io.gira += (io.verso - io.gira) * Math.min(1, dt * 13);
       io.fase += dt * va / (io.largo * (lepre ? 1.25 : .5)) * 6.283; io.muso += (io.musoMeta - io.muso) * Math.min(1, dt * 6);
       if (lepre) { posa_(ferma_ ? 'ferma' : 'corre'); if (!ferma_) galoppo(io.fase); } else passo_(io.fase, lim(va / (io.largo * .25)), io.muso + (io.muso > 8 ? 2.5 * Math.sin(performance.now() / 85) : 0));
       var m = io.largo, alto = m * vb.height / vb.width, g = Math.abs(io.gira) < .12 ? .12 : io.gira;
@@ -973,15 +973,38 @@ var largo = aColori.tela.clientWidth, x = m.x + via;
     this.misura = function () {
       if (!dis.u) return; u = dis.u; W = finestra().l; su = dis.tela.offsetTop; if (!calmo) su = casa_.clientHeight - dis.tela.clientHeight;
       lepre.misura(diurna === 'capriolo' ? Math.min(u * .66, 290) : Math.min(u * .44, 190)); notte_.forEach(function (b, i) { b.misura(Math.min(u * (notturne[i] === 'piccolo' ? .28 : notturne[i] === 'tasso' ? .5 : .62), notturne[i] === 'piccolo' ? 115 : 250, W * (notturne[i] === 'piccolo' ? .23 : .5))); });
-      if (!pronta) { pronta = true; var f = finestra(); lepre.x = L.meta = varco(f.x + W * .62); capo.x = N.meta = f.x + W * .3; notte_.forEach(function (b, i) { b.x = capo.x - i * b.largo; }); }
+      if (!pronta) { pronta = true; var f = finestra(); lepre.x = L.meta = varco(f.x + W * .62); capo.x = N.meta = inFila(f, 1); notte_.forEach(function (b, i) { b.x = capo.x - i * b.largo; }); }
       [lepre].concat(notte_).forEach(function (b) { b.muovi(0, terra(b.x), true); });
     };
     // lo spazio libero tra un ceppo e l'altro
     function varco(x) { var p = u * 2.5 / 3, primo = u * .55 - u * 2.5 + u * .5 + p * .62; if (dis === vuoto) { var L_ = casa_.clientWidth, giovane = L_ * (L_ < 600 ? .66 : .6), v = Math.max(lepre.largo * .55, Math.min(L_ * .8, x)); return Math.abs(v - giovane) < lepre.largo * .75 ? giovane - lepre.largo * .8 : v; } return Math.max(u * .25, Math.min(casa_.clientWidth - u * .25, primo + Math.round((x - primo) / p) * p)); }
-    this.spavento = function (x) { if (L.ferma && Math.abs(lepre.x - x) < lepre.largo * .75) { L.meta = varco(lepre.x + (lepre.x > x ? 1 : -1) * u * 1.4); L.ferma = false; } };
+    this.spavento = function (x) { if (diurna === 'lepre' && L.ferma && Math.abs(lepre.x - x) < lepre.largo * .75) { L.meta = varco(lepre.x + (lepre.x > x ? 1 : -1) * u * 1.4); L.ferma = false; } };
+    // il capriolo ascolta finché qualcuno pianta: alza la testa, scappa lontano da lì e torna quando c'è di nuovo quiete
+    this.fuga = function (x) {
+      if (calmo || !pronta) return; L.quiete = 6; if (L.fugge || diSera()) return; L.fugge = L.ferma ? 'allerta' : 'via'; L.conto = .16; L.lato = lepre.x >= x ? 1 : -1;
+      if (L.ferma) lepre.molla();
+    };
+    function ascolta(dt) {
+      var L_ = casa_.clientWidth, fuori = lepre.largo * .8;
+      if (L.fugge === 'allerta') { L.conto -= dt; if (L.conto < 0) L.fugge = 'via'; }
+      if (L.fugge === 'via') { L.ferma = false; lepre.v += (L.lato * Math.max(u * 2.5, L_ * .5) - lepre.v) * Math.min(1, dt * 9); lepre.x += lepre.v * dt; if (lepre.x < -fuori || lepre.x > L_ + fuori) { L.fugge = 'lontano'; lepre.v = 0; } }
+      else if (L.fugge === 'lontano') { L.quiete -= dt; if (L.quiete < 0) { L.fugge = 'torna'; L.meta = varco(L_ * (lepre.x < 0 ? .3 : .4)); } }
+      else if (L.fugge === 'torna') {
+        var d = L.meta - lepre.x; lepre.v += (Math.sign(d) * Math.max(u * .7, Math.min(u * 1.7, Math.abs(d) * 2.2)) - lepre.v) * Math.min(1, dt * 7);
+        if (Math.abs(d) < Math.abs(lepre.v) * dt + 2) { lepre.x = L.meta; lepre.v = 0; L.ferma = true; L.fugge = ''; lepre.molla(); } else lepre.x += lepre.v * dt;
+      } else { L.gesto -= dt; if (L.gesto < 0) { lepre.gesto(); L.gesto = 1.1 + Math.random() * 1.8; } }
+      lepre.muovi(dt, terra(lepre.x), L.ferma);
+    }
+    // la fila intera dentro lo schermo: chi guida sta avanti, i piccoli dietro
+    function inFila(f, verso) { var coda = 0; notte_.forEach(function (b, i) { if (i) coda += b.largo * (i > 1 ? 1.02 : .52) + (i > 1 ? 0 : notte_[0].largo * .5); }); coda += notte_[notte_.length - 1].largo * .5; var testa_ = capo.largo * .5, libero_ = Math.max(0, W - coda - testa_); return f.x + (verso > 0 ? coda + libero_ * .55 : W - coda - libero_ * .55); }
     this.vai = function (dt, sera) {
       if (!vista || !pronta) return false; var f = finestra(), sx = (lepre.x - f.x) / W, p = u * 2.5 / 3;
-      if (!sera) {
+      if (sera && !N.sera) { // appena scende la sera sono già lì
+        capo.verso = capo.gira = 1; capo.x = inFila(f, 1) - Math.min(W * .1, u * .3); N.meta = inFila(f, 1); N.attesa = 1.5; notte_.forEach(function (b, i) { if (i) { b.x = notte_[i - 1].x - (notte_[i - 1].largo * .5 + b.largo * .52); b.verso = b.gira = 1; } });
+      }
+      N.sera = sera;
+      if (!sera && diurna === 'capriolo') ascolta(dt);
+      else if (!sera) {
         if (sx < -1 || sx > 2) { lepre.x = f.x + (sx < 0 ? -.2 : 1.2) * W; L.meta = varco(f.x + W * .6); L.ferma = false; }
         if (L.ferma) {
           L.attesa -= dt; L.gesto -= dt; if (L.gesto < 0) { lepre.gesto(); L.gesto = 1.3 + Math.random() * 2.2; }
@@ -995,15 +1018,19 @@ var largo = aColori.tela.clientWidth, x = m.x + via;
         }
         lepre.muovi(dt, terra(lepre.x), L.ferma);
       } else {
-        var cx = (capo.x - f.x) / W; if (cx < -.9 || cx > 1.9) { var s = cx < 0 ? -1 : 1; capo.x = f.x + W * (s < 0 ? -.25 : 1.25); notte_.forEach(function (b, i) { b.x = capo.x + s * i * b.largo * 1.1; }); N.meta = f.x + W * .55; N.attesa = 0; }
-        var dn = N.meta - capo.x, lontana = cx < .05 || cx > .95;
+        var cx = (capo.x - f.x) / W; if (cx < -.9 || cx > 1.9) { var s = cx < 0 ? -1 : 1; capo.x = f.x + W * (s < 0 ? -.1 : 1.1); notte_.forEach(function (b, i) { b.x = capo.x + s * i * b.largo * 1.1; }); N.meta = inFila(f, -s); N.attesa = 1.5; }
+        var dn = N.meta - capo.x, lontana = cx < .05 || cx > .95, segue = f.muove && notte_.length > 1; if (f.muove) N.senso = f.x > N.camera ? 1 : -1; var scorso = segue ? f.x - N.camera : 0; if (Math.abs(scorso) > W * .5) scorso = 0; N.camera = f.x;
+        if (segue) { N.meta = inFila(f, N.senso); N.attesa = 1.5; dn = N.meta - capo.x; } // chi scorre se li porta dietro
+        if (!segue && notte_.length > 1 && dn * capo.verso < 0 && Math.abs(dn) < W * .22) { N.meta = capo.x; dn = 0; } // arrivata un po' lunga: si ferma lì, senza girare la fila
         if (Math.abs(dn) < 5) { // si ferma ad annusare
           N.attesa -= dt; capo.musoMeta = 13; N.gesto -= dt; if (N.gesto < 0) { notte_[Math.floor(Math.random() * notte_.length)].gesto(); N.gesto = 1 + Math.random() * 1.6; }
-          if (N.attesa < 0 || lontana) { N.meta = f.x + W * (cx > .5 ? .18 + .2 * Math.random() : .62 + .22 * Math.random()); if (lontana) N.meta = f.x + W * .6; N.attesa = 2.4 + Math.random() * 2.4; }
-        } else { capo.musoMeta = 0; if (lontana && f.muove) N.meta = f.x + W * .6; }
-        var vn = Math.abs(dn) < 5 ? 0 : Math.sign(dn) * Math.min(u * (lontana ? 1.5 : .42), Math.abs(dn) * 2 + 12); capo.v += (vn - capo.v) * Math.min(1, dt * 5); capo.x += capo.v * dt; if (!vn) capo.v *= .8;
+          if (N.attesa < 0 || lontana) { N.meta = notte_.length > 1 ? inFila(f, cx > .5 ? -1 : 1) : f.x + W * (cx > .5 ? .18 + .2 * Math.random() : .62 + .22 * Math.random()); if (lontana && notte_.length < 2) N.meta = f.x + W * .6; N.attesa = 2.4 + Math.random() * 2.4; }
+        } else { capo.musoMeta = 0; if (lontana && f.muove && !segue) N.meta = f.x + W * .6; }
+        var vn = Math.abs(dn) < 5 ? 0 : Math.sign(dn) * Math.min(notte_.length > 1 && (segue || Math.abs(dn) > W * .6 || lontana) ? Math.max(u * 3, W * 1.6) : u * (lontana ? 1.5 : .42), Math.abs(dn) * 2 + 12); if (segue) { // al passo con la pagina: la strada è quella dello schermo, più quel che manca per stare in fila
+          var strada_ = scorso + dn * Math.min(1, dt * 2.5); capo.x += strada_; capo.v += (strada_ / Math.max(dt, .008) - capo.v) * Math.min(1, dt * 9); vn = capo.v;
+        } else { capo.v += (vn - capo.v) * Math.min(1, dt * (Math.abs(vn) < Math.abs(capo.v) ? 14 : 5)); capo.x += capo.v * dt; } if (!vn) capo.v *= .8;
         notte_.forEach(function (b, i) { // i piccoli trottano dietro, ognuno alla sua distanza
-          if (i) { var prima_ = notte_[i - 1], posto = prima_.x - capo.verso * (prima_.largo * .5 + b.largo * .52), e = posto - b.x, fermo_ = Math.abs(e) < b.largo * .12; b.v += ((fermo_ ? 0 : Math.sign(e) * Math.min(u * 1.8, Math.abs(e) * 3.2)) - b.v) * Math.min(1, dt * 7); b.x += b.v * dt; b.musoMeta = Math.abs(b.v) < 6 && Math.abs(capo.v) < 6 ? (i % 2 ? 15 : -7) : 0; if (Math.abs(b.v) < 6) b.verso = capo.verso; }
+          if (i) { var prima_ = notte_[i - 1], posto = prima_.x - capo.verso * (prima_.largo * .5 + b.largo * .52), e = posto - b.x, fermo_ = Math.abs(e) < b.largo * .12; b.guida = Math.abs(e) < b.largo * 1.1 ? capo.verso : 0; b.v += ((fermo_ ? 0 : Math.sign(e) * Math.min(Math.max(u * 3.4, W * 1.8), Math.abs(e) * 5) + (segue ? scorso / Math.max(dt, .008) : 0)) - b.v) * Math.min(1, dt * 9); b.x += segue ? scorso + e * Math.min(1, dt * 4) : b.v * dt; b.musoMeta = Math.abs(b.v) < 6 && Math.abs(capo.v) < 6 ? (i % 2 ? 15 : -7) : 0; if (Math.abs(b.v) < 6) b.verso = capo.verso; }
           b.muovi(dt, terra(b.x) + u * .035, false);
         });
       }
@@ -1131,10 +1158,10 @@ var largo = aColori.tela.clientWidth, x = m.x + via;
   // 4. Il terzo filare lo pianta chi legge
   var posti = [.3, .82, .16, .46, .94, .05, .7];
   var latta = calmo ? null : new Attrezzo(id('pianta'), document.querySelector('.prato'), contatti, [.9, .62], function () { return .92; }, 'Scegliete dove');
-  vuoto.tela.addEventListener('click', function (e) { var r = vuoto.tela.getBoundingClientRect(), q = (e.clientX - r.left) / r.width, fa = function () { vuoto.pianta(q); }; if (latta) latta.usa(e, fa); else fa(); });
+  vuoto.tela.addEventListener('click', function (e) { tane[1].fuga(e.clientX - prato.getBoundingClientRect().left); var r = vuoto.tela.getBoundingClientRect(), q = (e.clientX - r.left) / r.width, fa = function () { vuoto.pianta(q); }; if (latta) latta.usa(e, fa); else fa(); });
   id('pianta').addEventListener('click', function (e) {
     if (latta && latta.prendi(e)) return;
-    var q = posti.length ? posti.shift() : Math.random(), r = vuoto.tela.getBoundingClientRect(), fa = function () { vuoto.pianta(q); parla(id('pianta').querySelector('span'), 'Sta crescendo', 'Piantate una vite'); };
+    var q = posti.length ? posti.shift() : Math.random(), r = vuoto.tela.getBoundingClientRect(); tane[1].fuga(q * r.width); var fa = function () { vuoto.pianta(q); parla(id('pianta').querySelector('span'), 'Sta crescendo', 'Piantate una vite'); };
     if (latta) latta.manda(r.left + q * r.width, r.top + r.height * .8, fa); else fa();
   });
 
