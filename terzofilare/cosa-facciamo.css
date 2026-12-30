@@ -1,6 +1,6 @@
 /* Pagina "Cosa facciamo": usa stile.css, qui solo quello che cambia */
 .pagina{background:var(--cielo)}
-.pagina nav [aria-current]{text-decoration:underline;text-decoration-thickness:2px}
+
 .pagina h2{font-weight:640}
 .apertura{position:relative;padding:clamp(7rem,10vw,10rem) var(--m) 0;background:var(--cielo)}
 .apertura h1{font-size:clamp(3rem,13.6vw,15rem)}

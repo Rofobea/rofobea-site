@@ -171,3 +171,29 @@
     t = a.currentTime || 0; a.cancel(); requestAnimationFrame(function () { if (moto.get(e) === a && a.playState === 'idle') { a.play(); a.currentTime = t; } });
   }, true);
 })();
+
+// Dietro al menu una striscia prende il colore della sezione che ci passa sotto: le scritte restano leggibili senza un riquadro
+(function () {
+  var d = document.createElement('div'), sezioni = [].slice.call(document.querySelector('main').children), fino = 0, gira = false;
+  d.className = 'sfondo-menu'; d.setAttribute('aria-hidden', 'true'); document.querySelector('header').after(d);
+  // il filare cambia colore con le stagioni; la veduta d'apertura è libera finché è ferma, poi scorre sotto al menu
+  function tinta(e, r) {
+    var fila = e.querySelector('.fila'), c = getComputedStyle(fila || e).backgroundColor, buio, o;
+    if (fila) { // finché si cammina niente passa sotto al menu; quando la sezione sale, il cielo con il suo buio sopra
+      if (r.bottom >= innerHeight - 1) return 'transparent';
+      buio = fila.querySelector('.buio'); if (!buio) return c; o = +getComputedStyle(buio).opacity; buio = getComputedStyle(buio).backgroundColor.match(/[\d.]+/g);
+      return 'rgb(' + c.match(/[\d.]+/g).slice(0, 3).map(function (n, i) { return Math.round(n * (1 - o) + o * buio[i]); }).join() + ')';
+    }
+    return e.id !== 'inizio' ? c : r.bottom < innerHeight - 1 ? getComputedStyle(document.body).backgroundColor : 'transparent';
+  }
+  function dipingi() {
+    var H = d.offsetHeight, fasce = [];
+    sezioni.forEach(function (e) { var r = e.getBoundingClientRect(); if (r.bottom <= 0 || r.top >= H) return; var c = tinta(e, r); fasce.push(c + ' ' + Math.max(0, r.top) + 'px', c + ' ' + Math.min(H, r.bottom) + 'px'); });
+    d.style.backgroundImage = fasce.length ? 'linear-gradient(' + fasce.join(',') + ')' : 'none';
+  }
+  function insieme(ms) { fino = Math.max(fino, performance.now() + ms); if (!gira) { gira = true; requestAnimationFrame(ancora); } }
+  function ancora() { dipingi(); if (performance.now() < fino) requestAnimationFrame(ancora); else gira = false; }
+  addEventListener('scroll', function () { dipingi(); insieme(700); }, { passive: true }); addEventListener('resize', dipingi); addEventListener('load', dipingi);
+  addEventListener('click', function () { insieme(2200); }); // sera e stili sfumano da un colore all'altro
+  dipingi();
+})();
