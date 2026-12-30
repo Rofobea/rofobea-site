@@ -314,7 +314,8 @@ footer .piva{align-self:center;font-size:.75rem;font-weight:450}
 .finto{color:#17312f}.voci{--accesa:var(--corallo)}.componi.notte .finto{box-shadow:0 0 0 .4rem #0f2629}
 @media(prefers-reduced-motion:reduce){.foto,.componi{transition:none}}
 .inizio .notte .telefono{box-shadow:0 0 0 .28em #0f2629}body{transition:background 1.2s ease}
-.riservato{margin:0 0 1.25rem;font-size:1rem;line-height:1.4}
+.riservato{margin:1rem 0 0;font-size:1rem;line-height:1.4}
+@media(min-width:721px){#cartolina .spedite{margin-top:2.5rem}}
 /* l'informativa */
 .privacy main{padding:clamp(7rem,10vw,10rem) var(--m) clamp(3rem,6vw,6rem)}.privacy h1{font-size:clamp(2.8rem,9vw,9.5rem)}
 .privacy h2{margin-top:clamp(2.25rem,4vw,3.5rem);font-size:clamp(1.6rem,2.6vw,2.4rem);line-height:1.1;letter-spacing:-.015em}
