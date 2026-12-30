@@ -128,8 +128,8 @@ try { if (sessionStorage.getItem('sera') === '1') { document.documentElement.cla
       </dl>
     </div>
   </div>
-  <form class="cartolina" id="cartolina" name="cartolina" method="post" action="/" data-netlify="true" netlify-honeypot="sito">
-    <input type="hidden" name="form-name" value="cartolina"><input type="hidden" name="subject" value="Una cartolina dal sito"><input type="hidden" name="email" value=""><input type="hidden" name="Lingua" value="inglese"><p hidden><label>Leave empty: <input name="sito" tabindex="-1" autocomplete="off"></label></p>
+  <form class="cartolina" id="cartolina" name="cartolina" method="post" action="cartolina.php">
+    <input type="hidden" name="Lingua" value="inglese"><p hidden><label>Leave empty: <input name="sito" tabindex="-1" autocomplete="off"></label></p>
     <div class="retro">
       <label for="c-testo">Tell us about your place</label>
       <textarea id="c-testo" name="Messaggio" rows="6" required placeholder="We run a farm stay with four rooms…"></textarea>
@@ -161,17 +161,16 @@ try { if (sessionStorage.getItem('sera') === '1') { document.documentElement.cla
 })();
 </script>
 <script>
-// La cartolina si spedisce da sola (Netlify Forms); se non parte, si apre un'email già scritta
+// La cartolina si spedisce da sola (cartolina.php); se non parte, si apre un'email già scritta
 (function () {
   var c = document.getElementById('cartolina'), esito = c.querySelector('.esito'), bottone = c.querySelector('.spedite'), parte = false;
   c.addEventListener('submit', function (e) {
     e.preventDefault(); if (parte) return; parte = true; bottone.setAttribute('aria-disabled', 'true');
     var v = function (n) { return document.getElementById('c-' + n).value.trim(); }, da = 'Una cartolina (in inglese) da ' + (v('posto') || v('nome'));
-    c.elements.subject.value = da; c.elements.email.value = /^\S+@\S+\.\S+$/.test(v('dove')) ? v('dove') : '';
     esito.textContent = 'Your postcard is on its way…';
     function finito() { parte = false; bottone.removeAttribute('aria-disabled'); }
     var basta = window.AbortController && new AbortController(), t = setTimeout(function () { if (basta) basta.abort(); }, 12000);
-    fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(c)).toString(), signal: basta ? basta.signal : undefined }).then(function (r) {
+    fetch(c.getAttribute('action'), { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(c)).toString(), signal: basta ? basta.signal : undefined }).then(function (r) {
       if (!r.ok) throw new Error(r.status);
       clearTimeout(t); finito(); c.classList.add('spedita'); c.reset(); esito.textContent = 'Sent, thank you! We will reply to the contact you left us.';
     }).catch(function () {
