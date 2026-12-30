@@ -6,7 +6,7 @@ PAGINE = {'index.html': 'en.html', 'cosa-facciamo.html': 'what-we-do.html', 'pri
 UGUALI = {'Terzo Filare Studio', 'IT', 'EN', 'NO', 'NL', 'Email', 'ciao@terzofilare.it', 'Coming soon', 'UX design', 'UI design', 'SEO', 'Hosting', 'Newsletter', 'Privacy', 'English', 'da inserire', 'Websites', 'and', 'photos', 'for', 'hosts', 'winemakers'}
 T = {
 # testata, menu, piede
-'Vai a cosa facciamo': 'Skip to what we do', 'Vai ai servizi': 'Skip to our services', 'Principale': 'Main', 'Cosa facciamo': 'What we do', 'Progetti': 'Projects', 'Contatti': 'Contact', 'Giorno': 'Day', 'Sera': 'Evening',
+'Vai a cosa facciamo': 'Skip to what we do', 'Terzo Filare Studio, torna all’inizio': 'Terzo Filare Studio, back to the start', 'Vai ai servizi': 'Skip to our services', 'Principale': 'Main', 'Cosa facciamo': 'What we do', 'Progetti': 'Projects', 'Contatti': 'Contact', 'Giorno': 'Day', 'Sera': 'Evening',
 'Terzo Filare Studio, siti web e fotografie nel Monferrato e nelle Langhe': 'Terzo Filare Studio, websites and photography in Monferrato and the Langhe',
 'Qui niente cookie, solo uva.': 'No cookies here, only grapes.', 'P. IVA': 'VAT no. (Italy)',
 # prima pagina
