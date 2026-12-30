@@ -185,7 +185,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:bas
 .notte .buio{opacity:.94}.notte .scena>svg{opacity:1;transition-delay:.7s}
 .inizio .testo,header,.telefono{transition:color 1.2s ease}
 .sito{transition:color 1.2s ease}.notte .testo,header.notte,.notte .telefono,.notte .sito{color:#eef7f4}
-.ora{position:fixed;z-index:3;left:var(--m);top:calc(100svh - 4.75rem);gap:.75rem;min-height:3rem;padding:.4rem 1.25rem .4rem .45rem;border-radius:2rem;background:var(--corallo);color:#17312f;--accesa:#17312f}
+.ora{position:fixed;z-index:6;left:var(--m);top:calc(100svh - 4.75rem);gap:.75rem;min-height:3rem;padding:.4rem 1.25rem .4rem .45rem;border-radius:2rem;background:var(--corallo);color:#17312f;--accesa:#17312f}
 .ora em{font-style:normal;white-space:nowrap}
 /* la leva: supera un po' il punto e torna indietro */
 .leva{flex:none;display:block;width:3.75rem;height:2.25rem;padding:.25rem;border-radius:2rem;background:color-mix(in srgb,currentColor 28%,transparent);transition:background .4s}
@@ -236,7 +236,7 @@ h1 i{font-style:normal;display:inline-block}
 @media(max-width:45rem){.provini{order:-1}}
 
 /* di sera anche il filare e i contatti: lo stesso velo blu delle colline, le scritte chiare */
-.ora{transition:opacity .4s,visibility .4s,background .3s}.ora.via{opacity:0;visibility:hidden}
+.ora{transition:opacity .4s,visibility .4s,background .3s}
 .nastro,.prato{position:relative;isolation:isolate}
 .annata canvas,.prato canvas{z-index:1}.prato canvas{position:relative}
 .nastro>.buio,.prato>.buio{z-index:2;pointer-events:none}
@@ -281,6 +281,8 @@ nav [aria-current]{text-decoration:underline;text-decoration-thickness:2px}
 /* sul telefono i titoli partono sotto il menu, con lo spazio per l'upupa */
 @media(max-width:45rem){.foto,.componi,.progetti,.contatti{padding-top:7.5rem}.mosso .passi>div{padding-top:clamp(5.5rem,14.5svh,7.75rem)}}
 @media(max-width:23rem){.ora{top:calc(100svh - 4rem)}}
+/* sotto il piè di pagina, il posto per l'interruttore */
+@media(min-width:45.01rem),(max-width:23rem){footer{padding-bottom:6.25rem!important}}
 /* i contatti: una cartolina da compilare */
 .cartolina{position:relative;z-index:3;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);margin:clamp(3rem,6vw,6rem) var(--m) 0;padding:clamp(1.25rem,3vw,3rem);background:#f7fbf9;color:#17312f;border:2px solid #2b1015;border-radius:1rem;rotate:-.7deg}
 .retro{display:flex;flex-direction:column;padding-right:clamp(1.25rem,3vw,3rem);border-right:2px solid #2b1015}

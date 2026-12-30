@@ -631,7 +631,6 @@
       var m = calmo || d.apertura || fine ? 1 : d.vero ? (r.top < vh * 1.3 ? 1 : 0) : (vh * .92 - r.top) / (vh * .62);
       d.meta = Math.max(d.meta, lim(m));
     });
-    var bosco = id('progetti').getBoundingClientRect(); id('ora').classList.toggle('via', scrollY > annata.offsetTop + annata.offsetHeight - vh * .7 && !(bosco.top < vh * .55 && bosco.bottom > vh * .55)); // torna nel boschetto, che cambia anche lui
     sveglia();
   }
   function passo(ora) {
