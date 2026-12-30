@@ -314,8 +314,8 @@
       for (i = 1; i < 8; i++) f.linea([spalla[i], sotto[8 - i]], .607, { mano: .2, spessore: .8, forza: .5 });
     });
     // i lampioni lungo la strada, che di sera si accendono
-    [.2, .36, .74, .92].forEach(function (q, k) {
-      var b = strada(q), d = k % 2 ? 1 : -1, x = b[0] + b[2] * 1.35 * d, y = b[1], z = s * mix(.42, 1.05, q);
+    [[.2, -1], [.36, 1], [.74, 1], [.95, 1]].forEach(function (o) { // sotto il ponte solo a destra: a sinistra c'è l'acqua
+      var q = o[0], d = o[1], b = strada(q), x = b[0] + b[2] * (q > .5 && q < .9 ? 1.9 : 1.35) * d, y = b[1], z = s * mix(.42, 1.05, q);
       f.linea([[x, y], [x, y - z]], .608, { mano: .1, spessore: 1.5, forza: .9 });
       f.linea([[x - z * .09, y - z], [x - z * .11, y - z * 1.24], [x + z * .11, y - z * 1.24], [x + z * .09, y - z]], .609, { mano: 0, piena: true, chiusa: true, spessore: .9, forza: .9, tinta: 'scuro' });
       f.linea([[x - z * .16, y - z * 1.23], [x, y - z * 1.38], [x + z * .16, y - z * 1.23]], .61, { mano: 0, piena: true, chiusa: true, spessore: .9, forza: .9, tinta: 'tetto' });
@@ -327,7 +327,11 @@
     casa(3, hx, hy, s * 2.1, s, .5); casa(3, hx + s * 2.1, hy + 1, s * 1.1, s * .66, .51);
     cipresso(3, hx - s * .3, hy, s * 1.9, .52); chioma(3, hx - s * .95, hy + 3, s * .45, .525);
     // il noce
-    var nx = w * (stretto ? .95 : .935), ny = h * .9, nr = Math.min(h * .15, w * .13);
+    var nx = w * .935, ny = h * .9, nr = Math.min(h * .15, w * .13), libero = true;
+    for (i = 0; i <= 40; i++) { var sn = strada(i / 40); if (sn[1] > ny - nr * 2.3 && sn[1] < ny + 6 && sn[0] + sn[2] * 1.6 > nx - nr * 1.12) libero = false; }
+    if (!libero) { // a destra della strada non c'è posto: sta nel prato, tra i filari e il ponte
+      nr = Math.min(h * .07, w * .085); ny = strada(.47)[1] - h * .012; nx = strada(.47)[0] - strada(.47)[2] - nr * 1.75;
+    }
     f.linea([[nx - nr * .13, ny], [nx - nr * .07, ny - nr * .5], [nx - nr * .1, ny - nr * 1.1], [nx + nr * .1, ny - nr * 1.1], [nx + nr * .06, ny - nr * .5], [nx + nr * .15, ny]], .55, { tinta: 'legno', mano: .6, piena: true, spessore: 1.3, forza: .9 });
     for (i = 0; i < 8; i++) f.linea([[nx + tra(-.05, .07) * nr, ny - nr * i * .11], [nx + tra(-.05, .07) * nr, ny - nr * (i * .11 + .16)]], .555, { mano: .4, spessore: .75, forza: .5 });
     [[-.5, .95, .55], [.5, 1, .55], [-.2, 1.5, .6], [.35, 1.6, .5], [0, 1.05, .6]].forEach(function (c, k) {
@@ -550,7 +554,7 @@
     this.misura = function () {
       var w = tela.clientWidth, h = tela.clientHeight, cielo = 0; if (!w || (w === larga && h === alta)) return;
       larga = w; alta = h; peso = apertura ? 1 : Math.max(1, Math.min(1.45, h / 270));
-      var d = Math.min(apertura && w > 1000 ? 1.5 : 2, devicePixelRatio || 1, 12000 / w), stile = getComputedStyle(tela), v = function (n) { return stile.getPropertyValue(n).trim(); };
+      var d = Math.min(apertura && w > 1000 ? 1.5 : w < 600 ? 2.5 : 2, devicePixelRatio || 1, 12000 / w), stile = getComputedStyle(tela), v = function (n) { return stile.getPropertyValue(n).trim(); };
       if (apertura) { // le colline cominciano sotto il titolo
         var sotto = document.querySelector(w < 720 ? '.inizio .testo p' : 'h1'); cielo = Math.min(h * .6, sotto.offsetTop + sotto.offsetHeight + (w < 720 ? 6 : 0));
       }
@@ -937,5 +941,5 @@ var largo = aColori.tela.clientWidth, x = m.x + via;
   addEventListener('resize', function () { clearTimeout(attesa); attesa = setTimeout(tutto, 150); });
   // il titolo decide dove cominciano le colline: si aspetta il carattere giusto, ma non troppo
   var via = false; function parti() { if (!via) { via = true; tutto(); } }
-  document.fonts.load('600 40px Ysabeau').then(parti, parti); setTimeout(parti, 1200);
+  document.fonts.load('600 40px "Winky Sans"').then(parti, parti); setTimeout(parti, 1200);
 })();

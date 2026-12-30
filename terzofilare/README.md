@@ -1,6 +1,6 @@
 # Terzo Filare Studio
 
-Landing page statica: `index.html`, `stile.css`, `filari.js` (i disegni a matita) e il font Ysabeau, ospitato qui (licenza OFL).
+Landing page statica: `index.html`, `stile.css`, `filari.js` (i disegni a matita) e il font Winky Sans, ospitato qui (licenza OFL).
 Nessuna foto, nessun cookie, nessun servizio esterno, nessuna libreria.
 
 ## Che cosa si muove

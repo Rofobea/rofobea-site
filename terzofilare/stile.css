@@ -1,10 +1,10 @@
 /* Terzo Filare Studio. Menta, foglia chiara e rosa pesca; l'uva per i pulsanti, il verde scuro solo per la sera.
-   Un solo carattere, Ysabeau, usato in grande; il peso dei titoli cresce mentre si scorre. */
-@font-face{font-family:Ysabeau;src:url(ysabeau.woff2) format("woff2");font-weight:1 1000;font-display:swap}
+   Un solo carattere, Winky Sans, usato in grande; il peso dei titoli cresce mentre si scorre. */
+@font-face{font-family:"Winky Sans";src:url(winky-sans.woff2) format("woff2");font-weight:300 900;font-display:swap}
 *,*::before,*::after{box-sizing:border-box;min-width:0}
 :root{--verderame:#abdacf;--cielo:#c4e4dc;--ink:#17312f;--vino:#a5384a;--sera:#173f40;--carta:var(--verderame);--matita:#17312f;--uva:#a5384a;
   --m:clamp(1.25rem,5vw,5rem);color-scheme:light;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--verderame);color:var(--ink);font:500 1.25rem/1.45 Ysabeau,"Gill Sans",Candara,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--verderame);color:var(--ink);font:500 1.25rem/1.45 "Winky Sans","Gill Sans",Candara,sans-serif;overflow-x:clip}
 h1,h2,p,dl,dd{margin:0}
 h1{font-size:clamp(2.4rem,8.5vw,11rem);font-weight:640;line-height:.92;letter-spacing:-.025em}
 h1 .t{display:none}
