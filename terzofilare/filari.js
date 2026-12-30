@@ -574,6 +574,8 @@
       io.nuove = []; piantate.forEach(function (q, i) { vite(q, i).segni.forEach(segna); }); // chi ha già piantato ritrova le sue viti
       io.traccia();
     };
+    // giorno e sera cambiano carta e matita: lo stesso disegno, ripassato con i colori nuovi
+    this.tingi = function () { if (larga) { larga = 0; io.misura(); } };
     // di sera si accendono le finestre: un disegno per collina, così seguono il loro movimento
     function luci(w, h, cielo) {
       var as = cielo_(), righe = [[0, 0, w, 90], [as[0] - as[2] * 1.4, as[1] - as[2] * 1.4, as[0] + as[2] * 1.4, as[1] + as[2] * 1.4]].concat([].map.call(apre.querySelectorAll('h1 i,p,a'), function (e) { return [e.offsetLeft - 10, e.offsetTop - 6, e.offsetLeft + e.offsetWidth + 10, e.offsetTop + e.offsetHeight + 6]; }));
@@ -1098,7 +1100,7 @@ var largo = aColori.tela.clientWidth, x = m.x + via;
   }
   function parla(b, detto, poi) { muta(b, detto); clearTimeout(b.attesa); b.attesa = setTimeout(function () { muta(b, poi); }, 1500); }
   function interruttore(b, fa) { b.addEventListener('click', function () { var si = b.getAttribute('aria-checked') !== 'true'; b.setAttribute('aria-checked', si); fa(si); }); }
-  interruttore(id('ora'), function (si) { [fermo, document.querySelector('header'), annata, contatti, id('progetti')].forEach(function (z) { z.classList.toggle('notte', si); }); bestie.sera.scrivi(si); inseguimento.sera(si); arrivo.classList.toggle('di-sera', si); if (compagno) compagno.sera(si); sveglia(); muta(id('ora').querySelector('em'), si ? 'Sera' : 'Giorno'); muta(id('frase'), si ? 'Cenare sotto le stelle' : 'Svegliarsi tra le vigne'); });
+  interruttore(id('ora'), function (si) { [fermo, document.querySelector('header'), annata, document.querySelector('.foto'), id('componi'), contatti, id('progetti')].forEach(function (z) { z.classList.toggle('notte', si); }); estate.tingi(); bozze.fatte = false; if (prova) ritratti(); bestie.sera.scrivi(si); inseguimento.sera(si); arrivo.classList.toggle('di-sera', si); if (compagno) compagno.sera(si); sveglia(); muta(id('ora').querySelector('em'), si ? 'Sera' : 'Giorno'); muta(id('frase'), si ? 'Cenare sotto le stelle' : 'Svegliarsi tra le vigne'); });
   interruttore(id('colori'), function (si) { pienoMeta = si ? 1 : 0; sveglia(); });
 
   // 3. Il sito da comporre: ogni interruttore accende un pezzo
@@ -1193,7 +1195,7 @@ var largo = aColori.tela.clientWidth, x = m.x + via;
     if (!calmo) new IntersectionObserver(function (v) { var c_ = v[v.length - 1].isIntersecting; if (c_ && !vista && W) entrano(); vista = c_; prima = 0; if (vista && !raf && W) raf = requestAnimationFrame(giro_); }).observe(prato_);
     return { sera: function (si) {
       if (si === buio) return; buio = si; salto = -1; riposo = .8; var ora_ = si ? T : lepre_, era = si ? lepre_ : T; ora_.x = era.x; ora_.v = 0; ora_.verso = ora_.gira = era.verso;
-      muta(id('invito'), si ? 'I primi stanno crescendo. Intanto toccate il boschetto: la lucciola viene da voi, e il tasso pure.' : 'I primi stanno crescendo. Intanto toccate il boschetto: la farfalla viene da voi, e la lepre pure.');
+      muta(id('invito'), si ? 'Stiamo lavorando ai primi siti e presto li troverete qui. Nel frattempo toccate il boschetto: arriva la lucciola, e il tasso la insegue.' : 'Stiamo lavorando ai primi siti e presto li troverete qui. Nel frattempo toccate il boschetto: arriva la farfalla, e la lepre la insegue.');
       if (W) { bestie.tinge(terreno, si); bestie.tinge(primo, si); ora_.muovi(0, suolo(ora_.x), true); }
     }, misura: function () {
       var nuova = !W; W = prato_.clientWidth; H = prato_.clientHeight; terra = H * .9; f = Math.max(54, Math.min(104, W * .075)); [F, G].forEach(function (z) { z.style.setProperty('--f', f * (z === G ? 1.12 : 1) + 'px'); }); L.misura(Math.max(118, Math.min(250, W * .17))); T.misura(L.largo * 1.22);

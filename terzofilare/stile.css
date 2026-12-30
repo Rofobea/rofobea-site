@@ -2,7 +2,7 @@
    Un solo carattere, Winky Sans, usato in grande; il peso dei titoli cresce mentre si scorre. */
 @font-face{font-family:"Winky Sans";src:url(winky-sans.woff2) format("woff2");font-weight:300 900;font-display:swap}
 *,*::before,*::after{box-sizing:border-box;min-width:0}
-:root{--verderame:#abdacf;--cielo:#c4e4dc;--ink:#17312f;--vino:#a5384a;--sera:#173f40;--carta:var(--verderame);--matita:#17312f;--uva:#a5384a;
+:root{--verderame:#abdacf;--cielo:#c4e4dc;--ink:#17312f;--vino:#a5384a;--sera:#173f40;--carta:var(--verderame);--matita:#17312f;--uva:#a5384a;--corallo:#f28b6c;
   --m:clamp(1.25rem,5vw,5rem);color-scheme:light;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--verderame);color:var(--ink);font:500 1.25rem/1.45 "Winky Sans","Gill Sans",Candara,sans-serif;overflow-x:clip}
 h1,h2,p,dl,dd{margin:0}
@@ -25,7 +25,7 @@ nav{display:flex;gap:1.5rem}
 /* "Parliamone": un'upupa posata sul pulsante. Apre la cresta, poi vola fino ai contatti */
 .inizio .testo .posatoio{margin-top:clamp(5.9rem,9.6vw,9.4rem)}
 .posatoio{position:relative;min-height:0;padding:.62em 1.5em .7em;border-radius:3rem;font-size:clamp(1.6rem,2vw,2rem);font-weight:700;letter-spacing:-.015em}
-.posatoio:hover{background:#8d2c3c}
+.posatoio,.spedite{background:var(--corallo);color:#17312f}.posatoio:hover{background:#f7a88e}
 .posatoio .upupa{position:absolute;left:50%;bottom:calc(100% - .17*var(--u));margin-left:calc(var(--u)*-.5)}
 .upupa{--u:clamp(8rem,12.5vw,12.5rem);--p:5deg;width:var(--u);display:block;overflow:visible;stroke:#2b1015;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;transition:stroke .5s}
 .volo,.in-volo .ferma{display:none}.in-volo .volo{display:block}
@@ -104,20 +104,20 @@ nav{display:flex;gap:1.5rem}
 .annata canvas{height:clamp(15rem,54svh,36rem)}
 .passi>div{padding:3rem var(--m) 0}
 .passi p{margin-top:clamp(1.25rem,2.6vw,2.5rem);font-size:clamp(1.25rem,1.7vw,1.625rem);max-width:27rem}
-.passi h2{font-weight:640}
+.passi h2{font-size:clamp(3rem,8.4vw,9.5rem);font-weight:640}
 .mosso .fila{position:sticky;top:0;height:100svh}
 .mosso .nastro{position:relative;width:400vw;height:100%;will-change:transform}
 .mosso .passi{display:flex}.mosso .passi>div{width:100vw;padding-top:clamp(3rem,9svh,6rem)}
 .mosso .annata canvas{position:absolute;left:0;bottom:0}
 
 .foto,.contatti{background:var(--carta);color:var(--matita)}
-.foto{--carta:#f7d9d0;--matita:#7b1d2b;--uva:#b8465a;padding:clamp(3rem,8svh,6rem) 0 clamp(3.5rem,11svh,8rem)}
-.foto h2,.contatti h2{padding:0 var(--m)}
+.foto{--carta:#d3e9c4;--matita:#17312f;--uva:#3f7d6b;padding:clamp(3rem,8svh,6rem) 0 clamp(3.5rem,11svh,8rem)}
+.foto h2,.contatti h2{padding:0 var(--m)}.foto h2{font-size:clamp(3rem,9vw,9.5rem);text-wrap:balance}
 .campo{--ch:clamp(17rem,51svh,40rem);position:relative;height:var(--ch);margin-top:clamp(1.5rem,4svh,3rem);overflow:hidden;cursor:none;touch-action:pan-y}
 .campo canvas{position:absolute;left:0;top:0;width:max(100%,calc(var(--ch)*4.58));height:100%;will-change:transform}
 .colore{clip-path:inset(50%)}
 .mirino{position:absolute;left:0;top:0;
-  --a:4px;background:linear-gradient(var(--matita),var(--matita)) 0 0/2rem var(--a),linear-gradient(var(--matita),var(--matita)) 0 0/var(--a) 2rem,linear-gradient(var(--matita),var(--matita)) 100% 0/2rem var(--a),linear-gradient(var(--matita),var(--matita)) 100% 0/var(--a) 2rem,linear-gradient(var(--matita),var(--matita)) 0 100%/2rem var(--a),linear-gradient(var(--matita),var(--matita)) 0 100%/var(--a) 2rem,linear-gradient(var(--matita),var(--matita)) 100% 100%/2rem var(--a),linear-gradient(var(--matita),var(--matita)) 100% 100%/var(--a) 2rem;background-repeat:no-repeat;outline:1px solid #7b1d2b66;outline-offset:6px}
+  --a:4px;background:linear-gradient(var(--matita),var(--matita)) 0 0/2rem var(--a),linear-gradient(var(--matita),var(--matita)) 0 0/var(--a) 2rem,linear-gradient(var(--matita),var(--matita)) 100% 0/2rem var(--a),linear-gradient(var(--matita),var(--matita)) 100% 0/var(--a) 2rem,linear-gradient(var(--matita),var(--matita)) 0 100%/2rem var(--a),linear-gradient(var(--matita),var(--matita)) 0 100%/var(--a) 2rem,linear-gradient(var(--matita),var(--matita)) 100% 100%/2rem var(--a),linear-gradient(var(--matita),var(--matita)) 100% 100%/var(--a) 2rem;background-repeat:no-repeat;outline:1px solid var(--matita)66;outline-offset:6px}
 .mirino span{position:absolute;inset:0;background:#fff;opacity:0}
 .sotto{display:grid;grid-template-columns:1fr 1fr;gap:2rem clamp(2rem,5vw,5rem);align-items:start;padding:clamp(1.75rem,4svh,3rem) var(--m) 0}
 .prova{display:flex;flex-wrap:wrap;align-items:center;gap:1.25rem 1.75rem;margin-top:1.75rem}
@@ -183,7 +183,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:bas
 .notte .buio{opacity:.94}.notte .scena>svg{opacity:1;transition-delay:.7s}
 .inizio .testo,header,.telefono{transition:color 1.2s ease}
 .notte .testo,header.notte,.notte .telefono{color:#eef7f4}
-.ora{position:fixed;z-index:3;left:var(--m);top:calc(100svh - 4.75rem);gap:.75rem;min-height:3rem;padding:.4rem 1.25rem .4rem .45rem;border-radius:2rem;background:var(--ink)}
+.ora{position:fixed;z-index:3;left:var(--m);top:calc(100svh - 4.75rem);gap:.75rem;min-height:3rem;padding:.4rem 1.25rem .4rem .45rem;border-radius:2rem;background:var(--corallo);color:#17312f;--accesa:#17312f}
 .ora em{font-style:normal;white-space:nowrap}
 /* la leva: supera un po' il punto e torna indietro */
 .leva{flex:none;display:block;width:3.75rem;height:2.25rem;padding:.25rem;border-radius:2rem;background:color-mix(in srgb,currentColor 28%,transparent);transition:background .4s}
@@ -206,9 +206,9 @@ h1 i{font-style:normal;display:inline-block}
 @media(max-width:45rem){.arrivo{right:0}.arrivo .upupa{--u:clamp(4.8rem,24vw,6.4rem)}.sotto .oggetto{font-size:clamp(1.5rem,7vw,1.9rem);gap:.8rem}#pianta svg{width:5.8rem}}
 /* il sito da comporre */
 .componi{padding:clamp(3.5rem,11svh,8rem) 0;background:var(--verderame)}
-.componi h2{padding:0 var(--m);font-size:clamp(3.2rem,9.4vw,10rem);font-weight:640}
+.componi h2{padding:0 var(--m);text-wrap:balance;font-size:clamp(3.2rem,9.4vw,10rem);font-weight:640}
 .componi .sotto{align-items:center;grid-template-columns:1.35fr 1fr}
-.sotto .voci .voce{justify-content:space-between;gap:1rem;width:100%;min-height:clamp(4.25rem,10svh,6.5rem);padding:.5rem 0;border-bottom:1.5px solid var(--ink);text-align:left;font-size:clamp(1.5rem,3.1vw,3.25rem);line-height:1.02;letter-spacing:-.015em;font-weight:330;transition:font-weight .5s cubic-bezier(.16,1,.3,1)}
+.sotto .voci .voce{justify-content:space-between;gap:1rem;width:100%;min-height:clamp(4.25rem,10svh,6.5rem);padding:.5rem 0;border-bottom:1.5px solid currentColor;text-align:left;font-size:clamp(1.5rem,3.1vw,3.25rem);line-height:1.02;letter-spacing:-.015em;font-weight:330;transition:font-weight .5s cubic-bezier(.16,1,.3,1)}
 .sotto .voci .voce:hover{background:none}.sotto .voci [aria-checked=true]{font-weight:760}
 .finto{display:flex;flex-direction:column;justify-self:center;width:min(100%,20.5rem);height:31rem;padding:1.4rem 1.25rem 0;overflow:hidden;border-radius:2.4rem;background:#f4faf8;box-shadow:0 0 0 .4rem var(--ink)}
 .capo{display:flex;justify-content:space-between;align-items:center;min-height:2rem}
@@ -290,7 +290,7 @@ nav [aria-current]{text-decoration:underline;text-decoration-thickness:2px}
 .cartolina ::placeholder{color:#5b7470;opacity:1}
 .francobollo{display:flex;justify-content:flex-end;align-items:center;height:7rem;margin-bottom:.5rem}
 .francobollo svg{stroke:#2b1015;stroke-width:1.8;stroke-linecap:round;fill:none;overflow:visible}.bollo{height:7rem;rotate:4deg}.timbro{width:6rem;margin-right:-1.4rem;z-index:1;opacity:.55}
-.spedite{border-radius:3rem;padding:.35em 1.5em .45em;font-size:1.6rem;font-weight:700}.spedite:hover{background:#8d2c3c}
+.spedite{border-radius:3rem;padding:.35em 1.5em .45em;font-size:1.6rem;font-weight:700}.spedite:hover{background:#f7a88e}
 .esito{grid-column:1/-1;max-width:none;font-weight:650}.esito:not(:empty){margin-top:1.25rem}
 .mosso .spedita .bollo{animation:timbra .5s cubic-bezier(.34,1.7,.5,1)}@keyframes timbra{40%{transform:scale(.8) rotate(-8deg)}}
 @media(max-width:45rem){.cartolina{grid-template-columns:minmax(0,1fr);rotate:none}.retro{padding:0 0 1.5rem;border:0;border-bottom:2px solid #2b1015}.indirizzo{padding:1.25rem 0 0}.cartolina textarea{min-height:9.6rem}.francobollo,.bollo{height:5.5rem}.francobollo{margin-bottom:0}}
@@ -306,3 +306,9 @@ nav [aria-current]{text-decoration:underline;text-decoration-thickness:2px}
 .presto{transition:color 1.2s ease}.notte .presto{color:#f6bfb1;-webkit-text-stroke-color:#17383f}
 @media(prefers-reduced-motion:reduce){.stella,.lumino,.bagliore{animation:none}.lumino{opacity:.8}.terreno *,.notturno,.farfalla,.progetti,.presto{transition:none!important}}
 footer .piva{align-self:center;font-size:.75rem;font-weight:450}
+/* di sera anche le fotografie e il sito da personalizzare: carta scura, matita chiara */
+.foto,.componi{transition:background 1.2s ease,color 1.2s ease}
+.foto.notte{--carta:#173f40;--matita:#e3f2ec;--uva:#f2a48f}.componi.notte{background:#28525f;color:#eef7f4}
+.foto.notte .provini canvas{background:#ffffff14}.foto.notte .provini button:hover canvas{background:#ffffff2e}
+.finto{color:#17312f}.voci{--accesa:var(--corallo)}.componi.notte .finto{box-shadow:0 0 0 .4rem #0f2629}
+@media(prefers-reduced-motion:reduce){.foto,.componi{transition:none}}
