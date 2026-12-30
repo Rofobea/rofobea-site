@@ -1112,11 +1112,16 @@ var largo = aColori.tela.clientWidth, x = m.x + via;
       c.width = c.clientWidth * 2; c.height = c.clientHeight * 2; if (c.width && t.width) c.getContext('2d').drawImage(t, 4 * k, t.height * .97 - a, l, a, 0, 0, c.width, c.height);
     });
   }
+  // con le altre lingue accese il telefono passa da una all'altra: titolo, pulsante, pulsante con WhatsApp
+  var lingua = 0, turno, sigle = finto.querySelectorAll('.lingue u'), frasi = [['it', 'Svegliarsi tra le vigne', 'Chiamate', 'Prenotate su WhatsApp'], ['en', 'Wake up in the vineyard', 'Call us', 'Book on WhatsApp'], ['no', 'Våkn opp i vinmarken', 'Ring oss', 'Bestill på WhatsApp'], ['nl', 'Ontwaken in de wijngaard', 'Bel ons', 'Boek via WhatsApp']];
+  function parlano() {
+    var f = frasi[lingua]; finto.lang = f[0]; [].forEach.call(sigle, function (u, i) { u.classList.toggle('qui', i === (lingua || 1)); });
+    muta(finto.querySelector('strong'), f[1]); muta(finto.querySelector('.chiama'), f[finto.hasAttribute('data-whatsapp') ? 3 : 2]);
+  }
   [].forEach.call(document.querySelectorAll('[data-pezzo]'), function (b) {
     interruttore(b, function (si) {
-      finto.toggleAttribute('data-' + b.dataset.pezzo, si); var en = finto.hasAttribute('data-lingua'), wa = finto.hasAttribute('data-whatsapp');
-      muta(finto.querySelector('strong'), en ? 'Wake up in the vineyard' : 'Svegliarsi tra le vigne');
-      muta(finto.querySelector('.chiama'), en ? (wa ? 'Book on WhatsApp' : 'Call us') : wa ? 'Prenotate su WhatsApp' : 'Chiamate');
+      finto.toggleAttribute('data-' + b.dataset.pezzo, si); if (b.dataset.pezzo === 'lingua') { lingua = si ? 1 : 0; clearInterval(turno); if (si && !calmo) turno = setInterval(function () { if (prova && !document.hidden) { lingua = lingua % 3 + 1; parlano(); } }, 3200); }
+      parlano();
     });
   });
 
