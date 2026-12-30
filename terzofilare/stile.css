@@ -1,8 +1,8 @@
-/* Terzo Filare Studio. Il verderame delle vigne, il rosso dell'uva, il verde scuro della sera: tre colori pieni.
+/* Terzo Filare Studio. Menta, foglia chiara e rosa pesca; l'uva per i pulsanti, il verde scuro solo per la sera.
    Un solo carattere, Ysabeau, usato in grande; il peso dei titoli cresce mentre si scorre. */
 @font-face{font-family:Ysabeau;src:url(ysabeau.woff2) format("woff2");font-weight:1 1000;font-display:swap}
 *,*::before,*::after{box-sizing:border-box;min-width:0}
-:root{--verderame:#8ecabd;--cielo:#b7dcd4;--ink:#17312f;--vino:#86202f;--sera:#173f40;--carta:var(--verderame);--matita:#17312f;--uva:#86202f;
+:root{--verderame:#abdacf;--cielo:#c4e4dc;--ink:#17312f;--vino:#a5384a;--sera:#173f40;--carta:var(--verderame);--matita:#17312f;--uva:#a5384a;
   --m:clamp(1.25rem,5vw,5rem);color-scheme:light;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--verderame);color:var(--ink);font:500 1.25rem/1.45 Ysabeau,"Gill Sans",Candara,sans-serif;overflow-x:clip}
 h1,h2,p,dl,dd{margin:0}
@@ -25,7 +25,7 @@ nav{display:flex;gap:1.5rem}
 /* "Parliamone": un'upupa posata sul pulsante. Apre la cresta, poi vola fino ai contatti */
 .inizio .testo .posatoio{margin-top:clamp(5.9rem,9.6vw,9.4rem)}
 .posatoio{position:relative;min-height:0;padding:.62em 1.5em .7em;border-radius:3rem;font-size:clamp(1.6rem,2vw,2rem);font-weight:700;letter-spacing:-.015em}
-.posatoio:hover{background:#6f1826}
+.posatoio:hover{background:#8d2c3c}
 .posatoio .upupa{position:absolute;left:50%;bottom:calc(100% - .17*var(--u));margin-left:calc(var(--u)*-.5)}
 .upupa{--u:clamp(8rem,12.5vw,12.5rem);--p:5deg;width:var(--u);display:block;overflow:visible;stroke:#2b1015;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;transition:stroke .5s}
 .volo,.in-volo .ferma{display:none}.in-volo .volo{display:block}
@@ -38,10 +38,20 @@ nav{display:flex;gap:1.5rem}
 .mosso .ala{animation:batte .19s ease-in-out infinite alternate}
 @keyframes batte{from{transform:scaleY(1)}to{transform:scaleY(-.62)}}
 .viaggio{position:fixed;left:0;top:0;z-index:31;transform-origin:0 0;will-change:transform}
-.velo{position:fixed;inset:0;z-index:30;background:#173e3d;opacity:0;pointer-events:none}
-.viaggio.buia,.arrivo .upupa{stroke:#dff0ec}
+.velo{position:fixed;inset:0;z-index:30;background:#c3e0b8;opacity:0;pointer-events:none}
 .prato{position:relative}
 .arrivo{position:absolute;right:9%;bottom:9%;visibility:hidden;pointer-events:none}.arrivo.qui{visibility:visible}
+/* di sera l'upupa lascia il posto alla civetta */
+.posatoio .upupa{transition:opacity .7s,transform 1s cubic-bezier(.34,1.3,.5,1)}
+.posatoio .civetta,.notte .posatoio .upupa:not(.civetta){opacity:0;transform:translateY(-1.6rem) scale(.9)}
+.notte .posatoio .civetta{opacity:1;transform:none}
+.arrivo .civetta,.arrivo.di-sera .upupa:not(.civetta){display:none}.arrivo.di-sera .civetta{display:block}
+.gufa{transform-origin:109px 84px}.posatoio:is(:hover,:focus-visible) .gufa{transform:rotate(17deg)}
+.occhio{transform-box:fill-box;transform-origin:center}
+.mosso .occhio{animation:ammicca 5.5s ease-in-out infinite}.mosso .posatoio:not(:hover) .gufa{animation:scruta 11s ease-in-out infinite}
+@keyframes ammicca{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+@keyframes scruta{0%,30%,62%,100%{transform:none}36%,48%{transform:rotate(-13deg)}54%,58%{transform:rotate(9deg)}}
+
 /* gli altri due sono oggetti: una macchina fotografica, un annaffiatoio */
 .oggetto svg{display:block;overflow:visible;stroke:#2b1015;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .sotto .oggetto{gap:1.1rem;min-height:0;padding:0;background:none;color:var(--matita);font-size:clamp(1.9rem,2.7vw,2.9rem);font-weight:700;line-height:1;letter-spacing:-.02em;text-align:left}
@@ -61,10 +71,19 @@ nav{display:flex;gap:1.5rem}
 #pianta:is(:hover,:focus-visible,.versa) .gocce path{animation:goccia .9s .3s ease-in infinite}
 #pianta:is(:hover,:focus-visible,.versa) .gocce path:nth-child(2){animation-delay:.6s}#pianta:is(:hover,:focus-visible,.versa) .gocce path:nth-child(3){animation-delay:.9s}
 
+/* gli attrezzi in mano: escono dal pulsante e seguono il puntatore */
+.in-mano{position:fixed;left:0;top:0;z-index:25;visibility:hidden;pointer-events:none;transform-origin:0 0;will-change:transform}
+.in-mano svg{display:block;width:100%;overflow:visible;stroke:#2b1015;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.oggetto svg.fuori{opacity:.22;transform:none!important}
+#mano-scatta .iride{transition:transform .25s cubic-bezier(.34,1.7,.5,1)}#mano-scatta.usa .iride{transform:scale(.12);transition-duration:.06s}#mano-scatta.usa .scatto{transform:translateY(7px);transition-duration:.06s}#mano-scatta.usa .lampo path{stroke-dashoffset:0;transition-duration:.08s}
+#mano-pianta.usa .innaffia{transform:rotate(17deg)}#mano-pianta.usa .gocce path{animation:goccia .8s .15s ease-in infinite}#mano-pianta.usa .gocce path:nth-child(2){animation-delay:.35s}#mano-pianta.usa .gocce path:nth-child(3){animation-delay:.55s}
+.con-attrezzo,.con-attrezzo .prato canvas,.mosso .prato canvas{cursor:none}
+@media(hover:none){.mosso .prato canvas{cursor:auto}}
+
 /* apertura: la veduta a tutto schermo, che scorrendo entra in un telefono */
 .inizio{position:relative}
 .fermo{position:relative;overflow:hidden}
-.scena{--c0:#a3d0c3;--c1:#86c0ac;--c2:#6bae96;--c3:#93c68f;position:absolute;inset:0 0 auto;height:100svh;overflow:hidden;background:var(--cielo);transform-origin:0 0}
+.scena{--c0:#b2dacd;--c1:#97cdb9;--c2:#80bfa8;--c3:#a6d29d;position:absolute;inset:0 0 auto;height:100svh;overflow:hidden;background:var(--cielo);transform-origin:0 0}
 .scena canvas{position:absolute;left:-2.5%;top:0;width:105%;height:100%}
 .inizio .testo{position:relative;z-index:1;height:100svh;padding:clamp(5rem,12svh,7.5rem) var(--m) 0}
 .inizio .testo p{margin-top:1.25rem;font-weight:600}
@@ -98,13 +117,13 @@ nav{display:flex;gap:1.5rem}
 .mosso .annata canvas{position:absolute;left:0;bottom:0}
 
 .foto,.contatti{background:var(--carta);color:var(--matita)}
-.foto{--carta:#86202f;--matita:#f9e3df;--uva:#f0a7a0;padding:clamp(3rem,8svh,6rem) 0 clamp(3.5rem,11svh,8rem)}
+.foto{--carta:#f7d9d0;--matita:#7b1d2b;--uva:#b8465a;padding:clamp(3rem,8svh,6rem) 0 clamp(3.5rem,11svh,8rem)}
 .foto h2,.contatti h2{padding:0 var(--m)}
-.campo{position:relative;height:clamp(17rem,51svh,40rem);margin-top:clamp(1.5rem,4svh,3rem);overflow:hidden;cursor:none;touch-action:pan-y}
-.campo canvas{position:absolute;inset:0;height:100%}
+.campo{--ch:clamp(17rem,51svh,40rem);position:relative;height:var(--ch);margin-top:clamp(1.5rem,4svh,3rem);overflow:hidden;cursor:none;touch-action:pan-y}
+.campo canvas{position:absolute;left:0;top:0;width:max(100%,calc(var(--ch)*4.58));height:100%;will-change:transform}
 .colore{clip-path:inset(50%)}
 .mirino{position:absolute;left:0;top:0;
-  --a:2px;background:linear-gradient(#fff,#fff) 0 0/2rem var(--a),linear-gradient(#fff,#fff) 0 0/var(--a) 2rem,linear-gradient(#fff,#fff) 100% 0/2rem var(--a),linear-gradient(#fff,#fff) 100% 0/var(--a) 2rem,linear-gradient(#fff,#fff) 0 100%/2rem var(--a),linear-gradient(#fff,#fff) 0 100%/var(--a) 2rem,linear-gradient(#fff,#fff) 100% 100%/2rem var(--a),linear-gradient(#fff,#fff) 100% 100%/var(--a) 2rem;background-repeat:no-repeat;outline:1px solid #fff9;outline-offset:6px}
+  --a:4px;background:linear-gradient(var(--matita),var(--matita)) 0 0/2rem var(--a),linear-gradient(var(--matita),var(--matita)) 0 0/var(--a) 2rem,linear-gradient(var(--matita),var(--matita)) 100% 0/2rem var(--a),linear-gradient(var(--matita),var(--matita)) 100% 0/var(--a) 2rem,linear-gradient(var(--matita),var(--matita)) 0 100%/2rem var(--a),linear-gradient(var(--matita),var(--matita)) 0 100%/var(--a) 2rem,linear-gradient(var(--matita),var(--matita)) 100% 100%/2rem var(--a),linear-gradient(var(--matita),var(--matita)) 100% 100%/var(--a) 2rem;background-repeat:no-repeat;outline:1px solid #7b1d2b66;outline-offset:6px}
 .mirino span{position:absolute;inset:0;background:#fff;opacity:0}
 .sotto{display:grid;grid-template-columns:1fr 1fr;gap:2rem clamp(2rem,5vw,5rem);align-items:start;padding:clamp(1.75rem,4svh,3rem) var(--m) 0}
 .prova{display:flex;flex-wrap:wrap;align-items:center;gap:1.25rem 1.75rem;margin-top:1.75rem}
@@ -112,11 +131,11 @@ nav{display:flex;gap:1.5rem}
 .sotto button{background:var(--matita);color:var(--carta)}
 .sotto button:hover{background:#fff}
 .sotto .voce:hover{background:none}
-.provini{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(.5rem,1vw,1rem)}
-.provini canvas{height:auto;aspect-ratio:3/2;outline:1px dashed #f9e3df88;outline-offset:-1px}
+.provini{display:grid;grid-template-columns:1fr 1fr;gap:clamp(.5rem,1vw,1rem)}
+.provini canvas{height:auto;aspect-ratio:3/2;outline:1px dashed #7b1d2b88;outline-offset:-1px}
 .provini .fatta{outline:clamp(3px,.45vw,6px) solid #fff;outline-offset:0}
 
-.contatti{--carta:#173f40;--matita:#dceee9;--uva:#f0a7a0;padding-top:clamp(3.5rem,11svh,8rem)}
+.contatti{--carta:#c3e0b8;--matita:#17312f;--uva:#a5384a;padding-top:clamp(3.5rem,11svh,8rem)}
 .contatti h2{font-size:clamp(3.2rem,8.6vw,9.5rem);font-weight:260;text-wrap:balance}
 .contatti canvas{height:clamp(14rem,min(52svh,72vw),34rem);cursor:pointer}
 dl{display:grid;gap:1.25rem;margin-top:2rem}
@@ -141,7 +160,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:bas
   .mosso .sito{top:64svh;translate:none;width:100%}
   .sito p{margin-top:.75rem;font-size:1.25rem}
   .sotto{grid-template-columns:minmax(0,1fr)}
-  .campo{height:clamp(17rem,48svh,26rem)}
+  .campo{--ch:clamp(17rem,48svh,26rem)}
   .annata canvas{height:62svh}
 }
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}.upupa *,button,.oggetto *{transition:none!important}.gocce path{animation:none!important}}
@@ -185,7 +204,7 @@ h1 i{font-style:normal;display:inline-block}
 .mosso h1 i{animation-delay:calc(var(--i)*70ms)}
 
 .sotto .voce{background:none;color:inherit}
-.sotto .prova .voce{gap:.75rem;padding-inline:.25rem;--accesa:#e07a70}
+.sotto .prova .voce{gap:.75rem;padding-inline:.25rem;--accesa:#a5384a}
 @media(max-width:45rem){.arrivo{right:0}.arrivo .upupa{--u:clamp(4.8rem,24vw,6.4rem)}.sotto .oggetto{font-size:clamp(1.5rem,7vw,1.9rem);gap:.8rem}#pianta svg{width:5.8rem}}
 /* il sito da comporre */
 .componi{padding:clamp(3.5rem,11svh,8rem) 0;background:var(--verderame)}
@@ -204,7 +223,7 @@ h1 i{font-style:normal;display:inline-block}
 [data-foto] .figura canvas+canvas{clip-path:circle(120% at 50% 60%)}
 .finto strong{display:block;margin-top:1.1rem;min-height:2em;font-size:2.35rem;font-weight:640;line-height:1;letter-spacing:-.02em}
 .chiama{display:inline-flex;align-self:flex-start;align-items:center;min-height:2.9rem;margin:1rem 0 1.4rem;padding:0 1.2rem;overflow:hidden;white-space:nowrap;background:var(--tinta);color:#fff;font-weight:650;transition:background .5s}
-.finto{--tinta:#86202f}
+.finto{--tinta:#a5384a}
 .finto strong{color:var(--tinta)}
 @media(max-width:45rem){
   .componi .sotto{grid-template-columns:minmax(0,1fr)}
@@ -214,3 +233,4 @@ h1 i{font-style:normal;display:inline-block}
   .leva{width:3.4rem}[aria-checked=true] .leva>span{transform:translateX(1.15rem)}
 }
 @media(prefers-reduced-motion:reduce){.buio,.astro svg,.scena>svg,.leva>span,.sole,.luna,.lingue,.figura canvas+canvas,.sotto .voci .voce{transition:none!important}}
+.contatti h2{font-weight:640}
