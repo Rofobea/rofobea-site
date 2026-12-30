@@ -1,0 +1,93 @@
+/* Bestie e piante disegnate in SVG, usate dalle due pagine. Le bestie corrono davvero: ogni zampa ha coscia e stinco. */
+(function () {
+  'use strict';
+  function lim(v) { return Math.max(0, Math.min(1, v)); }
+  function mix(a, b, v) { return a + (b - a) * v; }
+  function cerchio(x, y, r, col, altro) { return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + col + '" ' + (altro === undefined ? 'stroke="none"' : altro) + '/>'; }
+  function tr(d, col, altro) { return '<path d="' + d + '" fill="' + (col || 'none') + '" ' + (altro || '') + '/>'; }
+  function occhio(x, y, r) { return '<g class="occhio">' + cerchio(x, y, r, '#2a1a1c') + cerchio(x + r * .35, y - r * .35, r * .34, '#fff') + '</g>'; }
+  function svgBestia(classe, quadro_, dentro) { return '<svg class="bestia ' + classe + '" viewBox="' + quadro_ + '">' + dentro + '</svg>'; }
+  function disegnaLepre() {
+    var P = '#cfa07c', S = '#b5835f', C = '#f7e8db', testa_ = function (or) {
+      return '<g class="capo-b"><g class="orecchie">' + or + '</g>' + tr('M94 58C93 44 104 35 118 36C130 37 140 47 141 57C141 68 131 76 117 76C103 76 95 69 94 58Z', P) + tr('M124 63C131 58 140 58 140.500 60C139 69 130 75 121 75.500C118 71 119 66 124 63Z', C, 'stroke="none"') +
+        tr('M137 55Q142 55 141 59Q138 61 136 58Z', '#a5384a', 'stroke-width="1.2"') + tr('M136 61Q133 66 129 64') + occhio(121, 53, 4.2) + '<ellipse cx="113" cy="64" rx="5.500" ry="3.500" fill="#f4998f" stroke="none"/>' + tr('M131 67L143 71M130 69L140 76', '', 'stroke-width="1" opacity=".6"') + '</g>';
+    }, dritte = tr('M100 44C88 28 82 6 88 -8C99 -2 109 22 110 40Z', S) + tr('M112 40C106 20 108 -4 118 -14C127 -2 127 22 121 39Z', P) + tr('M115 32C112 16 113 2 118 -5C122 6 121 20 119 32Z', '#f4b9a8', 'stroke="none"') + tr('M88 -8C84 0 85 4 86 8L96 4C94 -1 92 -5 88 -8ZM118 -14C113 -8 111 -4 110.500 0L123 1C122.500 -5 121 -10 118 -14Z', '#4a3432', 'stroke="none"');
+    return svgBestia('lepre', '0 0 160 140', '<g class="ferma"><g class="coda-b">' + cerchio(33, 113, 10, C, '') + '</g>' + tr('M36 120C28 94 48 72 76 68C96 62 112 72 112 92C112 108 106 122 102 131L52 131C42 131 37 128 36 120Z', P) + tr('M104 73C110 78 113 90 111 104C104 100 100 84 104 73Z', C, 'stroke="none"') +
+      tr('M95 96C98 110 97 122 95 131C98 134 110 134 111 130C110 120 113 106 112 92', P) + tr('M46 131C34 108 52 90 70 96C88 102 88 122 78 131', P) + tr('M54 131C56 122 84 121 90 127C92 131 89 132 86 132H56Z', C) + testa_(dritte) + '</g>' +
+      '<g class="corre"><g class="busto">' + zampa('zd l', S, 1) + zampa('za l', S) + zampa('za v', P) + '<g class="coda-b">' + cerchio(0, 0, 9, C, '') + '</g><path class="schiena" fill="' + P + '"/>' + zampa('zd v', P, 1) + '<g class="collo"><g transform="translate(-100 -66)">' + testa_('<g transform="rotate(-62 106 42)">' + dritte + '</g>') + '</g></g></g></g>');
+  }
+  function zampa(cl, col, dietro) { return '<g class="' + cl + '">' + (dietro ? tr('M-12 -8C-14 8 -8 24 2 28C10 26 13 8 11 -6C6 -16 -8 -16 -12 -8Z', col) + '<g class="stinco">' + tr('M-3 -4C-6 6 -5 16 -3 20C2 24 16 25 19 21C19 16 10 14 5 12C5 6 5 0 4 -4Z', col) + '</g>' : tr('M-7 -6C-8 6 -6 16 -4 22L5 22C7 14 8 4 7 -6Z', col) + '<g class="stinco">' + tr('M-4 -3C-5 6 -4 14 -3 18C0 21 9 21 10 18C9 15 5 14 5 12L5 -3Z', col) + '</g>') + '</g>'; }
+  // il capriolo: zampe lunghe, specchio bianco dietro, due cornetti. Ascolta fermo, poi va via a balzi
+  function disegnaCapriolo() {
+    var P = '#cf8f63', S = '#b07449', C = '#fbeee2', K = '#4a3432', corna = 'M18 -64C16 -76 17 -84 13 -93M17 -79L24 -87M27 -65C27 -76 30 -84 29 -94M29 -79L36 -87';
+    var collo_ = tr('M-20 8C-10 -8 -4 -20 3 -38L30 -32C27 -12 22 6 13 18C4 24 -12 20 -20 8Z', P, 'stroke="none"') + tr('M-15 -1C-8 -12 -3 -22 3 -38M30 -32C27 -12 22 6 13 18') + tr('M28 -28C26 -12 21 5 13 16C10 6 14 -14 20 -28Z', C, 'stroke="none"') + '<g class="orecchie">' + tr('M27 -64C27 -76 35 -86 45 -88C49 -78 43 -66 35 -61Z', S) + tr(corna, '', 'stroke-width="6.500"') + tr(corna, '', 'stroke="#c9a583" stroke-width="3"') + tr('M9 -57C-6 -58 -19 -66 -22 -77C-9 -80 8 -74 16 -64Z', P) + tr('M6 -61C-4 -63 -12 -69 -15 -74C-6 -75 4 -71 10 -65Z', '#f4b9a8', 'stroke="none"') + '</g>' +
+      tr('M1 -46C1 -60 13 -68 27 -66C39 -64 47 -57 56 -49C62 -43 60 -33 52 -31C42 -28 30 -26 20 -28C8 -30 1 -37 1 -46Z', P) + tr('M39 -39C46 -47 58 -47 58.500 -41C58 -33 50 -30.500 40 -30C35 -32 36 -36 39 -39Z', C, 'stroke="none"') + tr('M51 -50Q60.500 -51 60 -45Q55 -41 50 -46Z', K) + tr('M54 -36Q49 -32 44 -35') + occhio(32, -51, 5) + '<ellipse cx="23" cy="-40" rx="6" ry="3.800" fill="#f4998f" stroke="none"/>';
+    function lunga(cl, col, dietro) { return '<g class="' + cl + '">' + tr(dietro ? 'M-13 -8C-13 10 -5 24 -4 36C0 39 4 38 5 35C8 24 14 8 12 -6C6 -16 -8 -16 -13 -8Z' : 'M-8 -8C-8 10 -5 24 -4 34C0 37 4 36 5 33C7 22 9 6 8 -8Z', col) + '<g class="stinco">' + tr('M-4 -3L-3 26H4L5 -3Z', col) + tr('M-4 25H5L8 33H-4Z', K) + '</g></g>'; }
+    function dritta(x, col, dietro) { return '<g transform="translate(' + x + ' 102)">' + tr(dietro ? 'M-13 -14C-12 8 -3 18 -6 34L-3 62H5L5 34C9 20 14 6 13 -12Z' : 'M-8 -12L-4 62H4L8 -12Z', col) + tr('M-4 60H5L8 69H-4Z', K) + '</g>'; }
+    return svgBestia('capriolo', '0 0 180 180', '<g class="ferma">' + dritta(54, S, 1) + dritta(100, S) + dritta(42, P, 1) + dritta(112, P) + '<g class="coda-b"></g>' + tr('M28 92C28 73 50 67 76 69C100 68 120 72 124 88C126 105 108 114 84 113C58 117 30 115 28 92Z', P) + tr('M28 92C27 81 33 74 41 72C49 80 47 99 38 107C31 103 28 98 28 92Z', C) + tr('M56 111C74 107 96 107 112 107C104 113 94 113 84 113C74 114 64 114 56 111Z', C, 'stroke="none"') + '<g transform="translate(112 86)"><g class="capo-b">' + collo_ + '</g></g></g>' +
+      '<g class="corre"><g class="busto">' + lunga('zd l', S, 1) + lunga('za l', S) + lunga('za v', P) + '<path class="schiena" fill="' + P + '"/>' + '<g class="coda-b">' + tr('M10 -4C2 -6 -2 6 2 20C8 24 16 18 16 8C16 2 14 -2 10 -4Z', C) + '</g>' + lunga('zd v', P, 1) + '<g class="collo">' + collo_ + '</g></g></g>');
+  }
+  function gambe(col, zoccolo, lista, su, giu) { return lista.map(function (x, i) { return '<g class="gamba" data-x="' + x + '" data-y="' + su + '"><path fill="' + col + '" d="M-8 -8L-6 ' + (giu - 5) + 'C-5 ' + (giu - 2) + ' 6 ' + (giu - 2) + ' 7 ' + (giu - 5) + 'L10 -8Z"/><path fill="' + zoccolo + '" d="M-6.500 ' + (giu - 6) + 'H7.500C10 ' + (giu - 3) + ' 10 ' + giu + ' 7 ' + giu + 'H-5C-8 ' + giu + ' -8 ' + (giu - 3) + ' -6.500 ' + (giu - 6) + 'Z"/></g>'; }); }
+  function disegnaCinghiale(piccolo) {
+    var P = piccolo ? '#c99570' : '#94756a', S = piccolo ? '#a87654' : '#735851', K = '#4b3835', z = gambe(P, K, [62, 126], 96, 26), l = gambe(S, K, [76, 138], 96, 26), setole = 'M50 56', i;
+    for (i = 0; i < 9; i++) { var a = i / 9, b = (i + 1) / 9, y = function (v) { return 56 - 26 * Math.sin(Math.min(1, v * 1.15) * 1.75); }; setole += 'L' + (50 + a * 86 - 5) + ' ' + (y(a) - 11) + 'L' + (50 + b * 86) + ' ' + y(b); }
+    return svgBestia(piccolo ? 'cinghialino' : 'cinghiale', '0 0 210 130', l.join('') + z.join('') + '<g class="tronco"><g class="coda-b">' + tr('M42 70C30 66 26 74 30 82') + tr('M30 82L25 91L33 88Z', K) + '</g>' + (piccolo ? '' : tr(setole + 'Z', K)) +
+      tr('M38 78C36 46 68 29 104 30C138 30 160 50 160 76C160 98 138 105 100 105C60 105 40 99 38 78Z', P) + (piccolo ? tr('M50 58Q92 40 140 52M44 74Q90 58 142 70M50 90Q92 76 138 86', '', 'stroke="#f3dcc4" stroke-width="6"') : tr('M66 62l-5 9M84 52l-4 9M78 76l-5 9M100 66l-4 9M112 50l-4 8M96 86l-4 8M118 80l-4 8', '', 'opacity=".45"')) + '</g>' +
+      '<g class="capo-b">' + (piccolo ? '<g transform="translate(-24 -14) scale(1.17)">' : '<g>') + '<g class="orecchie">' + tr('M136 50C128 36 130 26 136 22C146 26 152 36 152 46Z', S) + '</g>' + tr('M126 66C124 48 140 38 156 43C168 47 176 60 194 68C201 72 201 88 194 91C182 95 172 100 156 99C138 98 128 86 126 66Z', P) + tr('M150 47C142 36 145 25 152 22C161 27 165 38 163 48Z', P) +
+      '<ellipse cx="196" cy="79.500" rx="6.500" ry="11.500" fill="#f0a99b"/>' + tr('M195 75v3M198 82v3', '', 'stroke-width="2.4"') + (piccolo ? '' : tr('M178 93C180 86 184 82 188 81C188 88 185 93 182 95Z', '#fdf6ee')) + tr('M172 90Q166 94 160 90') + occhio(164, 64, piccolo ? 6 : 4.8) + '<ellipse cx="154" cy="78" rx="7" ry="4.500" fill="#f4998f" stroke="none"/></g></g>');
+  }
+  function disegnaTasso() {
+    var G = '#a9b4b3', K = '#3d3437', B = '#f7fbf9', z = gambe(K, K, [54, 122], 92, 24), l = gambe('#2c2528', K, [68, 134], 92, 24);
+    return svgBestia('tasso', '0 0 210 124', l.join('') + z.join('') + '<g class="tronco"><g class="coda-b">' + tr('M34 76C22 72 12 78 10 86C18 92 30 92 38 88Z', '#dfe7e4') + '</g>' + tr('M30 80C28 52 62 40 98 42C134 42 152 58 152 80C152 98 132 103 92 103C52 103 32 98 30 80Z', G) + tr('M34 90C60 98 120 98 149 90C143 100 124 103 92 103C58 103 39 100 34 90Z', K, 'stroke="none"') +
+      tr('M56 58l-6 7M74 52l-5 8M94 54l-5 8M66 72l-6 7M88 72l-5 8M110 62l-5 8M108 80l-5 7', '', 'opacity=".45"') + '</g>' + '<g class="capo-b"><g class="orecchie">' + cerchio(136, 48, 8.5, K, '') + cerchio(135, 48, 3.6, '#f4b9a8') + '</g>' +
+      tr('M124 70C122 52 136 43 152 47C168 51 180 66 194 75C200 80 198 90 190 92C176 96 164 98 150 97C134 95 125 86 124 70Z', B) + tr('M128 56C140 52 160 58 186 74C190 78 188 84 182 84C164 80 144 76 126 78C123 70 124 62 128 56Z', K, 'stroke="none"') + tr('M124 70C122 52 136 43 152 47C168 51 180 66 194 75C200 80 198 90 190 92C176 96 164 98 150 97C134 95 125 86 124 70Z') + cerchio(195, 79, 6, K, '') + cerchio(193.5, 77, 1.6, '#fff') +
+      '<g class="occhio">' + cerchio(159, 69, 5.4, B) + cerchio(160, 69, 3.9, '#2a1a1c') + cerchio(161.4, 67.6, 1.3, '#fff') + '</g><ellipse cx="150" cy="87" rx="6.500" ry="4" fill="#f4998f" stroke="none"/>' + tr('M182 89Q176 93 171 89') + '</g>');
+  }
+  function Bestia(specie, casa_) {
+    var veloce = specie === 'lepre' || specie === 'capriolo';
+    var d = document.createElement('div'); d.className = 'creatura ' + (veloce ? 'di-giorno' : 'di-notte'); d.setAttribute('aria-hidden', 'true');
+    d.innerHTML = specie === 'lepre' ? disegnaLepre() : specie === 'capriolo' ? disegnaCapriolo() : specie === 'tasso' ? disegnaTasso() : disegnaCinghiale(specie === 'piccolo'); casa_.appendChild(d);
+    var svg = d.firstChild, vb = svg.viewBox.baseVal, corre = svg.querySelector('.corre'), ferma = svg.querySelector('.ferma'), capo = svg.querySelector('.capo-b'), tronco = svg.querySelector('.tronco'), gg = [].slice.call(svg.querySelectorAll('.gamba')), io = this, vecchia = '';
+    var lepre = veloce, cervo = specie === 'capriolo', zz = lepre && ['.zd.l', '.za.l', '.zd.v', '.za.v'].map(function (c) { var g = corre.querySelector(c); return [g, g.querySelector('.stinco')]; }), busto = lepre && corre.querySelector('.busto'), collo = lepre && corre.querySelector('.collo'), schiena = lepre && corre.querySelector('.schiena'), codino = lepre && corre.querySelector('.coda-b');
+    this.el = d; this.svg = svg; this.x = 0; this.v = 0; this.verso = 1; this.gira = 1; this.fase = Math.random() * 6; this.largo = 100;
+    this.misura = function (l) { io.largo = l; svg.style.width = l + 'px'; };
+    function posa_(n) { if (n === vecchia) return; vecchia = n; if (lepre) { corre.style.display = n === 'corre' ? '' : 'none'; ferma.style.display = n === 'corre' ? 'none' : ''; } }
+    // galoppo: raccolta con la schiena ad arco, poi lunga distesa in aria
+    var R = [22, 78, 30, 40, 70, 30, 96, 52, 108, 66, 104, 88, 70, 98, 26, 98], D = [6, 74, 26, 52, 70, 50, 104, 58, 122, 66, 118, 88, 74, 92, 12, 94];
+    function galoppo(f) {
+      var e = .5 + .5 * Math.sin(f), p = R.map(function (r, i) { return mix(r, D[i], e); }), aria = Math.max(0, Math.sin(f + .35)) * 15 + Math.max(0, -Math.sin(f + .2)) * 5, x0 = 12;
+      schiena.setAttribute('d', 'M' + p[0] + ' ' + p[1] + 'C' + [p[2], p[3], p[4], p[5], p[6], p[7]].join(' ') + 'C' + [p[8], p[9], p[10], p[11], p[12], p[13]].join(' ') + 'C' + [p[14], p[15], p[0] - 6, p[1] + 12, p[0], p[1]].join(' ') + 'Z');
+      busto.setAttribute('transform', 'translate(' + x0 + ' ' + ((cervo ? 21 : 13) - aria) + ') rotate(' + (-7 * Math.cos(f)) + ' 62 74)'); codino.setAttribute('transform', 'translate(' + (p[0] - 3) + ' ' + (p[1] - 6) + ')');
+      collo.setAttribute('transform', 'translate(' + (p[8] - (cervo ? 14 : 11)) + ' ' + (p[9] + (cervo ? 12 : -3)) + ') rotate(' + (7 * Math.cos(f) + 3) + ')'); collo.querySelector('.orecchie').setAttribute('transform', 'rotate(' + (9 * Math.sin(f - 1)) + (cervo ? ' 16 -60)' : ' 108 44)'));
+      zz.forEach(function (z, i) { var die = i % 2 === 0, ff = f - (i < 2 ? .45 : 0), q = Math.sin(ff), a = die ? mix(-52, 66, .5 + .5 * q) : mix(48, -64, .5 + .5 * q), b = die ? mix(34, 6, .5 + .5 * Math.sin(ff - .5)) : mix(52, -4, .5 + .5 * Math.sin(ff - .4));
+        z[0].setAttribute('transform', 'translate(' + (die ? p[0] + 14 : p[8] - 12) + ' ' + (die ? p[1] + 4 : p[9] + 18) + ') rotate(' + a + ')'); z[1].setAttribute('transform', 'translate(0 ' + (cervo ? 34 : die ? 24 : 20) + ') rotate(' + b + ')'); });
+    }
+    function passo_(f, forza, muso) {
+      gg.forEach(function (g, i) { var ff = f + [0, 3.1416, 3.1416, 0][i], a = 26 * Math.sin(ff) * forza, su = Math.max(0, Math.cos(ff)) * 6 * forza; g.setAttribute('transform', 'translate(' + g.dataset.x + ' ' + (+g.dataset.y - su) + ') rotate(' + -a + ')'); });
+      var b = Math.abs(Math.sin(f)) * 2.6 * forza; tronco.setAttribute('transform', 'translate(0 ' + -b + ') rotate(' + Math.sin(f * 2 + .6) * .9 * forza + ' 100 80)');
+      capo.setAttribute('transform', 'translate(0 ' + (-b * 1.3) + ') rotate(' + (Math.sin(f * 2 - .5) * 2.2 * forza + muso) + ' 134 70)');
+    }
+    this.muso = 0; this.musoMeta = 0;
+    // y: terra sotto le zampe; corsa: quanta strada fa in un ciclo di passo
+    this.muovi = function (dt, y, ferma_) {
+      var va = Math.abs(io.v); if (io.guida) io.verso = io.guida; else if (va > (lepre ? 4 : io.largo * .12)) io.verso = io.v > 0 ? 1 : -1; io.gira += (io.verso - io.gira) * Math.min(1, dt * 13);
+      io.fase += dt * va / (io.largo * (lepre ? 1.25 : .5)) * 6.283; io.muso += (io.musoMeta - io.muso) * Math.min(1, dt * 6);
+      if (lepre) { posa_(ferma_ ? 'ferma' : 'corre'); if (!ferma_) galoppo(io.fase); } else passo_(io.fase, lim(va / (io.largo * .25)), io.muso + (io.muso > 8 ? 2.5 * Math.sin(performance.now() / 85) : 0));
+      var m = io.largo, alto = m * vb.height / vb.width, g = Math.abs(io.gira) < .12 ? .12 : io.gira;
+      d.style.transform = 'translate(' + (io.x - m / 2) + 'px,' + (y - alto * .955) + 'px) scaleX(' + g + ')'; d.style.transformOrigin = '50% 100%';
+    };
+    this.molla = function () { ferma.animate([{ transform: 'scale(1.1,.8)' }, { transform: 'scale(.96,1.06)', offset: .5 }, { transform: 'none' }], { duration: 380, easing: 'ease-out' }); };
+    this.gesto = function () {
+      [].forEach.call(svg.querySelectorAll('.occhio'), function (o) { o.animate([{ transform: 'scaleY(1)' }, { transform: 'scaleY(.08)' }, { transform: 'scaleY(1)' }], { duration: 170 }); });
+      var or = (ferma || svg).querySelector('.orecchie'), k = Math.random();
+      or.animate([{ transform: 'none' }, { transform: 'rotate(' + (k < .5 ? -13 : 9) + 'deg)' }, { transform: 'none' }, { transform: 'rotate(5deg)' }, { transform: 'none' }], { duration: 520, easing: 'ease-in-out' });
+      if (lepre && k > .4) ferma.querySelector('.capo-b').animate([{ transform: 'none' }, { transform: 'rotate(-9deg)', offset: .15 }, { transform: 'rotate(-9deg)', offset: .7 }, { transform: 'rotate(5deg)', offset: .85 }, { transform: 'none' }], { duration: 1500, easing: 'ease-in-out' });
+    };
+    if (!lepre) passo_(0, 0, 0);
+  }
+  function nuvola(cx, cy, rx, ry, n, col) { var d = '', k, a, p, o; for (k = 0; k <= n; k++) { a = k / n * 6.2832 - 1.5; p = [cx + rx * Math.cos(a), cy + ry * Math.sin(a)]; if (!k) d = 'M' + p; else { var g_ = Math.hypot(p[0] - o[0], p[1] - o[1]) * .56; d += 'A' + g_ + ' ' + g_ + ' 0 0 1 ' + p; } o = p; } return tr(d + 'Z', col); }
+  function viso(cx, cy, g) { return occhio(cx - 9 * g, cy, 2.7 * g) + occhio(cx + 9 * g, cy, 2.7 * g) + tr('M' + (cx - 3.5 * g) + ' ' + (cy + 4 * g) + 'q' + 3.5 * g + ' ' + 4 * g + ' ' + 7 * g + ' 0') + [-1, 1].map(function (s) { return '<ellipse cx="' + (cx + s * 16 * g) + '" cy="' + (cy + 5 * g) + '" rx="' + 4 * g + '" ry="' + 2.6 * g + '" fill="#f08a7e" stroke="none" opacity=".8"/>'; }).join(''); }
+  function fusto(cx, base, l, a, col) { return tr('M' + (cx - l * .5) + ' ' + (base - a) + 'C' + [cx - l * .4, base - a * .4, cx - l * .5, base - a * .15, cx - l, base].join(' ') + 'H' + (cx + l) + 'C' + [cx + l * .5, base - a * .15, cx + l * .4, base - a * .4, cx + l * .5, base - a].join(' ') + 'Z', col); }
+  function felce(cx, base, a, giro) { var s = '', k; for (k = -2; k <= 2; k++) { var an = (k * 27 + giro) / 57.3, ex = cx + Math.sin(an) * a, ey = base - Math.cos(an) * a * .9; s += tr('M' + cx + ' ' + base + 'Q' + (cx + Math.sin(an) * a * .25) + ' ' + (base - a * .7) + ' ' + ex + ' ' + ey + 'Q' + (cx + Math.sin(an) * a * .75) + ' ' + (base - a * .35) + ' ' + cx + ' ' + base + 'Z', k % 2 ? '#6fa55d' : '#86bb70'); } return s; }
+  window.TerzoFilare = { cerchio: cerchio, tr: tr, occhio: occhio, Bestia: Bestia, nuvola: nuvola, viso: viso, fusto: fusto, felce: felce };
+})();
