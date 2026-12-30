@@ -504,24 +504,18 @@
   campo.addEventListener('click', function (e) { punta(e); setTimeout(scatta, calmo ? 0 : 380); });
   id('scatta').addEventListener('click', function () { libero = performance.now() + 1200; verso = dove.slice(); scatta(); });
 
-  // I pulsanti disegnati: stessa cornice, un segno diverso per ognuno
-  var modello = document.querySelector('.bottone svg'), fogliolina = modello.querySelector('.fogliolina g').innerHTML;
-  function disegna(b, segno) {
-    var s = modello.cloneNode(true); ['clipPath', '.viticcio', '.fogliolina'].forEach(function (q) { s.querySelector(q).remove(); });
-    s.insertAdjacentHTML('beforeend', segno); b.insertBefore(s, b.firstChild);
-  }
-  disegna(id('scatta'), '<g class="angoli"><path d="M22 25V17H33"/><path d="M178 17H189V25"/><path d="M189 44V52H178"/><path d="M33 52H22V44"/></g>');
-  disegna(id('pianta'), '<g class="germoglio"><path d="M176 3C178 -8 173 -20 177 -34"/><g transform="translate(163 -16) rotate(75)">' + fogliolina + '</g><g transform="translate(190 -26) rotate(-80) scale(.85)">' + fogliolina + '</g></g>');
-  [].forEach.call(document.querySelectorAll('.disegnato'), function (b) {
-    var macchia = b.querySelector('.macchia');
-    function dove(e) { var r = b.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; }
-    function bagna(e) { var q = dove(e); macchia.setAttribute('cx', q[0] * 210); macchia.setAttribute('cy', q[1] * 68); }
-    b.addEventListener('pointerenter', function (e) { bagna(e); b.classList.add('sopra'); });
-    b.addEventListener('pointerleave', function (e) { bagna(e); b.classList.remove('sopra'); b.style.cssText = ''; });
-    b.addEventListener('pointermove', function (e) { if (calmo || e.pointerType === 'touch') return; var q = dove(e); b.style.setProperty('--dx', (q[0] - .5) * 14 + 'px'); b.style.setProperty('--dy', (q[1] - .5) * 8 + 'px'); });
-    b.addEventListener('focus', function () { if (b.matches(':focus-visible')) b.classList.add('sopra'); });
-    b.addEventListener('blur', function () { b.classList.remove('sopra'); });
+  // La mongolfiera: prende quota, e atterra tra i contatti
+  var pallone = document.querySelector('.pallone'), arrivo = document.querySelector('.arrivo'), contatti = id('contatti');
+  if (!calmo) pallone.addEventListener('click', function (e) {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault(); if (pallone.classList.contains('vola')) return;
+    pallone.classList.add('vola'); arrivo.classList.remove('qui');
+    setTimeout(function () {
+      contatti.scrollIntoView({ behavior: 'instant' }); contatti.focus({ preventScroll: true }); arrivo.classList.add('qui'); mete();
+      setTimeout(function () { pallone.classList.remove('vola'); }, 300);
+    }, 1050);
   });
+  else pallone.addEventListener('click', function () { arrivo.classList.add('qui'); });
 
   // Le scritte cambiano una lettera alla volta e il pulsante si allarga da solo
   function muta(el, testo) {
@@ -560,7 +554,7 @@
   // 4. Il terzo filare lo pianta chi legge
   var posti = [.3, .82, .16, .46, .94, .05, .7];
   vuoto.tela.addEventListener('click', function (e) { var r = vuoto.tela.getBoundingClientRect(); vuoto.pianta((e.clientX - r.left) / r.width); });
-  id('pianta').addEventListener('click', function () { vuoto.pianta(posti.length ? posti.shift() : Math.random()); parla(this.querySelector('span'), 'Sta crescendo', 'Piantate una vite'); });
+  id('pianta').addEventListener('click', function () { var b = this; b.classList.add('versa'); setTimeout(function () { b.classList.remove('versa'); }, 1900); vuoto.pianta(posti.length ? posti.shift() : Math.random()); parla(this.querySelector('span'), 'Sta crescendo', 'Piantate una vite'); });
 
   // 5. L'insegna: il peso di ogni lettera segue il puntatore, altrimenti la attraversa un'onda lenta
   var insegna = document.querySelector('.insegna'), lettere = [].slice.call(insegna.querySelectorAll('span')), pesi = lettere.map(function () { return 300; }), punto = null, insegnaVista = false;

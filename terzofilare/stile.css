@@ -22,42 +22,47 @@ header a:hover{text-decoration:underline}
 .nome{font-weight:700}
 nav{display:flex;gap:1.5rem}
 .bottone,button{display:inline-flex;align-items:center;min-height:3rem;padding:.25rem 1.5rem;border:0;border-radius:0;background:var(--vino);color:#fff;font:inherit;font-weight:650;text-decoration:none;cursor:pointer;transition:background .3s,color .3s}
-/* i pulsanti: un rettangolo pieno ripassato a matita. Sotto il puntatore il colore si allarga come una macchia,
-   la matita ripassa il bordo e ognuno ha il suo segno: il viticcio, il mirino, il germoglio */
-.disegnato,.sotto .disegnato{position:relative;justify-content:center;width:10.5em;height:3.4em;padding:0;background:none;font-size:clamp(1.3rem,1.75vw,1.75rem);transition:transform .6s cubic-bezier(.34,1.9,.5,1);
-  --pieno:var(--vino);--bagno:var(--ink);--segno:var(--ink)}
-.sotto .disegnato{--pieno:var(--matita);--segno:var(--matita);--bagno:#fff;font-size:1.3rem}
-.contatti .sotto .disegnato{--bagno:var(--verderame)}
-.sotto .disegnato:hover{background:none}
-.disegnato>span{position:relative;transform:translate(var(--dx,0),var(--dy,0));transition:transform .5s cubic-bezier(.16,1,.3,1)}
-.disegnato svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;stroke-linecap:round;stroke-linejoin:round}
-#sagoma path{visibility:visible}
-.tinta{fill:var(--pieno)}
-.macchia{fill:var(--bagno);transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .75s cubic-bezier(.3,.7,.2,1)}
-.sopra .macchia{transform:none}
-.disegnato:active{transform:scale(.94);transition-duration:.12s}
-.matita path{fill:none;stroke:var(--segno);stroke-width:1.7;stroke-dasharray:1;transition:stroke 1.2s ease}
-.matita .viticcio{stroke-width:2.1}
-.fogliolina{transform-box:fill-box;transform-origin:20% 85%;transition:transform .7s cubic-bezier(.34,1.7,.5,1)}
-.fogliolina path{fill:#4c8c4a;stroke:#17312f;stroke-width:1.2}.fogliolina path+path{fill:none;stroke-width:.8}
-.sopra>svg>.fogliolina{transform:rotate(22deg) scale(1.18)}
-.notte .bottone{--segno:#eef7f4}
-.angoli path{fill:none;stroke:var(--carta);stroke-width:2;transition:transform .55s cubic-bezier(.34,1.7,.5,1)}
-.sopra .angoli path:nth-child(1){transform:translate(26px,6px)}.sopra .angoli path:nth-child(2){transform:translate(-26px,6px)}
-.sopra .angoli path:nth-child(3){transform:translate(-26px,-6px)}.sopra .angoli path:nth-child(4){transform:translate(26px,-6px)}
-.germoglio{transform-box:fill-box;transform-origin:50% 100%;transform:scale(.5);transition:transform .8s cubic-bezier(.34,1.7,.5,1)}
-.sopra .germoglio{transform:none}
-.germoglio>path{fill:none;stroke:var(--segno);stroke-width:2.1}
-.germoglio g path{fill:#5fa35a;stroke:var(--segno);stroke-width:1.2}.germoglio g path+path{fill:none;stroke-width:.8}
-@keyframes ripassa{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-@keyframes ripassa-ancora{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-@keyframes spunta{from{transform:scale(0) rotate(-60deg)}}
-.mosso .bottone .matita path{animation:ripassa .5s cubic-bezier(.4,0,.2,1) backwards;animation-delay:calc(.9s + var(--n,0)*.16s)}
-.matita path:nth-child(2){--n:1}.matita path:nth-child(3){--n:2}.matita path:nth-child(4){--n:3}.matita path:nth-child(5){--n:4}
-.mosso .bottone .matita .viticcio{animation-duration:1s}
-.mosso .fogliolina{animation:spunta .8s 1.9s cubic-bezier(.34,1.5,.5,1) backwards}
-.mosso .sopra .matita path{animation:ripassa-ancora .5s cubic-bezier(.4,0,.2,1) backwards;animation-delay:calc(var(--n,0)*.07s)}
-.mosso .bottone.sopra .matita path{animation-name:ripassa-ancora;animation-delay:calc(var(--n,0)*.07s)}
+/* i pulsanti sono oggetti del racconto: una mongolfiera, una macchina fotografica, un annaffiatoio */
+.pallone{display:block;width:clamp(8.6rem,14.5vw,15.5rem);min-height:0;margin-left:1vw;padding:0;background:none;color:var(--vino);transition:none}
+.pallone:hover{background:none}
+.pallone svg,.arrivo svg,.oggetto svg{display:block;width:100%;overflow:visible;stroke:#2b1015;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pallone text{fill:var(--vino);stroke:none;font:780 33px/1 Ysabeau,"Gill Sans",sans-serif;letter-spacing:-.02em}
+.pallone svg{transition:transform 1.1s cubic-bezier(.34,1.5,.5,1)}
+.culla{transform-origin:100px 206px;transition:transform 1.1s cubic-bezier(.34,1.7,.5,1)}
+.fiamma{transform-origin:100px 237px;transform:scale(.55);transition:transform .5s cubic-bezier(.34,1.7,.5,1)}
+.calore{opacity:0;transition:opacity 1.2s ease}
+.pallone:is(:hover,:focus-visible) svg{transform:translateY(-1.1rem) rotate(2.5deg)}
+.pallone:is(:hover,:focus-visible) .culla{transform:rotate(-7deg)}
+.pallone:is(:hover,:focus-visible) .fiamma,.vola .fiamma{transform:scale(1.25)}
+.pallone:is(:hover,:focus-visible) .calore{opacity:.22}
+/* di sera è una lanterna */
+.notte .pallone .calore{opacity:.5}.notte .pallone svg{filter:drop-shadow(0 0 22px #ff9d6b88)}
+@keyframes plana{0%,100%{translate:0 0}50%{translate:.5rem -.7rem}}
+@keyframes scalda{0%,100%{scale:1}50%{scale:.85 1.12}}
+.mosso .pallone{animation:plana 7s ease-in-out infinite}
+.mosso .fiamma{animation:scalda .5s ease-in-out infinite}
+.pallone.vola svg,.pallone.vola:hover svg{transform:translate(9vw,-125svh) rotate(5deg);transition:transform 1.15s cubic-bezier(.6,0,.8,.45)}
+.prato{position:relative}
+.arrivo{position:absolute;right:11%;bottom:8.5%;width:clamp(6.5rem,12vw,12rem);pointer-events:none;visibility:hidden}
+.arrivo.qui{visibility:visible}
+@keyframes atterra{from{transform:translate(-14vw,-120svh) rotate(-7deg)}72%{transform:translate(0,1%) rotate(2deg)}86%{transform:translate(0,-3%) rotate(-1deg)}}
+.mosso .arrivo.qui{animation:atterra 2.6s cubic-bezier(.25,.6,.35,1)}
+.sotto .oggetto{gap:1.1rem;min-height:0;padding:0;background:none;color:var(--matita);font-size:clamp(1.9rem,2.7vw,2.9rem);font-weight:700;line-height:1;letter-spacing:-.02em;text-align:left}
+.sotto .oggetto:hover{background:none}
+.oggetto svg{flex:none;width:clamp(5.5rem,7.5vw,7.5rem);transition:transform .7s cubic-bezier(.34,1.7,.5,1)}
+#pianta svg{width:clamp(6.5rem,8.5vw,8.5rem)}
+#scatta>span{min-width:4em}
+.oggetto:is(:hover,:focus-visible) svg{transform:rotate(-5deg) scale(1.06)}
+.scatto{transition:transform .3s cubic-bezier(.34,1.7,.5,1)}.oggetto:is(:hover,:focus-visible) .scatto{transform:translateY(-3px)}.oggetto:active .scatto{transform:translateY(7px);transition-duration:.08s}
+.lampo path{stroke-dasharray:14;stroke-dashoffset:14;transition:stroke-dashoffset .4s ease}.oggetto:is(:hover,:focus-visible) .lampo path{stroke-dashoffset:0}
+.iride{transform-origin:76px 68px;transition:transform .5s cubic-bezier(.34,1.7,.5,1)}.oggetto:is(:hover,:focus-visible) .iride{transform:scale(1.2) rotate(25deg)}
+.oggetto:active .iride{transform:scale(.12);transition-duration:.08s}
+#pianta:is(:hover,:focus-visible) svg{transform:none}
+.innaffia{transform-origin:64px 100px;transition:transform .8s cubic-bezier(.34,1.5,.5,1)}#pianta:is(:hover,:focus-visible,.versa) .innaffia{transform:rotate(17deg)}
+.gocce path{opacity:0}
+@keyframes goccia{0%{opacity:0;transform:translateY(0)}25%{opacity:1}100%{opacity:0;transform:translateY(46px)}}
+#pianta:is(:hover,:focus-visible,.versa) .gocce path{animation:goccia .9s .3s ease-in infinite}
+#pianta:is(:hover,:focus-visible,.versa) .gocce path:nth-child(2){animation-delay:.6s}#pianta:is(:hover,:focus-visible,.versa) .gocce path:nth-child(3){animation-delay:.9s}
 
 /* apertura: la veduta a tutto schermo, che scorrendo entra in un telefono */
 .inizio{position:relative}
@@ -135,14 +140,14 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:bas
   h2{font-size:clamp(3.2rem,16.5vw,8rem)}
   .foto h2{font-size:clamp(2.8rem,14.4vw,7rem)}
   .inizio .testo{padding-top:6.75rem}
-  .inizio .testo p{margin-top:.9rem}.inizio .bottone{margin-top:1.1rem;width:8.6em;height:2.8em}
+  .inizio .testo p{margin-top:.9rem}.inizio .bottone{margin-top:1.1rem}
   .mosso .sito{top:64svh;translate:none;width:100%}
   .sito p{margin-top:.75rem;font-size:1.25rem}
   .sotto{grid-template-columns:minmax(0,1fr)}
   .campo{height:clamp(17rem,48svh,26rem)}
   .annata canvas{height:62svh}
 }
-@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}.disegnato,button,.disegnato *{transition:none!important}}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}.pallone *,button,.oggetto *{transition:none!important}.gocce path{animation:none!important}}
 
 /* giorno e sera */
 .buio{position:absolute;inset:0;background:#1f4a63;mix-blend-mode:multiply;opacity:0;transition:opacity 1.4s ease}
@@ -184,6 +189,7 @@ h1 i{font-style:normal;display:inline-block}
 
 .sotto .voce{background:none;color:inherit}
 .sotto .prova .voce{gap:.75rem;padding-inline:.25rem;--accesa:#e07a70}
+@media(max-width:45rem){.arrivo{right:2%;width:5.6rem}.sotto .oggetto{font-size:clamp(1.5rem,7vw,1.9rem);gap:.8rem}#pianta svg{width:5.8rem}.pallone{margin-left:0}}
 /* il sito da comporre */
 .componi{padding:clamp(3.5rem,11svh,8rem) 0;background:var(--verderame)}
 .componi h2{padding:0 var(--m);font-size:clamp(3.2rem,9.4vw,10rem);font-weight:640}
