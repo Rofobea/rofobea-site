@@ -1,14 +1,14 @@
-/* L'annata. Un solo carattere, Archivo variabile: larghezza e peso crescono con la stagione e con il corpo del vino. */
-@font-face{font-family:Archivo;src:url(archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+/* L'annata. Un solo carattere, EB Garamond, e un disegno a matita. */
+@font-face{font-family:"EB Garamond";src:url(garamond.woff2) format("woff2");font-weight:400 800;font-display:swap}
 @property --vino{syntax:"<color>";inherits:true;initial-value:#64102a}
 @property --su-vino{syntax:"<color>";inherits:true;initial-value:#fff1f0}
 *,*::before,*::after{box-sizing:border-box}
-:root{--bg:#d3d7d7;--ink:#1d2324;--vino:#64102a;--su-vino:#fff1f0;--m:clamp(1.25rem,3vw,3rem);--ease:cubic-bezier(.16,1,.3,1);
+:root{--bg:#dce1e2;--ink:#23282a;--vino:#64102a;--su-vino:#fff1f0;--m:clamp(1.25rem,3vw,3rem);--ease:cubic-bezier(.16,1,.3,1);
   transition:--vino 1.2s ease,--su-vino .7s ease;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 [data-vino=moscato]:root{--vino:#d5dcb6;--su-vino:#1f2415}
 [data-vino=grignolino]:root{--vino:#b03a41;--su-vino:#fff}
 [data-vino=nizza]:root{--vino:#350a17;--su-vino:#fbe9e8}
-body{margin:0;background:var(--bg);color:var(--ink);font:450 1.125rem/1.5 Archivo,"Helvetica Neue",Arial,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:450 1.25rem/1.45 "EB Garamond",Garamond,Georgia,serif}
 h1,h2,p,ul,figure{margin:0}
 a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
 img{display:block}
@@ -19,7 +19,7 @@ img{display:block}
 .testata{position:absolute;z-index:2;inset:0 0 auto;display:flex;justify-content:space-between;padding:.5rem var(--m);white-space:nowrap}
 .testata a{display:inline-flex;align-items:center;min-height:2.75rem;text-decoration:none}
 .testata a:hover{text-decoration:underline}
-.nome{font-weight:750}nav{display:flex;gap:clamp(.8rem,2vw,2rem)}
+.nome{font-weight:600}nav{display:flex;gap:clamp(.8rem,2vw,2rem)}
 
 /* l'anno: la scena resta ferma, cambiano una foto e una frase; in basso vive la vite */
 .anno{position:relative}
@@ -34,23 +34,21 @@ img{display:block}
 .tempo img{width:100%;height:100%;object-fit:cover}
 .tempo div{padding:clamp(1.25rem,3.6svh,2.5rem) var(--m);width:min(50%,46rem)}
 .t1 img,.t3 img{object-position:50% 40%}
-.tempo h1,.tempo h2{font-size:clamp(1.75rem,min(3.5vw,6.4svh),4rem);line-height:1.04;font-weight:750;font-stretch:88%;letter-spacing:-.012em;text-wrap:balance}
-.tempo p{margin-top:.9rem;max-width:27rem;font-size:1.1875rem;line-height:1.4;text-wrap:pretty}
-.vite{position:absolute;left:0;bottom:0;width:100%;height:var(--v);display:block;overflow:visible}
+.tempo h1,.tempo h2{font-size:clamp(2rem,min(3.7vw,6.8svh),4.25rem);line-height:1.05;font-weight:450;letter-spacing:-.015em;text-wrap:balance}
+.tempo p{margin-top:.9rem;max-width:27rem;font-size:1.3125rem;line-height:1.38;text-wrap:pretty}
+.vite{position:absolute;right:0;bottom:1svh;width:min(40vw,50svh);height:calc(100svh - var(--f) - 2svh);display:block}
 .no-js .vite{display:none}
-.vite *{vector-effect:non-scaling-stroke}
-/* i tratti che crescono usano il trattino: qui lo spessore deve scalare, o il trattino si sfasa */
-.vite [pathLength]{vector-effect:none}
 .vite .tratto{fill:none;stroke:var(--ink);stroke-linecap:round;stroke-linejoin:round}
+.vite .carta{fill:var(--bg)}
 
 .cantina{position:relative;z-index:3;background:var(--vino);color:var(--su-vino)}
-.cantina h2:not(.parola){font-size:clamp(2.25rem,5vw,4.5rem);line-height:1;font-weight:700;font-stretch:88%;text-wrap:balance}
+.cantina h2:not(.parola){font-size:clamp(2.25rem,4.4vw,4.25rem);line-height:1.02;font-weight:450;letter-spacing:-.015em;text-wrap:balance}
 
 .vini{padding:clamp(5rem,14svh,9rem) var(--m)}
 .vini h2{margin-bottom:1.5rem}
 .vini ul{max-width:64rem;list-style:none;padding:0}
 .vini button{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;width:100%;padding:.12em 0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
-.vini b{font-size:clamp(2.5rem,min(6.2vw,10svh),5.5rem);line-height:1;font-stretch:calc(var(--w)*1%);font-weight:var(--g);letter-spacing:-.02em;opacity:.5;transition:opacity .6s}
+.vini b{font-size:clamp(2.5rem,min(6.2vw,10svh),5.5rem);line-height:1;font-weight:var(--g);letter-spacing:-.02em;opacity:.5;transition:opacity .6s}
 .vini em{font-style:normal;font-size:clamp(1.125rem,1.8vw,1.75rem);font-weight:600;white-space:nowrap}
 .vini button:hover b,.vini button[aria-expanded=true] b{opacity:1}
 .scheda{display:grid;grid-template-rows:1fr;transition:grid-template-rows .8s var(--ease),opacity .6s}
@@ -72,18 +70,19 @@ a[href^=tel]{white-space:nowrap}
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 3rem;padding:2rem var(--m);font-size:1rem}
 
 @media (max-width:48rem){
-  .testata{font-size:1rem}
+  .testata{font-size:1.125rem}
   .noi>div,.visite{grid-template-columns:minmax(0,1fr)}
-  .noi p{grid-column:1;font-size:1.125rem}.noi h2{grid-row:auto}
+  .noi p{grid-column:1;font-size:1.25rem}.noi h2{grid-row:auto}
   .noi figure img{height:62svh}
-  .scena{--v:33svh}
+  .scena{--v:31svh}
   .js .tempo{bottom:var(--v)}
   .tempo{display:flex;flex-direction:column}
   .tempo figure{flex:1;height:auto;min-height:0}
   .tempo div{width:auto;padding:1rem var(--m) .5rem}
-  .tempo p{margin-top:.5rem;font-size:1.0625rem}
+  .tempo p{margin-top:.5rem;font-size:1.1875rem}
+  .vite{width:80vw;height:calc(var(--v) - 1svh)}
 }
-@media (max-height:620px){.tempo p{font-size:1rem}.tempo h1,.tempo h2{font-size:1.5rem}.scena{--v:38svh;--f:58svh}}
+@media (max-height:620px){.tempo p{font-size:1.0625rem}.tempo h1,.tempo h2{font-size:1.75rem}.scena{--v:38svh;--f:58svh}}
 @media (max-width:48rem) and (max-height:620px){.scena{--v:29svh}}
 @media (prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,:root{transition-duration:.01s!important}}
-@media (max-width:22rem){.testata{font-size:.875rem}nav{gap:.6rem}}
+@media (max-width:22rem){.testata{font-size:1rem}nav{gap:.6rem}}

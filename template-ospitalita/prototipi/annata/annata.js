@@ -4,7 +4,7 @@
   var cantina = document.querySelector('.cantina');
   var pianta = window.Vite(document.querySelector('.vite'));
   // inverno, aprile, giugno, settembre, novembre
-  var colori = ['#c3d2db', '#c5dba0', '#8dba68', '#ee9478', '#b4c0c4'];
+  var colori = ['#dce1e2', '#dbe5d3', '#c3d3b4', '#e3c4bc', '#c9cccd'];
   var attesa = false;
   function tra(v) { return Math.max(0, Math.min(1, v)); }
 
@@ -18,7 +18,7 @@
       var o = Math.min(i ? tra((t - i - .02) / .16) : 1, i < 4 ? tra((i + .98 - t) / .16) : 1);
       s.style.setProperty('--o', o); s.classList.toggle('via', o === 0);
     });
-    pianta.stagione(t, r.bottom > 0);
+    pianta.stagione(t);
     tema.content = cantina.getBoundingClientRect().top < 10 ? getComputedStyle(radice).getPropertyValue('--vino') : colori[Math.round(c)];
   }
   addEventListener('scroll', function () { if (!attesa) { attesa = true; requestAnimationFrame(aggiorna); } }, { passive: true });
