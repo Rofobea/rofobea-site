@@ -37,12 +37,12 @@ main{position:relative;z-index:1}
 .elenco button:hover,.elenco button[aria-pressed=true]{opacity:1}
 .elenco button[aria-pressed=true]{padding-left:1.25rem}
 .stanze{position:relative}
-/* di notte: ogni camera è al buio finché non la si sceglie */
+/* camere: le foto sfumano una nell'altra; tutta la stanza si schiarisce piano quando si arriva */
 .stanze{background:#0b101b}
-.js .stanze img{position:absolute;inset:0;opacity:0;filter:brightness(.1) saturate(.4)}
-.js .stanze img.su{opacity:1;z-index:1;filter:brightness(.86) sepia(.16) saturate(1.1);animation:accendi 1.1s var(--ease)}
-.js .stanze.spenta img.su{animation:none;filter:brightness(.22) saturate(.5)}
-@keyframes accendi{0%{filter:brightness(.08) saturate(.3)}18%{filter:brightness(.42) saturate(.8)}26%{filter:brightness(.2) saturate(.6)}100%{filter:brightness(.86) sepia(.16) saturate(1.1)}}
+.js .stanze img{position:absolute;inset:0;opacity:0;filter:brightness(.88) sepia(.14);transition:opacity 0s 1s,filter 1.6s ease}
+.js .stanze img.prima{opacity:1;z-index:1}
+.js .stanze img.su{opacity:1;z-index:2;transition:opacity 1s ease-in-out,filter 1.6s ease}
+.js .stanze.spenta img{filter:brightness(.3) saturate(.6)}
 
 form{display:grid;grid-template-columns:1fr 1fr;gap:1rem;max-width:30rem}
 label{display:grid;gap:.25rem;font-size:1rem;min-width:0}label:nth-of-type(3),form .bottone{grid-column:1/-1}

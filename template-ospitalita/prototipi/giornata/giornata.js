@@ -69,12 +69,15 @@
   addEventListener('scroll', function () { if (!attesa) { attesa = true; requestAnimationFrame(aggiorna); } }, { passive: true });
   addEventListener('resize', misura); addEventListener('load', misura); misura();
 
-  // camere: scegliendo un nome si accende la luce in quella stanza
+  // camere: scegliendo un nome la foto sfuma in quella nuova
   var foto = document.querySelectorAll('.stanze img'), tasti = document.querySelectorAll('.elenco button');
   function scegli(n) {
     stanze.classList.remove('spenta');
     if (foto[n].classList.contains('su')) return;
-    foto.forEach(function (f, i) { f.classList.toggle('su', i === n); });
+    foto.forEach(function (f) { f.classList.toggle('prima', f.classList.contains('su')); f.classList.remove('su'); });
+    // la foto nuova parte da trasparente, sopra a quella di prima
+    foto[n].classList.remove('prima'); foto[n].style.transition = 'none'; foto[n].style.opacity = 0;
+    foto[n].getBoundingClientRect(); foto[n].style.transition = foto[n].style.opacity = ''; foto[n].classList.add('su');
     tasti.forEach(function (t, i) { t.setAttribute('aria-pressed', i === n); });
     document.querySelector('select[name=camera]').selectedIndex = n;
   }
