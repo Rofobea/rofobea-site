@@ -1,0 +1,79 @@
+/* L'annata. Un solo carattere, Archivo variabile: larghezza e peso crescono con la stagione e con il corpo del vino. */
+@font-face{font-family:Archivo;src:url(archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@property --vino{syntax:"<color>";inherits:true;initial-value:#64102a}
+@property --su-vino{syntax:"<color>";inherits:true;initial-value:#fff1f0}
+*,*::before,*::after{box-sizing:border-box}
+:root{--bg:#d3d7d7;--ink:#1d2324;--vino:#64102a;--su-vino:#fff1f0;--m:clamp(1.25rem,3vw,3rem);--ease:cubic-bezier(.16,1,.3,1);
+  transition:--vino 1.2s ease,--su-vino .7s ease;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+[data-vino=moscato]:root{--vino:#d5dcb6;--su-vino:#1f2415}
+[data-vino=grignolino]:root{--vino:#b03a41;--su-vino:#fff}
+[data-vino=nizza]:root{--vino:#350a17;--su-vino:#fbe9e8}
+body{margin:0;background:var(--bg);color:var(--ink);font:450 1.125rem/1.5 Archivo,"Helvetica Neue",Arial,sans-serif}
+h1,h2,p,ul,figure{margin:0}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+img{display:block}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.salta{position:absolute;left:-99rem}.salta:focus{left:1rem;top:1rem;z-index:20;background:#1d2324;color:#fff;padding:.75rem}
+
+.testata{position:absolute;z-index:5;inset:0 0 auto;display:flex;justify-content:space-between;padding:.5rem var(--m);white-space:nowrap}
+.testata a{display:inline-flex;align-items:center;min-height:2.75rem;text-decoration:none}
+.testata a:hover{text-decoration:underline}
+.nome{font-weight:750}nav{display:flex;gap:clamp(.8rem,2vw,2rem)}
+
+/* stagioni: testo in alto, la parola piantata sul bordo della foto */
+.stagione{position:relative;height:150svh}
+.quadro{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;overflow:hidden}
+.testo{flex:1;padding:4.5rem var(--m) 0;display:grid;grid-template-columns:1fr 1fr;gap:1rem 3rem;align-content:start}
+.testo p{max-width:27rem;font-size:1.25rem;line-height:1.4;grid-column:2}
+h1{font-size:clamp(1.375rem,1.9vw,1.875rem);line-height:1.2;font-weight:600;max-width:28rem;text-wrap:balance}
+.parola{position:relative;z-index:1;margin:0 var(--m);font-size:var(--fs,30svh);line-height:.72;height:.7em;white-space:nowrap;letter-spacing:-.015em;
+  font-stretch:var(--w,100%);font-weight:var(--g,600)}
+.parola span{display:inline-block;margin-left:-.04em}
+.stagione figure{height:44svh;flex:none}
+.stagione img{width:100%;height:100%;object-fit:cover}
+.nebbia{filter:grayscale(.75) brightness(1.12) contrast(.9)}
+.js .vendemmia{height:260svh}
+
+/* il vino che sale: si moltiplica sulla foto come un liquido vero */
+.vino{position:fixed;z-index:2;left:-10vw;right:-10vw;top:0;height:125vh;background:var(--vino);mix-blend-mode:multiply;visibility:hidden;transform-origin:50% 0;pointer-events:none}
+.cantina{position:relative;z-index:3;background:var(--vino);color:var(--su-vino)}
+.js .cantina{margin-top:-1px}
+.cantina h2:not(.parola){font-size:clamp(2.25rem,5vw,4.5rem);line-height:1;font-weight:700;font-stretch:88%;text-wrap:balance}
+
+.vini{padding:clamp(5rem,14svh,9rem) var(--m)}
+.vini h2{margin-bottom:1.5rem}
+.vini ul{list-style:none;padding:0}
+.vini button{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;width:100%;padding:.12em 0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.vini b{font-size:min(15.5vw,16svh);line-height:.92;font-stretch:calc(var(--w)*1%);font-weight:var(--g);letter-spacing:-.02em;opacity:.5;transition:opacity .6s}
+.vini em{font-style:normal;font-size:clamp(1.125rem,1.8vw,1.75rem);font-weight:600;white-space:nowrap}
+.vini button:hover b,.vini button[aria-expanded=true] b{opacity:1}
+.scheda{display:grid;grid-template-rows:1fr;transition:grid-template-rows .8s var(--ease),opacity .6s}
+.scheda p{overflow:hidden;max-width:34rem;font-size:1.25rem;line-height:1.4}
+.scheda p::after{content:"";display:block;height:1.25rem}
+.js button[aria-expanded=false]+.scheda{grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows .8s var(--ease),opacity .3s,visibility 0s .8s}
+
+.noi figure img{width:100%;height:min(78svh,56vw);object-fit:cover}
+.noi>div,.visite{padding:clamp(2.5rem,6vw,6rem) var(--m);display:grid;grid-template-columns:1fr 1fr;gap:1.25rem 3rem}
+.noi p,.visite p{max-width:32rem}.noi h2{grid-row:1/3}.noi p{font-size:1.25rem;line-height:1.45;grid-column:2}
+.visite p{margin-bottom:1rem}
+form{display:grid;grid-template-columns:1fr 1fr;gap:1rem;max-width:32rem;margin:1.5rem 0}
+label{display:grid;gap:.25rem;font-size:1rem;min-width:0}
+input,select{width:100%;min-height:3rem;padding:.25rem 0;border:0;border-bottom:2px solid currentColor;border-radius:0;background:transparent;color:inherit;font:inherit;font-size:1.125rem}
+option{color:#1d2324;background:#fff}
+form button{grid-column:1/-1;min-height:3.5rem;border:0;background:var(--su-vino);color:var(--vino);font:inherit;font-weight:700;cursor:pointer}
+form button:hover{text-decoration:underline;text-underline-offset:.2em}
+a[href^=tel]{white-space:nowrap}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 3rem;padding:2rem var(--m);font-size:1rem}
+
+@media (max-width:48rem){
+  .testata{font-size:1rem}
+  .testo,.noi>div,.visite{grid-template-columns:minmax(0,1fr)}
+  .testo p,.noi p{grid-column:1;font-size:1.125rem}.noi h2{grid-row:auto}
+  .testo{gap:.75rem}
+  .stagione figure{height:61svh}
+  #inizio figure{height:44svh}
+  .noi figure img{height:62svh}
+  .vini b{font-size:15.5vw}
+}
+@media (max-height:640px){.testo p{font-size:1rem}.stagione figure,#inizio figure{height:36svh}}
+@media (prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,:root{transition-duration:.01s!important}}

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="it" class="no-js">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cantina Esempio, Barbera e Nizza dalle nostre vigne</title>
+<meta name="claude:search" content="Prototipo di sito per una cantina del Monferrato raccontato come un anno in vigna: le parole delle stagioni maturano da sottili a piene scorrendo, alla vendemmia il vino riempie lo schermo e la pagina prende il colore del vino scelto. Contenuti di esempio e foto di prova, uso interno.">
+<meta name="description" content="Barbera, Nizza, Grignolino e Moscato da otto ettari di vigna in Monferrato. Visite e assaggi su prenotazione.">
+<meta name="theme-color" content="#d3d7d7">
+<link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="stile.css">
+<script>document.documentElement.className='js'</script>
+</head>
+<body>
+<a class="salta" href="#vini">Vai ai vini</a>
+<header class="testata">
+  <a class="nome" href="#inizio">Cantina Esempio</a>
+  <nav aria-label="Principale"><a href="#vini">Vini</a><a href="#chi-siamo">Chi siamo</a><a href="#visite">Visite</a></nav>
+</header>
+<div class="vino" aria-hidden="true"></div>
+
+<main>
+<section class="stagione" id="inizio" data-da="62,180" data-a="62,300"><div class="quadro">
+  <div class="testo"><h1>Otto ettari di vigna a Nizza Monferrato, e un anno intero per fare una bottiglia</h1>
+  <p>Da novembre a marzo c'è nebbia, e si pota a mano, una vite alla volta.</p></div>
+  <h2 class="parola"><span>Dorme</span></h2>
+  <figure><img src="foto/dorme.jpg" alt="Colline con le vigne nella nebbia d'autunno" width="1200" height="674" fetchpriority="high" class="nebbia"></figure>
+</div></section>
+
+<section class="stagione" data-da="62,240" data-a="78,480"><div class="quadro">
+  <div class="testo"><p>Ad aprile spuntano le prime foglie. Sono i giorni in cui si dorme poco: basta una gelata per perdere l'annata.</p></div>
+  <h2 class="parola"><span>Germoglia</span></h2>
+  <figure><img src="foto/germoglia.jpg" alt="Le colline coltivate a vigna intorno al paese" width="1536" height="901" loading="lazy"></figure>
+</div></section>
+
+<section class="stagione" data-da="70,400" data-a="100,660"><div class="quadro">
+  <div class="testo"><p>A giugno la vite fiorisce, e i tralci si allungano ogni giorno. Li leghiamo ai fili e togliamo le foglie di troppo.</p></div>
+  <h2 class="parola"><span>Cresce</span></h2>
+  <figure><img src="foto/cresce.jpg" alt="Filari verdi in fila sul pendio" width="1536" height="1024" loading="lazy"></figure>
+</div></section>
+
+<section class="stagione vendemmia" data-da="84,560" data-a="125,900"><div class="quadro">
+  <div class="testo"><p>A settembre si assaggiano gli acini. Prima il Moscato, poi il Grignolino, la Barbera per ultima. Si vendemmia a mano.</p></div>
+  <h2 class="parola"><span>Matura</span></h2>
+  <figure><img src="foto/matura.jpg" alt="Un grappolo maturo tra le foglie" width="1200" height="750" loading="lazy"></figure>
+</div></section>
+
+<div class="cantina">
+<section class="stagione" data-da="125,900" data-a="125,900"><div class="quadro">
+  <div class="testo"><p>Poi tocca al tempo. Il Nizza resta in cantina almeno diciotto mesi, sei dei quali nel legno.</p></div>
+  <h2 class="parola"><span>Riposa</span></h2>
+  <figure><img src="foto/riposa.jpg" alt="Le grandi botti sotto le volte di mattoni" width="1536" height="1024" loading="lazy"></figure>
+</div></section>
+
+<section class="vini" id="vini">
+  <h2>I vini</h2>
+  <ul>
+    <li style="--w:62;--g:330"><button type="button" aria-expanded="false" data-vino="moscato"><b>Moscato</b><em>11 €</em></button><div class="scheda"><p>Moscato d'Asti DOCG. Dolce, leggero, appena mosso. Con le torte di nocciola, o alle cinque del pomeriggio.</p></div></li>
+    <li style="--w:74;--g:470"><button type="button" aria-expanded="false" data-vino="grignolino"><b>Grignolino</b><em>12 €</em></button><div class="scheda"><p>Grignolino d'Asti DOC. Chiaro nel bicchiere, asciutto in bocca. Con il salame, l'acciuga, il fritto misto.</p></div></li>
+    <li style="--w:98;--g:680"><button type="button" aria-expanded="true" data-vino="barbera"><b>Barbera</b><em>13 €</em></button><div class="scheda"><p>Barbera d'Asti DOCG. È il vino che beviamo noi a tavola: fresco, con molta frutta. Con gli agnolotti e quasi tutto il resto.</p></div></li>
+    <li style="--w:125;--g:900"><button type="button" aria-expanded="false" data-vino="nizza"><b>Nizza</b><em>24 €</em></button><div class="scheda"><p>Nizza DOCG. Solo Barbera, dalla vigna esposta meglio. Pieno, lungo, può aspettare dieci anni. Con il brasato.</p></div></li>
+  </ul>
+</section>
+
+<section class="noi" id="chi-siamo">
+  <!-- qui va il ritratto della famiglia; la foto della mano è provvisoria -->
+  <figure><img src="foto/mano.jpg" alt="Una mano tiene il calice mentre si versa il vino rosso" width="1536" height="819" loading="lazy"></figure>
+  <div><h2>Siamo Carla, Beppe e Marta</h2>
+  <p>Beppe sta in vigna, Carla in cantina. Marta è tornata da Torino tre anni fa e adesso decide lei quando si vendemmia.</p>
+  <p>Facciamo quarantamila bottiglie l'anno. Le etichette le incolliamo ancora noi.</p></div>
+</section>
+
+<section class="visite" id="visite">
+  <h2>Venite ad assaggiare</h2>
+  <div>
+  <p>Un giro in vigna, la cantina, quattro vini con pane e salame. Dura un'ora e mezza e costa 18 euro a persona.</p>
+  <form>
+    <label>Giorno<input type="date" name="giorno" id="giorno" required></label>
+    <label>Quanti siete<select name="quanti" id="quanti"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
+    <button>Prepara il messaggio WhatsApp</button>
+  </form>
+  <p class="esito" role="status">Il messaggio si compila da solo, voi lo inviate.</p>
+  <p>Oppure chiamate: <a href="tel:+390000000000">+39 000 000 0000</a></p>
+  </div>
+</section>
+<footer><p>Cantina Esempio, Strada Esempio 1, 14049 Nizza Monferrato</p><p>Vendita diretta dal lunedì al sabato, 9–12 e 14–18</p><p>P.IVA di esempio</p></footer>
+</div>
+</main>
+<script src="annata.js"></script>
+</body></html>
