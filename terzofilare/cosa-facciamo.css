@@ -52,6 +52,6 @@
 .notte .pagina{background:#1f4650;color:#eef7f4}.notte .apertura,.notte .termini{background:#1f4650}.notte .servizi,.notte .chiusa{background:#3c6a67}.notte .servizi>div{border-color:#a9cfc6}
 .notte .per-chi,.notte #agriturismi{background:#2c5963}.notte #cantine{background:#38655a}.notte #bb{background:#28525f}.notte #trattorie{background:#416c5d}.notte #produttori{background:#30605f}
 .pagina .ora{z-index:6}
-/* due domande, una dopo l'altra: la seconda ha il disegno a sinistra */
+/* tre domande, una dopo l'altra: quella in mezzo ha il disegno a sinistra */
 .altro+.altro{padding-top:clamp(2rem,5vw,5rem)}
-@media(min-width:45.01rem){.lontani{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}.lontani .figura-grande{order:-1}}
+@media(min-width:45.01rem){.artisti-qui{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}.artisti-qui .figura-grande{order:-1}}
