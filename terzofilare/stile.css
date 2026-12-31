@@ -319,7 +319,7 @@ footer .piva{align-self:center;font-size:.75rem;font-weight:450}
 .foto,.componi{transition:background 1.2s ease,color 1.2s ease}
 .foto.notte{--carta:#173f40;--matita:#e3f2ec;--uva:#f2a48f}.componi.notte{background:#28525f;color:#eef7f4}
 .foto.notte .provini canvas{background:#ffffff14}.foto.notte .provini button:hover canvas{background:#ffffff2e}
-.finto{color:#17312f}.voci{--accesa:var(--corallo)}.componi.notte .finto{box-shadow:0 0 0 .4rem #0f2629}
+.finto{color:#17312f}.voci{--accesa:var(--corallo)}.componi.notte .finto{box-shadow:0 0 0 .4rem #0f2629;background:#1b4a53 url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 328 480%22 preserveAspectRatio=%22none%22%3E%3Cg fill=%22%23eef5ee%22%3E%3Cpath d=%22M228 401Q229.4 406.6 235 408Q229.4 409.4 228 415Q226.6 409.4 221 408Q226.6 406.6 228 401ZM300 316Q301.2 320.8 306 322Q301.2 323.2 300 328Q298.8 323.2 294 322Q298.8 320.8 300 316ZM196 447Q197.0 451.0 201 452Q197.0 453.0 196 457Q195.0 453.0 191 452Q195.0 451.0 196 447Z%22/%3E%3Ccircle cx=%22268%22 cy=%22372%22 r=%221.6%22/%3E%3Ccircle cx=%22310%22 cy=%22382%22 r=%221.4%22/%3E%3Ccircle cx=%22222%22 cy=%22436%22 r=%221.4%22/%3E%3Ccircle cx=%22150%22 cy=%22462%22 r=%221.5%22/%3E%3Ccircle cx=%22252%22 cy=%22462%22 r=%221.5%22/%3E%3Ccircle cx=%22312%22 cy=%22460%22 r=%221.5%22/%3E%3Ccircle cx=%22290%22 cy=%22350%22 r=%221.3%22/%3E%3Ccircle cx=%2230%22 cy=%22466%22 r=%221.4%22/%3E%3Ccircle cx=%22180%22 cy=%2218%22 r=%221.4%22/%3E%3Ccircle cx=%22300%22 cy=%2214%22 r=%221.4%22/%3E%3Cpath transform=%22translate(280 424) rotate(-20) scale(19)%22 d=%22M.35 -.94A1 1 0 1 0 .35 .94A.98 .98 0 0 1 .35 -.94Z%22/%3E%3C/g%3E%3C/svg%3E") 0 0/100% 100%;color:#eef7f4}.finto{transition:color .6s}.figura::after{content:"";position:absolute;inset:0;background:#3f6f86;mix-blend-mode:multiply;opacity:0;transition:opacity .6s}.notte .figura::after{opacity:.85}
 @media(prefers-reduced-motion:reduce){.foto,.componi{transition:none}}
 .inizio .notte .telefono{box-shadow:0 0 0 .28em #0f2629}body{transition:background 1.2s ease}
 .riservato{margin:1rem 0 0;font-size:1rem;line-height:1.4}
@@ -353,7 +353,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 .vetrina{position:relative;height:clamp(24rem,50vw,46rem);margin-top:clamp(1rem,2vw,2rem)}
 .vetrina>div{position:absolute;inset:0;opacity:0;visibility:hidden;clip-path:inset(100% 0 0);transition:opacity .35s ease,visibility 0s .35s,clip-path 0s .35s}
 .stili[data-stile=elegante] .elegante,.stili[data-stile=sobrio] .sobrio,.stili[data-stile=radicale] .radicale,.stili[data-stile=giocoso] .giocoso{opacity:1;visibility:visible;clip-path:inset(0);transition:opacity .5s ease .2s,visibility 0s,clip-path 1.2s cubic-bezier(.16,1,.3,1) .2s}
-.vetrina svg{position:absolute;inset:0;width:100%;height:100%}.vetrina svg svg{position:static}
+.vetrina svg{position:absolute;inset:0;width:100%;height:100%}.vetrina svg svg{position:static}.vetrina .cielo-stelle svg{width:1px;height:1px}.cielo-stelle .p{display:none}@media(max-width:45rem){.cielo-stelle .p{display:inline}.cielo-stelle .g{display:none}}
 .vetrina b,.vetrina strong{position:absolute;font-weight:inherit}
 .vetrina .elegante{font-family:"Stile elegante",Didot,serif;font-style:italic}
 .vetrina .elegante{text-align:center}

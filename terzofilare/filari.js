@@ -1035,12 +1035,15 @@ var largo = aColori.tela.clientWidth, x = m.x + via;
       } };
     }
     function bordo(el, q_, host, si) { return { casa: host, si: si, dove: function () { var r = el.getBoundingClientRect(); return [r.left + r.width * q_, r.top]; } }; }
+    function dentroTel() { // dentro il telefono dell'apertura, in piedi sul bordo di sotto
+      return { casa: fermo, basso: .97, si: function () { return p > .5; }, dove: function () { var r = tel.getBoundingClientRect(); return [r.left + r.width * .62, r.bottom + 1]; } };
+    }
     function palo_(k) { return { casa: nastro, dove: function () { var p_ = anno.pali[k], r = nastro.getBoundingClientRect(); return p_ ? [r.left + p_[0], r.bottom - anno.tela.clientHeight + p_[1]] : [-999, -999]; } }; }
     var leve = document.querySelectorAll('.voci .leva'), hh = annata.querySelectorAll('h2'), arr = arrivo.querySelector('.upupa'), posti_ = [], ultimoPosto;
     this.misura = function () {
       grande = innerWidth < 720 ? 88 : Math.max(104, Math.min(150, innerWidth * .092)); d.style.setProperty('--uc', grande + 'px');
       posti_ = [{ casa: null, si: function () { return p < .035 && scrollY < innerHeight * .5; }, dove: function () { var r = posatoio.getBoundingClientRect(); return [r.left + r.width / 2, r.top]; }, m: function () { return giorno_ && posatoio.querySelector('.upupa').clientWidth || grande; } },
-        bordo(tel, .3, fermo, function () { return p > .5; })];
+        dentroTel()];
       var lista = anno.pali.map(function (z, k) { return { o: z[0], p: palo_(k) }; }).concat([].map.call(hh, function (h, i) { return { o: h.parentNode.offsetLeft + h.offsetLeft + 60, p: lettera(h, [8, 7, 6, 1][i]) }; })).sort(function (a, b) { return a.o - b.o; });
       lista.forEach(function (z) { posti_.push(z.p); });
       posti_.push(lettera(id('titolo-foto'), 3), bordo(provini[1], .55, provini[1].parentNode), bordo(id('scatta').querySelector('span'), .85, id('scatta').parentNode), lettera(document.querySelector('.stili h2'), 5), suParola('elegante', .6), suParola('sobrio', .6), suParola('radicale', .6), suParola('giocoso', .7), sulPino(), suStile('sobrio', 1212, 456), suStile('radicale', innerWidth > 720 ? 1310 : 1432, innerWidth > 720 ? 84 : 191, 1395, 85), suStile('giocoso', 987, 252), lettera(document.querySelector('.componi h2'), 11), bordo(leve[1], .4, leve[1].parentNode), bordo(finto, .62, finto.parentNode), lettera(document.querySelector('.progetti h2'), 6), lettera(document.querySelector('.contatti h2'), 9));
@@ -1070,7 +1073,7 @@ var largo = aColori.tela.clientWidth, x = m.x + via;
       var s_ = id('stili'), g = s_.querySelector('.vetrina .' + n + ' svg'); return { stile: n, casa: s_, si: function () { return s_.dataset.stile === n; }, dove: function () { var q = g.getScreenCTM(), sera = sx && diSera(); return [q.a * (sera ? sx : px) + q.e, q.d * (sera ? sy : py) + q.f]; } };
     }
     function misuraDi(k) { return (posti_[k].m ? posti_[k].m() : grande) / grande; }
-    function buono(k, largo_) { var z = posti_[k]; if (!z || z.si && !z.si()) return false; if (!k) return true; var a = z.dove(), W = innerWidth, H = innerHeight; return largo_ ? a[0] > W * .03 && a[0] < W * .99 && a[1] > grande * .3 && a[1] < H * .99 : a[0] > W * .1 && a[0] < W * .92 && a[1] > grande * .62 && a[1] < H * .84; }
+    function buono(k, largo_) { var z = posti_[k]; if (!z || z.si && !z.si()) return false; if (!k) return true; var a = z.dove(), W = innerWidth, H = innerHeight; return largo_ ? a[0] > W * .03 && a[0] < W * .99 && a[1] > grande * .3 && a[1] < H * .99 : a[0] > W * .1 && a[0] < W * .92 && a[1] > grande * .62 && a[1] < H * (z.basso || .84); }
     function cerca() { var k, m = -1, b = 1e9; for (k = 0; k < posti_.length; k++) if (k !== qui && buono(k)) { var e = (k - qui) * scende; e = e > 0 ? e : 40 - e; if (e < b) { b = e; m = k; } } return m; }
     function interni(v) { posatoio.querySelectorAll('svg').forEach(function (e) { e.style.visibility = v ? '' : 'hidden'; }); }
     function scrivi_(px_, py_, giro_) { var m = grande * s; d.style.transform = 'translate(' + (px_ - m * .5) + 'px,' + (py_ - m * .705) + 'px) translate(' + m * .5 + 'px,' + m * .45 + 'px) rotate(' + giro_ + 'deg) scaleX(' + gira + ') translate(' + -m * .5 + 'px,' + -m * .45 + 'px) scale(' + s + ')'; }
@@ -1133,7 +1136,7 @@ var largo = aColori.tela.clientWidth, x = m.x + via;
   }
   function parla(b, detto, poi) { muta(b, detto); clearTimeout(b.attesa); b.attesa = setTimeout(function () { muta(b, poi); }, 1500); }
   function interruttore(b, fa) { b.addEventListener('click', function () { var si = b.getAttribute('aria-checked') !== 'true'; b.setAttribute('aria-checked', si); fa(si); }); }
-  interruttore(id('ora'), function (si) { [fermo, document.querySelector('header'), annata, document.querySelector('.foto'), id('stili'), id('componi'), contatti, id('progetti')].forEach(function (z) { z.classList.toggle('notte', si); }); estate.tingi(); bozze.fatte = false; if (prova) ritratti(); document.documentElement.classList.toggle('buia', si); bestie.sera.scrivi(si); inseguimento.sera(si); arrivo.classList.toggle('di-sera', si); if (compagno) compagno.sera(si); sveglia(); muta(id('ora').querySelector('em'), si ? 'Sera' : 'Giorno'); muta(id('frase'), si ? 'Cenare sotto le stelle' : 'Svegliarsi tra le vigne'); });
+  interruttore(id('ora'), function (si) { [fermo, document.querySelector('header'), annata, document.querySelector('.foto'), id('stili'), id('componi'), contatti, id('progetti')].forEach(function (z) { z.classList.toggle('notte', si); }); estate.tingi(); bozze.fatte = false; if (prova) ritratti(); document.documentElement.classList.toggle('buia', si); bestie.sera.scrivi(si); inseguimento.sera(si); arrivo.classList.toggle('di-sera', si); if (compagno) compagno.sera(si); sveglia(); muta(id('ora').querySelector('em'), si ? 'Sera' : 'Giorno'); muta(id('frase'), si ? 'Cenare sotto le stelle' : 'Svegliarsi tra le vigne'); parlano(); });
   interruttore(id('colori'), function (si) { pienoMeta = si ? 1 : 0; sveglia(); });
 
   // 3. Il sito da comporre: ogni interruttore accende un pezzo
@@ -1146,10 +1149,10 @@ var largo = aColori.tela.clientWidth, x = m.x + via;
     });
   }
   // con le altre lingue accese il telefono passa da una all'altra: titolo, pulsante, pulsante con WhatsApp
-  var lingua = 0, turno, sigle = finto.querySelectorAll('.lingue u'), frasi = window.testi && testi.frasi || [['it', 'Svegliarsi tra le vigne', 'Chiamate', 'Prenotate su WhatsApp'], ['en', 'Wake up in the vineyard', 'Call us', 'Book on WhatsApp'], ['no', 'Våkn opp i vinmarken', 'Ring oss', 'Bestill på WhatsApp'], ['nl', 'Ontwaken in de wijngaard', 'Bel ons', 'Boek via WhatsApp']];
+  var lingua = 0, turno, sigle = finto.querySelectorAll('.lingue u'), frasi = window.testi && testi.frasi || [['it', 'Svegliarsi tra le vigne', 'Chiamate', 'Prenotate su WhatsApp', 'Cenare sotto le stelle'], ['en', 'Wake up in the vineyard', 'Call us', 'Book on WhatsApp', 'Dinner under the stars'], ['no', 'Våkn opp i vinmarken', 'Ring oss', 'Bestill på WhatsApp', 'Middag under stjernene'], ['nl', 'Ontwaken in de wijngaard', 'Bel ons', 'Boek via WhatsApp', 'Dineren onder de sterren']];
   function parlano() {
     var f = frasi[lingua]; finto.lang = f[0]; [].forEach.call(sigle, function (u, i) { u.classList.toggle('qui', i === (lingua || 1)); });
-    muta(finto.querySelector('strong'), f[1]); muta(finto.querySelector('.chiama'), f[finto.hasAttribute('data-whatsapp') ? 3 : 2]);
+    muta(finto.querySelector('strong'), f[diSera() ? 4 : 1]); muta(finto.querySelector('.chiama'), f[finto.hasAttribute('data-whatsapp') ? 3 : 2]);
   }
   [].forEach.call(document.querySelectorAll('[data-pezzo]'), function (b) {
     interruttore(b, function (si) {
