@@ -3,7 +3,7 @@
 import re, json, os
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 PAGINE = {'index.html': 'en.html', 'cosa-facciamo.html': 'what-we-do.html', 'privacy.html': 'privacy-en.html'}
-UGUALI = {'© 2027 Terzo Filare Studio', 'Terzo Filare Studio', 'IT', 'EN', 'NO', 'NL', 'Email', 'ciao@terzofilare.it', 'Coming soon', 'UX design', 'UI design', 'SEO', 'Hosting', 'Newsletter', 'Privacy', 'English', 'da inserire', 'Websites', 'and', 'photos', 'for', 'hosts', 'winemakers'}
+UGUALI = {'rofobea.com', '© 2027 Terzo Filare Studio', 'Terzo Filare Studio', 'IT', 'EN', 'NO', 'NL', 'Email', 'ciao@terzofilare.it', 'Coming soon', 'UX design', 'UI design', 'SEO', 'Hosting', 'Newsletter', 'Privacy', 'English', 'da inserire', 'Websites', 'and', 'photos', 'for', 'hosts', 'winemakers'}
 T = {
 # testata, menu, piede
 'Vai a cosa facciamo': 'Skip to what we do', 'Terzo Filare Studio, torna all’inizio': 'Terzo Filare Studio, back to the start', 'Vai ai servizi': 'Skip to our services', 'Principale': 'Main', 'Cosa facciamo': 'What we do', 'Progetti': 'Projects', 'Contatti': 'Contact', 'Giorno': 'Day', 'Sera': 'Evening',
@@ -66,7 +66,7 @@ T = {
 'Una lettera via email a chi ha chiesto di riceverla, per esempio quando esce il vino nuovo.': 'A letter by email to people who asked for it, for example when the new wine is out.',
 'Cookie': 'Cookies', 'Piccoli file che un sito lascia nel vostro telefono o computer. Alcuni seguono chi naviga, e per quelli serve chiedere il permesso.': 'Small files a site leaves on your phone or computer. Some of them track people, and those need permission.',
 'E se fate altro?': 'And if you do something else?', 'Una macelleria, un elettrauto, uno studio: se vi serve un sito fatto bene, scriveteci lo stesso.': 'A butcher’s, a garage, a practice: if you need a site done well, do write to us.',
-'E se siete artisti?': 'And if you are an artist?', 'Il sito diventa la vostra galleria, aperta anche di notte: le opere grandi, le prossime mostre, un modo semplice per scrivervi. Lo stile lo prendiamo dai vostri lavori.': 'The site becomes your gallery, open at night too: your works shown large, the next exhibitions, an easy way to write to you. We take the style from your work.',
+'Un sito fatto da noi:': 'A site we made:', 'E se siete artisti?': 'And if you are an artist?', 'Il sito diventa la vostra galleria, aperta anche di notte: le opere grandi, le prossime mostre, un modo semplice per scrivervi. Lo stile lo prendiamo dai vostri lavori.': 'The site becomes your gallery, open at night too: your works shown large, the next exhibitions, an easy way to write to you. We take the style from your work.',
 'E se siete lontani?': 'And if you are far away?', 'La distanza non ci fa paura, il sito possiamo farlo anche da qui. Per le foto confidiamo nelle vostre doti fotografiche, e vi diciamo noi che cosa inquadrare.': 'Distance doesn’t scare us, we can make your site from here. For the photos we trust your photography skills, and we tell you what to frame.',
 # privacy
 'Informativa privacy | Terzo Filare Studio': 'Privacy notice | Terzo Filare Studio', 'In breve: usiamo i vostri dati solo per rispondervi.': 'In short: we use your details only to reply to you.',
