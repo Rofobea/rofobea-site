@@ -20,7 +20,7 @@ header{position:absolute;z-index:4;inset:0 0 auto;display:flex;flex-wrap:wrap;ju
 header{pointer-events:none}header a{pointer-events:auto;display:inline-flex;align-items:center;min-height:2.75rem;text-decoration:none}
 header a:hover{text-decoration:underline}
 .nome{position:relative}.nome svg{display:block;transition:opacity .3s,transform .45s cubic-bezier(.34,1.5,.5,1)}.nome path{fill:currentColor}
-.lungo{height:1.75rem;width:auto;aspect-ratio:4935/777}.tondo{position:absolute;left:-.6rem;top:50%;width:3rem;height:3rem;margin-top:-1.5rem;opacity:0;transform:scale(.5) rotate(-25deg)}.tondo circle{fill:var(--corallo);stroke:currentColor;stroke-width:44;transition:fill .5s}
+.lungo{height:1.75rem;width:auto;aspect-ratio:4935/777}.tondo{position:absolute;left:-.8rem;top:50%;width:3.8rem;height:3.8rem;margin-top:-1.9rem;overflow:visible;opacity:0;transform:scale(.5) rotate(-25deg)}/* la margherita: gira un po' mentre sboccia */.tondo .petali{fill:var(--corallo);stroke:currentColor;stroke-width:38;stroke-linejoin:round;transform-origin:500px 500px;transform:rotate(-90deg);transition:fill .5s,transform .8s cubic-bezier(.34,1.5,.5,1)}.giu .petali{transform:none}.giu .nome:hover .petali{transform:rotate(45deg)}
 nav{display:flex;gap:1.5rem}
 .bottone,button{display:inline-flex;align-items:center;min-height:3rem;padding:.25rem 1.5rem;border:0;border-radius:0;background:var(--vino);color:#fff;font:inherit;font-weight:650;text-decoration:none;cursor:pointer;transition:background .3s,color .3s}
 /* "Parliamone": un'upupa posata sul pulsante. Apre la cresta, poi vola fino ai contatti */
@@ -277,13 +277,13 @@ header{position:fixed;z-index:32}
 .lingua{transition:opacity .3s}.giu .lingua{opacity:0;visibility:hidden}
 /* in cima il nome intero, scorrendo resta il tondo TF: tutti e due riportano all'inizio */
 .giu .nome{width:3rem;color:var(--ink)}.giu .lungo{opacity:0;transform:translateX(-1rem)}.giu .tondo{opacity:1;transform:none}.giu .nome:hover .tondo{transform:scale(1.08) rotate(-6deg)}
-/* il tondo: corallo di giorno, menta chiara come la luna di sera */.giu .notte .nome,.giu.notte .nome,.giu header.notte .nome{color:#17312f}.giu .notte .tondo circle,.giu.notte .tondo circle,.giu header.notte .tondo circle{fill:#abdacf}.lingua{margin-right:auto}header .lingua{text-decoration:underline;text-underline-offset:.2em}
+/* la margherita: corallo di giorno, menta chiara come la luna di sera */.giu .notte .nome,.giu.notte .nome,.giu header.notte .nome{color:#17312f}.giu .notte .petali,.giu.notte .petali,.giu header.notte .petali{fill:#abdacf}.lingua{margin-right:auto}header .lingua{text-decoration:underline;text-underline-offset:.2em}
 .sfondo-menu{position:fixed;z-index:5;inset:0 0 auto;height:4.25rem;pointer-events:none}
 nav{transition:transform .45s cubic-bezier(.34,1.3,.5,1)}nav a{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.28em}nav a:hover{text-decoration-thickness:3px}
 nav [aria-current]{text-decoration-thickness:3px}
-@media(max-width:45rem){nav{gap:1.1rem}nav a{font-size:1.125rem}.giu nav{transform:translate(2.35rem,-2.8rem);gap:.75rem}.giu nav a{font-size:1rem}.lungo{height:1.5rem}.tondo{left:-.9rem;width:2.6rem;height:2.6rem;margin-top:-1.3rem}}
+@media(max-width:45rem){nav{gap:1.1rem}nav a{font-size:1.125rem}.giu nav{transform:translate(2.75rem,-2.8rem);gap:.75rem}.giu nav a{font-size:1rem}.lungo{height:1.5rem}.tondo{left:-1rem;width:3.3rem;height:3.3rem;margin-top:-1.65rem}}
 @media(max-width:23rem){nav{gap:.85rem}nav a{font-size:1rem}}
-@media(prefers-reduced-motion:reduce){nav,.nome svg,.lingua{transition:none}}
+@media(prefers-reduced-motion:reduce){nav,.nome svg,.petali,.lingua{transition:none}}
 /* sul telefono i titoli partono sotto il menu, con lo spazio per l'upupa */
 @media(max-width:45rem){.foto,.componi,.progetti,.contatti{padding-top:7.5rem}.mosso .passi>div{padding-top:clamp(5.5rem,14.5svh,7.75rem)}}
 @media(max-width:23rem){.ora{top:calc(100svh - 4rem)}}
