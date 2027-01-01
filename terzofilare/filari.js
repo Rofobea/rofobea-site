@@ -45,12 +45,12 @@
     bordo.push(pt(0, .2));
     for (i = 1; i < 26; i++) { var a = i / 26 * 6.283; bordo.push(pt(a, (.86 + .17 * Math.cos(5 * (a - 3.1416))) * (a < .4 || a > 5.88 ? .8 : 1))); }
     f.linea(bordo, t, { mano: g * .012, morbida: true, piena: true, chiusa: true, spessore: 1.35, forza: .9, tinta: (f.fogliame || ['foglia', 'foglia2', 'foglia3'])[Math.floor(f.r() * 3)] });
-    if (f.screziata && f.r() < .62) { // a vendemmia la foglia è ancora verde, con qualche lobo che arrossa dal bordo
-      var da = Math.floor(f.r() * 5), quanti = f.r() < .5 ? 1 : 2, j;
-      for (i = 0; i < quanti; i++) {
-        var ar = 3.1416 + (da + i) * 1.2566, lungo = f.tra(.42, .6), fuori = [], dentro = [], rosso = f.r() < .55 ? 'rossore' : 'rossore2';
-        for (j = 0; j <= 8; j++) { var aj = ar + (j / 4 - 1) * lungo, R = .86 + .17 * Math.cos(5 * (aj - 3.1416)); fuori.push(pt(aj, R * .95)); dentro.unshift(pt(aj, R * (j % 8 ? (j % 2 ? f.tra(.48, .6) : f.tra(.74, .84)) : .93))); }
-        f.linea(fuori.concat(dentro), t + .002, { mano: 0, piena: true, chiusa: true, spessore: .5, forza: 0, tinta: rosso });
+    if (f.screziata && f.r() < .75) { // a vendemmia la foglia è ancora verde, con striature scure tra una nervatura e l'altra
+      var quante = Math.round(f.tra(4, 9)), verso = f.r() * 6.283, j;
+      for (i = 0; i < quante; i++) { // si addensano da una parte, come nelle foglie vere
+        var as = verso + (i - quante / 2) * f.tra(.26, .36), R = .86 + .17 * Math.cos(5 * (as - 3.1416)), d1 = R * f.tra(.84, .93), d0 = d1 * f.tra(.3, .68), lg = f.tra(.04, .075), storta = f.tra(-.05, .05), su = [], giu = [];
+        for (j = 0; j <= 4; j++) { var dj = d0 + (d1 - d0) * j / 4, l = lg * [.12, .5, .85, 1, .7][j] / dj, aj = as + storta * Math.sin(j * 1.9); su.push(pt(aj - l, dj)); giu.unshift(pt(aj + l, dj)); }
+        f.linea(su.concat(giu), t + .002, { mano: g * .006, morbida: true, piena: true, chiusa: true, spessore: .5, forza: 0, tinta: f.r() < .6 ? 'rossore' : 'rossore2' });
       }
     }
     if (g > 5) [-1.9, 0, 1.9].forEach(function (a) { f.linea([pt(0, .1), a ? pt(a, .5) : pt(3.14, .62)], t + .004, { mano: .2, spessore: 1, forza: .5 }); });
@@ -548,7 +548,7 @@
 
   var scene = { casa: [casa, 5], collina: [collina, 11], annata: [filare('annata'), 23], estate: [filare('estate'), 5], vuoto: [filare('vuoto'), 41] };
   // i colori veri: servono alla veduta e a quello che si vede dentro il mirino
-  var tinte = { acerba: '#b4d77f', acerba2: '#c3e192', agra: '#a3cd74', agra2: '#b1d683', verdina: '#c6e59b', verdina2: '#d3ecae', foglia: '#5a9f56', foglia2: '#7ab863', foglia3: '#478a52', rossa: '#a93f5c', rossa2: '#bb5470', nera: '#8a2c44', nera2: '#9b3a52', viva: '#bf4a5c', viva2: '#cf6272', legno: '#c39a72', tronco: '#a47c60', muro: '#edf3ec', tetto: '#b04a3c', scuro: '#2c4a48', chioma: '#5c9f6c', nocciolo: '#8cc47c', nocciolo2: '#78b670', nocciola: '#c08a5e', sterrato: '#f6d3bb', acqua: '#8fd3df', muro2: '#f7d6cb', muro3: '#d9ecdf', muro4: '#fbe7de', tetto2: '#c9614c', persiana: '#4f9c92', persiana2: '#6f9fb8', corallo: '#ee8468', cipresso: '#2f6f5b', nuova: '#a3d07c', rossore: '#c4503f', rossore2: '#d9775a',
+  var tinte = { acerba: '#b4d77f', acerba2: '#c3e192', agra: '#a3cd74', agra2: '#b1d683', verdina: '#c6e59b', verdina2: '#d3ecae', foglia: '#5a9f56', foglia2: '#7ab863', foglia3: '#478a52', rossa: '#a93f5c', rossa2: '#bb5470', nera: '#8a2c44', nera2: '#9b3a52', viva: '#bf4a5c', viva2: '#cf6272', legno: '#c39a72', tronco: '#a47c60', muro: '#edf3ec', tetto: '#b04a3c', scuro: '#2c4a48', chioma: '#5c9f6c', nocciolo: '#8cc47c', nocciolo2: '#78b670', nocciola: '#c08a5e', sterrato: '#f6d3bb', acqua: '#8fd3df', muro2: '#f7d6cb', muro3: '#d9ecdf', muro4: '#fbe7de', tetto2: '#c9614c', persiana: '#4f9c92', persiana2: '#6f9fb8', corallo: '#ee8468', cipresso: '#2f6f5b', nuova: '#a3d07c', rossore: '#8d323a', rossore2: '#a4443f',
     cielo: '#bfe0e3', prato: '#93bf8c', monte: '#6fae97', sedia: '#2f6f5b', tela: '#f7fbf9', corsia: '#c4505a', piatto: '#e4f0ee', vetro: '#dcecee', vino: '#86202f', bottiglia: '#2f5a4b', brocca: '#8ecabd', cesto: '#b0744f', pane: '#d09a6c', fiore: '#ee8468', fiore2: '#f3b7ad', lume: '#ffe3d3',
     parete: '#d5eae4', assito: '#b98264', tenda: '#f0a593', legno2: '#b07b5c', risvolto: '#e4f0ee', coperta: '#a93f4c', mattone: '#d99a85', ombra: '#8d5450', pietra: '#b7a5a1', botte: '#a8714e', botte2: '#c08a63', cerchio: '#39484a' };
   function id(n) { return document.getElementById(n); }
