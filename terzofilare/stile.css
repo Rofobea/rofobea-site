@@ -366,7 +366,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 .sobrio .s5{fill:#e79a80}.sobrio .s6{fill:#eef2f1}
 .notte .sobrio .s1{fill:#263134}.notte .sobrio .s2{fill:#324145}.notte .sobrio .s3{fill:#41555a}.notte .sobrio .s4{fill:#eef2f1}
 .vetrina .radicale{font-family:"Stile radicale",sans-serif;font-weight:900;text-transform:uppercase}
-.radicale svg{fill:currentColor}.radicale .terra{fill:var(--b)}.radicale .cresta{fill:none;stroke:currentColor;stroke-width:5}.radicale b{right:var(--m);top:5%;font-size:clamp(.9rem,1.3vw,1.3rem);font-stretch:130%}
+.radicale svg{fill:currentColor}.radicale .terra{fill:var(--b)}.radicale b{right:var(--m);top:5%;font-size:clamp(.9rem,1.3vw,1.3rem);font-stretch:130%}
 .radicale strong{left:calc(var(--m)*.8);top:9%;font-size:13.4vw;line-height:.8;font-stretch:58%;letter-spacing:-.02em;white-space:nowrap;color:var(--b);-webkit-text-stroke:.055em var(--t);paint-order:stroke fill}
 .vetrina .giocoso{font-weight:700}
 .raggi-gio{transform-origin:1290px 170px}.mosso .raggi-gio{animation:gira 60s linear infinite}
