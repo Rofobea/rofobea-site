@@ -696,7 +696,10 @@
   var cieli = [[196, 228, 220], [171, 218, 207], [178, 216, 170], [245, 192, 176]];
   // Sul telefono si va a passi: poco da trascinare, il testo si ferma sempre intero, e si può anche sfogliare col dito di lato
   var tira = 0, scelta = -1, fermo_ = 0, mossoA = 0, tocco = null;
-  function corsa() { return annata.offsetHeight - fila.clientHeight; }
+  // sotto i 720px ogni passo ha una fermata vera (scroll-snap): uno scorrimento veloce non lo salta. L'ultimo ha anche una sosta in più
+  var fermate = [0, 1, 2, 3].map(function () { var e = annata.appendChild(document.createElement('i')); e.className = 'fermata'; return e; });
+  function sosta() { return fila.clientWidth < 720 ? Math.round(fila.clientHeight * .2) : 0; }
+  function corsa() { return annata.offsetHeight - fila.clientHeight - sosta(); }
   function aPassi(m) {
     if (scelta >= 0) return scelta / 3;
     var k = Math.min(2.999, m * 3), i = Math.floor(k), f = k - i;
@@ -714,7 +717,7 @@
       var t = tocco; tocco = null; tira = 0; if (!t) return;
       if (t.lato && n === 'touchend' && Math.abs(t.dx) > 36) {
         var p = Math.max(0, Math.min(3, t.da - Math.sign(t.dx)));
-        scelta = p; mossoA = performance.now(); scrollTo({ top: annata.offsetTop + corsa() * (p === 3 ? .985 : p / 3), behavior: 'instant' });
+        scelta = p; mossoA = performance.now(); scrollTo({ top: annata.offsetTop + corsa() * p / 3, behavior: 'instant' });
       }
       sveglia(); setTimeout(sveglia, 180);
     }, { passive: true }); });
@@ -1277,7 +1280,7 @@ var largo = aColori.tela.clientWidth, x = m.x + via;
   comePrima(); document.documentElement.classList.remove('attesa'); addEventListener('pageshow', function (e) { if (e.persisted) comePrima(); });
 
   var attesa;
-  function tutto() { if (!calmo) annata.style.height = fila.clientHeight + 3 * fila.clientWidth * (fila.clientWidth < 720 ? .85 : 1) + 'px';
+  function tutto() { if (!calmo) { annata.style.height = fila.clientHeight + sosta() + 3 * fila.clientWidth * (fila.clientWidth < 720 ? .85 : 1) + 'px'; fermate.forEach(function (e, n) { e.style.top = Math.round(corsa() * n / 3) + 'px'; }); }
     disegni.forEach(function (d) { d.misura(); }); pronto = true; stelle(); tane.forEach(function (z) { z.misura(); }); if (compagno) compagno.misura(); bozze.fatte = false; visto = qVisto = -1; if (calmo) splende(0, 0); fermata = ''; mete(); if (prova) ritratti(); inseguimento.misura(); }
   addEventListener('scroll', mete, { passive: true });
   addEventListener('resize', function () { clearTimeout(attesa); attesa = setTimeout(tutto, 150); });
