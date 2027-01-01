@@ -1,0 +1,384 @@
+/* Terzo Filare Studio. Menta, foglia chiara e rosa pesca; l'uva per i pulsanti, il verde scuro solo per la sera.
+   Un solo carattere, Winky Sans, usato in grande; il peso dei titoli cresce mentre si scorre. */
+@font-face{font-family:"Winky Sans";src:url(winky-sans.woff2) format("woff2");font-weight:300 900;font-display:swap}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+:root{--verderame:#abdacf;--cielo:#c4e4dc;--ink:#17312f;--vino:#a5384a;--sera:#173f40;--carta:var(--verderame);--matita:#17312f;--uva:#a5384a;--corallo:#f28b6c;
+  --m:clamp(1.25rem,5vw,5rem);color-scheme:light;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--verderame);color:var(--ink);font:500 1.25rem/1.45 "Winky Sans","Gill Sans",Candara,sans-serif;overflow-x:clip}
+h1,h2,p,dl,dd{margin:0}
+h1{font-size:clamp(2.4rem,8.5vw,11rem);font-weight:640;line-height:.92;letter-spacing:-.025em}
+h1 .t{display:none}
+h2{font-size:clamp(3.4rem,11.6vw,12.5rem);font-weight:var(--g,420);line-height:.92;letter-spacing:-.03em}
+p{max-width:34rem;text-wrap:pretty}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+canvas{display:block;width:100%}
+::selection{background:var(--sera);color:#fff}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.salta{position:absolute;left:-99rem}.salta:focus{left:1rem;top:1rem;z-index:5;background:var(--sera);color:#fff;padding:.75rem}
+
+header{position:absolute;z-index:4;inset:0 0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;column-gap:1.5rem;padding:.75rem var(--m)}
+header{pointer-events:none}header a{pointer-events:auto;display:inline-flex;align-items:center;min-height:2.75rem;text-decoration:none}
+header a:hover{text-decoration:underline}
+.nome{position:relative}.nome svg{display:block;transition:opacity .3s,transform .45s cubic-bezier(.34,1.5,.5,1)}.nome path{fill:currentColor}
+.lungo{height:1.75rem;width:auto;aspect-ratio:4935/777}.tondo{position:absolute;left:-.8rem;top:50%;width:3.8rem;height:3.8rem;margin-top:-1.9rem;overflow:visible;opacity:0;transform:scale(.5) rotate(-25deg)}/* la margherita: gira un po' mentre sboccia */.tondo .petali{fill:var(--corallo);stroke:currentColor;stroke-width:40;stroke-linejoin:round;transform-origin:500px 500px;transform:rotate(-90deg);transition:fill .5s,transform .8s cubic-bezier(.34,1.5,.5,1)}.giu .petali{transform:none}.giu .nome:hover .petali{transform:rotate(45deg)}
+nav{display:flex;gap:1.5rem}
+.bottone,button{display:inline-flex;align-items:center;min-height:3rem;padding:.25rem 1.5rem;border:0;border-radius:0;background:var(--vino);color:#fff;font:inherit;font-weight:650;text-decoration:none;cursor:pointer;transition:background .3s,color .3s}
+/* "Parliamone": un'upupa posata sul pulsante. Apre la cresta, poi vola fino ai contatti */
+.inizio .testo .posatoio{margin-top:clamp(5.9rem,9.6vw,9.4rem)}
+.posatoio{position:relative;min-height:0;padding:.62em 1.5em .7em;border-radius:3rem;font-size:clamp(1.6rem,2vw,2rem);font-weight:700;letter-spacing:-.015em}
+.posatoio,.spedite{background:var(--corallo);color:#17312f}.posatoio:hover{background:#f7a88e}
+.posatoio .upupa{position:absolute;left:50%;bottom:calc(100% - .17*var(--u));margin-left:calc(var(--u)*-.5)}
+.upupa{--u:clamp(8rem,12.5vw,12.5rem);--p:5deg;width:var(--u);display:block;overflow:visible;stroke:#2b1015;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;transition:stroke .5s}
+.volo,.in-volo .ferma{display:none}.in-volo .volo{display:block}
+.piuma{transform:rotate(calc(-94deg + var(--i)*var(--p)));transition:transform .7s cubic-bezier(.34,1.5,.5,1)}
+.testa{transform-origin:128px 92px;transition:transform .7s cubic-bezier(.34,1.4,.5,1)}
+.upupa.cresta-su .piuma{--p:14deg}
+@media(hover:hover){.posatoio:is(:hover,:focus-visible) .piuma{--p:14deg}}
+.ferma{transform-box:view-box;transform-origin:50% 83%}.coda{transform-origin:72px 128px}.volto{transform-origin:109px 60px}
+.occhio{transform-box:fill-box;transform-origin:center}
+.viaggio{position:fixed;left:0;top:0;z-index:31;transform-origin:0 0;will-change:transform}
+.velo{position:fixed;inset:0;z-index:30;background:#c3e0b8;opacity:0;pointer-events:none}.buia .velo{background:#224b4e}
+/* di sera è scuro anche lo sfondo sotto le sezioni, che si intravede nei salti di pagina */
+.buia,.buia body{background:#1f4650}.attesa body{visibility:hidden}
+.prato{position:relative}
+.arrivo{position:absolute;right:9%;bottom:9%;visibility:hidden;pointer-events:none}.arrivo.qui{visibility:visible}
+/* di sera l'upupa lascia il posto alla civetta */
+.posatoio .upupa{transition:opacity .7s,transform 1s cubic-bezier(.34,1.3,.5,1)}
+.posatoio .civetta,.notte .posatoio .upupa:not(.civetta){opacity:0;transform:translateY(-1.6rem) scale(.9)}
+.notte .posatoio .civetta{opacity:1;transform:none}
+.arrivo .civetta,.arrivo.di-sera .upupa:not(.civetta){display:none}.arrivo.di-sera .civetta{display:block}
+.gufa{transform-origin:109px 84px}
+
+/* gli altri due sono oggetti: una macchina fotografica, un annaffiatoio */
+.oggetto svg{display:block;overflow:visible;stroke:#2b1015;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sotto .oggetto{gap:1.1rem;min-height:0;padding:0;background:none;color:var(--matita);font-size:clamp(1.9rem,2.7vw,2.9rem);font-weight:700;line-height:1;letter-spacing:-.02em;text-align:left}
+.sotto .oggetto:hover{background:none}
+.oggetto svg{flex:none;width:clamp(5.5rem,7.5vw,7.5rem);transition:transform .7s cubic-bezier(.34,1.7,.5,1)}
+#pianta svg{width:clamp(6.5rem,8.5vw,8.5rem)}
+#scatta>span{min-width:4em}
+.oggetto:is(:hover,:focus-visible) svg{transform:rotate(-5deg) scale(1.06)}
+.scatto{transition:transform .3s cubic-bezier(.34,1.7,.5,1)}.oggetto:is(:hover,:focus-visible) .scatto{transform:translateY(-3px)}.oggetto:active .scatto{transform:translateY(7px);transition-duration:.08s}
+.lampo path{stroke-dasharray:14;stroke-dashoffset:14;transition:stroke-dashoffset .4s ease}.oggetto:is(:hover,:focus-visible) .lampo path{stroke-dashoffset:0}
+.iride{transform-origin:76px 68px;transition:transform .5s cubic-bezier(.34,1.7,.5,1)}.oggetto:is(:hover,:focus-visible) .iride{transform:scale(1.2) rotate(25deg)}
+.oggetto:active .iride{transform:scale(.12);transition-duration:.08s}
+#pianta:is(:hover,:focus-visible) svg{transform:none}
+.innaffia{transform-origin:64px 100px;transition:transform .8s cubic-bezier(.34,1.5,.5,1)}#pianta:is(:hover,:focus-visible,.versa) .innaffia{transform:rotate(17deg)}
+.gocce path{opacity:0}
+@keyframes goccia{0%{opacity:0;transform:translateY(0)}25%{opacity:1}100%{opacity:0;transform:translateY(46px)}}
+#pianta:is(:hover,:focus-visible,.versa) .gocce path{animation:goccia .9s .3s ease-in infinite}
+#pianta:is(:hover,:focus-visible,.versa) .gocce path:nth-child(2){animation-delay:.6s}#pianta:is(:hover,:focus-visible,.versa) .gocce path:nth-child(3){animation-delay:.9s}
+
+/* gli attrezzi in mano: escono dal pulsante e seguono il puntatore */
+.in-mano{position:fixed;left:0;top:0;z-index:25;visibility:hidden;pointer-events:none;transform-origin:0 0;will-change:transform}
+.in-mano svg{display:block;width:100%;overflow:visible;stroke:#2b1015;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.oggetto svg.fuori{opacity:.22;transform:none!important}
+#mano-scatta .iride{transition:transform .25s cubic-bezier(.34,1.7,.5,1)}#mano-scatta.usa .iride{transform:scale(.12);transition-duration:.06s}#mano-scatta.usa .scatto{transform:translateY(7px);transition-duration:.06s}#mano-scatta.usa .lampo path{stroke-dashoffset:0;transition-duration:.08s}
+#mano-pianta.usa .innaffia{transform:rotate(17deg)}#mano-pianta.usa .gocce path{animation:goccia .8s .15s ease-in infinite}#mano-pianta.usa .gocce path:nth-child(2){animation-delay:.35s}#mano-pianta.usa .gocce path:nth-child(3){animation-delay:.55s}
+.con-attrezzo,.con-attrezzo .prato canvas,.mosso .prato canvas{cursor:none}
+@media(hover:none){.mosso .prato canvas{cursor:auto}}
+
+/* apertura: la veduta a tutto schermo, che scorrendo entra in un telefono */
+.inizio{position:relative}
+.fermo{position:relative;overflow:hidden}
+.scena{--c0:#b2dacd;--c1:#97cdb9;--c2:#80bfa8;--c3:#a6d29d;position:absolute;inset:0 0 auto;height:100svh;overflow:hidden;background:var(--cielo);transform-origin:0 0}
+.scena canvas{position:absolute;left:-2.5%;top:0;width:105%;height:100%}
+.inizio .testo{position:relative;z-index:1;height:100svh;padding:clamp(5rem,12svh,7.5rem) var(--m) 0}
+.inizio .testo p{margin-top:1.25rem;max-width:44rem;font-weight:600}
+.inizio .bottone{margin-top:1.25rem}
+.sito{position:relative;padding:4rem var(--m)}
+.sito p{margin-top:1.75rem;font-size:clamp(1.25rem,1.7vw,1.625rem);max-width:29rem}
+.telefono{display:none}
+.ancora{position:absolute;top:100svh}
+.mosso .inizio{height:290svh}
+.mosso .fermo{position:sticky;top:0;height:100svh}
+.mosso .scena,.mosso .telefono,.mosso .inizio .testo{will-change:transform}
+.mosso .ancora{top:165svh}
+.mosso .sito{position:absolute;left:0;top:50%;translate:0 -50%;width:58%;padding-block:0;opacity:0;pointer-events:none}
+@media(min-width:45.01rem){.mosso .sito p{max-width:min(29rem,38vw)}}
+.mosso .telefono{position:absolute;z-index:1;display:flex;flex-direction:column;align-items:center;padding:1.5em 1.2em;text-align:center;opacity:0;box-shadow:0 0 0 .28em var(--ink);pointer-events:none}
+.telefono b{font-size:1.05em}
+.telefono strong,.finto strong{text-wrap:balance}
+.telefono strong{margin-top:.55em;font-size:2.35em;font-weight:640;line-height:.95;letter-spacing:-.02em}
+.telefono i{margin-top:1em;padding:.4em 1.2em;border-radius:2em;background:var(--corallo);color:#17312f;font-style:normal;font-weight:650}
+
+/* l'annata: si cammina lungo un filare, dall'inverno alla vendemmia */
+.annata{position:relative;background:var(--cielo)}
+.fila{overflow:hidden;background:var(--cielo)}
+.annata canvas{height:clamp(15rem,54svh,36rem)}
+.passi>div{padding:3rem var(--m) 0}
+.passi p{margin-top:clamp(1.25rem,2.6vw,2.5rem);font-size:clamp(1.25rem,1.7vw,1.625rem);max-width:27rem}
+.passi h2{font-size:clamp(3rem,8.4vw,9.5rem);font-weight:640}
+.mosso .fila{position:sticky;top:0;height:100svh}
+.mosso .nastro{position:relative;width:400vw;height:100%;will-change:transform}
+.mosso .passi{display:flex}.mosso .passi>div{width:100vw;padding-top:clamp(3rem,9svh,6rem)}
+.mosso .annata canvas{position:absolute;left:0;bottom:0}
+
+.foto,.contatti{background:var(--carta);color:var(--matita)}
+.foto{--carta:#d3e9c4;--matita:#17312f;--uva:#3f7d6b;padding:clamp(3rem,8svh,6rem) 0 clamp(3.5rem,11svh,8rem)}
+.foto h2,.contatti h2{padding:0 var(--m)}.foto h2{font-size:clamp(3rem,9vw,9.5rem);text-wrap:balance}
+.campo{--ch:clamp(17rem,51svh,40rem);position:relative;height:var(--ch);margin-top:clamp(1.5rem,4svh,3rem);overflow:hidden;cursor:none;touch-action:pan-y}
+.campo canvas{position:absolute;left:0;top:0;width:max(100%,calc(var(--ch)*4.58));height:100%;will-change:transform}
+.colore{clip-path:inset(50%)}
+.mirino{position:absolute;left:0;top:0;
+  --a:4px;background:linear-gradient(var(--matita),var(--matita)) 0 0/2rem var(--a),linear-gradient(var(--matita),var(--matita)) 0 0/var(--a) 2rem,linear-gradient(var(--matita),var(--matita)) 100% 0/2rem var(--a),linear-gradient(var(--matita),var(--matita)) 100% 0/var(--a) 2rem,linear-gradient(var(--matita),var(--matita)) 0 100%/2rem var(--a),linear-gradient(var(--matita),var(--matita)) 0 100%/var(--a) 2rem,linear-gradient(var(--matita),var(--matita)) 100% 100%/2rem var(--a),linear-gradient(var(--matita),var(--matita)) 100% 100%/var(--a) 2rem;background-repeat:no-repeat;outline:1px solid var(--matita)66;outline-offset:6px}
+.mirino span{position:absolute;inset:0;background:#fff;opacity:0}
+.sotto{display:grid;grid-template-columns:1fr 1fr;gap:2rem clamp(2rem,5vw,5rem);align-items:start;padding:clamp(1.75rem,4svh,3rem) var(--m) 0}
+.prova{display:flex;flex-wrap:wrap;align-items:center;gap:1.25rem 1.75rem;margin-top:1.75rem}
+.contatti .prova{margin-top:3rem}
+.sotto button{background:var(--matita);color:var(--carta)}
+.sotto button:hover{background:#fff}
+.sotto .voce:hover{background:none}
+.provini{display:grid;grid-template-columns:1fr 1fr;gap:clamp(.5rem,1vw,1rem)}
+.sotto .provini button{display:block;min-height:0;padding:0;background:none;color:var(--matita);text-align:left;font-size:1.1rem;line-height:1.3}
+.provini canvas{height:auto;aspect-ratio:3/2;border-radius:.9rem;background:#fff6;transition:background .5s,box-shadow .5s}
+.provini span{display:block;padding:.45rem .2rem .2rem}
+.provini button:hover canvas{background:#fffc}
+.istruzioni{margin-top:1rem;font-weight:700}
+.provini .fatta canvas{box-shadow:0 0 0 clamp(3px,.4vw,5px) #fff}
+
+.contatti{--carta:#c3e0b8;--matita:#17312f;--uva:#a5384a;padding-top:clamp(3.5rem,11svh,8rem)}
+.contatti h2{font-size:clamp(3.2rem,8.6vw,9.5rem);font-weight:260;text-wrap:balance}
+.contatti canvas{height:clamp(14rem,min(52svh,72vw),34rem);cursor:pointer}
+dl{display:grid;gap:1.25rem;margin-top:2rem}
+dt{font-size:1.0625rem}
+dd,dd a{font-size:clamp(1.5rem,2.6vw,2.25rem);font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+dd a{display:inline-flex;align-items:center;min-height:2.75rem}
+/* segnaposto: si deve vedere che manca qualcosa */
+.manca{display:inline-block;padding:0 .5em;border:1.5px dashed currentColor}
+/* il nome, largo quanto la pagina: le lettere si ingrossano dove passa il puntatore */
+.insegna{display:flex;justify-content:space-between;margin:clamp(4rem,9vw,8rem) var(--m) 0;font-size:16.4vw;line-height:.95;font-weight:300;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+.insegna b{width:.12em}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.5rem 2rem;padding:1.5rem var(--m) 1.75rem;font-size:1.0625rem}
+
+@media(max-width:45rem){
+  body{font-size:1.125rem}
+  h1{font-size:clamp(2.3rem,14vw,6rem)}h1 .t{display:inline}h1 .c{display:none}
+  .passi h2{font-size:clamp(2.8rem,14.6vw,7rem)}.insegna{font-size:15.2vw}
+  h2{font-size:clamp(3.2rem,16.5vw,8rem)}
+  .foto h2{font-size:clamp(2.8rem,14.4vw,7rem)}
+  .inizio .testo{padding-top:6.75rem}
+  .inizio .testo p{margin-top:.9rem}.inizio .bottone{margin-top:1.1rem}
+  .mosso .sito{top:64svh;translate:none;width:100%}
+  .sito p{margin-top:.75rem;font-size:1.25rem}
+  .sotto{grid-template-columns:minmax(0,1fr)}
+  .campo{--ch:clamp(17rem,48svh,26rem)}
+  .annata canvas{height:62svh}
+}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}.upupa *,button,.oggetto *{transition:none!important}.gocce path{animation:none!important}}
+
+/* giorno e sera */
+.buio{position:absolute;inset:0;background:#1f4a63;mix-blend-mode:multiply;opacity:0;transition:opacity 1.4s ease}
+.scena>svg{position:absolute;left:-2.5%;top:0;width:105%;height:100%;fill:#ffe3b8;opacity:0;transition:opacity .9s ease}
+.scena>svg+svg{filter:drop-shadow(0 0 5px #ffb45e) drop-shadow(0 0 12px #ff9d3c)}.scena>svg+svg path{stroke:#ffd79a;stroke-width:1.6}
+/* il sole scende dietro le colline, la luna arriva dall'alto */
+.astro{position:absolute;left:0;top:0;width:100px;height:100px;transform-origin:50% 50%}
+.astro svg{width:100%;height:100%;overflow:visible;fill:none;stroke:#17312f;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:transform 1.5s cubic-bezier(.34,1.35,.5,1) .5s,opacity .6s ease .5s}
+.sole-vero .corpo{fill:#ee8468}.astro .occhi{fill:#17312f;stroke:none}.astro .gote{fill:#d4513c;opacity:.55;stroke:none}.astro .bocca{stroke-width:2}
+.raggi{stroke:#c9503a;stroke-width:3;transform-origin:50px 50px}
+.luna-vera .corpo{fill:#eef5ee}.luna-vera .gote{fill:#f4998f;opacity:.9}
+.luna-vera svg{opacity:0;transform:translateY(-220%) rotate(-40deg);transition:transform .9s cubic-bezier(.6,0,.8,.4),opacity .5s .4s}
+.notte .sole-vero svg{transform:translateY(70svh);transition:transform 1.3s cubic-bezier(.5,0,.8,.5)}
+.notte .luna-vera svg{opacity:1;transform:none;transition:transform 1.5s cubic-bezier(.34,1.35,.5,1) .7s,opacity .5s .7s}
+@keyframes gira{to{transform:rotate(1turn)}}
+@keyframes sorge{from{transform:translateY(60svh)}}
+.mosso .raggi{animation:gira 60s linear infinite}
+.mosso .sole-vero svg{animation:sorge 2.4s cubic-bezier(.22,1.15,.4,1) .3s backwards}
+.notte .buio{opacity:.94}.notte .scena>svg{opacity:1;transition-delay:.7s}
+.inizio .testo,header,.telefono{transition:color 1.2s ease}
+.sito{transition:color 1.2s ease}.notte .testo,header.notte,.notte .telefono,.notte .sito{color:#eef7f4}
+.ora{position:fixed;z-index:6;left:var(--m);top:calc(100svh - 4.75rem);gap:.75rem;min-height:3rem;padding:.4rem 1.25rem .4rem .45rem;border-radius:2rem;background:var(--corallo);color:#17312f;--accesa:#17312f}
+.ora em{font-style:normal;white-space:nowrap}
+/* la leva: supera un po' il punto e torna indietro */
+.leva{flex:none;display:block;width:3.75rem;height:2.25rem;padding:.25rem;border-radius:2rem;background:color-mix(in srgb,currentColor 28%,transparent);transition:background .4s}
+.leva>span{display:grid;place-items:center;width:1.75rem;height:1.75rem;border-radius:50%;background:#fff;color:var(--ink);transition:transform .55s cubic-bezier(.34,1.7,.5,1),width .25s}
+button:active .leva>span{width:2.05rem}
+[aria-checked=true] .leva>span{transform:translateX(1.5rem)}
+[aria-checked=true] .leva{background:var(--accesa,var(--vino))}
+/* il pomello di giorno e sera, a colori invertiti rispetto al tondo TF */
+.ora .leva>span{background:#abdacf;transition:transform .55s cubic-bezier(.34,1.7,.5,1),width .25s,background .4s}.ora[aria-checked=true] .leva>span{background:var(--corallo)}.ora[aria-checked=true]{background:#abdacf}
+.leva svg{width:1.25rem;height:1.25rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;overflow:visible}
+.sole,.luna{transform-origin:12px 12px;transition:transform .55s cubic-bezier(.16,1,.3,1),opacity .3s,filter .4s}
+.luna,[aria-checked=true] .sole{opacity:0;transform:rotate(70deg) scale(.4);filter:blur(3px)}
+[aria-checked=true] .luna{opacity:1;transform:none;filter:none}
+/* le parole del titolo arrivano una dopo l'altra */
+h1 i{font-style:normal;display:inline-block}
+@keyframes arriva{from{opacity:0;transform:translateY(.35em);filter:blur(10px)}}
+.mosso h1 i{animation:arriva 1.1s cubic-bezier(.16,1,.3,1) backwards}
+.mosso h1 i{animation-delay:calc(var(--i)*70ms)}
+
+.sotto .voce{background:none;color:inherit}
+.sotto .prova .voce{gap:.75rem;padding-inline:.25rem;--accesa:var(--corallo)}
+@media(max-width:45rem){.arrivo{right:0}.arrivo .upupa{--u:clamp(4.8rem,24vw,6.4rem)}.sotto .oggetto{font-size:clamp(1.5rem,7vw,1.9rem);gap:.8rem}#pianta svg{width:5.8rem}}
+/* il sito da comporre */
+.componi{padding:clamp(3.5rem,11svh,8rem) 0;background:var(--verderame)}
+.componi h2{padding:0 var(--m);text-wrap:balance;font-size:clamp(3.2rem,9.4vw,10rem);font-weight:640}
+.componi .sotto{align-items:center;grid-template-columns:1.35fr 1fr}
+.sotto .voci .voce{justify-content:space-between;gap:1rem;width:100%;min-height:clamp(4.25rem,10svh,6.5rem);padding:.5rem 0;border-bottom:1.5px solid currentColor;text-align:left;font-size:clamp(1.5rem,3.1vw,3.25rem);line-height:1.02;letter-spacing:-.015em;font-weight:330;transition:font-weight .5s cubic-bezier(.16,1,.3,1)}
+.sotto .voci .voce:hover{background:none}.sotto .voci [aria-checked=true]{font-weight:760}
+.finto{display:flex;flex-direction:column;justify-self:center;width:min(100%,20.5rem);height:31rem;padding:1.4rem 1.25rem 0;overflow:hidden;border-radius:2.4rem;background:#f4faf8;box-shadow:0 0 0 .4rem var(--ink)}
+.capo{display:flex;justify-content:space-between;align-items:center;min-height:2rem}
+.lingue{display:flex;gap:.5rem;opacity:0;transform:translateX(1rem);filter:blur(4px);transition:all .5s cubic-bezier(.16,1,.3,1)}
+.lingue u{text-decoration:none;opacity:.5}.lingue .qui{opacity:1;font-weight:750}
+[data-lingua] .lingue{opacity:1;transform:none;filter:none}
+.figura{position:relative;flex:1 1 0;min-height:9rem;margin:.9rem -1.25rem 0;background:var(--tinta);transition:background .6s}
+.figura canvas{position:absolute;inset:0;height:100%}
+.figura canvas+canvas{clip-path:circle(0 at 50% 60%);transition:clip-path 1s cubic-bezier(.16,1,.3,1)}
+[data-foto] .figura canvas+canvas{clip-path:circle(120% at 50% 60%)}
+.finto strong{display:block;margin-top:1.1rem;min-height:2em;font-size:2.35rem;font-weight:640;line-height:1;letter-spacing:-.02em}
+.chiama{display:inline-flex;align-self:flex-start;align-items:center;min-height:2.9rem;margin:1rem 0 1.4rem;padding:0 1.2rem;overflow:hidden;white-space:nowrap;border-radius:2rem;background:var(--corallo);color:#17312f;font-weight:650;transition:background .5s}
+.finto{--tinta:#d3e9c4}
+@media(max-width:45rem){
+  .componi .sotto{grid-template-columns:minmax(0,1fr)}
+  .finto{height:30rem;margin-top:.5rem}
+  .componi h2{font-size:clamp(3rem,15vw,7rem)}
+  .ora{left:auto;right:var(--m);top:.7rem;padding:.35rem}.ora em{display:none}
+  .leva{width:3.4rem}[aria-checked=true] .leva>span{transform:translateX(1.15rem)}
+}
+@media(prefers-reduced-motion:reduce){.buio,.astro svg,.scena>svg,.leva>span,.sole,.luna,.lingue,.figura canvas+canvas,.sotto .voci .voce{transition:none!important}}
+.contatti h2{font-weight:640}
+@media(max-width:45rem){.provini{order:-1}}
+
+/* di sera anche il filare e i contatti: lo stesso velo blu delle colline, le scritte chiare */
+.ora{transition:opacity .4s,visibility .4s,background .3s}
+.nastro,.prato{position:relative;isolation:isolate}
+.annata canvas,.prato canvas{z-index:1}.prato canvas{position:relative}
+.nastro>.buio,.prato>.buio{z-index:2;pointer-events:none}
+.passi{position:relative;z-index:4;transition:color 1.2s ease}.annata.notte .passi{color:#eef7f4}
+.stelle{position:absolute;inset:0;z-index:2;width:100%;height:100%;fill:#fff3dc;opacity:0;pointer-events:none;transition:opacity .9s}.notte .stelle{opacity:.85;transition-delay:.7s}
+.contatti{transition:background 1.4s ease,color 1.2s ease}.contatti.notte{background:#224b4e;color:#eef7f4}.contatti.notte .oggetto{color:#eef7f4}
+.prato{background:#c3e0b8}.arrivo{z-index:4}
+.contatti h2{position:relative;z-index:3}.passi h2,.foto h2,.componi h2,.provini button,.componi .sotto,.sotto .prova,.voce,.insegna span{position:relative}
+/* le creature: la lepre corre dietro i ceppi, quelle della sera davanti */
+.creatura{position:absolute;left:0;top:0;z-index:0;pointer-events:none;will-change:transform;transition:opacity .7s}
+.creatura.di-notte{z-index:3;opacity:0}.notte .creatura.di-notte{opacity:1}.notte .creatura.di-giorno{opacity:0}
+.bestia{display:block;overflow:visible;stroke:#2b1015;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lepre .ferma .orecchie{transform-origin:108px 44px}.lepre .ferma .capo-b{transform-origin:112px 72px}.lepre .ferma{transform-origin:70px 131px}
+.cinghiale .orecchie,.cinghialino .orecchie{transform-origin:144px 48px}.capriolo .ferma .orecchie{transform-origin:16px -60px}.capriolo .ferma .capo-b{transform-origin:0 6px}.capriolo .ferma{transform-origin:80px 171px}
+.tasso .orecchie{transform-origin:138px 54px}
+.compagno{z-index:5}.compagno .civetta,.compagno.di-sera .upupa:not(.civetta){display:none}.compagno.di-sera .civetta{display:block}
+.compagno .upupa{--u:var(--uc)}
+@media(max-width:45rem){.foto .prova{margin-top:4rem}}
+.voci>p{margin-bottom:1.5rem}
+.voci .tutto{margin:1.75rem 0 0;font-size:1.25rem;font-weight:650}.tutto a{display:inline-block;padding:.5rem 0}
+/* i progetti, per ora: una lepre che insegue una farfalla */
+.progetti{padding:clamp(4rem,9vw,8rem) 0 0;background:#d3ebf0;overflow:hidden}
+.progetti h2{position:relative;padding:0 var(--m);font-size:clamp(3rem,9.4vw,10rem);font-weight:640}
+.progetti>p{margin:1.5rem var(--m) 0;font-size:clamp(1.25rem,1.7vw,1.625rem)}
+.pascolo{position:relative;isolation:isolate;height:clamp(28rem,48vw,48rem);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.pascolo .terreno.primo{z-index:4;pointer-events:none}.farfalla{z-index:5}
+.pascolo .terreno{position:absolute;inset:0;width:100%;height:100%;stroke:#2b1015;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.presto{position:absolute;left:0;right:0;bottom:21%;max-width:none;text-align:center;font-size:14.2vw;font-weight:760;line-height:1;letter-spacing:-.005em;color:var(--corallo);-webkit-text-stroke:.05em #2b1015;paint-order:stroke fill;user-select:none;-webkit-user-select:none}
+.lettere span{display:inline-block}.lettere b{display:inline-block;width:.24em}
+.sololetto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.farfalla{position:absolute;left:0;top:0;width:var(--f);overflow:visible;stroke:#2b1015;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;will-change:transform}
+@media(max-width:22rem){nav{gap:1rem}}
+/* il menu resta sempre in alto, solo scritte sottolineate: dietro c'è una striscia del colore della sezione (bestie.js) */
+header{position:fixed;z-index:32}
+.lingua{transition:opacity .3s}.giu .lingua{opacity:0;visibility:hidden}
+/* in cima il nome intero, scorrendo resta il tondo TF: tutti e due riportano all'inizio */
+.giu .nome{width:3rem;color:var(--ink)}.giu .lungo{opacity:0;transform:translateX(-1rem)}.giu .tondo{opacity:1;transform:none}.giu .nome:hover .tondo{transform:scale(1.08) rotate(-6deg)}
+/* la margherita: corallo di giorno, menta chiara come la luna di sera */.giu .notte .nome,.giu.notte .nome,.giu header.notte .nome{color:#17312f}.giu .notte .petali,.giu.notte .petali,.giu header.notte .petali{fill:#abdacf}.lingua{margin-right:auto}header .lingua{text-decoration:underline;text-underline-offset:.2em}
+.sfondo-menu{position:fixed;z-index:5;inset:0 0 auto;height:4.25rem;pointer-events:none}
+nav{transition:transform .45s cubic-bezier(.34,1.3,.5,1)}nav a{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.28em}nav a:hover{text-decoration-thickness:3px}
+nav [aria-current]{text-decoration-thickness:3px}
+@media(max-width:45rem){nav{gap:1.1rem}nav a{font-size:1.125rem}.giu nav{transform:translate(2.75rem,-2.8rem);gap:.75rem}.giu nav a{font-size:1rem}.lungo{height:1.5rem}.tondo{left:-1rem;width:3.3rem;height:3.3rem;margin-top:-1.65rem}}
+@media(max-width:23rem){nav{gap:.85rem}nav a{font-size:1rem}}
+@media(prefers-reduced-motion:reduce){nav,.nome svg,.petali,.lingua{transition:none}}
+/* sul telefono i titoli partono sotto il menu, con lo spazio per l'upupa */
+@media(max-width:45rem){.foto,.componi,.progetti,.contatti{padding-top:7.5rem}.mosso .passi>div{padding-top:clamp(5.5rem,14.5svh,7.75rem)}}
+@media(max-width:23rem){.ora{top:calc(100svh - 4rem)}}
+/* sotto il piè di pagina, il posto per l'interruttore */
+@media(min-width:45.01rem),(max-width:23rem){footer{padding-bottom:6.25rem!important}}
+/* i contatti: una cartolina da compilare */
+.cartolina{position:relative;z-index:3;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);margin:clamp(3rem,6vw,6rem) var(--m) 0;padding:clamp(1.25rem,3vw,3rem);background:#f7fbf9;color:#17312f;border:2px solid #2b1015;border-radius:1rem;rotate:-.7deg}
+.retro{display:flex;flex-direction:column;padding-right:clamp(1.25rem,3vw,3rem);border-right:2px solid #2b1015}
+.indirizzo{padding-left:clamp(1.25rem,3vw,3rem)}
+.cartolina label{display:block;font-size:1.125rem;font-weight:650}
+.cartolina input,.cartolina textarea{display:block;width:100%;margin:0 0 1.25rem;padding:.35rem 0;border:0;border-bottom:1.5px solid #17312f;border-radius:0;background:none;color:inherit;font:inherit;outline-offset:4px}
+.cartolina textarea{flex:1;margin:0;min-height:12rem;border:0;line-height:2.4rem;resize:vertical;background:repeating-linear-gradient(#0000 0 calc(2.4rem - 1.5px),#9db8b2 calc(2.4rem - 1.5px) 2.4rem) local;padding:0}
+.cartolina ::placeholder{color:#5b7470;opacity:1}
+.francobollo{display:flex;justify-content:flex-end;align-items:center;height:7rem;margin-bottom:.5rem}
+.francobollo svg{stroke:#2b1015;stroke-width:1.8;stroke-linecap:round;fill:none;overflow:visible}.bollo{height:7rem;rotate:4deg}.timbro{width:6rem;margin-right:-1.4rem;z-index:1;opacity:.55}
+.spedite{border-radius:3rem;padding:.35em 1.5em .45em;font-size:1.6rem;font-weight:700}.spedite:hover{background:#f7a88e}
+.esito{grid-column:1/-1;max-width:none;font-weight:650}.esito:not(:empty){margin-top:1.25rem}
+.mosso .spedita .bollo{animation:timbra .5s cubic-bezier(.34,1.7,.5,1)}@keyframes timbra{40%{transform:scale(.8) rotate(-8deg)}}
+@media(max-width:45rem){.cartolina{grid-template-columns:minmax(0,1fr);rotate:none}.retro{padding:0 0 1.5rem;border:0;border-bottom:2px solid #2b1015}.indirizzo{padding:1.25rem 0 0}.cartolina textarea{min-height:9.6rem}.francobollo,.bollo{height:5.5rem}.francobollo{margin-bottom:0}}
+/* di notte: boschetto e noccioleto */
+.subito,.subito *,.subito *::before,.subito *::after{transition:none!important}
+.terreno [data-c]{transition:fill 1.1s ease}.terreno{transition:stroke 1.1s ease}
+.notte .terreno,.pascolo .terreno.notte{stroke:#0c2226}
+.notturno{opacity:0;transition:opacity 1s ease}.notte .notturno{opacity:1;transition-delay:.4s}
+.stella{transform-box:fill-box;transform-origin:center;animation:brilla 4.6s ease-in-out infinite}.lumino{animation:lucciola 6.5s ease-in-out infinite}.bagliore{transform-origin:0 13px;animation:pulsa 1.7s ease-in-out infinite alternate}
+@keyframes brilla{50%{opacity:.35;transform:scale(.7)}}@keyframes lucciola{0%,100%{opacity:0;transform:none}30%{opacity:1}55%{opacity:.25}75%{opacity:1;transform:translate(16px,-22px)}}@keyframes pulsa{from{opacity:.45;transform:scale(.82)}to{opacity:1;transform:scale(1.08)}}
+.farfalla{transition:opacity .7s}.lucciola,.notte .farfalla:not(.lucciola){opacity:0}.notte .lucciola{opacity:1}
+.progetti{transition:background 1.2s ease,color 1.2s ease}.progetti.notte{background:#1f4650;color:#eef7f4}
+.presto{transition:color 1.2s ease}.notte .presto{-webkit-text-stroke-color:#0c2226}
+@media(prefers-reduced-motion:reduce){.stella,.lumino,.bagliore{animation:none}.lumino{opacity:.8}.terreno *,.notturno,.farfalla,.progetti,.presto{transition:none!important}}
+footer .piva{align-self:center;font-size:.75rem;font-weight:450}
+/* di sera anche le fotografie e il sito da personalizzare: carta scura, matita chiara */
+.foto,.componi{transition:background 1.2s ease,color 1.2s ease}
+.foto.notte{--carta:#173f40;--matita:#e3f2ec;--uva:#f2a48f}.componi.notte{background:#28525f;color:#eef7f4}
+.foto.notte .provini canvas{background:#ffffff14}.foto.notte .provini button:hover canvas{background:#ffffff2e}
+.finto{color:#17312f}.voci{--accesa:var(--corallo)}.componi.notte .finto{box-shadow:0 0 0 .4rem #0f2629;background:#1b4a53 url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 328 480%22 preserveAspectRatio=%22none%22%3E%3Cg fill=%22%23eef5ee%22%3E%3Cpath d=%22M228 401Q229.4 406.6 235 408Q229.4 409.4 228 415Q226.6 409.4 221 408Q226.6 406.6 228 401ZM300 316Q301.2 320.8 306 322Q301.2 323.2 300 328Q298.8 323.2 294 322Q298.8 320.8 300 316ZM196 447Q197.0 451.0 201 452Q197.0 453.0 196 457Q195.0 453.0 191 452Q195.0 451.0 196 447Z%22/%3E%3Ccircle cx=%22268%22 cy=%22372%22 r=%221.6%22/%3E%3Ccircle cx=%22310%22 cy=%22382%22 r=%221.4%22/%3E%3Ccircle cx=%22222%22 cy=%22436%22 r=%221.4%22/%3E%3Ccircle cx=%22150%22 cy=%22462%22 r=%221.5%22/%3E%3Ccircle cx=%22252%22 cy=%22462%22 r=%221.5%22/%3E%3Ccircle cx=%22312%22 cy=%22460%22 r=%221.5%22/%3E%3Ccircle cx=%22290%22 cy=%22350%22 r=%221.3%22/%3E%3Ccircle cx=%2230%22 cy=%22466%22 r=%221.4%22/%3E%3Ccircle cx=%22180%22 cy=%2218%22 r=%221.4%22/%3E%3Ccircle cx=%22300%22 cy=%2214%22 r=%221.4%22/%3E%3Cpath transform=%22translate(280 424) rotate(-20) scale(19)%22 d=%22M.35 -.94A1 1 0 1 0 .35 .94A.98 .98 0 0 1 .35 -.94Z%22/%3E%3C/g%3E%3C/svg%3E") 0 0/100% 100%;color:#eef7f4}.finto{transition:color .6s}.figura::after{content:"";position:absolute;inset:0;background:#3f6f86;mix-blend-mode:multiply;opacity:0;transition:opacity .6s}.notte .figura::after{opacity:.85}
+@media(prefers-reduced-motion:reduce){.foto,.componi{transition:none}}
+.inizio .notte .telefono{box-shadow:0 0 0 .28em #0f2629}body{transition:background 1.2s ease}
+.riservato{margin:1rem 0 0;font-size:1rem;line-height:1.4}
+@media(min-width:721px){#cartolina .spedite{margin-top:2.5rem}}
+/* l'informativa */
+.privacy main{padding:clamp(7rem,10vw,10rem) var(--m) clamp(3rem,6vw,6rem)}.privacy h1{font-size:clamp(2.8rem,9vw,9.5rem)}
+.privacy h2{margin-top:clamp(2.25rem,4vw,3.5rem);font-size:clamp(1.6rem,2.6vw,2.4rem);line-height:1.1;letter-spacing:-.015em}
+.privacy main p{margin-top:.75rem;max-width:38rem}.privacy h1+p{margin-top:1.75rem;font-size:clamp(1.25rem,1.7vw,1.625rem)}
+@media(min-width:45.01rem){.inizio h1:lang(en){font-size:clamp(2.4rem,7.2vw,9.3rem)}}
+/* al tocco i pulsanti rimbalzano: niente velo azzurro del telefono */
+a,button{-webkit-tap-highlight-color:transparent}
+@media(max-width:45rem){.cartolina{margin-top:6.5rem}}
+/* stili: ogni parola cambia carattere, colori e disegno a tutta la sezione */
+@font-face{font-family:"Stile elegante";src:url(stile-elegante.woff2) format("woff2");font-style:italic;font-display:swap}
+@font-face{font-family:"Stile sobrio";src:url(stile-sobrio.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Stile radicale";src:url(stile-radicale.woff2) format("woff2");font-weight:900;font-stretch:50% 150%;font-display:swap}
+.stili{--b:#c4e4dc;--t:#17312f;position:relative;overflow:hidden;padding-top:clamp(3.5rem,11svh,8rem);background:var(--b);color:var(--t);transition:background .9s ease,color .9s ease}
+.stili[data-stile=elegante]{--b:#d9dfd8;--t:#23201f}.stili[data-stile=sobrio]{--b:#f3f6f5;--t:#1a2322}.stili[data-stile=radicale]{--b:#ff6a3d;--t:#120d0c}
+.stili.notte{--b:#1f4650;--t:#eef7f4}.stili.notte[data-stile=elegante]{--b:#182628;--t:#e2ebe4}.stili.notte[data-stile=sobrio]{--b:#1b2325;--t:#eef2f1}.stili.notte[data-stile=radicale]{--b:#120d0c;--t:#ff6a3d}
+.stili h2{padding:0 var(--m);text-wrap:balance;font-size:clamp(3.2rem,9.4vw,10rem);font-weight:640}
+.stili>p{margin:clamp(1.25rem,2.4vw,2.25rem) var(--m) 0}
+.parole{position:relative;z-index:2;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.1em .5em;margin:clamp(1.5rem,3.5vw,3rem) var(--m) 0;font-size:clamp(2.6rem,5.6vw,6.4rem)}
+.parole button{min-height:2.75rem;padding:.1em 0;border:0;background:none;color:inherit;font:640 1em/1.1 "Winky Sans",sans-serif;letter-spacing:-.02em;cursor:pointer}
+.parole i{display:inline-block;font-style:inherit}
+.parole span{display:inline-block;padding-bottom:.06em;background:linear-gradient(currentColor,currentColor) 0 100%/100% 2px no-repeat}
+.parole [aria-pressed=true] span{background-size:100% .09em}
+.parole [data-stile=elegante]{font-family:"Stile elegante",Didot,serif;font-style:italic;font-weight:400;letter-spacing:0}
+.parole [data-stile=sobrio]{font-family:"Stile sobrio",Helvetica,sans-serif;font-weight:500;font-size:.88em;letter-spacing:-.03em}
+.parole [data-stile=radicale]{font-family:"Stile radicale",sans-serif;font-weight:900;font-size:.8em;text-transform:uppercase;letter-spacing:-.01em}
+.parole [data-stile=radicale] i:nth-child(odd){font-stretch:130%}.parole [data-stile=radicale] i:nth-child(even){font-stretch:60%}.parole [data-stile=radicale] i:last-child{font-stretch:115%}
+.vetrina{position:relative;height:clamp(24rem,50vw,46rem);margin-top:clamp(1rem,2vw,2rem)}
+.vetrina>div{position:absolute;inset:0;opacity:0;visibility:hidden;clip-path:inset(100% 0 0);transition:opacity .35s ease,visibility 0s .35s,clip-path 0s .35s}
+.stili[data-stile=elegante] .elegante,.stili[data-stile=sobrio] .sobrio,.stili[data-stile=radicale] .radicale,.stili[data-stile=giocoso] .giocoso{opacity:1;visibility:visible;clip-path:inset(0);transition:opacity .5s ease .2s,visibility 0s,clip-path 1.2s cubic-bezier(.16,1,.3,1) .2s}
+.vetrina svg{position:absolute;inset:0;width:100%;height:100%}.vetrina svg svg{position:static}.vetrina .cielo-stelle svg{width:1px;height:1px}.cielo-stelle .p{display:none}@media(max-width:45rem){.cielo-stelle .p{display:inline}.cielo-stelle .g{display:none}}
+.vetrina b,.vetrina strong{position:absolute;font-weight:inherit}
+.vetrina .elegante{font-family:"Stile elegante",Didot,serif;font-style:italic}
+.vetrina .elegante{text-align:center}
+.elegante b{inset:3% 0 auto;font-size:clamp(1.1rem,1.6vw,1.6rem)}.elegante strong{inset:8% 0 auto;font-size:clamp(2.6rem,5.2vw,6rem);line-height:1.05}.elegante br{display:none}
+.elegante img{position:absolute;left:0;bottom:0;width:100%;height:88%;object-fit:cover;object-position:50% 0}
+.vetrina .astro{inset:auto;left:83%;top:26%;width:10.5vw;height:10.5vw;margin:-5.25vw 0 0 -5.25vw;stroke:#23201f;stroke-linecap:round;overflow:visible}.notte .vetrina .astro{stroke:#e2ebe4}@media(min-width:45.01rem){.notte .vetrina .astro{width:13vw;height:13vw;margin:-6.5vw 0 0 -6.5vw}}
+.vetrina .sobrio{font-family:"Stile sobrio",Helvetica,sans-serif;font-weight:500;letter-spacing:-.02em}
+.sobrio b{left:var(--m);top:6%;font-size:1.1rem}.sobrio strong{left:var(--m);top:17%;font-size:clamp(1.9rem,3.2vw,3.4rem);line-height:1.1}
+.sobrio .s1{fill:#dce5e1}.sobrio .s2{fill:#b9c9c2}.sobrio .s3{fill:#8fa69c}.sobrio .s4{fill:#1a2322}
+.sobrio .s5{fill:#e79a80}.sobrio .s6{fill:#eef2f1}
+.notte .sobrio .s1{fill:#263134}.notte .sobrio .s2{fill:#324145}.notte .sobrio .s3{fill:#41555a}.notte .sobrio .s4{fill:#eef2f1}
+.vetrina .radicale{font-family:"Stile radicale",sans-serif;font-weight:900;text-transform:uppercase}
+.radicale svg{fill:currentColor}.radicale b{right:var(--m);top:5%;font-size:clamp(.9rem,1.3vw,1.3rem);font-stretch:130%}
+.radicale strong{left:calc(var(--m)*.8);top:9%;font-size:13.4vw;line-height:.8;font-stretch:58%;letter-spacing:-.02em;white-space:nowrap;color:var(--b);-webkit-text-stroke:.055em var(--t);paint-order:stroke fill}
+.vetrina .giocoso{font-weight:700}
+.raggi-gio{transform-origin:1290px 170px}.mosso .raggi-gio{animation:gira 60s linear infinite}
+.giocoso b{left:var(--m);top:6%;font-size:1.2rem}.giocoso strong{left:var(--m);top:15%;font-size:clamp(2.4rem,5vw,5.6rem);line-height:.95;letter-spacing:-.02em}
+.vetrina .di-notte,.notte .vetrina .di-giorno{display:none}.notte .vetrina .di-notte{display:inline}
+.mosso .parole [data-stile=elegante][aria-pressed=true] span{animation:tira 1.4s cubic-bezier(.16,1,.3,1)}@keyframes tira{from{background-size:0 .09em}}
+.mosso .parole [data-stile=elegante][aria-pressed=true] i{animation:posa 1s cubic-bezier(.16,1,.3,1) backwards;animation-delay:calc(var(--k)*55ms)}@keyframes posa{from{opacity:.15;filter:blur(6px)}}
+.mosso .parole [data-stile=sobrio][aria-pressed=true] span{animation:tira .5s ease-out}
+.mosso .parole [data-stile=radicale][aria-pressed=true] i{animation:largo 1.1s cubic-bezier(.65,0,.35,1)}.mosso .parole [data-stile=radicale][aria-pressed=true] i:nth-child(even){animation-name:stretto}
+@keyframes largo{50%{font-stretch:60%}}@keyframes stretto{50%{font-stretch:130%}}
+.mosso .parole [data-stile=giocoso][aria-pressed=true] i{animation:salta .6s cubic-bezier(.3,0,.3,1);animation-delay:calc(var(--k)*60ms)}@keyframes salta{35%{transform:translateY(-.24em) rotate(-5deg)}70%{transform:translateY(0) scale(1.08,.9)}}
+.sole-basso{display:none}
+@media(max-width:45rem){.stili{padding-top:7.5rem}.stili h2{font-size:clamp(3rem,15vw,7rem)}.parole{font-size:min(10.6vw,4.4rem)}.vetrina{height:clamp(24rem,108vw,40rem)}.radicale b{top:0}.sole-nero{display:none}.sole-basso{display:inline}.giocoso g.di-giorno{transform:translate(-11px,-38px) scale(.78)}.giocoso g.di-notte{transform:translate(200px,-29px) scale(.62)}.vetrina .astro{left:86%;top:35.5%;width:5.6rem;height:5.6rem;margin:-2.8rem 0 0 -2.8rem}.elegante br{display:inline}.elegante b{inset:0 0 auto}.elegante strong{inset:7% 0 auto;font-size:11vw}.elegante img{height:74%;object-position:22% 0}}
+@media(prefers-reduced-motion:reduce){.stili,.vetrina>div{transition:none!important}}
+/* /stili */
