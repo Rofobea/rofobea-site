@@ -44,15 +44,7 @@
     function pt(a, d) { var u = Math.sin(a) * d * g * stretta, v = -Math.cos(a) * d * g; return [x + u * c - v * s, y + u * s + v * c]; }
     bordo.push(pt(0, .2));
     for (i = 1; i < 26; i++) { var a = i / 26 * 6.283; bordo.push(pt(a, (.86 + .17 * Math.cos(5 * (a - 3.1416))) * (a < .4 || a > 5.88 ? .8 : 1))); }
-    f.linea(bordo, t, { mano: g * .012, morbida: true, piena: true, chiusa: true, spessore: 1.35, forza: .9, tinta: (f.fogliame || ['foglia', 'foglia2', 'foglia3'])[Math.floor(f.r() * 3)] });
-    if (f.screziata && f.r() < .75) { // a vendemmia la foglia è ancora verde, con striature scure tra una nervatura e l'altra
-      var quante = Math.round(f.tra(4, 9)), verso = f.r() * 6.283, j;
-      for (i = 0; i < quante; i++) { // si addensano da una parte, come nelle foglie vere
-        var as = verso + (i - quante / 2) * f.tra(.26, .36), R = .86 + .17 * Math.cos(5 * (as - 3.1416)), d1 = R * f.tra(.84, .93), d0 = d1 * f.tra(.3, .68), lg = f.tra(.04, .075), storta = f.tra(-.05, .05), su = [], giu = [];
-        for (j = 0; j <= 4; j++) { var dj = d0 + (d1 - d0) * j / 4, l = lg * [.12, .5, .85, 1, .7][j] / dj, aj = as + storta * Math.sin(j * 1.9); su.push(pt(aj - l, dj)); giu.unshift(pt(aj + l, dj)); }
-        f.linea(su.concat(giu), t + .002, { mano: g * .006, morbida: true, piena: true, chiusa: true, spessore: .5, forza: 0, tinta: f.r() < .6 ? 'rossore' : 'rossore2' });
-      }
-    }
+    f.linea(bordo, t, { mano: g * .012, morbida: true, piena: true, chiusa: true, spessore: 1.35, forza: .9, tinta: f.vendemmia && f.r() < .13 ? (f.r() < .5 ? 'rossore' : 'rossore2') : (f.fogliame || ['foglia', 'foglia2', 'foglia3'])[Math.floor(f.r() * 3)] }); // a vendemmia le foglie sono ancora verdi, solo qualcuna è già rossa
     if (g > 5) [-1.9, 0, 1.9].forEach(function (a) { f.linea([pt(0, .1), a ? pt(a, .5) : pt(3.14, .62)], t + .004, { mano: .2, spessore: 1, forza: .5 }); });
   }
 
@@ -122,7 +114,7 @@
     [[-.45, 2, 7], [.1, 1, 4], [.5, 3, 9], [-.2, 9, 14], [.4, 12, 18], [-.3, 17, 22]].forEach(function (c) { if (tipo === 'inverno' && c[1] < 11 && c[2] > 4) return; cor = []; for (i = c[1]; i <= c[2]; i++) cor.push(lato(i, c[0] + f.tra(-.06, .06))); f.linea(cor, t + .01, { mano: .2, spessore: 1.2, forza: .5 }); });
     if (tipo !== 'inverno') { var nodo = lato(f.r() < .5 ? 8 : 11, giro * .2); f.linea(tondo(nodo[0], nodo[1], u * .013, u * .019), t + .012, { mano: .2, morbida: true, chiusa: true, spessore: 1.3, forza: .7 }); }
     var getti = tipo === 'inverno' ? 4 : 5, folta = tipo === 'estate' || tipo === 'autunno';
-    f.screziata = tipo === 'autunno'; f.fogliame = tipo === 'primavera' ? ['foglia2', 'nuova', 'nuova'] : null;
+    f.vendemmia = tipo === 'autunno'; f.fogliame = tipo === 'primavera' ? ['foglia2', 'nuova', 'nuova'] : null;
     // d'inverno la vite dorme
     if (tipo === 'inverno') faccina(f, centro[9][0], centro[9][1], u * .021, t + .02, 'dorme');
     for (i = 0; i < getti; i++) {
@@ -167,7 +159,7 @@
       for (x = primo; x < w + 20; x += passo) { f.pali.push([x, terra(x) + 2 - u - Math.max(3, u * .028) * .1]); palo(f, x, terra(x) + 2, u, Math.max(3, u * .028), quando(x) + .002); }
 
       if (tipo === 'annata') { // a vendemmia ne è già caduta qualcuna
-        f.fogliame = null; f.screziata = true;
+        f.fogliame = null; f.vendemmia = true;
         for (i = 0; i < w / u * 1.1; i++) { x = w * f.tra(.75, 1); foglia(f, x, terra(x) + f.tra(2, u * .1), u * f.tra(.03, .055), f.tra(-2, 2), quando(x) + .06); }
       }
       if (tipo === 'vuoto') { // una sola barbatella, appena piantata accanto alla sua canna
