@@ -45,6 +45,14 @@
     bordo.push(pt(0, .2));
     for (i = 1; i < 26; i++) { var a = i / 26 * 6.283; bordo.push(pt(a, (.86 + .17 * Math.cos(5 * (a - 3.1416))) * (a < .4 || a > 5.88 ? .8 : 1))); }
     f.linea(bordo, t, { mano: g * .012, morbida: true, piena: true, chiusa: true, spessore: 1.35, forza: .9, tinta: (f.fogliame || ['foglia', 'foglia2', 'foglia3'])[Math.floor(f.r() * 3)] });
+    if (f.screziata && f.r() < .62) { // a vendemmia la foglia è ancora verde, con qualche lobo che arrossa dal bordo
+      var da = Math.floor(f.r() * 5), quanti = f.r() < .5 ? 1 : 2, j;
+      for (i = 0; i < quanti; i++) {
+        var ar = 3.1416 + (da + i) * 1.2566, lungo = f.tra(.42, .6), fuori = [], dentro = [], rosso = f.r() < .55 ? 'rossore' : 'rossore2';
+        for (j = 0; j <= 8; j++) { var aj = ar + (j / 4 - 1) * lungo, R = .86 + .17 * Math.cos(5 * (aj - 3.1416)); fuori.push(pt(aj, R * .95)); dentro.unshift(pt(aj, R * (j % 8 ? (j % 2 ? f.tra(.48, .6) : f.tra(.74, .84)) : .93))); }
+        f.linea(fuori.concat(dentro), t + .002, { mano: 0, piena: true, chiusa: true, spessore: .5, forza: 0, tinta: rosso });
+      }
+    }
     if (g > 5) [-1.9, 0, 1.9].forEach(function (a) { f.linea([pt(0, .1), a ? pt(a, .5) : pt(3.14, .62)], t + .004, { mano: .2, spessore: 1, forza: .5 }); });
   }
 
@@ -114,7 +122,7 @@
     [[-.45, 2, 7], [.1, 1, 4], [.5, 3, 9], [-.2, 9, 14], [.4, 12, 18], [-.3, 17, 22]].forEach(function (c) { if (tipo === 'inverno' && c[1] < 11 && c[2] > 4) return; cor = []; for (i = c[1]; i <= c[2]; i++) cor.push(lato(i, c[0] + f.tra(-.06, .06))); f.linea(cor, t + .01, { mano: .2, spessore: 1.2, forza: .5 }); });
     if (tipo !== 'inverno') { var nodo = lato(f.r() < .5 ? 8 : 11, giro * .2); f.linea(tondo(nodo[0], nodo[1], u * .013, u * .019), t + .012, { mano: .2, morbida: true, chiusa: true, spessore: 1.3, forza: .7 }); }
     var getti = tipo === 'inverno' ? 4 : 5, folta = tipo === 'estate' || tipo === 'autunno';
-    f.fogliame = tipo === 'autunno' ? ['autunno', 'autunno2', 'autunno3'] : tipo === 'primavera' ? ['foglia2', 'nuova', 'nuova'] : null;
+    f.screziata = tipo === 'autunno'; f.fogliame = tipo === 'primavera' ? ['foglia2', 'nuova', 'nuova'] : null;
     // d'inverno la vite dorme
     if (tipo === 'inverno') faccina(f, centro[9][0], centro[9][1], u * .021, t + .02, 'dorme');
     for (i = 0; i < getti; i++) {
@@ -158,9 +166,9 @@
       f.pali = [];
       for (x = primo; x < w + 20; x += passo) { f.pali.push([x, terra(x) + 2 - u - Math.max(3, u * .028) * .1]); palo(f, x, terra(x) + 2, u, Math.max(3, u * .028), quando(x) + .002); }
 
-      if (tipo === 'annata') { // d'autunno cadono le foglie
-        f.fogliame = ['autunno', 'autunno2', 'autunno3'];
-        for (i = 0; i < w / u * 2.2; i++) { x = w * f.tra(.75, 1); foglia(f, x, terra(x) + f.tra(2, u * .1), u * f.tra(.03, .055), f.tra(-2, 2), quando(x) + .06); }
+      if (tipo === 'annata') { // a vendemmia ne è già caduta qualcuna
+        f.fogliame = null; f.screziata = true;
+        for (i = 0; i < w / u * 1.1; i++) { x = w * f.tra(.75, 1); foglia(f, x, terra(x) + f.tra(2, u * .1), u * f.tra(.03, .055), f.tra(-2, 2), quando(x) + .06); }
       }
       if (tipo === 'vuoto') { // una sola barbatella, appena piantata accanto alla sua canna
         var bx = w * (w < 600 ? .66 : .6), by = terra(bx), tb = .9;
@@ -540,7 +548,7 @@
 
   var scene = { casa: [casa, 5], collina: [collina, 11], annata: [filare('annata'), 23], estate: [filare('estate'), 5], vuoto: [filare('vuoto'), 41] };
   // i colori veri: servono alla veduta e a quello che si vede dentro il mirino
-  var tinte = { acerba: '#b4d77f', acerba2: '#c3e192', agra: '#a3cd74', agra2: '#b1d683', verdina: '#c6e59b', verdina2: '#d3ecae', foglia: '#5a9f56', foglia2: '#7ab863', foglia3: '#478a52', rossa: '#a93f5c', rossa2: '#bb5470', nera: '#8a2c44', nera2: '#9b3a52', viva: '#bf4a5c', viva2: '#cf6272', legno: '#c39a72', tronco: '#a47c60', muro: '#edf3ec', tetto: '#b04a3c', scuro: '#2c4a48', chioma: '#5c9f6c', nocciolo: '#8cc47c', nocciolo2: '#78b670', nocciola: '#c08a5e', sterrato: '#f6d3bb', acqua: '#8fd3df', muro2: '#f7d6cb', muro3: '#d9ecdf', muro4: '#fbe7de', tetto2: '#c9614c', persiana: '#4f9c92', persiana2: '#6f9fb8', corallo: '#ee8468', cipresso: '#2f6f5b', nuova: '#a3d07c', autunno: '#a93b2e', autunno2: '#8f2536', autunno3: '#c9653f',
+  var tinte = { acerba: '#b4d77f', acerba2: '#c3e192', agra: '#a3cd74', agra2: '#b1d683', verdina: '#c6e59b', verdina2: '#d3ecae', foglia: '#5a9f56', foglia2: '#7ab863', foglia3: '#478a52', rossa: '#a93f5c', rossa2: '#bb5470', nera: '#8a2c44', nera2: '#9b3a52', viva: '#bf4a5c', viva2: '#cf6272', legno: '#c39a72', tronco: '#a47c60', muro: '#edf3ec', tetto: '#b04a3c', scuro: '#2c4a48', chioma: '#5c9f6c', nocciolo: '#8cc47c', nocciolo2: '#78b670', nocciola: '#c08a5e', sterrato: '#f6d3bb', acqua: '#8fd3df', muro2: '#f7d6cb', muro3: '#d9ecdf', muro4: '#fbe7de', tetto2: '#c9614c', persiana: '#4f9c92', persiana2: '#6f9fb8', corallo: '#ee8468', cipresso: '#2f6f5b', nuova: '#a3d07c', rossore: '#c4503f', rossore2: '#d9775a',
     cielo: '#bfe0e3', prato: '#93bf8c', monte: '#6fae97', sedia: '#2f6f5b', tela: '#f7fbf9', corsia: '#c4505a', piatto: '#e4f0ee', vetro: '#dcecee', vino: '#86202f', bottiglia: '#2f5a4b', brocca: '#8ecabd', cesto: '#b0744f', pane: '#d09a6c', fiore: '#ee8468', fiore2: '#f3b7ad', lume: '#ffe3d3',
     parete: '#d5eae4', assito: '#b98264', tenda: '#f0a593', legno2: '#b07b5c', risvolto: '#e4f0ee', coperta: '#a93f4c', mattone: '#d99a85', ombra: '#8d5450', pietra: '#b7a5a1', botte: '#a8714e', botte2: '#c08a63', cerchio: '#39484a' };
   function id(n) { return document.getElementById(n); }

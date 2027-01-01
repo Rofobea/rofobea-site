@@ -248,8 +248,8 @@ h1 i{font-style:normal;display:inline-block}
 .contatti{transition:background 1.4s ease,color 1.2s ease}.contatti.notte{background:#224b4e;color:#eef7f4}.contatti.notte .oggetto{color:#eef7f4}
 .prato{background:#c3e0b8}.arrivo{z-index:4}
 .contatti h2{position:relative;z-index:3}.passi h2,.foto h2,.componi h2,.provini button,.componi .sotto,.sotto .prova,.voce,.insegna span{position:relative}
-/* le creature: la lepre corre dietro i ceppi, quelle della sera davanti */
-.creatura{position:absolute;left:0;top:0;z-index:0;pointer-events:none;will-change:transform;transition:opacity .7s}
+/* le creature: corrono tutte davanti alle viti, così si vedono anche sul telefono */
+.creatura{position:absolute;left:0;top:0;z-index:1;pointer-events:none;will-change:transform;transition:opacity .7s}
 .creatura.di-notte{z-index:3;opacity:0}.notte .creatura.di-notte{opacity:1}.notte .creatura.di-giorno{opacity:0}
 .bestia{display:block;overflow:visible;stroke:#2b1015;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .lepre .ferma .orecchie{transform-origin:108px 44px}.lepre .ferma .capo-b{transform-origin:112px 72px}.lepre .ferma{transform-origin:70px 131px}
