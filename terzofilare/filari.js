@@ -701,25 +701,46 @@
   function sosta() { return fila.clientWidth < 720 ? Math.round(fila.clientHeight * .2) : 0; }
   function corsa() { return annata.offsetHeight - fila.clientHeight - sosta(); }
   function aPassi(m) {
-    if (scelta >= 0) return scelta / 3;
+    if (scelta >= 0) return lim(scelta / 3 - tira);
     var k = Math.min(2.999, m * 3), i = Math.floor(k), f = k - i;
     return lim((m >= 1 ? 3 : i + (tocco || performance.now() - mossoA < 140 ? tratto(.18, .82, f) : Math.round(f))) / 3 - tira);
   }
-  addEventListener('scroll', function () { mossoA = performance.now(); clearTimeout(fermo_); fermo_ = setTimeout(function () { scelta = -1; sveglia(); }, 160); }, { passive: true });
+  // Dentro la sezione comanda il dito: un gesto, un passo. Il browser scorre da sé solo per entrare e per uscire,
+  // e chi entra di slancio trova sempre il primo pannello (l'ultimo, se risale)
+  var dita = 0, entra = -1;
+  function vaiA(p) { scelta = p; mossoA = performance.now(); scrollTo({ top: Math.round(annata.offsetTop + corsa() * p / 3), behavior: 'instant' }); }
+  function quieto() {
+    if (dita) { fermo_ = setTimeout(quieto, 120); return; }
+    var y = scrollY - annata.offsetTop; if (entra >= 0 && y >= -2 && y <= corsa() + sosta() + 2) { var p = entra; entra = -1; vaiA(p); } else scelta = -1;
+    sveglia();
+  }
+  addEventListener('scroll', function () {
+    mossoA = performance.now(); clearTimeout(fermo_); fermo_ = setTimeout(quieto, 160);
+    if (calmo || fila.clientWidth >= 720 || !matchMedia('(pointer:coarse)').matches) return;
+    var y = scrollY - annata.offsetTop; if (y < -2) entra = 0; else if (y > corsa() + sosta() + 2) entra = 3;
+    if (entra >= 0) scelta = entra;
+  }, { passive: true });
+  ['touchstart', 'touchend', 'touchcancel'].forEach(function (n) { addEventListener(n, function (e) { dita = e.touches.length; }, { passive: true, capture: true }); });
   if (!calmo) {
-    fila.addEventListener('touchstart', function (e) { scelta = -1; tocco = e.touches.length === 1 && fila.clientWidth < 720 ? { x: e.touches[0].clientX, y: e.touches[0].clientY, da: Math.round(q * 3), lato: null } : null; }, { passive: true });
-    fila.addEventListener('touchmove', function (e) {
-      if (!tocco) return; var dx = e.touches[0].clientX - tocco.x, dy = e.touches[0].clientY - tocco.y;
-      if (tocco.lato === null && Math.abs(dx) + Math.abs(dy) > 8) tocco.lato = Math.abs(dx) > Math.abs(dy);
-      if (tocco.lato) { tocco.dx = dx; tira = dx / fila.clientWidth / 3; sveglia(); }
+    fila.addEventListener('touchstart', function (e) {
+      var ferma = Math.abs(fila.getBoundingClientRect().top) < 3, da = scelta >= 0 ? scelta : Math.round(lim((scrollY - annata.offsetTop) / corsa()) * 3);
+      tocco = e.touches.length === 1 && fila.clientWidth < 720 ? { x: e.touches[0].clientX, y: e.touches[0].clientY, da: da, ferma: ferma, lato: null, mio: false, d: 0 } : null;
+      if (tocco && ferma) { entra = -1; scelta = da; }
     }, { passive: true });
+    fila.addEventListener('touchmove', function (e) {
+      if (!tocco) return; var dx = e.touches[0].clientX - tocco.x, dy = e.touches[0].clientY - tocco.y, W = fila.clientWidth;
+      if (tocco.lato === null) {
+        if (!dx && !dy) return;
+        tocco.lato = Math.abs(dx) > Math.abs(dy); var p = tocco.da - Math.sign(tocco.lato ? dx : dy);
+        tocco.mio = e.cancelable && (tocco.lato || tocco.ferma && p >= 0 && p <= 3);
+      }
+      if (!tocco.mio) return; if (e.cancelable) e.preventDefault();
+      tocco.d = tocco.lato ? dx : dy; scelta = tocco.da; tira = Math.max(-1, Math.min(1, tocco.d / W)) / 3; sveglia();
+    }, { passive: false });
     ['touchend', 'touchcancel'].forEach(function (n) { fila.addEventListener(n, function () {
       var t = tocco; tocco = null; tira = 0; if (!t) return;
-      if (t.lato && n === 'touchend' && Math.abs(t.dx) > 36) {
-        var p = Math.max(0, Math.min(3, t.da - Math.sign(t.dx)));
-        scelta = p; mossoA = performance.now(); scrollTo({ top: annata.offsetTop + corsa() * p / 3, behavior: 'instant' });
-      }
-      sveglia(); setTimeout(sveglia, 180);
+      if (t.mio) vaiA(n === 'touchend' && Math.abs(t.d) > 24 ? Math.max(0, Math.min(3, t.da - Math.sign(t.d))) : t.da);
+      clearTimeout(fermo_); fermo_ = setTimeout(quieto, 160); sveglia(); setTimeout(sveglia, 180);
     }, { passive: true }); });
   }
   function cammina(dt) {
