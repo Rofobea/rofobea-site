@@ -24,7 +24,7 @@
     f.linea = function (punti, quando, o) {
       o = o || {}; var mano = o.mano === undefined ? .7 : o.mano;
       segni.push({ t: quando, p: punti.map(function (q) { return [q[0] + (r() - .5) * 2 * mano, q[1] + (r() - .5) * 2 * mano]; }),
-        s: o.spessore || 1.1, a: o.forza || .8, piena: o.piena, uva: o.uva, chiusa: o.chiusa, tinta: o.tinta, morbida: o.morbida, viso: o.viso, punto: o.punto, guancia: o.guancia, luce: o.luce, l: f.liv || 0 });
+        s: o.spessore || 1.1, a: o.forza || .8, piena: o.piena, uva: o.uva, chiusa: o.chiusa, tinta: o.tinta, morbida: o.morbida, viso: o.viso, punto: o.punto, guancia: o.guancia, luce: o.luce, rossa: o.rossa, l: f.liv || 0 });
     };
     // tratto lungo spezzato in pezzi, così cresce da sinistra a destra
     f.lungo = function (x0, x1, y, quando, o) {
@@ -44,8 +44,10 @@
     function pt(a, d) { var u = Math.sin(a) * d * g * stretta, v = -Math.cos(a) * d * g; return [x + u * c - v * s, y + u * s + v * c]; }
     bordo.push(pt(0, .2));
     for (i = 1; i < 26; i++) { var a = i / 26 * 6.283; bordo.push(pt(a, (.86 + .17 * Math.cos(5 * (a - 3.1416))) * (a < .4 || a > 5.88 ? .8 : 1))); }
-    f.linea(bordo, t, { mano: g * .012, morbida: true, piena: true, chiusa: true, spessore: 1.35, forza: .9, tinta: f.vendemmia && f.r() < .13 ? (f.r() < .5 ? 'rossore' : 'rossore2') : (f.fogliame || ['foglia', 'foglia2', 'foglia3'])[Math.floor(f.r() * 3)] }); // a vendemmia le foglie sono ancora verdi, solo qualcuna è già rossa
-    if (g > 5) [-1.9, 0, 1.9].forEach(function (a) { f.linea([pt(0, .1), a ? pt(a, .5) : pt(3.14, .62)], t + .004, { mano: .2, spessore: 1, forza: .5 }); });
+    f.linea(bordo, t, { mano: g * .012, morbida: true, piena: true, chiusa: true, spessore: 1.35, forza: .9, tinta: (f.fogliame || ['foglia', 'foglia2', 'foglia3'])[Math.floor(f.r() * 3)] });
+    // a vendemmia le foglie sono ancora verdi: metà hanno le nervature rosso scuro
+    if (f.vendemmia && f.r() < .5) { [-2.513, -1.257, 0, 1.257, 2.513].forEach(function (a) { a += 3.1416; f.linea([pt(a, .05), pt(a + .03, .4), pt(a, .78)], t + .003, { mano: .2, spessore: g > 16 ? 1.9 : 1.2, forza: .95, rossa: true }); [-1, 1].forEach(function (l) { f.linea([pt(a, .42), pt(a + l * .3, .68)], t + .003, { mano: .2, spessore: g > 16 ? 1.1 : .8, forza: .9, rossa: true }); }); }); }
+    else if (g > 5) [-1.9, 0, 1.9].forEach(function (a) { f.linea([pt(0, .1), a ? pt(a, .5) : pt(3.14, .62)], t + .004, { mano: .2, spessore: 1, forza: .5 }); });
   }
 
   // le faccine: occhi chiusi, contenti o un occhiolino, e le guance
@@ -540,7 +542,7 @@
 
   var scene = { casa: [casa, 5], collina: [collina, 11], annata: [filare('annata'), 23], estate: [filare('estate'), 5], vuoto: [filare('vuoto'), 41] };
   // i colori veri: servono alla veduta e a quello che si vede dentro il mirino
-  var tinte = { acerba: '#b4d77f', acerba2: '#c3e192', agra: '#a3cd74', agra2: '#b1d683', verdina: '#c6e59b', verdina2: '#d3ecae', foglia: '#5a9f56', foglia2: '#7ab863', foglia3: '#478a52', rossa: '#a93f5c', rossa2: '#bb5470', nera: '#8a2c44', nera2: '#9b3a52', viva: '#bf4a5c', viva2: '#cf6272', legno: '#c39a72', tronco: '#a47c60', muro: '#edf3ec', tetto: '#b04a3c', scuro: '#2c4a48', chioma: '#5c9f6c', nocciolo: '#8cc47c', nocciolo2: '#78b670', nocciola: '#c08a5e', sterrato: '#f6d3bb', acqua: '#8fd3df', muro2: '#f7d6cb', muro3: '#d9ecdf', muro4: '#fbe7de', tetto2: '#c9614c', persiana: '#4f9c92', persiana2: '#6f9fb8', corallo: '#ee8468', cipresso: '#2f6f5b', nuova: '#a3d07c', rossore: '#8d323a', rossore2: '#a4443f',
+  var tinte = { acerba: '#b4d77f', acerba2: '#c3e192', agra: '#a3cd74', agra2: '#b1d683', verdina: '#c6e59b', verdina2: '#d3ecae', foglia: '#5a9f56', foglia2: '#7ab863', foglia3: '#478a52', rossa: '#a93f5c', rossa2: '#bb5470', nera: '#8a2c44', nera2: '#9b3a52', viva: '#bf4a5c', viva2: '#cf6272', legno: '#c39a72', tronco: '#a47c60', muro: '#edf3ec', tetto: '#b04a3c', scuro: '#2c4a48', chioma: '#5c9f6c', nocciolo: '#8cc47c', nocciolo2: '#78b670', nocciola: '#c08a5e', sterrato: '#f6d3bb', acqua: '#8fd3df', muro2: '#f7d6cb', muro3: '#d9ecdf', muro4: '#fbe7de', tetto2: '#c9614c', persiana: '#4f9c92', persiana2: '#6f9fb8', corallo: '#ee8468', cipresso: '#2f6f5b', nuova: '#a3d07c',
     cielo: '#bfe0e3', prato: '#93bf8c', monte: '#6fae97', sedia: '#2f6f5b', tela: '#f7fbf9', corsia: '#c4505a', piatto: '#e4f0ee', vetro: '#dcecee', vino: '#86202f', bottiglia: '#2f5a4b', brocca: '#8ecabd', cesto: '#b0744f', pane: '#d09a6c', fiore: '#ee8468', fiore2: '#f3b7ad', lume: '#ffe3d3',
     parete: '#d5eae4', assito: '#b98264', tenda: '#f0a593', legno2: '#b07b5c', risvolto: '#e4f0ee', coperta: '#a93f4c', mattone: '#d99a85', ombra: '#8d5450', pietra: '#b7a5a1', botte: '#a8714e', botte2: '#c08a63', cerchio: '#39484a' };
   function id(n) { return document.getElementById(n); }
@@ -600,7 +602,7 @@
         return;
       }
       if (s.punto) { c.globalAlpha = 1; c.fillStyle = colori.viso; c.fill(); return; }
-      c.globalAlpha = s.a; c.lineWidth = s.s * peso; c.strokeStyle = s.viso ? colori.viso : s.uva ? (/^(acerb|agra|verdin)/.test(s.tinta) ? '#3c6b3a' : colori.uva) : colori.matita; c.stroke();
+      c.globalAlpha = s.a; c.lineWidth = s.s * peso; c.strokeStyle = s.rossa ? '#8d323a' : s.viso ? colori.viso : s.uva ? (/^(acerb|agra|verdin)/.test(s.tinta) ? '#3c6b3a' : colori.uva) : colori.matita; c.stroke();
     }
     this.traccia = function () { for (; fatto < segni.length && (segni[fatto].t <= io.ora || io.ora >= 1); fatto++) segna(segni[fatto]); };
     // una vite nuova, dove tocca chi legge
