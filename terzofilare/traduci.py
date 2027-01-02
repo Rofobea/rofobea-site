@@ -23,7 +23,7 @@ T = {
 'Ci mettiamo al lavoro': 'We get to work', 'Disegniamo il sito e scriviamo i testi, pensando anche a chi vi cerca su Google.': 'We design the site and write the words, with people searching on Google in mind too.',
 'Controlliamo tutto': 'We check everything', 'Il sito va online e sistemiamo anche la vostra scheda su Google Maps.': 'The site goes live, and we tidy up your Google Maps listing as well.',
 'Un servizio fotografico completo': 'A full photo shoot',
-'Fotografiamo la vigna, la tavola apparecchiata, le camere, la cantina. Lavoriamo da anni sui set di pubblicità, moda e lifestyle. Ma viviamo qui, e la campagna è quella che ci piace di più.': 'We photograph the vineyard, the table laid for dinner, the rooms, the cellar. We have worked on advertising, fashion and lifestyle shoots for years. But we live here, and the countryside is what we love most.',
+'Fotografiamo la vigna, la tavola apparecchiata, le camere, la cantina. Lavoriamo da anni sui set di pubblicità, moda e lifestyle. Ma siamo di qui, e la campagna è quella che ci piace di più.': 'We photograph the vineyard, the table laid for dinner, the rooms, the cellar. We have worked on advertising, fashion and lifestyle shoots for years. But we are from here, and the countryside is what we love most.',
 'Provate: inquadrate un disegno, oppure toccatelo, e diventa una foto a colori.': 'Try it: point the camera at a drawing, or tap it, and it turns into a colour photo.',
 'Scattate': 'Take a photo', 'Tutto a colori': 'All in colour', 'La vigna': 'The vineyard', 'La tavola': 'The table', 'La camera': 'The bedroom', 'La cantina': 'The cellar',
 'Ogni posto ha il suo stile': 'Every place has its own style',
