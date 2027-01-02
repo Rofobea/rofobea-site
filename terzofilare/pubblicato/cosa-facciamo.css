@@ -14,16 +14,10 @@
 .servizi>div{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:1rem 3rem;align-items:baseline;padding:clamp(1.75rem,3.4vw,3.4rem) 0;border-bottom:1.5px solid var(--ink)}
 .servizi h2{font-size:clamp(2.7rem,7vw,7.5rem)}
 .servizi p{font-size:clamp(1.2rem,1.55vw,1.5rem)}
-.per-chi{padding:clamp(4.5rem,9vw,9rem) var(--m) clamp(2rem,4vw,4rem);background:var(--verderame);font-size:clamp(3rem,10vw,11rem)}
-.fascia{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:clamp(1.5rem,6vw,7rem);padding:clamp(3rem,6vw,6rem) var(--m);background:var(--verderame)}
-.fascia:nth-of-type(even) .figura-grande{order:1}
-#cantine{background:#f7d9d0}#bb{background:var(--cielo)}#trattorie{background:#f3beb0}#produttori{background:#c3e0b8}
-.fascia h3{margin:0;font-size:clamp(2.5rem,5.6vw,6rem);font-weight:640;line-height:.95;letter-spacing:-.025em;text-wrap:balance}
-.fascia p{margin-top:1.25rem;font-size:clamp(1.2rem,1.55vw,1.5rem)}
 .figura-grande{overflow:hidden}
 .cosa{display:block;width:100%;stroke:#2b1015;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .pagina .occhio{transform-box:fill-box;transform-origin:center;animation:batti 5.5s infinite}
-.cantina .occhio,.trattoria .occhio{animation-delay:-2s}.produttori .occhio{animation-delay:-3.7s}
+[id=p-cantine] .occhio,[id=p-trattorie] .occhio{animation-delay:-2s}[id=p-produttori] .occhio{animation-delay:-3.7s}
 @keyframes batti{0%,95%,100%{transform:none}97.5%{transform:scaleY(.1)}}
 .fumo{animation:sale 4s ease-in-out infinite alternate}@keyframes sale{from{opacity:.25;transform:translateY(8px)}to{opacity:1;transform:translateY(-4px)}}
 .mosso .cosa{transform:translateY(102%);transition:transform 1.1s cubic-bezier(.34,1.35,.5,1)}.mosso .su .cosa{transform:none}
@@ -45,15 +39,56 @@
 .chiusa h2{font-size:clamp(3rem,8vw,9rem)}
 .altro p{margin-top:1.5rem;font-size:clamp(1.25rem,1.7vw,1.625rem)}
 .chiusa .posatoio{margin:clamp(6.5rem,11vw,11rem) 0 0}
-@media(max-width:45rem){.servizi>div,.fascia,.altro,.termini{grid-template-columns:minmax(0,1fr)}.fascia .figura-grande,.fascia:nth-of-type(even) .figura-grande{order:0}.apertura{padding-top:7.25rem}}
+@media(max-width:45rem){.servizi>div,.altro,.termini{grid-template-columns:minmax(0,1fr)}.apertura{padding-top:7.25rem}}
 @media(prefers-reduced-motion:reduce){.pagina .occhio,.fumo,.nube{animation:none}.termini *,.termini details::details-content{transition:none}}
 /* di notte tutta la pagina passa ai toni scuri */
-.apertura,.servizi,.per-chi,.fascia,.termini,.chiusa,.servizi>div{transition:background 1.2s ease,color 1.2s ease,border-color 1.2s ease}
+.apertura,.servizi,.paese,.termini,.chiusa,.servizi>div{transition:background 1.2s ease,color 1.2s ease,border-color 1.2s ease}
 .notte .pagina{background:#1f4650;color:#eef7f4}.notte .apertura,.notte .termini{background:#1f4650}.notte .servizi,.notte .chiusa{background:#3c6a67}.notte .servizi>div{border-color:#a9cfc6}
-.notte .per-chi,.notte #agriturismi{background:#2c5963}.notte #cantine{background:#38655a}.notte #bb{background:#28525f}.notte #trattorie{background:#416c5d}.notte #produttori{background:#30605f}
 .pagina .ora{z-index:6}
 /* il link a un sito fatto da noi, sottolineato come il menu */
 .esempio a{display:inline-block;padding:.4em 0;font-weight:650;text-decoration-thickness:2px}
 /* tre domande, una dopo l'altra: quella in mezzo ha il disegno a sinistra */
 .altro+.altro{padding-top:clamp(2rem,5vw,5rem)}
 @media(min-width:45.01rem){.artisti-qui{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}.artisti-qui .figura-grande{order:-1}}
+/* per chi lavoriamo: un paese solo, si tocca un posto e ci si avvicina (disegno fatto da paese.py) */
+.paese{position:relative;overflow:hidden;background:#c4e4dc}.riserva{position:absolute}
+.paese .titolo{position:absolute;z-index:2;left:var(--m);top:clamp(1.75rem,3.75vw,4rem);pointer-events:none;transition:opacity .4s ease}
+.paese h2{max-width:5em;font-size:8vw;line-height:.98}.invito{margin-top:1rem;font-size:max(1.1rem,1.6vw)}
+.vista{position:relative;overflow:hidden}
+.mondo{position:relative;transform-origin:0 0}.stretto{display:none}
+.mondo svg{display:block;width:100%;overflow:visible;stroke:#2b1015;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.mondo [data-posto]{cursor:pointer}
+.mondo [fill],[id^=p-] [fill],#vite [fill]{transition:fill 1.2s ease}.strada{transition:stroke 1.2s ease}.notte .strada{stroke:#7f9a97}.solo-sera{opacity:0;transition:opacity 1s ease}.notte .solo-sera{opacity:1}.notte .paese{background:#1f4650}
+.cartello{position:absolute;min-height:0;padding:.3em .7em .36em;border:.1em solid #2b1015;border-radius:.45em;background:#f7fbf9;color:#17312f;font:inherit;font-weight:700;font-size:max(1rem,1.7vw);line-height:1.1;white-space:nowrap;cursor:pointer;transform:translate(-50%,-.85em);transition:transform .3s cubic-bezier(.34,1.5,.5,1),opacity .35s ease,visibility .35s}
+.cartello::before{content:"";position:absolute;left:50%;top:100%;width:.24em;height:1em;margin-left:-.12em;border-radius:0 0 .12em .12em;background:#2b1015}
+.cartello::after{content:"";position:absolute;inset:-.5rem}
+@media(hover:hover){.cartello:hover{transform:translate(-50%,-1.05em) rotate(-2deg)}}.cartello:active{transform:translate(-50%,-.75em) scale(.96)}
+.cartello:focus-visible,.schede button:focus-visible{outline:3px solid #17312f;outline-offset:4px}
+.schede{padding:3rem var(--m);background:#f7fbf9;color:#17312f;transition:background 1.2s ease,color 1.2s ease}.notte .schede{background:#173f40;color:#eef7f4}
+.scheda+.scheda{margin-top:2.5rem}.scheda h3{margin:0;font-size:clamp(2.4rem,4.6vw,5.25rem);font-weight:640;line-height:.98;letter-spacing:-.02em;outline:none;text-wrap:balance}
+.scheda p{margin-top:1rem;font-size:clamp(1.15rem,1.5vw,1.45rem);line-height:1.42}
+.passi-paese{display:none;justify-content:space-between;gap:1rem;margin-top:1rem}
+.passi-paese button{min-height:2.75rem;padding:0;border:0;background:none;color:inherit;font:inherit;font-size:1.15rem;font-weight:650;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.25em;cursor:pointer}
+/* con gli script accesi i testi stanno in un riquadro, uno alla volta */
+.viva .schede{position:absolute;z-index:3;left:var(--m);top:50%;width:min(31vw,34rem);min-width:20rem;padding:clamp(1.25rem,2.4vw,2.75rem);border:3px solid #2b1015;border-radius:1.75rem;opacity:0;visibility:hidden;transform:translateY(calc(-50% + 1.5rem)) scale(.97);transition:opacity .25s ease,transform .5s cubic-bezier(.34,1.3,.5,1),visibility .25s,background 1.2s ease,color 1.2s ease}
+.viva .scheda{display:none;margin:0}.viva .passi-paese{display:flex}
+.viva[data-posto] .schede{opacity:1;visibility:visible;transform:translateY(-50%);transition-delay:.45s,.45s,.45s,0s,0s}
+.viva[data-posto=agriturismi] #agriturismi,.viva[data-posto=cantine] #cantine,.viva[data-posto=bb] #bb,.viva[data-posto=trattorie] #trattorie,.viva[data-posto=produttori] #produttori{display:block}
+.viva .mondo{transition:transform 1.15s cubic-bezier(.6,0,.2,1)}
+.viva[data-posto] .mondo{transform:translate(var(--x),var(--y)) scale(var(--z))}
+.viva[data-posto] .cartello{opacity:0;visibility:hidden}.viva[data-posto] .titolo{opacity:0}
+/* posti: da metti.py */
+.paese[data-posto=agriturismi]{--x:-89.3%;--y:-19.9%;--z:2.24;--xt:-70.8%;--yt:-13.7%;--zt:1.80;--c:31.2%}
+.paese[data-posto=cantine]{--x:3.4%;--y:-59.7%;--z:2.10;--xt:-9.8%;--yt:-27.0%;--zt:1.62;--c:45.8%}
+.paese[data-posto=bb]{--x:-119.3%;--y:-66.1%;--z:2.17;--xt:-59.6%;--yt:-41.1%;--zt:1.68;--c:62.6%}
+.paese[data-posto=trattorie]{--x:-30.2%;--y:-92.9%;--z:2.01;--xt:-2.2%;--yt:-58.5%;--zt:1.62;--c:68.0%}
+.paese[data-posto=produttori]{--x:31.3%;--y:-108.2%;--z:2.01;--xt:-53.8%;--yt:-83.3%;--zt:1.62;--c:68.0%}
+/* fine posti */
+@media(max-width:45rem){
+  .largo{display:none}.stretto{display:block}
+  .paese .titolo{position:relative;left:0;top:0;padding:4.5rem var(--m) 0}.paese h2{font-size:clamp(3rem,14vw,7rem)}.viva[data-posto] .titolo{opacity:1}
+  .cartello{font-size:max(1rem,4.9vw);border-width:2px}
+  .viva[data-posto] .mondo{transform:translate(var(--xt),var(--yt)) scale(var(--zt))}
+  .viva .schede{left:var(--m);right:var(--m);top:var(--c,50%);width:auto;min-width:0;border-radius:1.4rem;transform:translateY(1.5rem) scale(.97)}.viva[data-posto] .schede{transform:none}
+}
+@media(prefers-reduced-motion:reduce){.viva .mondo,.viva .schede,.cartello{transition:none}}
