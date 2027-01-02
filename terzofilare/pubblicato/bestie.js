@@ -142,7 +142,30 @@
     subito: function (fa) { var h = document.documentElement; h.classList.add('subito'); fa(); requestAnimationFrame(function () { requestAnimationFrame(function () { h.classList.remove('subito'); }); }); }
   };
 
-  window.TerzoFilare = { cerchio: cerchio, tr: tr, occhio: occhio, Bestia: Bestia, nuvola: nuvola, viso: viso, fusto: fusto, felce: felce, tinge: tinge, notturno: notturno, lumini: lumini, Fila: Fila, sera: sera, scorre: scorre };
+  // Le ali dell'upupa e della civetta: una catena che si flette, la punta segue la spalla con un po' di ritardo
+  function Ali(svg, notte) {
+    function mix(a, b, t) { return a + (b - a) * t; }
+    var N = 24, ali = [].slice.call(svg.querySelectorAll('.ala')), bande = notte ? [[.3, .42], [.56, .67]] : [[.2, .32], [.42, .54], [.64, .75], [.85, .92]];
+    ali.forEach(function (g) { g.innerHTML = ''; for (var i = 0; i <= bande.length + 1; i++) { var p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); p.setAttribute('fill', !i ? (notte ? '#a98270' : '#2a1a1c') : i > bande.length ? 'none' : notte ? '#e6cfc4' : '#f7fbf9'); if (i && i <= bande.length) p.setAttribute('stroke', 'none'); g.appendChild(p); } });
+    // fase del battito, ampiezza, angolo medio, apertura (da chiusa 0 a distesa 1)
+    return function (fase, amp, medio, aperta) {
+      ali.forEach(function (g, n) {
+        var lato = n ? 1 : -1, R = (notte ? 98 : 86) * aperta, su = 0, fuori = 0, davanti = [], dietro = [], i;
+        for (i = 0; i <= N; i++) {
+          var s = i / N, an = medio + amp * Math.sin(fase - 1.25 * s) * (.55 + .6 * s), punta = Math.sqrt(Math.max(0, 1 - Math.pow(Math.max(0, (s - .5) / .5), 2.6)));
+          if (i) { su += Math.sin(an) / N; fuori += Math.cos(an) / N; }
+          if (notte) { var w = 46 * (.8 + .35 * s) * (.62 + .25 * Math.cos(an)), x = lato * R * fuori, y = -R * su - 7 * (1 - s), smusso = w * (1 - punta) * .5; davanti.push([x, y + smusso]); dietro.push([x - lato * 7 * s * punta, y + w - smusso]); }
+          else { var c = 47 * (.82 + .45 * s), sm = c * (1 - punta) * .5, xa = 17 - 24 * s * s, ya = -R * su + (n ? .3 : -.24) * R * fuori; davanti.push([xa - sm, ya]); dietro.push([xa - c + sm, ya + (5 * Math.cos(fase - 1.6) * s + 4) * punta]); }
+        }
+        function fetta(a, b) { var l = [], m = [], k; for (k = 0; k <= 4; k++) { var z = mix(a, b, k / 4) * N, i0 = Math.min(N - 1, Math.floor(z)), v = z - i0; l.push([mix(davanti[i0][0], davanti[i0 + 1][0], v), mix(davanti[i0][1], davanti[i0 + 1][1], v)]); m.unshift([mix(dietro[i0][0], dietro[i0 + 1][0], v), mix(dietro[i0][1], dietro[i0 + 1][1], v)]); } return l.concat(m); }
+        function d(l) { return 'M' + l.map(function (p) { return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join('L') + 'Z'; }
+        var tutta = d(davanti.concat(dietro.slice().reverse())); g.firstChild.setAttribute('d', tutta); g.lastChild.setAttribute('d', tutta);
+        bande.forEach(function (b, k) { g.childNodes[k + 1].setAttribute('d', d(fetta(b[0], b[1]))); });
+      });
+    };
+  }
+
+  window.TerzoFilare = { Ali: Ali, cerchio: cerchio, tr: tr, occhio: occhio, Bestia: Bestia, nuvola: nuvola, viso: viso, fusto: fusto, felce: felce, tinge: tinge, notturno: notturno, lumini: lumini, Fila: Fila, sera: sera, scorre: scorre };
 })();
 
 // I pulsanti sono di gomma: si schiacciano sotto il dito e, lasciati, rimbalzano
@@ -196,4 +219,33 @@
   addEventListener('scroll', function () { dipingi(); insieme(700); }, { passive: true }); addEventListener('resize', dipingi); addEventListener('load', dipingi);
   addEventListener('click', function () { insieme(2200); }); // sera e stili sfumano da un colore all'altro
   dipingi();
+})();
+
+// Da una pagina all'altra senza strappi: un velo copre il cambio, e chi parte da "Parliamone" segue l'upupa.
+// Dall'altra parte il velo si alza in filari.js
+(function () {
+  var html = document.documentElement, calmo = matchMedia('(prefers-reduced-motion: reduce)').matches, velo = null, chi = null, ferma = null;
+  function pulisci() { [velo, chi].forEach(function (e) { if (e) e.remove(); }); velo = chi = null; if (ferma) ferma.style.visibility = ''; }
+  addEventListener('pageshow', function (e) { if (e.persisted) pulisci(); });
+  addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href*=".html#"]'); if (!a || calmo || velo || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (a.pathname === location.pathname) return;
+    e.preventDefault(); var sera = html.classList.contains('buia'), vola = a.classList.contains('posatoio'), DURA = vola ? 1250 : 420, t0 = 0, prima = 0, fase = 1.4, da, batti, base, W = innerWidth, H = innerHeight;
+    velo = document.createElement('div'); velo.className = 'velo'; document.body.appendChild(velo);
+    if (vola) {
+      ferma = a.querySelector(sera ? '.civetta' : '.upupa:not(.civetta)'); da = ferma.getBoundingClientRect(); chi = document.createElement('div'); chi.className = 'viaggio in-volo';
+      chi.innerHTML = ferma.outerHTML.replace(/(id="|url\(#)([alv]+)\d/g, '$1$29'); document.body.appendChild(chi); batti = window.TerzoFilare.Ali(chi.querySelector('svg'), sera); base = chi.getBoundingClientRect().width || da.width; ferma.style.visibility = 'hidden';
+    }
+    function passo(ora) {
+      if (!velo) return; if (!t0) t0 = prima = ora; var dt = Math.min(.04, (ora - prima) / 1000), t = Math.min(1, (ora - t0) / DURA), z = t * t * (1.6 - .6 * t), v = vola ? Math.max(0, (t - .4) / .6) : t; prima = ora;
+      velo.style.opacity = v * v * (3 - 2 * v);
+      if (vola) {
+        var n = 1 - z, x = da.left + (W + da.width * .3 - da.left) * z, y = n * n * da.top + 2 * n * z * (da.top - H * .02) + z * z * Math.min(da.top - H * .25, H * .3), s = da.width / base * (1 + .25 * z), m = base * s, k = Math.min(1, t / .1);
+        fase += dt * 6.283 * (sera ? 3.4 : 6.4); batti(fase + .3 * Math.sin(fase), sera ? .85 : .95, .14, .62 + .38 * k);
+        chi.style.transform = 'translate(' + x + 'px,' + y + 'px) translate(' + m * .5 + 'px,' + m * .45 + 'px) rotate(' + (sera ? 0 : -14 * k) + 'deg) translate(' + -m * .5 + 'px,' + -m * .45 + 'px) scale(' + s + ')';
+      }
+      if (t < 1) return requestAnimationFrame(passo); location.href = a.href; setTimeout(pulisci, 4000); // se la pagina nuova non arriva, questa torna com'era
+    }
+    requestAnimationFrame(passo);
+  });
 })();
