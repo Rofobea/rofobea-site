@@ -137,7 +137,7 @@ try { if (sessionStorage.getItem('sera') === '1') { document.documentElement.cla
       <label for="c-nome">Chi siete</label><input id="c-nome" name="Nome" autocomplete="name" required>
       <label for="c-posto">Dove siete</label><input id="c-posto" name="Posto" autocomplete="address-level2">
       <label for="c-dove">Email o telefono per rispondervi</label><input id="c-dove" name="Contatto" required>
-      <button type="submit" class="spedite">Spedite</button>
+      <button type="submit" class="spedite"><span>Spedite</span><span aria-hidden="true">In viaggio…</span><span aria-hidden="true">Spedita<svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4 13.500l5.500 5.500L20 6"/></svg></span></button>
       <p class="riservato">Usiamo questi dati solo per rispondervi. <a href="privacy.html">Informativa privacy</a></p>
     </div>
     <p class="esito" role="status"></p>
@@ -162,15 +162,20 @@ try { if (sessionStorage.getItem('sera') === '1') { document.documentElement.cla
 // La cartolina si spedisce da sola (cartolina.php); se non parte, si apre un'email già scritta
 (function () {
   var c = document.getElementById('cartolina'), esito = c.querySelector('.esito'), bottone = c.querySelector('.spedite'), parte = false;
+  // il pulsante racconta a che punto siamo: Spedite, In viaggio, Spedita. Chi riprende a scrivere lo ritrova com'era
+  function stato(s) { c.classList.remove('parte', 'arrivata'); if (s) c.classList.add(s); [].forEach.call(bottone.querySelectorAll('span'), function (e, i) { if (i === (s === 'parte' ? 1 : s ? 2 : 0)) e.removeAttribute('aria-hidden'); else e.setAttribute('aria-hidden', 'true'); }); }
+  c.addEventListener('input', function () { if (!parte) stato(); });
   c.addEventListener('submit', function (e) {
-    e.preventDefault(); if (parte) return; parte = true; bottone.setAttribute('aria-disabled', 'true');
+    e.preventDefault(); if (parte) return; parte = true; bottone.setAttribute('aria-disabled', 'true'); stato('parte'); var inizio = Date.now();
     var v = function (n) { return document.getElementById('c-' + n).value.trim(); }, da = 'Una cartolina da ' + (v('posto') || v('nome'));
-    esito.textContent = 'La cartolina sta partendo…';
-    function finito() { parte = false; bottone.removeAttribute('aria-disabled'); }
+    esito.classList.add('a-voce'); esito.textContent = 'La cartolina sta partendo…';
+    function finito(s) { parte = false; stato(s); esito.classList.remove('a-voce'); bottone.removeAttribute('aria-disabled'); }
     var basta = window.AbortController && new AbortController(), t = setTimeout(function () { if (basta) basta.abort(); }, 12000);
     fetch(c.getAttribute('action'), { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(c)).toString(), signal: basta ? basta.signal : undefined }).then(function (r) {
-      if (!r.ok) throw new Error(r.status);
-      clearTimeout(t); finito(); c.classList.add('spedita'); c.reset(); esito.textContent = 'Spedita, grazie! Vi rispondiamo al recapito che ci avete lasciato.';
+      clearTimeout(t); if (!r.ok) throw new Error(r.status);
+      return new Promise(function (ok) { setTimeout(ok, 1100 - (Date.now() - inizio)); });
+    }).then(function () {
+      finito('arrivata'); c.classList.add('spedita'); c.reset(); esito.textContent = 'Spedita, grazie! Vi rispondiamo al recapito che ci avete lasciato.';
     }).catch(function () {
       clearTimeout(t); finito(); var testo = v('testo') + '\n\n' + v('nome') + (v('posto') ? ', ' + v('posto') : '') + '\n' + v('dove');
       esito.textContent = 'La cartolina non è partita da qui: si apre la vostra email già scritta, manca solo Invia. Se non si apre niente, scriveteci a ciao@terzofilare.it.';

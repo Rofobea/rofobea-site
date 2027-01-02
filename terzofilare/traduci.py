@@ -37,7 +37,7 @@ T = {
 'Piantate una vite': 'Plant a vine',
 'Poi mandateci una cartolina: dove siete, che cosa fate e se avete già un sito. Bastano due righe. Oppure scriveteci qui:': 'Then send us a postcard: where you are, what you do and whether you already have a site. A couple of lines will do. Or write to us here:',
 'Lasciate vuoto:': 'Leave empty:', 'Raccontateci il vostro posto': 'Tell us about your place', 'Siamo un agriturismo con quattro camere…': 'We run a farm stay with four rooms…',
-'Chi siete': 'Your name', 'Dove siete': 'Where you are', 'Email o telefono per rispondervi': 'Email or phone, so we can reply', 'Spedite': 'Send',
+'Chi siete': 'Your name', 'Dove siete': 'Where you are', 'Email o telefono per rispondervi': 'Email or phone, so we can reply', 'Spedite': 'Send', 'In viaggio…': 'On its way…', 'Spedita': 'Sent',
 'Usiamo questi dati solo per rispondervi.': 'We use these details only to reply to you.', 'Informativa privacy': 'Privacy notice',
 # cosa facciamo
 'Cosa facciamo: siti web e foto per agriturismi, cantine e B&amp;B | Terzo Filare Studio': 'What we do: websites and photos for farm stays, wineries and B&amp;Bs | Terzo Filare Studio',

@@ -302,6 +302,13 @@ nav [aria-current]{text-decoration-thickness:3px}
 .francobollo{display:flex;justify-content:flex-end;align-items:center;height:7rem;margin-bottom:.5rem}
 .francobollo svg{stroke:#2b1015;stroke-width:1.8;stroke-linecap:round;fill:none;overflow:visible}.bollo{height:7rem;rotate:4deg}.timbro{width:6rem;margin-right:-1.4rem;z-index:1;opacity:.55}
 .spedite{border-radius:3rem;padding:.35em 1.5em .45em;font-size:1.6rem;font-weight:700}.spedite:hover{background:#f7a88e}
+.spedite{position:relative;display:inline-grid;justify-items:center;overflow:hidden;isolation:isolate}.spedite::before{content:"";position:absolute;inset:0;z-index:-1;background:#a9dccf;transform:scaleX(0);transform-origin:0 50%;transition:transform .35s ease-out}
+.spedite span{grid-area:1/1;transition:transform .45s cubic-bezier(.34,1.5,.5,1),opacity .2s ease}.spedite span+span{transform:translateY(130%);opacity:0}
+.parte .spedite::before{transform:scaleX(.88);transition:transform 5s cubic-bezier(.1,.75,.2,1)}.arrivata .spedite::before{transform:none}
+:is(.parte,.arrivata) .spedite span:first-child,.arrivata .spedite span:nth-child(2){transform:translateY(-130%);opacity:0}.parte .spedite span:nth-child(2),.arrivata .spedite span:nth-child(3){transform:none;opacity:1}
+.spedite svg{width:.85em;height:.85em;margin-left:.35em;vertical-align:-.06em;fill:none;stroke:currentColor;stroke-width:3.500;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}.arrivata .spedite svg{stroke-dashoffset:0;transition:stroke-dashoffset .4s ease .25s}
+.esito.a-voce{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
+@media(prefers-reduced-motion:reduce){.spedite::before,.spedite span,.spedite svg{transition:none!important}}
 .esito{grid-column:1/-1;max-width:none;font-weight:650}.esito:not(:empty){margin-top:1.25rem}
 .mosso .spedita .bollo{animation:timbra .5s cubic-bezier(.34,1.7,.5,1)}@keyframes timbra{40%{transform:scale(.8) rotate(-8deg)}}
 @media(max-width:45rem){.cartolina{grid-template-columns:minmax(0,1fr);rotate:none}.retro{padding:0 0 1.5rem;border:0;border-bottom:2px solid #2b1015}.indirizzo{padding:1.25rem 0 0}.cartolina textarea{min-height:9.6rem}.francobollo,.bollo{height:5.5rem}.francobollo{margin-bottom:0}}
