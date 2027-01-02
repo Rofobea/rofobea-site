@@ -4,7 +4,7 @@
    il sito da comporre con gli interruttori, la vite da piantare. */
 (function () {
   var calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var bestie = window.TerzoFilare, cerchio = bestie.cerchio, tr = bestie.tr, occhio = bestie.occhio, Bestia = bestie.Bestia, nuvola = bestie.nuvola, viso = bestie.viso, fusto = bestie.fusto, felce = bestie.felce;
+  var bestie = window.TerzoFilare, cerchio = bestie.cerchio, tr = bestie.tr, occhio = bestie.occhio, Bestia = bestie.Bestia, nuvola = bestie.nuvola, viso = bestie.viso, fusto = bestie.fusto, felce = bestie.felce, Ali = bestie.Ali;
 
   // caso ripetibile: lo stesso filare esce uguale a ogni visita
   function dado(seme) { return function () { seme = (seme * 16807) % 2147483647; return seme / 2147483647; }; }
@@ -846,26 +846,6 @@ var largo = aColori.tela.clientWidth, x = m.x + via;
 
   // Upupa e civetta. Le ali sono una catena che si flette: la punta segue la spalla con un po' di ritardo.
   var NS = 'http://www.w3.org/2000/svg';
-  function Ali(svg, notte) {
-    var N = 24, ali = [].slice.call(svg.querySelectorAll('.ala')), bande = notte ? [[.3, .42], [.56, .67]] : [[.2, .32], [.42, .54], [.64, .75], [.85, .92]];
-    ali.forEach(function (g) { g.innerHTML = ''; for (var i = 0; i <= bande.length + 1; i++) { var p = document.createElementNS(NS, 'path'); p.setAttribute('fill', !i ? (notte ? '#a98270' : '#2a1a1c') : i > bande.length ? 'none' : notte ? '#e6cfc4' : '#f7fbf9'); if (i && i <= bande.length) p.setAttribute('stroke', 'none'); g.appendChild(p); } });
-    // fase del battito, ampiezza, angolo medio, apertura (da chiusa 0 a distesa 1)
-    return function (fase, amp, medio, aperta) {
-      ali.forEach(function (g, n) {
-        var lato = n ? 1 : -1, R = (notte ? 98 : 86) * aperta, su = 0, fuori = 0, davanti = [], dietro = [], i;
-        for (i = 0; i <= N; i++) {
-          var s = i / N, an = medio + amp * Math.sin(fase - 1.25 * s) * (.55 + .6 * s), punta = Math.sqrt(Math.max(0, 1 - Math.pow(Math.max(0, (s - .5) / .5), 2.6)));
-          if (i) { su += Math.sin(an) / N; fuori += Math.cos(an) / N; }
-          if (notte) { var w = 46 * (.8 + .35 * s) * (.62 + .25 * Math.cos(an)), x = lato * R * fuori, y = -R * su - 7 * (1 - s), smusso = w * (1 - punta) * .5; davanti.push([x, y + smusso]); dietro.push([x - lato * 7 * s * punta, y + w - smusso]); }
-          else { var c = 47 * (.82 + .45 * s), sm = c * (1 - punta) * .5, xa = 17 - 24 * s * s, ya = -R * su + (n ? .3 : -.24) * R * fuori; davanti.push([xa - sm, ya]); dietro.push([xa - c + sm, ya + (5 * Math.cos(fase - 1.6) * s + 4) * punta]); }
-        }
-        function fetta(a, b) { var l = [], m = [], k; for (k = 0; k <= 4; k++) { var z = mix(a, b, k / 4) * N, i0 = Math.min(N - 1, Math.floor(z)), v = z - i0; l.push([mix(davanti[i0][0], davanti[i0 + 1][0], v), mix(davanti[i0][1], davanti[i0 + 1][1], v)]); m.unshift([mix(dietro[i0][0], dietro[i0 + 1][0], v), mix(dietro[i0][1], dietro[i0 + 1][1], v)]); } return l.concat(m); }
-        function d(l) { return 'M' + l.map(function (p) { return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join('L') + 'Z'; }
-        var tutta = d(davanti.concat(dietro.slice().reverse())); g.firstChild.setAttribute('d', tutta); g.lastChild.setAttribute('d', tutta);
-        bande.forEach(function (b, k) { g.childNodes[k + 1].setAttribute('d', d(fetta(b[0], b[1]))); });
-      });
-    };
-  }
 
   // Posate: scatti brevi della testa e lunghe pause, come fanno gli uccelli, mai un movimento continuo
   function posata(svg, notte, inScena) {
@@ -898,23 +878,23 @@ var largo = aColori.tela.clientWidth, x = m.x + via;
   var carta = id('cartolina'), SUL_BORDO = .3;
   function sulBordo() { var r = carta.getBoundingClientRect(), g = Math.max(0, r.height - carta.offsetHeight); return [r.left + r.width * SUL_BORDO, r.top + g * (1 - SUL_BORDO) + 1]; }
   function allaCartolina(alto) { var r = carta.getBoundingClientRect(), H = innerHeight; scrollTo({ top: scrollY + r.top - Math.max(alto * .72 + 84, Math.min(H * .4, (H - r.height) / 2)), behavior: 'instant' }); }
-  posatoio.addEventListener('click', function (e) {
-    var sera = diSera(); e.preventDefault();
+  function volo(arriva_) { // dal pulsante, oppure entrando dal bordo quando si arriva da un'altra pagina
+    var sera = diSera();
     if (calmo) {
       if (arrivo.parentNode !== carta) carta.appendChild(arrivo); var l = arrivo.offsetWidth; arrivo.style.cssText = 'right:auto;left:' + (carta.offsetWidth * SUL_BORDO - l / 2) + 'px;bottom:calc(100% - ' + l * .165 + 'px)';
       arrivo.classList.toggle('di-sera', sera); arrivo.classList.add('qui'); allaCartolina(l); contatti.focus({ preventScroll: true }); return;
     }
-    if (inViaggio) return; compagno.torna(); inViaggio = true;
+    if (inViaggio && !arriva_) return; compagno.torna(); inViaggio = true;
     var ferma = posatoio.querySelector(sera ? '.civetta' : '.upupa'), chi = document.createElement('div'), velo = document.createElement('div'), saltato = false, DURA = sera ? 3700 : 3300, meta = .5;
     // si abbassa sulle zampe, poi si stacca
-    ferma.querySelector('.ferma').animate([{ transform: 'none' }, { transform: 'scale(1.05,.86)' }], { duration: 230, easing: 'cubic-bezier(.3,0,.3,1)', fill: 'forwards' });
+    if (!arriva_) ferma.querySelector('.ferma').animate([{ transform: 'none' }, { transform: 'scale(1.05,.86)' }], { duration: 230, easing: 'cubic-bezier(.3,0,.3,1)', fill: 'forwards' });
     setTimeout(function () {
       var da = ferma.getBoundingClientRect(), t0 = 0, prima = 0, fase = 1.4, plana = 0, px = da.left, py = da.top, piega = 0;
       chi.innerHTML = ferma.outerHTML.replace(/(id="|url\(#)([alv]+)\d/g, '$1$29'); chi.className = 'viaggio in-volo'; velo.className = 'velo';
       document.body.appendChild(velo); document.body.appendChild(chi); ferma.style.visibility = 'hidden'; arrivo.classList.remove('qui'); arrivo.classList.toggle('di-sera', sera);
-      var batti = Ali(chi.querySelector('svg'), sera), base = chi.getBoundingClientRect().width, W = innerWidth, H = innerHeight, mx = Math.min(W * .6, W - da.width * .9), my = H * .2;
+      var batti = Ali(chi.querySelector('svg'), sera), base = chi.getBoundingClientRect().width, W = innerWidth, H = innerHeight, mx = Math.min(W * .6, W - da.width * .9), my = H * .2; if (arriva_) { mx = -da.width * 1.3; my = H * .24; px = mx; py = my; velo.style.opacity = 1; }
       function vola(ora) {
-        if (!t0) { t0 = prima = ora; } var dt = Math.min(.04, (ora - prima) / 1000), t = lim((ora - t0) / DURA); prima = ora;
+        if (!t0) { t0 = prima = ora; if (arriva_) { t0 -= DURA * meta + 1; document.documentElement.classList.remove('arriva'); } } var dt = Math.min(.04, (ora - prima) / 1000), t = lim((ora - t0) / DURA); prima = ora;
         if (t > meta && !saltato) { saltato = true; allaCartolina(compagno.grande()); mete(); }
         velo.style.opacity = tratto(.2, .46, t) - tratto(.54, .8, t);
         var a = saltato ? compagno.atterra() : null, x, y, z, arriva = lim((t - .8) / .2), stacca = 1 - lim(t / .14);
@@ -937,8 +917,9 @@ var largo = aColori.tela.clientWidth, x = m.x + via;
         if (!sera) { giu.classList.add('cresta-su'); setTimeout(function () { giu.classList.remove('cresta-su'); }, 1700); }
       }
       requestAnimationFrame(vola);
-    }, 230);
-  });
+    }, arriva_ ? 0 : 230);
+  }
+  posatoio.addEventListener('click', function (e) { e.preventDefault(); volo(false); });
 
   // Le creature del filare. Di giorno una lepre e un capriolo, di sera una cinghialina coi piccoli e un tasso.
   // Corrono davvero: ogni zampa ha coscia e stinco, e il passo segue la strada fatta.
@@ -1311,4 +1292,16 @@ var largo = aColori.tela.clientWidth, x = m.x + via;
   // il titolo decide dove cominciano le colline: si aspetta il carattere giusto, ma non troppo
   var via = false; function parti() { if (!via) { via = true; tutto(); } }
   document.fonts.load('600 40px "Winky Sans"').then(parti, parti); setTimeout(parti, 1200);
+
+  // chi arriva da un'altra pagina trova ancora il velo: ci si mette al posto giusto e poi si alza (l'altra metà è in bestie.js)
+  (function () {
+    var html = document.documentElement, dove = location.hash; if (!html.classList.contains('arriva')) return; if (dove === '#cartolina') inViaggio = true;
+    function scopri() {
+      if (!via) return setTimeout(scopri, 40); try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* in alcune anteprime non si può */ }
+      if (dove === '#cartolina') { volo(true); if (calmo) { inViaggio = false; html.classList.remove('arriva'); } return; }
+      var velo = document.createElement('div'); velo.className = 'velo'; velo.style.opacity = 1; document.body.appendChild(velo); html.classList.remove('arriva'); document.querySelector(dove).scrollIntoView({ behavior: 'instant' });
+      requestAnimationFrame(function () { velo.animate([{ opacity: 1 }, { opacity: 0 }], { duration: calmo ? 1 : 700, delay: 60, easing: 'ease-in-out', fill: 'both' }).onfinish = function () { velo.remove(); }; });
+    }
+    if (document.readyState === 'complete') setTimeout(scopri, 0); else { var una = false, poi = function () { if (!una) { una = true; setTimeout(scopri, 0); } }; addEventListener('load', poi); setTimeout(poi, 2500); }
+  })();
 })();

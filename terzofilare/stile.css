@@ -38,6 +38,7 @@ nav{display:flex;gap:1.5rem}
 .occhio{transform-box:fill-box;transform-origin:center}
 .viaggio{position:fixed;left:0;top:0;z-index:31;transform-origin:0 0;will-change:transform}
 .velo{position:fixed;inset:0;z-index:30;background:#c3e0b8;opacity:0;pointer-events:none}.buia .velo{background:#224b4e}
+.arriva,.arriva body{background:#c3e0b8}.arriva.buia,.arriva.buia body{background:#224b4e}.arriva::after{content:"";position:fixed;inset:0;z-index:30;background:#c3e0b8}.arriva header *{transition:none!important}.arriva.buia::after{background:#224b4e}
 /* di sera è scuro anche lo sfondo sotto le sezioni, che si intravede nei salti di pagina */
 .buia,.buia body{background:#1f4650}.attesa body{visibility:hidden}
 .prato{position:relative}
