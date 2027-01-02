@@ -1065,16 +1065,16 @@ var largo = aColori.tela.clientWidth, x = m.x + via;
       return { casa: fermo, basso: .97, si: function () { return p > .5; }, dove: function () { var r = tel.getBoundingClientRect(); return [r.left + r.width * .62, r.bottom + 1]; } };
     }
     function palo_(k) { return { casa: nastro, dove: function () { var p_ = anno.pali[k], r = nastro.getBoundingClientRect(); return p_ ? [r.left + p_[0], r.bottom - anno.tela.clientHeight + p_[1]] : [-999, -999]; } }; }
-    var leve = document.querySelectorAll('.voci .leva'), hh = annata.querySelectorAll('h2'), arr = arrivo.querySelector('.upupa'), posti_ = [], ultimoPosto;
+    var mani = document.querySelectorAll('#componi .voci,#cartolina'), hh = annata.querySelectorAll('h2'), arr = arrivo.querySelector('.upupa'), posti_ = [], ultimoPosto;
     this.misura = function () {
       grande = innerWidth < 720 ? 88 : Math.max(104, Math.min(150, innerWidth * .092)); d.style.setProperty('--uc', grande + 'px');
       posti_ = [{ casa: null, si: function () { return p < .035 && scrollY < innerHeight * .5; }, dove: function () { var r = posatoio.getBoundingClientRect(); return [r.left + r.width / 2, r.top]; }, m: function () { return giorno_ && posatoio.querySelector('.upupa').clientWidth || grande; } },
         dentroTel()];
       var lista = anno.pali.map(function (z, k) { return { o: z[0], p: palo_(k) }; }).concat([].map.call(hh, function (h, i) { return { o: h.parentNode.offsetLeft + h.offsetLeft + 60, p: lettera(h, [8, 7, 6, 1][i]) }; })).sort(function (a, b) { return a.o - b.o; });
       lista.forEach(function (z) { posti_.push(z.p); });
-      posti_.push(lettera(id('titolo-foto'), 3), bordo(provini[1], .55, provini[1].parentNode), bordo(id('scatta').querySelector('span'), .85, id('scatta').parentNode), lettera(document.querySelector('.stili h2'), 5), suParola('elegante', .6), suParola('sobrio', .6), suParola('radicale', .6), suParola('giocoso', .7), sulPino(), suStile('sobrio', 1212, 456), suStile('radicale', innerWidth > 720 ? 1310 : 1432, innerWidth > 720 ? 84 : 191, 1395, 85), suStile('giocoso', 987, 252), lettera(document.querySelector('.componi h2'), 11), bordo(leve[1], .4, leve[1].parentNode), bordo(finto, .62, finto.parentNode), lettera(document.querySelector('.progetti h2'), 6), lettera(document.querySelector('.contatti h2'), 9));
+      posti_.push(lettera(id('titolo-foto'), 3), bordo(provini[1], .55, provini[1].parentNode), bordo(id('scatta').querySelector('span'), .85, id('scatta').parentNode), lettera(document.querySelector('.stili h2'), 5), suParola('elegante', .6), suParola('sobrio', .6), suParola('radicale', .6), suParola('giocoso', .7), sulPino(), suStile('sobrio', 1212, 456), suStile('radicale', innerWidth > 720 ? 1310 : 1432, innerWidth > 720 ? 84 : 191, 1395, 85), suStile('giocoso', 987, 252), lettera(document.querySelector('.componi h2'), 11), bordo(finto, .62, finto.parentNode), lettera(document.querySelector('.progetti h2'), 6), lettera(document.querySelector('.contatti h2'), 9));
       posti_.push({ casa: prato, dove: function () { var r = arr.getBoundingClientRect(), a = arrivo.getBoundingClientRect(); return [a.left + a.width / 2, a.bottom - a.width * .165]; }, m: function () { return arrivo.getBoundingClientRect().width; } });
-      ultimoPosto = posti_.length; posti_.push({ casa: carta, dove: sulBordo, dentro: function () { return [carta.offsetWidth * SUL_BORDO - 2, -1]; } }, bordo(carta.querySelector('.spedite'), .8, carta));
+      ultimoPosto = posti_.length; posti_.push({ casa: carta, dove: sulBordo, dentro: function () { return [carta.offsetWidth * SUL_BORDO - 2, -1]; } });
       posti_.push(lettera(document.querySelectorAll('.insegna span')[7], 0));
       if (stato === 'posa') attacca(qui);
     };
@@ -1100,6 +1100,9 @@ var largo = aColori.tela.clientWidth, x = m.x + via;
     }
     function misuraDi(k) { return (posti_[k].m ? posti_[k].m() : grande) / grande; }
     function buono(k, largo_) { var z = posti_[k]; if (!z || z.si && !z.si()) return false; if (!k) return true; var a = z.dove(), W = innerWidth, H = innerHeight; return largo_ ? a[0] > W * .03 && a[0] < W * .99 && a[1] > grande * .3 && a[1] < H * .99 : a[0] > W * .1 && a[0] < W * .92 && a[1] > grande * .62 && a[1] < H * (z.basso || .84); }
+    function occupate() { // dove si tocca o si scrive non vola davanti: aspetta fuori dallo schermo
+      return [].some.call(mani, function (m) { var r = m.getBoundingClientRect(); return r.right > innerWidth * .5 && r.top < innerHeight * .55 && r.bottom > innerHeight * .2; });
+    }
     function cerca() { var k, m = -1, b = 1e9; for (k = 0; k < posti_.length; k++) if (k !== qui && buono(k)) { var e = (k - qui) * scende; e = e > 0 ? e : 40 - e; if (e < b) { b = e; m = k; } } return m; }
     function interni(v) { posatoio.querySelectorAll('svg').forEach(function (e) { e.style.visibility = v ? '' : 'hidden'; }); }
     function scrivi_(px_, py_, giro_) { var m = grande * s; d.style.transform = 'translate(' + (px_ - m * .5) + 'px,' + (py_ - m * .705) + 'px) translate(' + m * .5 + 'px,' + m * .45 + 'px) rotate(' + giro_ + 'deg) scaleX(' + gira + ') translate(' + -m * .5 + 'px,' + -m * .45 + 'px) scale(' + s + ')'; }
@@ -1121,7 +1124,7 @@ var largo = aColori.tela.clientWidth, x = m.x + via;
       if (scrollY !== ultimoY) scende = scrollY > ultimoY ? 1 : -1; ultimoY = scrollY; if (stato === 'via' || !posti_.length) return false;
       if (stato === 'casa') { if (buono(0)) return false; interni(false); var a0 = posti_[0].dove(); x = a0[0]; y = a0[1]; vx = innerWidth * .15; vy = -innerHeight * .55; s = misuraDi(0); verso = gira = 1; libera(); stato = 'aria'; }
       if (stato === 'posa') { if (buono(qui, true)) { segna_(); return false; } segna_(); vx = 0; vy = -innerHeight * .45; libera(); stato = 'aria'; }
-      if (stato === 'aria') { x = Math.max(-grande * .4, Math.min(innerWidth + grande * .4, x)); y = Math.max(-grande * .4, Math.min(innerHeight * 1.05, y)); } // dopo un salto di pagina rientra dal bordo
+      if (stato === 'aria') { x = Math.max(-grande * .4, Math.min(innerWidth + grande * .8, x)); y = Math.max(-grande * .4, Math.min(innerHeight * 1.05, y)); } // dopo un salto di pagina rientra dal bordo
       var sera = diSera(), H = innerHeight, W = innerWidth, k, stacca = 0, arriva_ = 0, ox = x, oy = y; tempo += dt;
       if (stato === 'volo' && !buono(meta, true)) { stato = 'aria'; y = Math.max(-grande * .4, Math.min(H * 1.05, y)); x = Math.max(-grande * .4, Math.min(W + grande * .4, x)); }
       if (stato === 'aria') { k = cerca(); if (k < 0 && buono(qui)) k = qui; if (k >= 0) parte(k); }
@@ -1133,7 +1136,7 @@ var largo = aColori.tela.clientWidth, x = m.x + via;
           if (!sera) { giorno_.classList.add('cresta-su'); setTimeout(function () { giorno_.classList.remove('cresta-su'); }, 1300); } return false;
         }
       } else { // niente dove posarsi: vola di fianco a chi legge
-        var tx = W * (.62 + .09 * Math.sin(tempo * .9)), ty = H * (.36 + .035 * Math.sin(tempo * 1.7)); vx += ((tx - x) * 7 - vx * 4.6) * dt; vy += ((ty - y) * 7 - vy * 4.6) * dt; x += vx * dt; y += vy * dt; if (y < H * .08) y += (H * .08 - y) * Math.min(1, dt * 8); s += (1 - s) * Math.min(1, dt * 3);
+        var tx = occupate() ? W + grande * .75 : W * (.62 + .09 * Math.sin(tempo * .9)), ty = H * (.36 + .035 * Math.sin(tempo * 1.7)); vx += ((tx - x) * 7 - vx * 4.6) * dt; vy += ((ty - y) * 7 - vy * 4.6) * dt; x += vx * dt; y += vy * dt; if (y < H * .08) y += (H * .08 - y) * Math.min(1, dt * 8); s += (1 - s) * Math.min(1, dt * 3);
       }
       var ux = (x - ox) / Math.max(dt, .008), uy = (y - oy) / Math.max(dt, .008); if (stato === 'volo') { vx = Math.max(-W * .8, Math.min(W * .8, ux)); vy = Math.max(-H * .5, Math.min(H * .5, uy)); }
       if (Math.abs(ux) > W * .11 && arriva_ < .5) verso = sera || ux > 0 ? 1 : -1; if (sera) verso = 1; gira += (verso - gira) * Math.min(1, dt * 10);
